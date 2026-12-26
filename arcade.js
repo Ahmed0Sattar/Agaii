@@ -171,6 +171,7 @@ const tabDefs=[
 ];
 
 function renderStats(){
+  const gym=$('arcGym');gym.href='gym.html?lang='+langs[i];gym.querySelector('b').textContent=t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym');gym.querySelector('small').textContent=t('١١ یاری بۆ فێربوونی تەکنیکەکان|١١ لعبة لتعلّم التقنيات|11 games that teach the techniques');
   const pal=$('arcPalace');pal.href='palace.html?lang='+langs[i];pal.querySelector('b').textContent=t('کۆشکی بیرەوەریی سێ ڕەهەندی|قصر الذاكرة ثلاثي الأبعاد|3D Memory Palace');pal.querySelector('small').textContent=t('١٠ ژوور · ١٠٠ وێستگە · وشە، ژمارە و وانەکانی خۆت|١٠ غرف · ١٠٠ محطة · كلمات وأرقام ودروسك|10 rooms · 100 stations · words, numbers and your lessons');
   const d=todayNum();
   const solvedToday=store.dailySolved.includes(d);

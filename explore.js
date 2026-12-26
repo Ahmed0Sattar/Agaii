@@ -58,9 +58,11 @@ function guideLinks(){
  creator.innerHTML=icon('media')+'<b>'+t('ستۆدیۆی کارتی ستۆری (Instagram/TikTok)|استوديو بطاقات الستوري|Story Card Creator Studio')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const week=make('a','now20 week28');week.href='weekly.html?lang='+lang;
  week.innerHTML=icon('paths')+'<b>'+t('هەفتەکەم|أسبوعي|My weekly insights')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ const gym=make('a','now20 gym31');gym.href='gym.html?lang='+lang;
+ gym.innerHTML=icon('games')+'<b>'+t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const palace=make('a','now20 palace30');palace.href='palace.html?lang='+lang;
  palace.innerHTML=icon('games')+'<b>'+t('کۆشکی بیرەوەری · ١٠٠ وێستگە|قصر الذاكرة · ١٠٠ محطة|Memory Palace · 100 stations')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
- group.append(nowLink(),dic,a,d,pair,bonds,why,palace,study,week,creator);return group
+ group.append(nowLink(),dic,a,d,pair,bonds,why,gym,palace,study,week,creator);return group
 }
 function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;
