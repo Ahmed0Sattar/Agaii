@@ -115,6 +115,7 @@ function dashboard(page){
   a.querySelector('b').textContent=t(label);a.append(make('small','',t(sub)));lanes.append(a)
  }
  intro.after(lanes);
+ const personal=q(".personal");if(personal)lanes.after(personal);
 }
 function update(){
  lang=root.lang;i=langs.indexOf(lang);if(i<0)return;
