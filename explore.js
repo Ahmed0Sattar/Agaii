@@ -60,6 +60,11 @@ function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;
  a.innerHTML=icon('paths')+'<b>'+t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What should I do right now?')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';return a
 }
+function dailyCard(){
+ const a=make('a','daily29');a.href='daily.html?lang='+lang;let done=false;
+ try{const d=new Date();done=!!JSON.parse(localStorage.getItem('agaii.daily.v1'))?.days?.includes(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}catch{}
+ a.innerHTML='<b>'+t('ئەمڕۆ، ٥ خولەک بۆ خۆت|٥ دقائق لنفسك اليوم|Today, 5 minutes for you')+'</b><small>'+(done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):t('هەستێک، هەنگاوێک، چیرۆکێک و پرسیارێک|مزاج وخطوة وقصة وسؤال|A mood, a step, a story and a question'))+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
+}
 function planLink(){
  const a=make('a','today16 plan18');a.href='day.html?lang='+lang;
  a.innerHTML='<span>'+icon('wellness')+'</span><b>'+t('ڕۆژی من|يومي|My Day')+'</b><small>'+t('هەست، ئەرک و عادەتەکانم|مزاجي وأولوياتي وعاداتي|Mood, priorities and habits')+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
@@ -86,7 +91,7 @@ function update(){
  doctors:[home+'#doctors',t('پزیشکانی هەولێر|أطباء أربيل|Erbil specialists')]};
  trigger.innerHTML=icon('all')+t('هەموو ئامرازەکان|كل الأدوات|All tools');
  if(isHome){
- if(!area.querySelector('.today16')){const pair=make('div','pair18');pair.append(planLink(),dailyLink());area.prepend(guideLinks(),pair)}q('.browse14').textContent=t('٥١ بابەت ببینە|تصفّح ٥١ موضوعاً|Browse 51 topics');
+ if(!area.querySelector('.today16')){const pair=make('div','pair18');pair.append(planLink(),dailyLink());area.prepend(dailyCard(),guideLinks(),pair)}q('.browse14').textContent=t('٥١ بابەت ببینە|تصفّح ٥١ موضوعاً|Browse 51 topics');
  q('.doctor14').textContent=tools.doctors[1];q('.shortTitle').textContent=t('ئامرازەکانم|اختصاراتي|My shortcuts');
  edit.textContent=t('دەستکاری|تعديل|Edit');grid.replaceChildren(...pins.map(tile))
  }else{const a=bar.lastChild;a.textContent=t('یارمەتی|الدعم|Get help');a.href=home+(i?'#support':'#help')}
@@ -94,7 +99,7 @@ function update(){
 function open(editing){
  sheet.replaceChildren();const head=make('div','toolRow'),title=make('h2','',editing?t('چوار ئامراز هەڵبژێرە|اختر أربع أدوات|Choose four shortcuts'):trigger.textContent),close=make('button','close14','×');
  title.id='toolTitle';close.setAttribute('aria-label',t('داخستن|إغلاق|Close'));close.onclick=()=>sheet.close();head.append(title,close);sheet.append(head);
- if(editing)sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));const list=make('div','toolGrid');if(!editing)sheet.append(guideLinks());sheet.append(list);
+ if(editing)sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));const list=make('div','toolGrid');if(!editing)sheet.append(dailyCard(),guideLinks());sheet.append(list);
  if(!editing){
  list.append(...Object.keys(tools).map(tile));sheet.append(planLink(),dailyLink());
  const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";sheet.append(about);
