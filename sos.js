@@ -22,7 +22,10 @@ function syncFab(){
   fab.setAttribute('aria-label',t('ئارامبوونەوەی خێرا و یارمەتی|تهدئة سريعة ودعم|Quick calm reset and support'));
 }
 syncFab();
-document.body.append(fab);
+// Inner pages have a toolbar: the button lives there, so it never covers the text
+const bar=document.querySelector('body>.toolRow');
+if(bar&&!document.querySelector('.intro')){fab.classList.add('sos-inline');bar.classList.add('sos-bar');bar.insertBefore(fab,bar.lastElementChild)}
+else{document.body.append(fab);document.body.classList.add('sos-space')}
 
 /* Dialog + State */
 let dialog=null,tab=0,breathTimer=null,breathRunning=false,phaseIdx=0,secLeft=4,cycles=0;
@@ -197,10 +200,10 @@ function renderHelpView(panel){
 function renderDialog(){
   dialog.innerHTML=
     '<div class="sos-head">'+
-      '<h2 id="sosTitle">'+t('ئارام بە، تۆ سەلامەتیت.|اهدأ، أنت في أمان.|Take a slow breath — you are safe.')+'</h2>'+
+      '<h2 id="sosTitle">'+t('با یەک هەنگاوی بچووک بنێین|لنأخذ خطوة صغيرة واحدة|Let’s take one small step')+'</h2>'+
       '<button type="button" class="sos-close" id="sosClose" aria-label="'+t('داخستن|إغلاق|Close')+'">×</button>'+
     '</div>'+
-    '<p class="sos-sub">'+t('ئەم شەپۆلە تێدەپەڕێت. تەنها یەک هەنگاوی بچووک هەڵبژێرە.|هذه الموجة ستمرّ. اختر خطوة صغيرة واحدة الآن.|This wave will pass. Pick just one small step right now.')+'</p>'+
+    '<p class="sos-sub">'+t('یەکێک لەمانە هەڵبژێرە. ئەگەر لە مەترسیدایت، «یارمەتی خێرا» بکەرەوە.|اختر واحدة من هذه. إن كنت في خطر، افتح «مساعدة».|Choose one of these. If you are in danger, open “Reach out”.')+'</p>'+
     '<div class="sos-tabs" role="tablist">'+
       '<button type="button" class="sos-tab" role="tab" aria-selected="'+(tab===0)+'" data-tab="0">'+t('هەناسەدان|تنفّس|Breathe')+'</button>'+
       '<button type="button" class="sos-tab" role="tab" aria-selected="'+(tab===1)+'" data-tab="1">'+t('٥-٤-٣-٢-١|٥-٤-٣-٢-١|5-4-3-2-1')+'</button>'+

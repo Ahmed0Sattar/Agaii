@@ -298,3 +298,21 @@
   margin:10px 0 0;
   line-height:1.65;
 }
+
+/* In the toolbar of inner pages, which stays at the top while reading */
+body>.toolRow.sos-bar{position:sticky;top:0;z-index:60;background:var(--bg,#eff7f7);flex-wrap:nowrap;gap:6px}
+.toolRow .sos-fab.sos-inline{position:static;min-height:44px;padding:6px 12px;color:#fff;background:linear-gradient(135deg,#0d6c75,#144f63);border-radius:999px;font-size:.87rem;white-space:nowrap;box-shadow:none}
+@media (max-width:480px){body>.toolRow.sos-bar .toolOpen,body>.toolRow.sos-bar .toolBack{font-size:13px;padding-inline:6px;white-space:nowrap}}
+/* Pages without a toolbar: a round button, with room to scroll past it */
+@media (max-width:760px){
+  .sos-fab:not(.sos-inline){width:50px;height:50px;min-height:50px;padding:0;justify-content:center}
+  .sos-fab:not(.sos-inline) .sos-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sos-fab:not(.sos-inline) .sos-dot{width:14px;height:14px}
+  .sos-space{padding-bottom:150px}
+}
+body>.toolRow.sos-bar{box-shadow:0 0 0 100vmax var(--bg,#eff7f7);clip-path:inset(0 -100vmax)}
+.sos-dialog .sos-tab{overflow-wrap:normal;word-break:normal;font-size:.86rem;padding-inline:4px}
+@media (max-width:760px){
+  .sos-fab:not(.sos-inline) .sos-dot{display:none}
+  .sos-fab:not(.sos-inline)::before{content:"SOS";font:700 15px/1 Arial,sans-serif;letter-spacing:.04em}
+}

@@ -128,8 +128,7 @@ $('eraseNotes').onclick=()=>confirmDelete('هەموو تێبینی و هەست �
 function loadWeek(){
  try{
  const data=localStorage.getItem(weekKey);
- const optedOut=localStorage.getItem('agaii.week.off')==='1';
- $('rememberWeek').checked=data!==null||!optedOut;
+ $('rememberWeek').checked=data!==null;
  done=new Set((JSON.parse(data)||[]).filter(n=>Number.isInteger(n)&&n>=0&&n<7));
  day=tasks.findIndex((_,i)=>!done.has(i));if(day===-1)day=6;
  }catch{$('weekMsg').textContent=warn}

@@ -4,10 +4,9 @@ const {moods,actions,stories,questions}=window.dailyContent,$=id=>document.getEl
 const langs=['ckb','ar','en'],key='agaii.daily.v1',journalKey='agaii.journal.v1',root=document.documentElement,LAST=4;
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,t=s=>s.split('|')[i];
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
-let day=num(new Date()),ask=0,step=0,mood=null,turn=0,answer=null,noted=false,draft='',days=[],save=true,done=false;
+let day=num(new Date()),ask=0,step=0,mood=null,turn=0,answer=null,noted=false,draft='',days=[],save=false,done=false;
 const problem=()=>{$('error').textContent=t('پاشەکەوتکردن لەم وێبگەڕەدا سەرکەوتوو نەبوو.|تعذّر الحفظ في هذا المتصفح.|Could not save in this browser.')};
 try{
- if(localStorage.getItem('agaii.daily.off')==='1')save=false;
  const a=JSON.parse(localStorage.getItem(key));
  if(Array.isArray(a?.days)){save=true;days=[...new Set(a.days.filter(x=>Number.isInteger(x)&&x<=day&&x>day-62))];done=days.includes(day)}
 }catch{}
