@@ -124,7 +124,7 @@ function draw(){
  const detail=add(a,'details');add(detail,'summary',t('پێداچوونەوە و گۆڕینی وەڵامەکان|راجع إجاباتك وعدّلها|Review or change your answers'));
  add(detail,'p',t('هەر وەڵامێک یەک جار بۆ شێوازێک ژمێردراوە.|كل إجابة تُحسب مرة واحدة لأسلوب واحد.|Each choice counts once toward one approach.'));
  answers.forEach((n,j)=>{add(detail,'p',t(s[1+4*j]));button(detail,t(s[2+4*j+n])+' · '+t(s[17+3*n]),()=>step=j)});
- const url=['say.html?lang='+langs[i],langs[i]+'-problem-solving.html','day.html?lang='+langs[i]+'#plan'][track];
+ const url=['say.html?lang='+langs[i],langs[i]+'-problem-solving.html','daily.html?lang='+langs[i]+'#plan'][track];
  add(a,'a',t(['چی بڵێم؟|ماذا أقول؟|What should I say?','چارەسەری کێشە|حل المشكلات|Problem-solving guide','ڕۆژی من|يومي|My Day'][track])).href=url;
  const row=add(panel,'div','','actions');
  button(row,t('دووبارە|إعادة|Try again'),()=>choose(track));button(row,home,()=>choose(-1))

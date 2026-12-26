@@ -71,7 +71,7 @@ function dailyCard(){
  a.innerHTML='<b>'+t('ئەمڕۆ، ٥ خولەک بۆ خۆت|٥ دقائق لنفسك اليوم|Today, 5 minutes for you')+'</b><small>'+(done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):t('هەستێک، هەنگاوێک، چیرۆکێک و پرسیارێک|مزاج وخطوة وقصة وسؤال|A mood, a step, a story and a question'))+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
 }
 function planLink(){
- const a=make('a','today16 plan18');a.href='day.html?lang='+lang;
+ const a=make('a','today16 plan18');a.href='daily.html?lang='+lang+'#myday';
  a.innerHTML='<span>'+icon('wellness')+'</span><b>'+t('ڕۆژی من|يومي|My Day')+'</b><small>'+t('هەست، ئەرک و عادەتەکانم|مزاجي وأولوياتي وعاداتي|Mood, priorities and habits')+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
 }
 function dailyLink(){
