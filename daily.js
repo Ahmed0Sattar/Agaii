@@ -81,7 +81,7 @@ box=>{
  else try{localStorage.removeItem(key);save=false;days=[day];$('error').textContent=''}catch{problem()}
  draw();box.querySelector('.keep input').focus({preventScroll:true})
  };
- add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم مۆبایلەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
+ add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم ئامێرەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
  const note=add(box,'section','','note');
  const h=add(note,'label',t('ئەگەر دەتەوێت، یەک دێڕ بنووسە|اكتب سطراً إن أردت|Write one line if you like'));h.htmlFor='line';
  const area=add(note,'textarea');area.id='line';area.rows=2;area.maxLength=600;area.dir='auto';area.autocomplete='off';area.value=draft;area.oninput=()=>{draft=area.value};
