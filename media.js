@@ -314,7 +314,8 @@ function podcast(j=0){
   if(podRainOn){try{ensureMixer([22,0,0,10])}catch{podRainOn=false}}
   else stopMixer();
  };
- bar.append(rainBtn);
+ const rssLink=document.createElement('a');rssLink.className='pod-pill';rssLink.href='podcast.xml';rssLink.target='_blank';rssLink.rel='noopener noreferrer';rssLink.textContent='RSS · podcast.xml';
+ bar.append(rainBtn,rssLink);
  box.append(bar,statusLine);
  halt=()=>{clearTimeout(podSleepTimer);stopMixer();podRainOn=false};
 }

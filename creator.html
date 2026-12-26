@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ستۆدیۆی کارتی ستۆری · Agaii Creator Studio</title>
+<meta name="description" content="کارتی 1080×1920 بۆ ستۆریی ئینستاگرام، تیکتۆک و سناپچات بە کوردی، عەرەبی و ئینگلیزی دروست بکە.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="explore.css">
+<style>
+  header nav button{padding:6px 12px;border-radius:999px;font-weight:700;border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);color:var(--ink,#102e48)}
+  header nav button[aria-pressed="true"]{background:var(--button,#006f79);color:#fff;border-color:transparent}
+  .cr-main{max-width:980px;margin:0 auto;padding:18px 16px 110px}
+  .cr-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+  @media(max-width:780px){.cr-grid{grid-template-columns:1fr}}
+  .cr-panel{background:var(--white,#fff);border:1px solid var(--line,#d9e6eb);border-radius:22px;padding:22px}
+  .cr-panel h1{margin:0 0 6px;font-size:1.55rem}
+  .cr-panel p{margin:0 0 16px;color:var(--text,#405d70);font-size:.94rem}
+  .cr-field{display:block;margin-bottom:13px}
+  .cr-field span{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px;color:var(--ink,#102e48)}
+  .cr-field input,.cr-field textarea{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line,#d9e6eb);background:var(--wash,#f1f8fa);color:var(--ink,#102e48);font:inherit}
+  .cr-themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  @media(max-width:500px){.cr-themes{grid-template-columns:repeat(2,1fr)}}
+  .cr-theme{min-height:44px;border-radius:12px;border:2px solid var(--line,#d9e6eb);color:#fff;font-weight:700;font-size:.86rem;cursor:pointer}
+  .cr-theme[aria-pressed="true"]{outline:3px solid #d88930;outline-offset:2px}
+  .cr-presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .cr-preset{padding:5px 11px;border-radius:999px;border:1px solid var(--line,#d9e6eb);background:var(--wash,#f1f8fa);color:var(--ink,#102e48);font-size:.84rem;font-weight:700;cursor:pointer}
+  .cr-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .cr-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:8px 18px;border-radius:13px;font-weight:700;font-size:.94rem;border:1px solid var(--line,#d9e6eb);background:var(--wash,#f1f8fa);color:var(--ink,#102e48);cursor:pointer;text-decoration:none}
+  .cr-btn.go{background:var(--button,#006f79);color:#fff;border-color:transparent}
+  .cr-preview{display:flex;flex-direction:column;align-items:center}
+  .cr-preview canvas{width:min(320px,100%);height:auto;border-radius:22px;box-shadow:0 18px 44px rgba(10,32,50,.22);border:1px solid var(--line,#d9e6eb)}
+  .cr-status{margin-top:10px;font-size:.88rem;font-weight:700;color:var(--primary,#006f79);min-height:1.4em}
+</style>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<header>
+  <a id="home" href="./"><img src="logo.webp" width="36" height="36" alt="">Agaii</a>
+  <nav dir="ltr" aria-label="Language">
+    <button type="button" data-lang="ckb">کوردی</button>
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="en">English</button>
+  </nav>
+</header>
+<main class="cr-main">
+  <div class="cr-grid">
+    <section class="cr-panel">
+      <h1 id="crTitle">ستۆدیۆی کارتی ستۆری</h1>
+      <p id="crSub"></p>
+      <div class="cr-presets" id="crPresets"></div>
+      <label class="cr-field"><span id="lblKicker"></span><input id="inKicker" maxlength="60"></label>
+      <label class="cr-field"><span id="lblBody"></span><textarea id="inBody" rows="4" maxlength="260"></textarea></label>
+      <label class="cr-field"><span id="lblFooter"></span><input id="inFooter" maxlength="60"></label>
+      <label class="cr-field"><span id="lblHandle"></span><input id="inHandle" dir="ltr" maxlength="40" value="@ahmed__starr · agaii"></label>
+      <div class="cr-themes" id="crThemes"></div>
+      <div class="cr-row">
+        <a class="cr-btn go" id="crDownload" download="Agaii-story.png"></a>
+        <button type="button" class="cr-btn" id="crShare" hidden></button>
+      </div>
+      <div class="cr-status" id="crStatus" role="status"></div>
+    </section>
+    <section class="cr-panel cr-preview">
+      <canvas id="crCanvas" width="1080" height="1920"></canvas>
+    </section>
+  </div>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),root=document.documentElement,langs=['ckb','ar','en'];
+let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),theme=0,blobUrl='',shareFile=null;
+const t=s=>s.split('|')[i];
+try{const p=localStorage.getItem('agaii-theme');if(p){root.dataset.palette=p;root.classList.toggle('dark',p==='midnight'||p==='dark')}}catch{}
+
+const palettes=[
+  {name:'چیای ئاگایی|جبال|Mountain',bg:['#0f2d46','#126a6d','#f8c87e','#12394c'],text:'#fff8e7',accent:'#ffd280',ridge:['#2a6b73','#133f52']},
+  {name:'ئێوارە|غروب|Sunset',bg:['#471c4d','#a43f57','#ffcf78','#4f2042'],text:'#fff7ec',accent:'#ffd88a',ridge:['#8f3b50','#4f2042']},
+  {name:'نیوەشەو|ليل|Midnight',bg:['#0e1538','#374382','#9fdcff','#141b44'],text:'#f4f7ff',accent:'#b5e6ff',ridge:['#2c3870','#151d47']},
+  {name:'دارستان|غابة|Forest',bg:['#133329','#246a52','#f4d48e','#102b23'],text:'#f6fbf7',accent:'#f6d98c',ridge:['#1f5946','#102e25']}
+];
+
+const presets=[
+  ['بیرۆکەی ئەمڕۆ|فكرة اليوم|Daily Insight','بەهای تۆ بە نمرە یان قسەی خەڵک دیاری ناکرێت. هەر هەنگاوێکی بچووک بەرەو ئاگایی گرنگە.|قيمتك لا تحدّدها الدرجات ولا كلام الناس. كل خطوة صغيرة نحو الوعي مهمة.|Your worth is never defined by grades or other people’s opinions. Every small mindful step counts.','ئەمڕۆ ٥ خولەک بۆ خۆت تەرخان بکە|خصص ٥ دقائق لنفسك اليوم|Take 5 minutes for yourself today'],
+  ['تەڵەی بیرکردنەوە|فخ التفكير|Thought Trap','بینینی نامە (Seen) تەنها ڕووداوە؛ «لێم تووڕەیە» گریمانەیە. پێش بڕیاردان، پرسیار بکە.|قراءة الرسالة حقيقة، أما «هو غاضب» فمجرد افتراض. اسأل قبل أن تحكم.|“Seen” is a fact; “they’re mad at me” is a guess. Separate facts from stories.','تەڵەی بیرکردنەوە لە ئاگایی تاقی بکەرەوە|جرّب لعبة فخاخ التفكير في Agaii|Try Thought Traps on Agaii'],
+  ['پۆلی ١٢ · بۆ دایک و باوکان|الصف ١٢ · للأهل|Poli 12 · For Parents','ستایشی هەوڵ و ماندووبوونی منداڵەکەت بکە، نەک تەنها نمرەی ٩٩٪. بەراوردکردن سەرنج دەکوژێت.|امدح جهد ابنك وتعبه لا الدرجة فقط. المقارنة تقتل التركيز والثقة.|Praise your child’s effort, not just 99%. Comparison kills focus and confidence.','ڕێبەری پۆلی ١٢ لە ئاگایی|دليل الصف ١٢ في Agaii|Poli 12 Survival Guide on Agaii'],
+  ['پۆدکاستی ئاگایی|بودكاست Agaii|Agaii Podcast','پێش ئەوەی بڵێیت «بەڵێ»، بڵێ: «با سەیری بەرنامەکەم بکەم و دواتر وەڵامت دەدەمەوە.»|قبل أن تقول «نعم»، قل: «دعني أراجع جدولي وسأرد عليك لاحقاً.»|Before saying “yes”, try: “Let me check my schedule and get back to you.”','ئەڵقەی نوێ لە ئاگایی گوێ بگرە|استمع للحلقة الجديدة في Agaii|Listen to the new episode on Agaii']
+];
+
+const logo=new Image();logo.src='logo.webp';
+const ready=Promise.all([document.fonts.load('700 60px Agaii').catch(()=>null),logo.decode().catch(()=>null)]);
+
+function wrapText(ctx,text,maxW){
+  const lines=[];
+  for(const para of text.split('\n')){
+    let line='';
+    for(const w of para.split(/\s+/)){
+      const test=(line+' '+w).trim();
+      if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}
+      else line=test;
+    }
+    if(line)lines.push(line);
+  }
+  return lines.length?lines:[''];
+}
+
+async function draw(){
+  await ready;
+  const cv=$('crCanvas'),c=cv.getContext('2d'),p=palettes[theme];
+  const grad=c.createLinearGradient(0,0,120,1920);
+  grad.addColorStop(0,p.bg[0]);grad.addColorStop(.56,p.bg[1]);grad.addColorStop(.83,p.bg[2]);grad.addColorStop(1,p.bg[3]);
+  c.fillStyle=grad;c.fillRect(0,0,1080,1920);
+
+  // Subtle stars & sun
+  for(let k=1;k<=60;k++){c.fillStyle=p.text+'44';c.beginPath();c.arc((k*173)%1040+20,(k*k*37)%420,1.5+k%3,0,Math.PI*2);c.fill()}
+  c.fillStyle=p.accent;c.beginPath();c.arc(540,1360,165,0,Math.PI*2);c.fill();
+
+  // Kurdistan mountain silhouette
+  const ridge=(pts,col)=>{c.beginPath();c.moveTo(0,1920);pts.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(1080,1920);c.closePath();c.fillStyle=col;c.fill()};
+  ridge([[0,1310],[160,1230],[360,1340],[590,1250],[840,1180],[1080,1270]],p.ridge[0]);
+  ridge([[0,1410],[220,1340],[510,1450],[780,1360],[1080,1420]],p.ridge[1]);
+
+  if(logo.naturalWidth){c.save();c.beginPath();c.arc(540,210,58,0,Math.PI*2);c.clip();c.drawImage(logo,482,152,116,116);c.restore()}
+
+  c.textAlign='center';c.textBaseline='middle';
+  c.direction='ltr';c.fillStyle=p.text;c.font='700 48px Arial,sans-serif';c.fillText('Agaii · ئاگایی',540,320);
+
+  // Kicker pill
+  const kicker=$('inKicker').value.trim();
+  c.direction=i===2?'ltr':'rtl';
+  c.fillStyle=p.accent;c.font='700 44px Agaii,Arial,sans-serif';
+  c.fillText(kicker,540,440,900);
+  c.fillRect(470,488,140,5);
+
+  // Body text
+  const body=$('inBody').value.trim();
+  let size=68;
+  c.font='700 '+size+'px Agaii,Arial,sans-serif';
+  let lines=wrapText(c,body,880);
+  while(lines.length>7&&size>40){size-=4;c.font='700 '+size+'px Agaii,Arial,sans-serif';lines=wrapText(c,body,880)}
+  c.fillStyle=p.text;
+  const lineH=size*1.62;
+  const startY=860-(lines.length-1)*lineH/2;
+  lines.forEach((ln,idx)=>c.fillText(ln,540,startY+idx*lineH,900));
+
+  // Footer CTA & handle
+  const foot=$('inFooter').value.trim();
+  c.fillStyle=p.accent;c.font='700 40px Agaii,Arial,sans-serif';
+  c.fillText(foot,540,1625,900);
+  c.direction='ltr';c.fillStyle='#ffffff';c.font='700 38px Arial,sans-serif';
+  c.fillText($('inHandle').value.trim()||'@ahmed__starr',540,1740,900);
+
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));
+  if(blob){
+    if(blobUrl)URL.revokeObjectURL(blobUrl);
+    blobUrl=URL.createObjectURL(blob);
+    $('crDownload').href=blobUrl;
+    shareFile=new File([blob],'Agaii-story.png',{type:'image/png'});
+    $('crShare').hidden=!(navigator.share&&navigator.canShare?.({files:[shareFile]}));
+  }
+}
+
+function applyPreset(idx){
+  const [k,b,f]=presets[idx];
+  $('inKicker').value=t(k);
+  $('inBody').value=t(b);
+  $('inFooter').value=t(f);
+  draw();
+}
+
+function syncUI(){
+  root.lang=langs[i];root.dir=i===2?'ltr':'rtl';
+  $('home').href=['./','ar.html','en.html'][i];
+  document.querySelectorAll('header nav button').forEach((b,j)=>{
+    b.setAttribute('aria-pressed',String(j===i));
+    b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);syncUI();applyPreset(0)};
+  });
+  $('crTitle').textContent=t('ستۆدیۆی کارتی ستۆری · Creator Mode|استوديو بطاقات الستوري|Agaii Story Card Creator');
+  document.title=$('crTitle').textContent;
+  $('crSub').textContent=t('کارتی 1080×1920 بە کوردی، عەرەبی و ئینگلیزی بۆ ستۆریی ئینستاگرام، تیکتۆک و سناپچات بە یەک کرتە دروست بکە.|أنشئ بطاقة 1080×1920 لستوري إنستغرام وتيك توك وسناب شات بنقرة واحدة.|Create crisp 1080×1920 vertical cards for Instagram, TikTok, and Snapchat Stories in one click.');
+  $('lblKicker').textContent=t('سەردێڕی بچووک|العنوان الفرعي|Kicker / Category');
+  $('lblBody').textContent=t('دەقی سەرەکی (بیرۆکە، وتە یان زانیاری)|النص الرئيسي|Main quote or insight');
+  $('lblFooter').textContent=t('بانگهێشتی خوارەوە|دعوة أسفل البطاقة|Bottom call-to-action');
+  $('lblHandle').textContent=t('ناوی هەژمار|اسم الحساب|Handle / Brand');
+  $('crDownload').textContent='⬇ '+t('داگرتنی وێنەی HD (PNG)|تنزيل الصورة HD|Download 1080×1920 PNG');
+  $('crShare').textContent=t('هاوبەشکردنی ڕاستەوخۆ|مشاركة مباشرة|Share image');
+
+  const pBox=$('crPresets');pBox.replaceChildren();
+  presets.forEach((p,idx)=>{
+    const b=document.createElement('button');b.type='button';b.className='cr-preset';
+    b.textContent=t(p[0]);b.onclick=()=>applyPreset(idx);pBox.append(b);
+  });
+  const tBox=$('crThemes');tBox.replaceChildren();
+  palettes.forEach((p,idx)=>{
+    const b=document.createElement('button');b.type='button';b.className='cr-theme';
+    b.style.background='linear-gradient(135deg,'+p.bg[0]+','+p.bg[1]+')';
+    b.textContent=t(p.name);b.setAttribute('aria-pressed',String(idx===theme));
+    b.onclick=()=>{theme=idx;syncUI();draw()};tBox.append(b);
+  });
+}
+
+['inKicker','inBody','inFooter','inHandle'].forEach(id=>$(id).addEventListener('input',draw));
+$('crShare').onclick=async()=>{
+  if(!shareFile)return;
+  try{await navigator.share({files:[shareFile]})}
+  catch(e){if(e.name!=='AbortError')$('crStatus').textContent=t('وێنەکە دابگرە بۆ هاوبەشکردن.|نزّل الصورة للمشاركة.|Download the PNG to share.')}
+};
+syncUI();applyPreset(0);
+})();
+</script>
+</body>
+</html>

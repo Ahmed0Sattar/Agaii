@@ -52,11 +52,15 @@ function guideLinks(){
  why.innerHTML=icon('topics')+'<b>'+t('بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const study=make('a','now20 study27');study.href='study.html?lang='+lang;
  study.innerHTML=icon('academy')+'<b>'+t('ناوەندی خوێندکاران · پلانی تاقیکردنەوە|مركز الطلبة · خطة الامتحانات|Student Survival Centre · Exam planner')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ const dic=make('a','now20 dic30');dic.href='dictionary.html?lang='+lang;
+ dic.innerHTML=icon('topics')+'<b>'+t('فەرهەنگی دەروونناسی کوردی (٦٠ زاراوە)|قاموس علم النفس (٦٠ مصطلحاً)|Kurdish Psychology Dictionary (60 terms)')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ const creator=make('a','now20 cr30');creator.href='creator.html?lang='+lang;
+ creator.innerHTML=icon('media')+'<b>'+t('ستۆدیۆی کارتی ستۆری (Instagram/TikTok)|استوديو بطاقات الستوري|Story Card Creator Studio')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const week=make('a','now20 week28');week.href='weekly.html?lang='+lang;
  week.innerHTML=icon('paths')+'<b>'+t('هەفتەکەم|أسبوعي|My weekly insights')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const palace=make('a','now20 palace30');palace.href='palace.html?lang='+lang;
  palace.innerHTML=icon('games')+'<b>'+t('کۆشکی بیرەوەری · ١٠٠ وێستگە|قصر الذاكرة · ١٠٠ محطة|Memory Palace · 100 stations')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
- group.append(nowLink(),a,d,pair,bonds,why,palace,study,week);return group
+ group.append(nowLink(),dic,a,d,pair,bonds,why,palace,study,week,creator);return group
 }
 function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;
@@ -104,7 +108,7 @@ function dashboard(page){
  const links=q('.heroLinks');links.append(planLink(),dailyLink());
  for(const a of [...links.children].slice(2)){a.className='';a.textContent=a.querySelector('b').textContent}
  const details=make('details','moreGuides');
- details.append(make('summary','',t('ڕێبەرەکان و هەفتەکەم|الأدلة وأسبوعي|More guides and my week')),guideLinks());
+ details.append(make('summary','',t('ڕێبەرەکان، فەرهەنگ و هەفتەکەم|الأدلة والقاموس وأسبوعي|Guides, dictionary & my week')),guideLinks());
  area.append(details);
  const lanes=make('div','lanes wrap');
  for(const [key,label,sub] of [
@@ -133,7 +137,7 @@ function update(){
  media:[media,t('دەنگ و چیرۆک|صوت وقصص|Audio & stories')],
  relax:[media+'#relax',t('تێکەڵکەری دەنگ|مازج الأصوات|Sound Mixer')],
  wellness:[page('wellness'),t('کات بۆ خۆم|وقت لنفسي|My wellness')],
- doctors:[home+'#doctors',t('پزیشکانی هەولێر|أطباء أربيل|Erbil specialists')]};
+ doctors:[home+'#doctors',t('پسپۆڕانی کوردستان|مختصو كوردستان|Kurdistan directory')]};
  trigger.innerHTML=icon('all')+t('هەموو ئامرازەکان|كل الأدوات|All tools');
  if(isHome){
  if(!q('.lanes'))dashboard(page);

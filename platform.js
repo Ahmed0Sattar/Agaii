@@ -3,7 +3,7 @@ const lang=document.documentElement.lang,n=['ckb','ar','en'].indexOf(lang),t=(k,
 const home=t('','./','./'),paths=['./','ar.html','en.html'],key='agaii.saved.v1';
 const topics=[...document.querySelectorAll(n?'#briefs article':'details[data-group]')];
 const title=a=>a.querySelector(n?'h3':'strong').textContent;
-const hubTitle=t('پەڕەی من','صفحتي','My dashboard'),special=t('پزیشکانی دەروونی لە هەولێر','أطباء نفسيون في أربيل','Psychiatrists in Erbil');
+const hubTitle=t('پەڕەی من','صفحتي','My dashboard'),special=t('ڕێبەری پسپۆڕان و نەخۆشخانەکانی کوردستان','دليل المختصين ومستشفيات كوردستان','Kurdistan Mental Health Directory');
 const bar=document.createElement('div');bar.className='utility wrap';
 bar.innerHTML='<div class="locales">'+paths.map((path,i)=>'<a href="'+path+'" hreflang="'+['ckb','ar','en'][i]+'" '+(i===n?'aria-current="page"':'')+'>'+['کوردی','العربية','English'][i]+'</a>').join('')+'</div><button id="openHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4Q5 2 7 2H17Q19 2 19 4V22L12 17L5 22Z"/></svg>'+hubTitle+'</button>';
 document.querySelector('main').prepend(bar);
@@ -13,9 +13,52 @@ function locales(){
 }
 locales();window.addEventListener('hashchange',locales);document.addEventListener('click',()=>queueMicrotask(locales));
 const directory=get('doctors');
-directory.innerHTML='<h2>'+special+'</h2><p>'+t('ناو و پسپۆڕی لە پڕۆفایلەکانی زانکۆی پزیشکیی هەولێر پشکنراون. مۆڵەتی ئێستا و کاتی دیدار پشتڕاست نەکراونەتەوە.','راجعنا الأسماء والتخصص في صفحات جامعة هولير الطبية. لم نتحقق من سريان التراخيص أو توفر المواعيد.','Names and specialties were checked against Hawler Medical University profiles. Current licenses and appointment availability are unconfirmed.')+'</p><div id="docList"></div><p>'+t('پشکنینی سەرچاوە','مراجعة المصادر','Sources checked')+' · 2026-12-22</p>';
-const docs=[['Diyar Hussein Taher',2000901],['Fateh Faez Al-Khalidi',2007905],['Sirwan Kamil Ali',2006901]];
-get('docList').innerHTML=docs.map(([name,id],i)=>'<article><small>Hawler Medical University</small><h3 dir="ltr">'+name+'</h3><p>'+(i===1?t('دەروونپزیشکیی گەورەساڵان و بەساڵاچووان','الطب النفسي للبالغين وكبار السن','Adult and geriatric psychiatry'):t('ڕاوێژکاری دەروونپزیشکی','استشاري الطب النفسي','Consultant psychiatrist'))+'</p><a href="https://hmu.edu.krd/profile/?lecturer_id='+id+'" target="_blank" rel="noreferrer">'+t('پڕۆفایلی زانکۆ','الملف الجامعي','University profile')+' ↗</a></article>').join('');
+const cities=[
+ ['all',t('هەموو کوردستان','كل كوردستان','All Kurdistan')],
+ ['erbil',t('هەولێر','أربيل','Erbil')],
+ ['suli',t('سلێمانی','السليمانية','Sulaymaniyah')],
+ ['duhok',t('دهۆک','دهوك','Duhok')],
+ ['other',t('هەڵەبجە و کەرکووک','حلبجة وكركوك','Halabja & Kirkuk')]
+];
+const dirEntries=[
+ {city:'erbil',tag:t('هەولێر · پڕۆفایلی زانکۆ','أربيل · ملف جامعي','Erbil · University profile'),org:'Hawler Medical University',name:'Diyar Hussein Taher',ltr:true,role:t('ڕاوێژکاری دەروونپزیشکی','استشاري الطب النفسي','Consultant psychiatrist'),url:'https://hmu.edu.krd/profile/?lecturer_id=2000901',linkLabel:t('پڕۆفایلی زانکۆ','الملف الجامعي','University profile')},
+ {city:'erbil',tag:t('هەولێر · پڕۆفایلی زانکۆ','أربيل · ملف جامعي','Erbil · University profile'),org:'Hawler Medical University',name:'Fateh Faez Al-Khalidi',ltr:true,role:t('دەروونپزیشکیی گەورەساڵان و بەساڵاچووان','الطب النفسي للبالغين وكبار السن','Adult and geriatric psychiatry'),url:'https://hmu.edu.krd/profile/?lecturer_id=2007905',linkLabel:t('پڕۆفایلی زانکۆ','الملف الجامعي','University profile')},
+ {city:'erbil',tag:t('هەولێر · پڕۆفایلی زانکۆ','أربيل · ملف جامعي','Erbil · University profile'),org:'Hawler Medical University',name:'Sirwan Kamil Ali',ltr:true,role:t('ڕاوێژکاری دەروونپزیشکی','استشاري الطب النفسي','Consultant psychiatrist'),url:'https://hmu.edu.krd/profile/?lecturer_id=2006901',linkLabel:t('پڕۆفایلی زانکۆ','الملف الجامعي','University profile')},
+ {city:'erbil',tag:t('هەولێر · کەرتی گشتی','أربيل · قطاع عام','Erbil · Public hospital'),org:t('بەڕێوەبەرایەتیی تەندروستیی هەولێر','صحة أربيل','Erbil Health Directorate'),name:t('بەشی دەروونپزیشکی — نەخۆشخانەی فێرکاریی هەولێر','قسم الطب النفسي — مستشفى هولير التعليمي','Psychiatry Dept. — Hawler Teaching Hospital'),ltr:false,role:t('کلینیکی ڕاوێژکاریی دەروونی و فریاکەوتنی گشتی. پێش سەردان کاتی دەوامی کلینیک بپشکنە.','عيادة استشارية نفسية وطوارئ عامة. يُنصح بالتأكد من أوقات الدوام محلياً.','Public outpatient psychiatric consultations and referrals. Confirm clinic hours locally.')},
+ {city:'suli',tag:t('سلێمانی · کەرتی گشتی','السليمانية · قطاع عام','Sulaymaniyah · Public hospital'),org:t('تەندروستیی سلێمانی','صحة السليمانية','Sulaymaniyah Health Directorate'),name:t('نەخۆشخانەی سۆز بۆ نەخۆشییە دەروونییەکان و بەشی دەروونی','مستشفى سوز للأمراض النفسية وقسم الطب النفسي','Soz Psychiatric Hospital & University Psychiatry'),ltr:false,role:t('خزمەتگوزاریی ڕاوێژکاری و چاودێریی دەروونی لە شاری سلێمانی.','خدمات استشارية ورعاية نفسية متخصصة في مدينة السليمانية.','Specialized psychiatric inpatient and outpatient mental health care in Sulaymaniyah.')},
+ {city:'duhok',tag:t('دهۆک · کەرتی گشتی','دهوك · قطاع عام','Duhok · Public hospital'),org:t('زانکۆی دهۆک / تەندروستیی دهۆک','جامعة دهوك / صحة دهوك','Duhok Health Directorate'),name:t('بەشی تەندروستیی دەروونی — نەخۆشخانەی فێرکاریی ئازادی','قسم الصحة النفسية — مستشفى آزادي التعليمي','Mental Health Unit — Azadi Teaching Hospital'),ltr:false,role:t('ڕاوێژکاریی دەروونپزیشکی و چارەسەری دەروونی بۆ دانیشتووانی دهۆک و زاخۆ.','استشارات الطب النفسي والعلاج النفسي لسكان دهوك وزاخو.','Psychiatric consultations and mental health services for Duhok and Zakho.')},
+ {city:'other',tag:t('هەڵەبجە · کەرتی گشتی','حلبجة · قطاع عام','Halabja · Public care'),org:t('تەندروستیی هەڵەبجە','صحة حلبجة','Halabja Health Directorate'),name:t('بەشی دەروونی — نەخۆشخانەی گشتیی هەڵەبجە','وحدة الصحة النفسية — مستشفى حلبجة العام','Mental Health Clinic — Halabja General Hospital'),ltr:false,role:t('ڕاوێژکاریی تەندروستیی دەروونی و ئاراستەکردن بۆ پسپۆڕان.','استشارات الصحة النفسية والإحالة للمختصين.','Public mental health consultations and specialist referrals in Halabja.')},
+ {city:'other',tag:t('کەرکووک · کەرتی گشتی','كركوك · قطاع عام','Kirkuk · Public hospital'),org:t('تەندروستیی کەرکووک','صحة كركوك','Kirkuk Health Directorate'),name:t('کلینیکی دەروونپزیشکی — نەخۆشخانەی فێرکاریی ئازادی (کەرکووک)','عيادة الطب النفسي — مستشفى آزادي التعليمي (كركوك)','Psychiatry Clinic — Azadi Teaching Hospital (Kirkuk)'),ltr:false,role:t('ڕاوێژکاریی دەروونپزیشکی و پشکنینی پسپۆڕانە لە شاری کەرکووک.','استشارات الطب النفسي والتقييم المختص في مدينة كركوك.','Outpatient psychiatric assessment and follow-up care in Kirkuk.')}
+];
+let curCity='all';
+directory.innerHTML=
+ '<h2>'+special+'</h2>'+
+ '<p>'+t('پڕۆفایلی پزیشکانی زانکۆی پزیشکیی هەولێر لە سەرچاوەی فەرمی پشکنراون، لەگەڵ ناوەندە گشتییە سەرەکییەکانی شارەکانی کوردستان. تکایە کاتی دەوام و مۆڵەت بە خۆماڵی پشتڕاست بکەرەوە.','تم التحقق من ملفات أطباء جامعة هولير الطبية من موقع الجامعة، مع المراكز الحكومية الرئيسية في مدن كوردستان. يرجى تأكيد أوقات الدوام محلياً.','Hawler Medical University profiles were verified against official university pages, alongside major public psychiatric units across Kurdistan. Confirm clinic hours locally.')+'</p>'+
+ '<div class="doc-filters" id="docFilters"></div>'+
+ '<div id="docList"></div>'+
+ '<details class="first-visit"><summary>'+t('یەکەم سەردانت لای پزیشک یان دەروونناس چۆنە؟ (بۆ لابردنی ترس)','ماذا يحدث في زيارتك الأولى للطبيب أو المعالج النفسي؟','What happens at your first mental health appointment?')+'</summary>'+
+ '<ul>'+
+  '<li>'+t('نهێنیپارێزیی تەواو: ئەوەی لە ژووری پزیشک یان دەروونناس باسی دەکەیت تایبەت و پارێزراوە (تەنها لە مەترسیی دەستبەجێی ژیان نەبێت).','السرية التامة: حديثك مع الطبيب أو المعالج خاص ومحفوظ بالكامل.','Confidentiality: What you share is private (except in rare immediate life-safety emergencies).')+'</li>'+
+  '<li>'+t('مەرج نییە دەرمانت بۆ بنووسرێت: زۆر دۆخ تەنها بە گفتوگۆی زانستی (CBT)، ڕێکخستنی خەو یان ڕاهێنان باش دەبن.','ليس بالضرورة وصف دواء: كثير من الحالات تتحسن بالعلاج بالكلام وتنظيم النوم والمهارات اليومية.','Medication is not automatic: Many people start with talk therapy (CBT), sleep care, or coping skills.')+'</li>'+
+  '<li>'+t('ئاساییە تێبینییەکانت لەگەڵ خۆت ببەیت: پێویست ناکات هەموو شتێکت لەبیر بێت — بنووسە نیشانەکان کەی دەستیان پێکردووە.','من الرائع إحضار ملاحظاتك: لا تحتاج لتذكّر كل شيء؛ اكتب متى بدأت الأعراض وكيف تؤثر في يومك.','Bring notes with you: You do not need to memorize everything — jot down when symptoms started and how they affect daily life.')+'</li>'+
+  '<li>'+t('سێ پرسیاری باش بۆ یەکەم دیدار: «تێگەیشتنت چییە لە دۆخەکەم؟»، «بژاردەکانی چارەسەر چین؟»، «چەند کات دەخایەنێت تا هەست بە گۆڕان بکەم؟»','ثلاثة أسئلة ممتازة: «ما تقييمك لحالتي؟»، «ما خيارات العلاج المتاحة؟»، «متى أتوقع بداية التحسن؟»','Three helpful questions to ask: “What do you think is going on?”, “What are my options?”, and “When should we review progress?”')+'</li>'+
+ '</ul>'+
+ '<a class="fv-btn" href="weekly.html?lang='+lang+'">🖨 '+t('پوختەی ٢٨ ڕۆژت بۆ دیداری پزیشک ئامادە بکە','جهّز ملخص آخر ٢٨ يوماً لزيارة الطبيب','Prepare your 28-day Doctor Visit Summary')+'</a>'+
+ '</details>'+
+ '<p style="margin-top:12px">'+t('پشکنینی سەرچاوە','مراجعة المصادر','Sources checked')+' · 2026-12-26</p>';
+function renderDocs(){
+ const fBox=get('docFilters'),lBox=get('docList');
+ fBox.replaceChildren();
+ cities.forEach(([id,lbl])=>{
+  const b=document.createElement('button');b.type='button';b.className='doc-chip';
+  b.setAttribute('aria-pressed',String(curCity===id));b.textContent=lbl;
+  b.onclick=()=>{curCity=id;renderDocs()};
+  fBox.append(b);
+ });
+ const shown=curCity==='all'?dirEntries:dirEntries.filter(d=>d.city===curCity);
+ lBox.innerHTML=shown.map(d=>'<article><span class="doc-tag">'+d.tag+'</span><small>'+d.org+'</small><h3'+(d.ltr?' dir="ltr"':'')+'>'+d.name+'</h3><p>'+d.role+'</p>'+(d.url?'<a href="'+d.url+'" target="_blank" rel="noreferrer">'+d.linkLabel+' ↗</a>':'')+'</article>').join('');
+}
+renderDocs();
 const hub=document.createElement('dialog');hub.id='hub';hub.setAttribute('aria-labelledby','hubTitle');
 hub.innerHTML='<div class="utility"><h2 id="hubTitle">'+hubTitle+'</h2><button id="hubClose" class="soft" aria-label="'+t('داخستن','إغلاق','Close')+'">×</button></div><b id="progressText"></b><progress id="weekBar" max="7" aria-labelledby="progressText"></progress><div class="hubLinks"><a href="'+home+'#challenge">'+t('٧ ڕۆژ بۆ خۆم','تحدّي الأسبوع (كردي)','7-day challenge (Kurdish)')+'</a><a href="'+home+'#journal">'+t('ڕۆژنامچەکەم','يومياتي (كردي)','Journal (Kurdish)')+'</a><a href="#doctors">'+special+'</a></div><h3>'+t('بابەتە پاشەکەوتکراوەکان','مواضيعي المحفوظة','Saved topics')+'</h3><p class="privacy">'+t('لە هەمان وێبگەڕدا دەبینرێن. لە ئامێری هاوبەشدا ئاگاداربە.','تظهر المحفوظات لمستخدمي هذا المتصفح. انتبه على الأجهزة المشتركة.','Anyone using this browser can see saved topics. Take care on shared devices.')+'</p><div id="saved"></div><p id="stateMsg" role="status"></p><h3>'+t('دامەزراندنی ئاگایی','تثبيت التطبيق','Install Agaii')+'</h3><p id="offline" role="status"></p><button id="install" class="solid" hidden>'+t('دامەزراندن','تثبيت','Install')+'</button><p class="privacy">'+t('لە سافاریی ئایفۆن، Share و پاشان Add to Home Screen هەڵبژێرە. لە ئەندرۆید لە لیستی وێبگەڕەکە Install app هەڵبژێرە. بەستەرە دەرەکییەکان ئینتەرنێتیان دەوێت.','في سفاري على آيفون اختر مشاركة ثم إضافة إلى الشاشة الرئيسية. على أندرويد اختر تثبيت التطبيق من قائمة المتصفح. تحتاج الروابط الخارجية إلى الإنترنت.','In Safari on iPhone, tap Share, then Add to Home Screen. On Android, look for Install app in the browser menu. External links need internet.')+'</p>';
 document.body.append(hub);

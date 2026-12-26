@@ -20,9 +20,11 @@
 
 ### Psychology Library & Education
 - **51 Mental Health Topics** in Sorani Kurdish, Arabic, and English — covering depression, anxiety, ADHD, OCD, sleep, trauma, relationships, grief, CBT, medications, and more, linked to primary WHO, NIMH, NHS, and CDC references.
+- **Kurdish Psychology Dictionary (`dictionary.html`):** Searchable 60-term English ↔ Sorani Kurdish ↔ Arabic psychology glossary with category filters, everyday examples, full-guide links, and 1-tap shareable cards.
 - **Agaii Academy (`academy.html`) & Learning Paths (`paths.html`)**
-- **Student Survival Centre (`study.html`):** Exam planner and study strategies.
-- **Erbil Psychiatrists Directory:** Verified Hawler Medical University specialist profiles.
+- **Poli 12 & Student Survival Centre (`study.html`):** Ministerial exam countdown, 3-minute pre-exam panic reset, spaced-repetition flashcards, and a shareable Kurdish **Parents' Guide**.
+- **Kurdistan Mental Health Directory:** Filterable across Erbil, Sulaymaniyah, Duhok, Halabja, and Kirkuk (including verified Hawler Medical University profiles) + a *"What happens at your first appointment?"* anti-stigma guide.
+- **Story Card Creator Studio (`creator.html`) & Podcast RSS (`podcast.xml`):** 1-click 1080×1920 vertical card exporter for Instagram/TikTok/Snapchat Stories and a standard Apple/Spotify RSS feed (`podcast.xml`).
 
 ### Interactive Games, Lab & Audio
 - **Memory Palace (`palace.html`):** A 3D palace with 10 rooms and 100 stations for remembering words, numbers or your own list. Built on a small WebGL engine (`palace-3d.js`) with no libraries.
