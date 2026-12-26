@@ -1,0 +1,52 @@
+/* Agaii Oak Tree Garden & 28-Day Heatmap */
+.gdn-card{
+  margin:20px 0;padding:20px 22px;border-radius:22px;
+  background:linear-gradient(155deg,var(--wash,#f1f8fa),var(--white,#fff));
+  border:1px solid var(--line,#d9e6eb);
+  box-shadow:var(--shadow,0 8px 25px rgba(18,60,80,.06));
+}
+.gdn-grid{
+  display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;
+}
+@media(max-width:560px){.gdn-grid{grid-template-columns:1fr;text-align:center}}
+.gdn-tree{
+  width:136px;height:136px;margin:0 auto;border-radius:24px;
+  background:var(--hero,#e6f7fc);display:grid;place-items:center;
+  border:1px solid var(--line,#d9e6eb);
+}
+.gdn-tree svg{width:116px;height:116px}
+.gdn-card h3{margin:0 0 4px;font-size:1.18rem;color:var(--ink,#102e48)}
+.gdn-sub{margin:0 0 10px;font-size:.92rem;color:var(--text,#405d70);line-height:1.7}
+.gdn-stage{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:700;
+  background:#d4f5ed;color:#084c45;margin-bottom:10px;
+}
+:root.dark .gdn-stage{background:#12453f;color:#bef8ea}
+
+.gdn-heat-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:14px 0 8px;font-size:.86rem;font-weight:700;color:var(--text,#405d70);
+}
+.gdn-heat{
+  display:grid;grid-template-columns:repeat(14,1fr);gap:6px;direction:ltr;
+}
+@media(max-width:500px){.gdn-heat{grid-template-columns:repeat(7,1fr)}}
+.gdn-cell{
+  aspect-ratio:1;border-radius:7px;
+  background:var(--line,#d9e6eb);opacity:.45;
+  transition:transform .12s;
+}
+.gdn-cell.l1{background:#7fd5cc;opacity:.85}
+.gdn-cell.l2{background:#239e96;opacity:.92}
+.gdn-cell.l3{background:#006f79;opacity:1}
+.gdn-cell.today{outline:2px solid #d88930;outline-offset:1px}
+.gdn-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gdn-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:42px;
+  padding:8px 16px;border-radius:12px;font-size:.9rem;font-weight:700;
+  border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);
+  color:var(--ink,#102e48);cursor:pointer;text-decoration:none;
+}
+.gdn-btn:hover{border-color:var(--primary,#006f79)}
+.gdn-btn.go{background:var(--button,#006f79);color:#fff;border-color:transparent}

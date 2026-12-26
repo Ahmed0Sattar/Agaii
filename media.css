@@ -29,3 +29,16 @@
 .recall17{padding:12px 17px;border:1px solid var(--line);border-radius:16px;margin-block:12px;line-height:1.85}
 .recall17 summary{padding-block:9px;cursor:pointer;color:var(--primary);font-weight:600}
 #list17 button{width:100%}
+.pod-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
+.pod-pill{min-height:38px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--wash);color:var(--ink);font-size:.86rem;font-weight:700;cursor:pointer}
+.pod-pill[aria-pressed="true"]{background:var(--button);color:#fff;border-color:transparent}
+.pod-done{margin-inline-start:auto;font-size:.82rem;padding:2px 8px;border-radius:999px;background:#d4f5ed;color:#084c45;font-weight:700}
+:root.dark .pod-done{background:#12453f;color:#bef8ea}
+.mix-grid{display:grid;gap:10px;margin:12px 0}
+.mix-row{display:grid;grid-template-columns:128px 1fr 42px;align-items:center;gap:10px;padding:10px 13px;border-radius:14px;background:var(--wash);border:1px solid var(--line)}
+.mix-row b{font-size:.92rem}
+.mix-row span{font-size:.84rem;color:var(--text);text-align:end;direction:ltr}
+.mix-presets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.arc-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:16px;background:var(--hero);border:1px solid var(--line);margin-bottom:16px}
+.arc-banner a{background:var(--button);color:#fff;padding:8px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+

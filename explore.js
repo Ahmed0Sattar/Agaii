@@ -107,11 +107,11 @@ function dashboard(page){
  const lanes=make('div','lanes wrap');
  for(const [key,label,sub] of [
   ['academy','فێربە|تعلّم|Learn','ئەکادیمیا|الأكاديمية|Academy'],
-  ['games','یاری بکە|العب|Play','یارییەکانی بیرەوەری|ألعاب الذاكرة|Memory games'],
+  ['games','یاری بکە|العب|Play','یاریگەی مێشک و پەیوەندیی ئەمڕۆ|ساحة العقل ولغز اليوم|Mind Arcade & Daily Puzzle'],
   ['podcast','گوێ بگرە|استمع|Listen','پۆدکاستی سۆرانی|بودكاست سوراني|Sorani podcasts'],
   ['conversations','گفتوگۆ|تدرّب|Practice','چی بڵێم؟|ماذا أقول؟|What should I say?']
  ]){
-  const a=tile(key);if(key==='conversations')a.href=page('say');
+  const a=tile(key);if(key==='conversations')a.href=page('say');if(key==='games')a.href=page('arcade');
   a.querySelector('b').textContent=t(label);a.append(make('small','',t(sub)));lanes.append(a)
  }
  intro.after(lanes);
@@ -126,10 +126,10 @@ function update(){
  paths:[page('paths'),t('ڕێگای فێربوون|مسارات التعلّم|Learning paths')],
  lab:[page('lab'),t('تاقیگە|المختبر|Psychology lab')],
  conversations:[page('conversations'),t('گفتوگۆ|تدريب الحوار|Conversations')],
- games:[media+'#games',t('یارییەکان|الألعاب|Games')],
+ games:[page('arcade'),t('یاریگەی مێشک|ساحة العقل|Mind Arcade')],
  podcast:[media+'#podcast',t('پۆدکاست|بودكاست سوراني|Sorani podcasts')],
  media:[media,t('دەنگ و چیرۆک|صوت وقصص|Audio & stories')],
- relax:[media+'#relax',t('پشوودان|استراحة|Relax')],
+ relax:[media+'#relax',t('تێکەڵکەری دەنگ|مازج الأصوات|Sound Mixer')],
  wellness:[page('wellness'),t('کات بۆ خۆم|وقت لنفسي|My wellness')],
  doctors:[home+'#doctors',t('پزیشکانی هەولێر|أطباء أربيل|Erbil specialists')]};
  trigger.innerHTML=icon('all')+t('هەموو ئامرازەکان|كل الأدوات|All tools');

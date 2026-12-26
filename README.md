@@ -16,6 +16,8 @@
 - **My Daily Practice (`today.html`):** 1-, 3-, or 5-minute daily exercises for Pause, Learn, or Connect.
 - **My Wellness & Weekly Insights (`wellness.html`, `weekly.html`):** Private journal, 7-day challenge, and weekly mood/habit summary.
 
+- **Agaii Oak Tree & 28-Day Heatmap (`garden.js`):** Compassionate, guilt-free progress tree on `daily.html` and `weekly.html` with a 28-day activity heatmap and a **1-Tap Printable/PDF Doctor Visit Summary**.
+
 ### Psychology Library & Education
 - **51 Mental Health Topics** in Sorani Kurdish, Arabic, and English — covering depression, anxiety, ADHD, OCD, sleep, trauma, relationships, grief, CBT, medications, and more, linked to primary WHO, NIMH, NHS, and CDC references.
 - **Agaii Academy (`academy.html`) & Learning Paths (`paths.html`)**
@@ -23,9 +25,10 @@
 - **Erbil Psychiatrists Directory:** Verified Hawler Medical University specialist profiles.
 
 ### Interactive Games, Lab & Audio
+- **Agaii Mind Arcade (`arcade.html`):** Daily Kurdish Mind Connections puzzle (with shareable emoji grid), CBT Thought Trap Detector (2-step reframe game), 30-second Stroop Sprint with Personal Best, and Emotional Nuance Wheel.
 - **Psychology Lab (`lab.html`):** Interactive 3D brain model, optical illusions (Ebbinghaus, Müller-Lyer), framing bias experiment, reaction time, and attention memory.
-- **Mind Games (`games.js`):** Pairs memory, spatial sequence, Stroop focus, self-reflection, and empathy stories.
-- **Audio & Sorani Podcasts (`media.html`):** Short Sorani & English audio stories, animated explanations, and synthetic ambient soundscapes (rain, ocean, forest).
+- **Classic Mind Games (`games.js`):** Pairs memory, spatial sequence, Stroop focus, self-reflection, and empathy stories.
+- **Upgraded Sorani Podcasts & 4-Layer Ambient Sound Mixer (`media.html`):** 6 episodes with playback speed (`0.8×–1.5×`), ±15s skip, sleep timer, auto-resume, background rain bed, and a 4-layer offline sound mixer (Rain, Ocean, Forest, and Focus/ADHD Brown Noise).
 - **Relationship & Communication Tools:** *What should I say?* (`say.html`), *Conversation practice* (`conversations.html`), *100 Questions Before Marriage* (`bonds.html`), *How well do we know each other?* (`together.html`), *Discover Yourself* (`discover.html` with shareable story cards), and *Why do people behave this way?* (`why.html`).
 
 ---
