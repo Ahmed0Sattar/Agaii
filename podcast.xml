@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>پۆدکاستی ئاگایی · Agaii Kurdish Psychology Podcast</title>
+    <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
+    <atom:link href="https://ahmed0sattar.github.io/Agaii/podcast.xml" rel="self" type="application/rss+xml"/>
+    <language>ckb</language>
+    <description>ئەڵقەی کورت و کرداری دەربارەی دەروونناسی، سنووردانان، پەیوەندی و ئارامیی دەروونی بە کوردیی سۆرانی. Short practical Sorani Kurdish psychology and everyday mental wellbeing episodes from Agaii.</description>
+    <itunes:author>Agaii · Ahmed Sattar</itunes:author>
+    <itunes:summary>Short practical psychology and mental wellbeing episodes in Sorani Kurdish from Agaii.</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:category text="Health &amp; Fitness">
+      <itunes:category text="Mental Health"/>
+    </itunes:category>
+    <itunes:image href="https://ahmed0sattar.github.io/Agaii/icon512.png"/>
+    <image>
+      <url>https://ahmed0sattar.github.io/Agaii/icon512.png</url>
+      <title>پۆدکاستی ئاگایی · Agaii Kurdish Psychology Podcast</title>
+      <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
+    </image>
+
+    <item>
+      <title>01 · پێش ئەوەی بڵێیت بەڵێ — Before you say yes</title>
+      <guid isPermaLink="false">agaii-ep-01-before-yes</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0300</pubDate>
+      <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
+      <description>چۆن پێش بەڵێن‌دان کەمێک کات بۆ بیرکردنەوە داوا بکەیت و بە ڕێزەوە سنوور دابنێیت. How to ask for time to think before saying yes and set healthy boundaries.</description>
+      <enclosure url="https://ahmed0sattar.github.io/Agaii/sorani0.mp3" length="420719" type="audio/mpeg"/>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+    <item>
+      <title>02 · سوپاس بۆ چی؟ — Thanks for what?</title>
+      <guid isPermaLink="false">agaii-ep-02-thanks-for-what</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0300</pubDate>
+      <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
+      <description>چۆن بە زیادکردنی دوو وردەکاریی بچووک، سوپاسگوزارییەکی قووڵتر و پەیوەندییەکی گەرمتر دروست بکەیت. How adding two specific details deepens gratitude and strengthens relationships.</description>
+      <enclosure url="https://ahmed0sattar.github.io/Agaii/sorani1.mp3" length="384670" type="audio/mpeg"/>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+    <item>
+      <title>03 · تەنها یەک دێڕ — Just one line</title>
+      <guid isPermaLink="false">agaii-ep-03-just-one-line</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+      <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
+      <description>چۆن بە نووسینی تەنها یەک دێڕی سادە، ترسی دەستپێکردن و دواخستن بشکێنیت. How writing just one imperfect sentence breaks procrastination and blank-page paralysis.</description>
+      <enclosure url="https://ahmed0sattar.github.io/Agaii/sorani2.mp3" length="360847" type="audio/mpeg"/>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>

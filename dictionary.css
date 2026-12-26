@@ -1,0 +1,65 @@
+/* Agaii Kurdish Psychology Dictionary */
+header nav button{padding:6px 12px;border-radius:999px;font-weight:700;border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);color:var(--ink,#102e48)}
+header nav button[aria-pressed="true"]{background:var(--button,#006f79);color:#fff;border-color:transparent}
+.dic-main{max-width:960px;margin:0 auto;padding:18px 16px 110px}
+.dic-hero{
+  padding:22px 24px;border-radius:22px;
+  background:linear-gradient(135deg,var(--hero,#e6f7fc),var(--wash,#f1f8fa));
+  border:1px solid var(--line,#d9e6eb);margin-bottom:20px;
+}
+.dic-hero h1{margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.05rem)}
+.dic-hero p{margin:0 0 16px;color:var(--text,#405d70);font-size:.96rem;line-height:1.75}
+.dic-search-wrap{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white,#fff);border:1.5px solid var(--line,#d9e6eb);
+  border-radius:15px;padding:6px 14px;margin-bottom:14px;
+}
+.dic-search-wrap:focus-within{border-color:var(--primary,#006f79)}
+.dic-search-wrap input{
+  flex:1;min-height:40px;font-size:1rem;border:none;background:none;color:var(--ink,#102e48);outline:none;
+}
+.dic-count{
+  font-size:.86rem;font-weight:700;color:var(--primary,#006f79);white-space:nowrap;
+}
+.dic-cats{display:flex;flex-wrap:wrap;gap:8px}
+.dic-cat{
+  min-height:38px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);
+  color:var(--ink,#102e48);font-size:.88rem;font-weight:700;cursor:pointer;
+}
+.dic-cat[aria-selected="true"]{background:var(--button,#006f79);color:#fff;border-color:transparent}
+
+.dic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.dic-grid{grid-template-columns:1fr}}
+.dic-card{
+  background:var(--white,#fff);border:1px solid var(--line,#d9e6eb);
+  border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:var(--shadow,0 6px 20px rgba(18,60,80,.05));
+}
+.dic-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dic-terms h2{margin:0;font-size:1.18rem;line-height:1.5;color:var(--ink,#102e48)}
+.dic-en{
+  display:inline-block;margin-top:2px;font:700 .88rem/1.4 Arial,sans-serif;
+  color:var(--primary,#006f79);direction:ltr;
+}
+.dic-ar{
+  display:inline-block;margin-inline-start:8px;font-size:.86rem;color:var(--text,#405d70);
+}
+.dic-tag{
+  flex:none;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--wash,#f1f8fa);color:var(--text,#405d70);border:1px solid var(--line,#d9e6eb);
+}
+.dic-def{margin:2px 0 0;font-size:.96rem;line-height:1.85;color:var(--ink,#102e48)}
+.dic-ex{
+  margin:4px 0 0;padding:9px 12px;border-radius:12px;
+  background:var(--wash,#f1f8fa);border-inline-start:3px solid var(--primary,#006f79);
+  font-size:.9rem;line-height:1.75;color:var(--text,#405d70);
+}
+.dic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.dic-btn{
+  min-height:36px;padding:5px 12px;border-radius:10px;font-size:.84rem;font-weight:700;
+  border:1px solid var(--line,#d9e6eb);background:var(--wash,#f1f8fa);
+  color:var(--ink,#102e48);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+}
+.dic-btn:hover{border-color:var(--primary,#006f79);color:var(--primary,#006f79)}
+.dic-empty{grid-column:1/-1;text-align:center;padding:32px;color:var(--text,#405d70);font-weight:700}
