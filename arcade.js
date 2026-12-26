@@ -171,6 +171,7 @@ const tabDefs=[
 ];
 
 function renderStats(){
+  const pal=$('arcPalace');pal.href='palace.html?lang='+langs[i];pal.querySelector('b').textContent=t('کۆشکی بیرەوەریی سێ ڕەهەندی|قصر الذاكرة ثلاثي الأبعاد|3D Memory Palace');pal.querySelector('small').textContent=t('١٠ ژوور · ١٠٠ وێستگە · وشە، ژمارە و وانەکانی خۆت|١٠ غرف · ١٠٠ محطة · كلمات وأرقام ودروسك|10 rooms · 100 stations · words, numbers and your lessons');
   const d=todayNum();
   const solvedToday=store.dailySolved.includes(d);
   let streak=0,cur=solvedToday?d:d-1;

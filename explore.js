@@ -54,7 +54,9 @@ function guideLinks(){
  study.innerHTML=icon('academy')+'<b>'+t('ناوەندی خوێندکاران · پلانی تاقیکردنەوە|مركز الطلبة · خطة الامتحانات|Student Survival Centre · Exam planner')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const week=make('a','now20 week28');week.href='weekly.html?lang='+lang;
  week.innerHTML=icon('paths')+'<b>'+t('هەفتەکەم|أسبوعي|My weekly insights')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
- group.append(nowLink(),a,d,pair,bonds,why,study,week);return group
+ const palace=make('a','now20 palace30');palace.href='palace.html?lang='+lang;
+ palace.innerHTML=icon('games')+'<b>'+t('کۆشکی بیرەوەری · ١٠٠ وێستگە|قصر الذاكرة · ١٠٠ محطة|Memory Palace · 100 stations')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ group.append(nowLink(),a,d,pair,bonds,why,palace,study,week);return group
 }
 function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;

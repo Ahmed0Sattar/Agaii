@@ -25,6 +25,7 @@
 - **Erbil Psychiatrists Directory:** Verified Hawler Medical University specialist profiles.
 
 ### Interactive Games, Lab & Audio
+- **Memory Palace (`palace.html`):** A 3D palace with 10 rooms and 100 stations for remembering words, numbers or your own list. Built on a small WebGL engine (`palace-3d.js`) with no libraries.
 - **Agaii Mind Arcade (`arcade.html`):** Daily Kurdish Mind Connections puzzle (with shareable emoji grid), CBT Thought Trap Detector (2-step reframe game), 30-second Stroop Sprint with Personal Best, and Emotional Nuance Wheel.
 - **Psychology Lab (`lab.html`):** Interactive 3D brain model, optical illusions (Ebbinghaus, Müller-Lyer), framing bias experiment, reaction time, and attention memory.
 - **Classic Mind Games (`games.js`):** Pairs memory, spatial sequence, Stroop focus, self-reflection, and empathy stories.
