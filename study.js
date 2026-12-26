@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id),root=document.documentElement,langs=['ckb','ar','en'],key='agaii.study.v1';
-let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),school=true,items=[],editing=null,active=null,budget=25,seconds=0,deadline=0,saving=true;
+let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),school=false,items=[],editing=null,active=null,budget=25,seconds=0,deadline=0,saving=false;
 const t=s=>s.split('|')[i],unit=86400000,day=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/unit};
 let today=day();
 const iso=d=>new Date(d*unit).toISOString().slice(0,10),number=s=>Date.parse(s+'T00:00:00Z')/unit;
@@ -8,7 +8,6 @@ function el(box,tag,label,cls){const a=document.createElement(tag);if(label)a.te
 function btn(box,label,fn,cls){const b=el(box,'button',label,cls);b.onclick=fn;return b}
 function fail(){$('warn').textContent=t('بیرگەی وێبگەڕ نوێ نەکرایەوە.|تعذر تحديث تخزين المتصفح.|Could not update browser storage.')}
 try{
- if(localStorage.getItem('agaii.study.off')==='1')saving=false;
  const s=JSON.parse(localStorage.getItem(key));
  if(s&&Array.isArray(s.items)&&s.items.every(x=>x&&['topic','front','back','exam'].every(k=>typeof x[k]==='string')&&Number.isInteger(number(x.exam))&&Number.isInteger(x.due)&&Number.isInteger(x.level))){
  items=s.items;school=!!s.school;budget=[5,10,25,50].includes(s.budget)?s.budget:25;saving=true
@@ -17,11 +16,11 @@ try{
 $('keep').checked=saving;
 function save(){
  if(!saving)return;
- try{localStorage.removeItem('agaii.study.off');localStorage.setItem(key,JSON.stringify({items,school,budget}));$('warn').textContent=''}catch{fail()}
+ try{localStorage.setItem(key,JSON.stringify({items,school,budget}));$('warn').textContent=''}catch{fail()}
 }
 $('keep').onchange=()=>{
  if($('keep').checked){saving=true;save()}
- else try{localStorage.removeItem(key);localStorage.setItem('agaii.study.off','1');saving=false;$('warn').textContent=''}catch{$('keep').checked=true;fail()}
+ else try{localStorage.removeItem(key);saving=false;$('warn').textContent=''}catch{$('keep').checked=true;fail()}
 };
 const fields=['topic','exam','front','back'];
 function clear(){editing=null;fields.forEach(k=>$(k).value='');$('error').textContent='';$('editor').open=!items.length}
