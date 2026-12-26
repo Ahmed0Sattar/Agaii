@@ -1,1 +1,52 @@
-# Agaii
+# ئاگایی · Agaii — Kurdish Psychology & Mental Wellbeing Platform
+
+> **تێگەیشتن لە دەروون، هەنگاوێک بۆ ئاگایی**  
+> A free, privacy-first, offline-ready mental health, psychology, and everyday wellbeing platform in **Sorani Kurdish (کوردیی سۆرانی)**, **Arabic (العربية)**, and **English**.
+
+**Live Site:** https://ahmed0sattar.github.io/Agaii/
+
+---
+
+## What Agaii Includes
+
+### Daily Wellbeing & Personal Tools
+- **Floating SOS Calm & Panic Reset (`sos.js`):** 1-tap access from any page to a 4-4-6 interactive breathing orb, offline Web Audio soft rain, 5-4-3-2-1 grounding checklist, 1-tap WhatsApp support message, and Kurdistan/Iraq emergency numbers (`122`, `104`, `119`).
+- **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Auto-saves your progress locally by default (never sent to any server), lets you lock private pages with a SHA-256 hashed 4-digit PIN, and supports 1-tap JSON backup & restore across devices.
+- **My Day (`day.html`):** Mood check-in, top-3 daily priorities, focus timer (5/10/25 min), habit tracker, and evening reflection.
+- **My Daily Practice (`today.html`):** 1-, 3-, or 5-minute daily exercises for Pause, Learn, or Connect.
+- **My Wellness & Weekly Insights (`wellness.html`, `weekly.html`):** Private journal, 7-day challenge, and weekly mood/habit summary.
+
+### Psychology Library & Education
+- **51 Mental Health Topics** in Sorani Kurdish, Arabic, and English — covering depression, anxiety, ADHD, OCD, sleep, trauma, relationships, grief, CBT, medications, and more, linked to primary WHO, NIMH, NHS, and CDC references.
+- **Agaii Academy (`academy.html`) & Learning Paths (`paths.html`)**
+- **Student Survival Centre (`study.html`):** Exam planner and study strategies.
+- **Erbil Psychiatrists Directory:** Verified Hawler Medical University specialist profiles.
+
+### Interactive Games, Lab & Audio
+- **Psychology Lab (`lab.html`):** Interactive 3D brain model, optical illusions (Ebbinghaus, Müller-Lyer), framing bias experiment, reaction time, and attention memory.
+- **Mind Games (`games.js`):** Pairs memory, spatial sequence, Stroop focus, self-reflection, and empathy stories.
+- **Audio & Sorani Podcasts (`media.html`):** Short Sorani & English audio stories, animated explanations, and synthetic ambient soundscapes (rain, ocean, forest).
+- **Relationship & Communication Tools:** *What should I say?* (`say.html`), *Conversation practice* (`conversations.html`), *100 Questions Before Marriage* (`bonds.html`), *How well do we know each other?* (`together.html`), *Discover Yourself* (`discover.html` with shareable story cards), and *Why do people behave this way?* (`why.html`).
+
+---
+
+## Tech Stack & Architecture
+- **Zero-dependency Vanilla HTML, CSS, and JavaScript** — loads fast even on slow mobile networks.
+- **Progressive Web App (PWA):** Installable on iOS and Android with full offline caching via [`sw.js`](sw.js).
+- **Privacy-First:** 100% client-side (`localStorage`), zero tracking cookies, optional 4-digit Privacy PIN lock, and local JSON export/import.
+
+---
+
+## Run Locally
+
+```bash
+python3 -m http.server 8000
+# Then open http://localhost:8000
+```
+
+---
+
+## Disclaimer & Attribution
+Agaii is an educational wellbeing guide and does not replace professional medical diagnosis, clinical care, or emergency services. If you are in immediate danger, please contact local emergency services or visit the nearest hospital.
+
+Founded by [@ahmed__starr](https://www.instagram.com/ahmed__starr/).

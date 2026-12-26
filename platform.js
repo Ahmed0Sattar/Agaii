@@ -25,6 +25,7 @@ const wellness=document.createElement('a');wellness.href=['wellness.html','welln
 const learning=document.createElement('a');learning.href='paths.html?lang='+lang;learning.textContent=t('ڕێگای فێربوونم','مسارات التعلّم','My learning paths');hub.querySelector('.hubLinks').prepend(learning);
 const simLink=document.getElementById('simLink')||document.createElement('a');simLink.id='simLink';simLink.className='source';simLink.style.cssText='display:inline-flex;margin-inline-end:16px;min-height:44px;align-items:center';simLink.href='conversations.html?lang='+lang;simLink.textContent=['ڕاهێنانی گفتوگۆ','تدريب على الحوار','Conversation practice'][['ckb','ar','en'].indexOf(lang)];hub.querySelector('.hubLinks').prepend(simLink);
 const academy=document.createElement('a');academy.href='academy.html?lang='+lang;academy.textContent=t('ئەکادیمیا','الأكاديمية','Academy');hub.querySelector('.hubLinks').prepend(academy);
+const vaultBtn=document.createElement('button');vaultBtn.type='button';vaultBtn.className='vlt-trigger';vaultBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'+t('قوفڵی PIN و پاشەکەوت','قفل PIN والنسخ الاحتياطي','Privacy PIN & Backup');vaultBtn.onclick=()=>{hub.close();window.agaiiVault?.open()};hub.querySelector('.hubLinks').append(vaultBtn);
 const buttons=new Map(),saved=new Set();
 const issue=t('پاشەکەوتکردن لەم وێبگەڕەدا بەردەست نییە.','الحفظ غير متاح في هذا المتصفح.','Storage is unavailable in this browser.');
 function read(){
@@ -55,7 +56,7 @@ function draw(){
  });
  if(!list.children.length)list.textContent=t('بابەتێک بکەرەوە و «پاشەکەوتکردن» هەڵبژێرە.','اختر حفظ في أي موضوع ليظهر هنا.','Select Save on a topic to find it here.')
 }
-read();draw();get('openHub').onclick=()=>{read();draw();hub.showModal();hub.scrollTop=0};
+read();draw();get('openHub').onclick=()=>{const open=()=>{read();draw();hub.showModal();hub.scrollTop=0};if(window.agaiiVault?.isLocked())window.agaiiVault.unlock(ok=>{if(ok)open()});else open()};
 window.addEventListener('storage',()=>{read();draw()});
 window.addEventListener('pageshow',()=>{read();draw()});
 if(n){

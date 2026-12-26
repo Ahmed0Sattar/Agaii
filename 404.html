@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پەڕەکە نەدۆزرایەوە · Agaii</title>
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{min-height:100vh;display:grid;place-items:center;background:var(--hero);padding:24px}
+  .nf{max-width:520px;width:100%;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:34px 28px;text-align:center;box-shadow:var(--shadow)}
+  .nf img{border-radius:18px;margin-bottom:14px}
+  .nf h1{font-size:1.75rem;margin-bottom:10px}
+  .nf p{margin:0 0 14px;color:var(--text)}
+  .nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+  .nf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--wash);color:var(--ink)}
+  .nf-links a.go{background:var(--button);color:#fff;border-color:transparent}
+</style>
+</head>
+<body>
+<main class="nf">
+  <img src="logo.webp" alt="Agaii" width="68" height="68">
+  <h1>پەڕەکە نەدۆزرایەوە</h1>
+  <p>ئەم بەستەرە لەوانەیە گۆڕابێت یان هەڵە نووسرابێت. دەتوانیت لە پەڕەی سەرەکیی ئاگایی بەردەوام بیت.</p>
+  <p lang="ar" dir="rtl">قد يكون هذا الرابط قد تغيّر. يمكنك العودة إلى الصفحة الرئيسية لـ Agaii.</p>
+  <p lang="en" dir="ltr">This page could not be found. Return to the Agaii home page below.</p>
+  <div class="nf-links">
+    <a class="go" href="./">سەرەکی (کوردی)</a>
+    <a href="ar.html">العربية</a>
+    <a href="en.html">English</a>
+  </div>
+</main>
+<script>
+  // Redirect extensionless paths like /Agaii/ckb-depression -> ckb-depression.html
+  (()=>{
+    const p=location.pathname;
+    if(!p.endsWith('/')&&!/\.[a-z0-9]+$/i.test(p)){
+      const target=p+'.html'+location.search+location.hash;
+      fetch(target,{method:'HEAD'}).then(r=>{if(r.ok)location.replace(target)}).catch(()=>{});
+    }
+  })();
+</script>
+</body>
+</html>

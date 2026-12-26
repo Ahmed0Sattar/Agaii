@@ -49,7 +49,7 @@
  const b=ui('button','',label);b.onclick=()=>{draft=draft.includes(i)?draft.filter(x=>x!==i):[...draft,i];highlight()};q('.interests').append(b)
  });
  const keep=q('#keepInterests');
- function open(){draft=[...selected];draftTheme=themeName;keep.checked=false;try{keep.checked=!!localStorage.getItem(key)}catch{}q('.prefError').textContent='';highlight();pref.showModal()}
+ function open(){draft=[...selected];draftTheme=themeName;keep.checked=true;try{if(localStorage.getItem('agaii.interests.off')==='1'&&!localStorage.getItem(key))keep.checked=false}catch{}q('.prefError').textContent='';highlight();pref.showModal()}
  opener.onclick=q('.personal button').onclick=open;
  if(!idx){q('#theme').onclick=open;q('#theme').setAttribute('aria-label',settings);q('#theme').removeAttribute('aria-pressed')}
  q('.preferences .prefTop button').onclick=()=>pref.close();
@@ -58,7 +58,7 @@
  q('.applyPrefs').onclick=()=>{
   selected=[...draft];themeName=draftTheme;paint(themeName);showPicks();
   try{
-   if(keep.checked&&selected.length)localStorage.setItem(key,JSON.stringify(selected));else localStorage.removeItem(key);
+   if(keep.checked&&selected.length){localStorage.removeItem('agaii.interests.off');localStorage.setItem(key,JSON.stringify(selected))}else{localStorage.removeItem(key);if(!keep.checked)localStorage.setItem('agaii.interests.off','1')}
    localStorage.setItem('agaii-theme',themeName)
   }catch{q('.prefError').textContent=t('گۆڕانکارییەکان تەنها لەم پەڕەیەدا بەردەستن.','التغييرات متاحة لهذه الصفحة فقط.','Changes apply to this page only.');return}
   pref.close();if(selected.length)panel.scrollIntoView({block:'nearest'})
