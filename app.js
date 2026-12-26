@@ -150,7 +150,7 @@ window.addEventListener('hashchange',()=>reveal(location.hash.slice(1)||'top'));
 
 const sections = Array.from(document.querySelectorAll('main .section'));
 function markCurrent() {
-  const id = sections.filter(el=>el.getBoundingClientRect().top < 160).pop()?.id || 'top';
+  const id = sections.filter(el=>el.offsetParent&&el.getBoundingClientRect().top < 160).pop()?.id || 'top';
   for (const a of document.querySelectorAll('header a[href^="#"]:not(.brand)')) {
     if (a.hash === '#'+id) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');

@@ -9,6 +9,10 @@
 
 ## What Agaii Includes
 
+### Home Page
+- **Four first choices (`simple.js`):** Today, I need help now, Topics, and Games and learning. Every other section opens on its own, and the full page still shows if JavaScript is off.
+- **One search in three languages:** topics, tools, games and podcast episodes.
+
 ### Daily Wellbeing & Personal Tools
 - **Floating SOS Calm & Panic Reset (`sos.js`):** 1-tap access from any page to a 4-4-6 interactive breathing orb, offline Web Audio soft rain, 5-4-3-2-1 grounding checklist, 1-tap WhatsApp support message, and Kurdistan/Iraq emergency numbers (`122`, `104`, `119`).
 - **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Saves progress on the device only when the visitor chooses to, hides private pages behind a 4-digit PIN (notes are not encrypted), and supports 1-tap JSON backup & restore across devices.

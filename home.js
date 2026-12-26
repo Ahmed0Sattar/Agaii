@@ -64,14 +64,14 @@
   pref.close();if(selected.length)panel.scrollIntoView({block:'nearest'})
  };
  const media=['media.html','ar-media.html','en-media.html'][idx];
- const tabs=[['#top','home',t('سەرەکی','الرئيسية','Home')],['#topics','topics',t('فێربوون','تعلّم','Learn')],[media+'#games','games',t('یاری','العب','Play')],[media+'#podcast','listen',t('گوێگرتن','استمع','Listen')]];
+ const tabs=[['#top','home',t('سەرەکی','الرئيسية','Home')],['#topics','topics',t('فێربوون','تعلّم','Learn')],['#playroom','games',t('یاری','العب','Play')],[media+'#podcast','listen',t('گوێگرتن','استمع','Listen')]];
  icons.listen='M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z';
  const dock=ui('div','dock',tabs.map(([url,k,title])=>'<a href="'+url+'">'+icon(k)+title+'</a>').join('')+'<button>'+icon('hub')+t('پەڕەکەم','صفحتي','Saved')+'</button>');
  dock.setAttribute('role','navigation');dock.setAttribute('aria-label',t('دەستگەیشتنی خێرا','تنقّل سريع','Quick navigation'));
  dock.querySelector('button').onclick=()=>q('#openHub').click();document.body.append(dock);
  const sections=[...document.querySelectorAll('main .section, #support')];
  function current(){
- const id=sections.filter(s=>s.getBoundingClientRect().top<150).pop()?.id||'top';
+ const id=sections.filter(s=>s.offsetParent&&s.getBoundingClientRect().top<150).pop()?.id||'top';
  for(const a of dock.querySelectorAll('a'))if(a.pathname===location.pathname&&a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
  }
  window.addEventListener('scroll',current,{passive:true});current();
