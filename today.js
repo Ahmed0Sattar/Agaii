@@ -28,9 +28,11 @@ const extra=[
 ['لە دیدی بەرامبەرەکەتەوە بیری لێ بکەرەوە. چی دەتەوێت لێی بپرسیت؟|تأمّل الموقف من وجهة نظر الآخر. ماذا تود أن تسأله؟|Consider the other person’s perspective. What would you like to ask them?','بە دەنگی بەرز ڕاهێنان بکە. وشەیەک بگۆڕە تا سروشتیتر بێت. پێویست ناکات هیچ بنێریت.|تدرّب بصوت عالٍ. غيّر كلمة لتبدو العبارة طبيعية. لا حاجة لإرسال شيء.|Practice out loud. Change one word to make it sound natural. No need to send anything.']];
 const langs=['ckb','ar','en'],key='agaii.today.v1',$=id=>document.getElementById(id),t=s=>s.split('|')[i],goals=['ئارامی|هدوء|Pause','فێربوون|تعلّم|Learn','پەیوەندی|تواصل|Connect'];
 function dayNumber(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
-let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),day=dayNumber(new Date()),g=0,m=1,offset=0,step=0,days=[],save=false;
+let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),day=dayNumber(new Date()),g=0,m=1,offset=0,step=0,days=[],save=true;
 const problem=()=>$('error').textContent=t('پاشەکەوتکردن بەردەست نییە|تعذّر تحديث الحفظ|Could not update browser storage');
-try{let a=JSON.parse(localStorage.getItem(key));if(a&&[0,1,2].includes(a.g)&&[1,3,5].includes(a.m)&&Array.isArray(a.days)){
+try{
+ if(localStorage.getItem('agaii.today.off')==='1')save=false;
+ let a=JSON.parse(localStorage.getItem(key));if(a&&[0,1,2].includes(a.g)&&[1,3,5].includes(a.m)&&Array.isArray(a.days)){
  g=a.g;m=a.m;days=a.days.filter(x=>Number.isInteger(x)&&x>day-7&&x<=day);save=true
 }else{const fav=JSON.parse(localStorage.getItem('agaii.interests.v1'));if(Array.isArray(fav))g=({2:2,3:1})[fav[0]]||0}}catch{}
 function persist(){
@@ -65,7 +67,7 @@ function draw(){
  }
  if(done)add(stats,'button',t('نیشانەکە لابەرە|تراجع عن الإكمال|Undo today'),()=>{days=days.filter(x=>x!==day);persist();draw()});
  add(stats,'p',t('پاشەکەوتکردن ئامانج، کات و ڕۆژە تەواوکراوەکان بۆ بەکارهێنەرانی ئەم وێبگەڕە پیشان دەدات.|عند الحفظ يمكن لمستخدمي هذا المتصفح رؤية هدفك والمدة وأيام الإنجاز.|Saving makes your goal, duration and completed days visible to others using this browser.'));
- add(stats,'button',save?t('سڕینەوەی پاشەکەوت|حذف النسخة المحفوظة|Remove saved copy'):t('لەم وێبگەڕە پاشەکەوت بکە|حفظ في المتصفح|Save in this browser'),()=>{if(save){try{localStorage.removeItem(key);save=false;$('error').textContent=''}catch{problem()}}else{save=true;persist()}draw()})
+ add(stats,'button',save?t('سڕینەوەی پاشەکەوت|حذف النسخة المحفوظة|Remove saved copy'):t('لەم وێبگەڕە پاشەکەوت بکە|حفظ في المتصفح|Save in this browser'),()=>{if(save){try{localStorage.removeItem(key);localStorage.setItem('agaii.today.off','1');save=false;$('error').textContent=''}catch{problem()}}else{try{localStorage.removeItem('agaii.today.off')}catch{}save=true;persist()}draw()})
 }
 function tick(){const n=dayNumber(new Date());if(day!==n){day=n;days=days.filter(x=>x>day-7&&x<=day);step=offset=0;persist();draw()}}
 draw();setInterval(tick,30000);window.addEventListener('pageshow',tick);document.addEventListener('visibilitychange',tick)

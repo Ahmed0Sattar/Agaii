@@ -128,15 +128,16 @@ $('eraseNotes').onclick=()=>confirmDelete('هەموو تێبینی و هەست �
 function loadWeek(){
  try{
  const data=localStorage.getItem(weekKey);
- $('rememberWeek').checked=data!==null;
+ const optedOut=localStorage.getItem('agaii.week.off')==='1';
+ $('rememberWeek').checked=data!==null||!optedOut;
  done=new Set((JSON.parse(data)||[]).filter(n=>Number.isInteger(n)&&n>=0&&n<7));
  day=tasks.findIndex((_,i)=>!done.has(i));if(day===-1)day=6;
  }catch{$('weekMsg').textContent=warn}
 }
 function persistWeek(){
  try{
- if($('rememberWeek').checked)localStorage.setItem(weekKey,JSON.stringify([...done]));
- else localStorage.removeItem(weekKey);
+ if($('rememberWeek').checked){localStorage.removeItem('agaii.week.off');localStorage.setItem(weekKey,JSON.stringify([...done]))}
+ else{localStorage.removeItem(weekKey);localStorage.setItem('agaii.week.off','1')}
  $('weekMsg').textContent='';
  }catch{$('weekMsg').textContent=warn;$('rememberWeek').checked=false}
 }

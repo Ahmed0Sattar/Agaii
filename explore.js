@@ -146,19 +146,23 @@ function open(editing){
  if(editing)sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));const list=make('div','toolGrid');if(!editing)sheet.append(dailyCard(),guideLinks());sheet.append(list);
  if(!editing){
  list.append(...Object.keys(tools).map(tile));sheet.append(planLink(),dailyLink());
- const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";sheet.append(about);
+ const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";
+ const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='12px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
+ sheet.append(vaultBtn,about);
  if(isHome&&!i){const extra=make('div','extra14');extra.append(...[...original.cloneNode(true).querySelectorAll('a')].filter(a=>a.hash&&a.hash!=='#doctors'));extra.onclick=()=>sheet.close();sheet.append(extra)}
  }else{
- let draft=[...pins];const bottom=make('div','toolRow'),apply=make('button','apply14',t('جێبەجێکردن|تطبيق|Apply')),count=make('b',''),reset=make('button','toolEdit',t('بنەڕەت|افتراضي|Defaults')),keep=make('input',''),label=make('label','keep14');keep.type='checkbox';try{keep.checked=!!localStorage.getItem(key)}catch{}
+ let draft=[...pins];const bottom=make('div','toolRow'),apply=make('button','apply14',t('جێبەجێکردن|تطبيق|Apply')),count=make('b',''),reset=make('button','toolEdit',t('بنەڕەت|افتراضي|Defaults')),keep=make('input',''),label=make('label','keep14');keep.type='checkbox';keep.checked=true;try{if(localStorage.getItem('agaii.shortcuts.off')==='1'&&!localStorage.getItem(key))keep.checked=false}catch{}
  label.append(keep,t('لە وێبگەڕەکەدا بیپارێزە|تذكّر في هذا المتصفح|Remember in this browser'));
  count.setAttribute('role','status');count.dir='ltr';
  const sync=()=>{count.textContent=draft.length+' / 4';apply.disabled=draft.length!==4;for(const b of list.children){const active=draft.includes(b.dataset.tool);b.setAttribute('aria-pressed',active);b.disabled=!active&&draft.length===4}};
  for(const k in tools){const b=make('button','toolTile');b.dataset.tool=k;b.innerHTML=tile(k).innerHTML;b.onclick=()=>{draft=draft.includes(k)?draft.filter(x=>x!==k):[...draft,k];sync()};list.append(b)}
  reset.onclick=()=>{draft=[...defaults];sync()};
- apply.onclick=()=>{pins=draft;update();try{if(keep.checked)localStorage.setItem(key,JSON.stringify(pins));else localStorage.removeItem(key)}catch{sheet.append(make('p','',t('پاشەکەوت نەکرا|تعذّر الحفظ|Browser storage unavailable')));return}sheet.close()};
+ apply.onclick=()=>{pins=draft;update();try{if(keep.checked){localStorage.removeItem('agaii.shortcuts.off');localStorage.setItem(key,JSON.stringify(pins))}else{localStorage.removeItem(key);localStorage.setItem('agaii.shortcuts.off','1')}}catch{sheet.append(make('p','',t('پاشەکەوت نەکرا|تعذّر الحفظ|Browser storage unavailable')));return}sheet.close()};
  bottom.append(count,reset,apply);sheet.append(label,bottom);sync()
  }
  sheet.showModal()
 }
 update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
+for(const href of ['vault.css','sos.css']){if(!document.querySelector('link[href="'+href+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}}
+for(const src of ['vault.js','sos.js']){if(!document.querySelector('script[src="'+src+'"]')){const s=document.createElement('script');s.defer=true;s.src=src;document.head.append(s)}}
 })();

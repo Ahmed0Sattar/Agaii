@@ -4,15 +4,16 @@ const {moods,actions,stories,questions}=window.dailyContent,$=id=>document.getEl
 const langs=['ckb','ar','en'],key='agaii.daily.v1',journalKey='agaii.journal.v1',root=document.documentElement,LAST=4;
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,t=s=>s.split('|')[i];
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
-let day=num(new Date()),ask=0,step=0,mood=null,turn=0,answer=null,noted=false,draft='',days=[],save=false,done=false;
+let day=num(new Date()),ask=0,step=0,mood=null,turn=0,answer=null,noted=false,draft='',days=[],save=true,done=false;
 const problem=()=>{$('error').textContent=t('پاشەکەوتکردن لەم وێبگەڕەدا سەرکەوتوو نەبوو.|تعذّر الحفظ في هذا المتصفح.|Could not save in this browser.')};
 try{
+ if(localStorage.getItem('agaii.daily.off')==='1')save=false;
  const a=JSON.parse(localStorage.getItem(key));
  if(Array.isArray(a?.days)){save=true;days=[...new Set(a.days.filter(x=>Number.isInteger(x)&&x<=day&&x>day-62))];done=days.includes(day)}
 }catch{}
 function persist(){
  if(!save)return true;
- try{localStorage.setItem(key,JSON.stringify({days}));$('error').textContent='';return true}catch{problem();return false}
+ try{localStorage.removeItem('agaii.daily.off');localStorage.setItem(key,JSON.stringify({days}));$('error').textContent='';return true}catch{problem();return false}
 }
 // Evening questions from My Day, now the prompt for the journal line
 const evening=[
@@ -85,7 +86,7 @@ box=>{
  add(label,'span',t('ڕۆژەکانم لەم وێبگەڕەدا بژمێرە|احسب أيامي في هذا المتصفح|Count my days in this browser'));
  check.onchange=()=>{
  if(check.checked){save=true;if(!persist())save=false}
- else try{localStorage.removeItem(key);save=false;days=[day];$('error').textContent=''}catch{problem()}
+ else try{localStorage.removeItem(key);localStorage.setItem('agaii.daily.off','1');save=false;days=[day];$('error').textContent=''}catch{problem()}
  draw();box.querySelector('.keep input').focus({preventScroll:true})
  };
  add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم ئامێرەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));

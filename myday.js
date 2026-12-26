@@ -4,7 +4,7 @@
 'use strict';
 const $=id=>document.getElementById(id),langs=['ckb','ar','en'],key='agaii.day.v1',habitKey='agaii.habits.v1',root=document.documentElement;
 if(!$('myday'))return;
-let i=0,tab=0,slot=-1,minutes=5,left=300,end=0,plan={},keep=false;
+let i=0,tab=0,slot=-1,minutes=5,left=300,end=0,plan={},keep=true;
 const t=s=>s.split('|')[i],blank=()=>Array.from({length:3},()=>({text:'',done:false}));
 function date(offset=0){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d}
 const day=k=>date(k).toDateString();
@@ -18,6 +18,7 @@ function persist(){
  catch{warn()}
 }
 try{
+ if(localStorage.getItem('agaii.day.off')==='1')keep=false;
  const saved=JSON.parse(localStorage.getItem(key));
  if(saved?.plan){
  keep=true;
@@ -32,8 +33,8 @@ try{
 }catch{}
 $('keep').checked=keep;
 $('keep').onchange=()=>{
- if($('keep').checked){keep=true;persist()}
- else try{localStorage.removeItem(key);keep=false;window.summary28?.refresh();$('warning').textContent=''}catch{$('keep').checked=true;warn()}
+ if($('keep').checked){keep=true;try{localStorage.removeItem('agaii.day.off')}catch{}persist()}
+ else try{localStorage.removeItem(key);localStorage.setItem('agaii.day.off','1');keep=false;window.summary28?.refresh();$('warning').textContent=''}catch{$('keep').checked=true;warn()}
 };
 function button(box,text,fn,active){
  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;
@@ -64,10 +65,11 @@ $('run').onclick=()=>{
 $('reset').onclick=()=>{reset();time();persist()};
 
 const habits=['کەمێک جووڵام بە پێی توانام|تحرّكت بما يناسبني|Moved in a way that suited me','پشووم لە شاشە دا|أخذت استراحة من الشاشة|Took a screen break','پەیوەندیم بە کەسێکەوە کرد|تواصلت مع شخص|Connected with someone','کاتم بۆ خۆم تەرخان کرد|خصصت وقتاً لنفسي|Made time for myself'];
-let marks=habits.map(()=>false),rem=false;
+let marks=habits.map(()=>false),rem=true;
 function initHabits(){
- marks=habits.map(()=>false);rem=false;
+ marks=habits.map(()=>false);rem=true;
  try{
+ if(localStorage.getItem('agaii.habits.off')==='1')rem=false;
  const h=JSON.parse(localStorage.getItem(habitKey));
  if(h&&Array.isArray(h.marks)&&h.marks.length===4&&h.marks.every(x=>typeof x==='boolean')){
  rem=true;if(h.date===today)marks=h.marks
@@ -77,8 +79,8 @@ function initHabits(){
 }
 function storeHabits(){
  try{
- if(rem)localStorage.setItem(habitKey,JSON.stringify({date:today,marks}));
- else localStorage.removeItem(habitKey);
+ if(rem){localStorage.removeItem('agaii.habits.off');localStorage.setItem(habitKey,JSON.stringify({date:today,marks}))}
+ else{localStorage.removeItem(habitKey);localStorage.setItem('agaii.habits.off','1')}
  window.summary28?.refresh();
  $('habitWarn').textContent=''
  }catch{rem=!rem;$('saveHabits').checked=rem;$('habitWarn').textContent=t('پاشەکەوتکردن سەرکەوتوو نەبوو.|تعذر تحديث الحفظ.|Could not update saved habits.')}
