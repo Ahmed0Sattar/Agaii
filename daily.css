@@ -46,3 +46,37 @@ textarea{display:block;width:100%;margin:8px 0 10px;padding:10px 12px;font:inher
 .more{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}
 #safe{font-size:15px;color:var(--muted);line-height:1.8}
 .note [role=status]{display:inline-block}
+/* My Day, merged into the daily screen */
+#toPlan{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 8px;font-size:15px}
+#myday{margin-top:28px;scroll-margin-top:14px}
+#myday>h2{margin:0;font-size:clamp(21px,5.6vw,27px)}
+#dayHint{margin:2px 0 6px;color:var(--muted);font-size:16px}
+#myday article{padding:clamp(14px,4vw,26px);margin-block:14px;scroll-margin-top:14px}
+#myday h3{margin:0 0 10px;font-size:20px}
+#myday .row,#myday .task,#myday label,#myday .tools{display:flex;gap:8px;align-items:center}
+#myday .row button{flex:1;text-align:center}
+#myday button{padding:6px 10px;min-height:44px;font-size:16px}
+#myday button:not(.go):not([aria-pressed=true]){color:var(--teal);background:var(--paper);border-color:var(--line)}
+#myday button[aria-pressed=true],#myday .go{background:#006c71;border-color:#006c71;color:white}
+#stamp{margin-top:12px;font-size:15px}
+#myday progress{width:100%;accent-color:#08817a;display:block;height:10px;margin:5px 0 15px}
+#myday .task{margin-top:10px}
+#myday input[type=text]{flex:1;color:var(--ink);background:var(--bg);border-color:var(--line);cursor:text;padding:9px 12px;min-width:0;font-weight:400}
+#myday input[type=checkbox]{width:23px;height:23px;accent-color:#08756b;flex:none;margin:4px;padding:0}
+#myday input:checked+input{text-decoration:line-through;color:var(--muted)}
+#myday .tools{justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+#myday .tools button{font-size:14px;padding:4px 9px}
+#tasks>button{display:block;width:100%;margin-top:10px;text-align:start}
+#clock{text-align:center;background:linear-gradient(125deg,#123855,#006660);border-radius:20px;color:white;padding:15px;margin-block:16px}
+#time{font:600 48px/1.25 system-ui;font-variant-numeric:tabular-nums}
+#clock .row{max-width:390px;margin:10px auto 0}
+#myday #clock button{background:transparent;color:white;border:1px solid #ffffff66;padding:5px}
+#myday #clock button[aria-pressed=true],#myday #clock #run{background:#ffe0ae;color:#123855;border-color:#ffe0ae}
+#clock button:disabled{opacity:.72;cursor:default}
+#clock button:focus-visible{outline:3px solid white;outline-offset:2px}
+#bell:empty,#message:empty,#warning:empty{display:none}
+#message,#bell{margin-top:10px}
+#myday .remember{font-weight:bold;font-size:16px;cursor:pointer;margin-top:14px;min-height:44px}
+#myday small{display:block;line-height:1.6;font-size:14px}
+#habitCount{margin:0 0 6px;color:var(--muted);font-size:15px}
+#checks label{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-weight:400;min-height:44px}
