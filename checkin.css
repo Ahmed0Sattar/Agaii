@@ -1,0 +1,63 @@
+#checkin{padding:38px 0 0}
+.wellHead,.wellNav,.wellActions,#faces,#days,#picked,#week{display:flex;align-items:center;gap:10px}
+.wellHead,.wellActions{justify-content:space-between;flex-wrap:wrap}
+.wellNav{background:var(--wash);padding:5px;border-radius:13px;gap:3px}
+.wellNav a{padding:7px 18px;font-size:.96rem;border-radius:10px;font-weight:bold;text-align:center}
+.wellNav [aria-current]{background:var(--button);color:#fff}
+#faces,#days{display:grid;grid-template-columns:repeat(7,1fr);margin:23px 0 12px;gap:13px}
+#faces button,#days button{display:flex;flex-direction:column;padding:16px 3px;gap:8px;color:var(--ink);font-weight:700;font-size:1rem;line-height:1.6;border:1px solid var(--line);border-radius:18px;height:100%;background:var(--white)}
+#faces button:hover,#days button:hover,.wellNav a:hover{box-shadow:inset 0 0 0 1px var(--primary)}
+#faces button[aria-pressed=true],#days button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--primary);background:var(--wash)}
+#checkin .face{width:58px;height:58px}
+#checkin .privacy{font-size:.92rem;margin-top:10px}
+#checkin .privacy a,#suggestion a,#task a,#picked a{color:var(--primary);text-decoration:underline}
+#suggestion,.pad{background:var(--wash);border-radius:18px;padding:22px 26px;margin-top:16px}
+#suggestion{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#suggestion p{max-width:55ch}
+#suggestion div,#task .links{display:flex;gap:18px;flex-wrap:wrap;font-size:1rem}
+.wellGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+#checkin h3{margin:0 0 12px}
+#picked{margin-bottom:12px;flex-wrap:wrap}
+#picked .face{width:36px;height:36px}
+#checkin textarea{background:var(--white);color:var(--ink);width:100%;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;display:block}
+.wellActions{margin-top:18px;justify-content:flex-start}
+#checkin :is(button,a){touch-action:manipulation}
+#checkin button{font-size:.96rem}
+#checkin [role=status]:not(:empty){padding-top:14px;color:var(--primary);font-weight:bold}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin:14px 0}
+#week .face{width:min(100%,36px);height:auto;margin:auto}
+#week small{display:block;font: .84rem/2 Arial}
+#logList{max-height:440px;overflow:auto;margin-bottom:12px}
+#logList article{padding:15px;background:var(--white);border-radius:12px;margin-bottom:12px}
+#logList p{white-space:pre-wrap;overflow-wrap:anywhere}
+#logList time{color:var(--text);font-size:.9rem;display:block}
+#logList button{padding:5px 12px}
+#checkin .danger{color:#a3372a}
+.dark #checkin .danger{color:#ffb6aa}
+#verify{color:var(--ink);background:var(--white);border:none;border-radius:18px;max-width:min(420px,92%);padding:25px}
+#verify::backdrop{background:#00182f99}
+#challengePage>p:first-child{margin-top:17px}
+#days span{background:var(--wash);width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+#days .done span{background:var(--button);color:white}
+#task .links{margin-top:12px}
+#rememberWeek{width:20px;height:20px;accent-color:var(--primary);vertical-align:middle}
+#challengePage label{font-size:.96rem}
+@media(max-width:1000px){
+ #faces,#days{gap:7px}
+ #checkin .face{width:46px;height:46px}
+ #week .face{width:30px;height:30px}
+ .wellGrid{grid-template-columns:1fr;gap:0}
+ .pad,#suggestion{padding:18px}
+}
+@media(max-width:760px){
+ #checkin{padding-top:24px}
+ .wellNav{width:100%}
+ .wellNav a{flex:1 0 auto;padding:7px 3px;font-size:.9rem}
+ #faces,#days{display:flex;flex-wrap:wrap;justify-content:center;margin-top:16px}
+ #faces button,#days button{flex:0 0 calc(25% - 6px);font-size:.875rem;min-width:0;padding:11px 2px;height:auto;gap:5px;border-radius:14px}
+ #checkin .face{width:40px;height:40px}
+ #week .face{width:26px;height:26px}
+ #checkin .wellActions button{padding:8px 12px;flex:auto}
+ #challengePage label{font-size:.875rem}
+}
+@media(max-width:365px){#faces button,#days button{flex-basis:calc(33.33% - 6px)}}
