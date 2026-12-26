@@ -1,0 +1,15 @@
+article{padding:clamp(14px,4vw,28px)}
+#intro{font-size:16px;color:var(--muted);margin:6px 0 16px}
+label,legend{display:block;font-weight:bold;padding:0;margin-bottom:6px}
+select,textarea{display:block;padding:12px;width:100%;border:1px solid var(--line);color:var(--ink);background:var(--bg);font:inherit;font-size:17px;border-radius:14px}
+textarea{resize:vertical;line-height:1.9;border-inline-start:4px solid var(--teal)}
+fieldset{min-width:0;padding:0;border:0;margin:16px 0}
+#tones,.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.controls{grid-template-columns:repeat(3,1fr);margin-block:12px}
+main button,nav button{font-size:16px;padding:7px;min-height:46px}
+body :is(nav,#tones,.controls) button:not(#copy):not([aria-pressed=true]){background:var(--paper);color:var(--teal);border-color:var(--line)}
+#copy,body :is(nav,#tones) button[aria-pressed=true]{background:#006c71;color:white}
+#copy:disabled{opacity:.6}
+#status{font-weight:bold;color:var(--teal);margin:4px 0}
+small{display:block;font-size:14px;line-height:1.7}
+@media(max-width:520px){#tones{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}#copy{grid-column:1/-1}textarea{font-size:16px}}

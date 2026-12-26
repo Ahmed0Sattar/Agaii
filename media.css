@@ -1,0 +1,31 @@
+#studio{padding:clamp(14px,3vw,32px);background:var(--white);border-radius:22px;box-shadow:var(--shadow)}
+#studio .spread{display:grid;grid-template-columns:1.12fr 1fr;gap:26px;align-items:start}
+#studio h2{margin-block:8px;font-size:1.45rem}
+#studio .art{display:block;width:100%;height:auto;border-radius:18px;background:#132f45}
+#studio audio{width:100%;margin:12px 0 4px}
+#studio button,.gActions a{font-size:.97rem}
+#studio .stack{display:grid;gap:8px}
+#studio .stack button{display:flex;justify-content:start;gap:12px}
+.stack span{font:600 .88rem system-ui;opacity:.85}
+#captions{margin:14px 0;line-height:1.95}
+#studio small{display:block;color:var(--text);line-height:1.65}
+#studio progress,#studio input{width:100%;accent-color:var(--button);padding:0}
+#studio input{height:35px}
+#studio .read{background:var(--wash);border-radius:16px;padding:16px;margin:14px 0}
+#studio .read p{font-size:1.1rem}
+#studio .big{font:600 2.2rem system-ui;letter-spacing:2px;color:var(--primary)}
+#stage .tile{padding:0}
+#stage button{justify-content:center}
+#stage .gChoice{text-align:center}
+#gameList a{min-width:0}
+#games{padding-top:6px}
+#gameRoom a{color:var(--primary)}
+#studio .row{gap:8px}
+#tabs a{display:grid;place-items:center}
+@media(max-width:800px){#studio .spread{grid-template-columns:minmax(0,1fr);gap:12px}#studio .stack button{padding:8px 12px}#studio .row button{padding:8px 11px}#studio .row{margin-block:10px}#gameList{grid-template-columns:repeat(2,minmax(0,1fr))}#gameList a:last-child{grid-column:1/-1}#studio h2{font-size:1.23rem}.header .brand img{display:block}}
+#tabs a[href="#podcast"]{grid-column:1/-1}
+#listen17{margin:12px 0 18px;line-height:1.8;font-size:.95rem}
+.script17{font-size:1.1rem;line-height:2.05}
+.recall17{padding:12px 17px;border:1px solid var(--line);border-radius:16px;margin-block:12px;line-height:1.85}
+.recall17 summary{padding-block:9px;cursor:pointer;color:var(--primary);font-weight:600}
+#list17 button{width:100%}

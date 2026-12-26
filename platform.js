@@ -1,0 +1,79 @@
+(()=>{
+const lang=document.documentElement.lang,n=['ckb','ar','en'].indexOf(lang),t=(k,a,e)=>[k,a,e][n],get=id=>document.getElementById(id);
+const home=t('','./','./'),paths=['./','ar.html','en.html'],key='agaii.saved.v1';
+const topics=[...document.querySelectorAll(n?'#briefs article':'details[data-group]')];
+const title=a=>a.querySelector(n?'h3':'strong').textContent;
+const hubTitle=t('پەڕەی من','صفحتي','My dashboard'),special=t('پزیشکانی دەروونی لە هەولێر','أطباء نفسيون في أربيل','Psychiatrists in Erbil');
+const bar=document.createElement('div');bar.className='utility wrap';
+bar.innerHTML='<div class="locales">'+paths.map((path,i)=>'<a href="'+path+'" hreflang="'+['ckb','ar','en'][i]+'" '+(i===n?'aria-current="page"':'')+'>'+['کوردی','العربية','English'][i]+'</a>').join('')+'</div><button id="openHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4Q5 2 7 2H17Q19 2 19 4V22L12 17L5 22Z"/></svg>'+hubTitle+'</button>';
+document.querySelector('main').prepend(bar);
+function locales(){
+ const id=location.hash.slice(1);
+ [...bar.querySelectorAll('a')].forEach((a,i)=>a.href=paths[i]+(topics.some(x=>x.id===id)||['doctors','topics'].includes(id)?'#'+id:''))
+}
+locales();window.addEventListener('hashchange',locales);document.addEventListener('click',()=>queueMicrotask(locales));
+const directory=get('doctors');
+directory.innerHTML='<h2>'+special+'</h2><p>'+t('ناو و پسپۆڕی لە پڕۆفایلەکانی زانکۆی پزیشکیی هەولێر پشکنراون. مۆڵەتی ئێستا و کاتی دیدار پشتڕاست نەکراونەتەوە.','راجعنا الأسماء والتخصص في صفحات جامعة هولير الطبية. لم نتحقق من سريان التراخيص أو توفر المواعيد.','Names and specialties were checked against Hawler Medical University profiles. Current licenses and appointment availability are unconfirmed.')+'</p><div id="docList"></div><p>'+t('پشکنینی سەرچاوە','مراجعة المصادر','Sources checked')+' · 2026-12-22</p>';
+const docs=[['Diyar Hussein Taher',2000901],['Fateh Faez Al-Khalidi',2007905],['Sirwan Kamil Ali',2006901]];
+get('docList').innerHTML=docs.map(([name,id],i)=>'<article><small>Hawler Medical University</small><h3 dir="ltr">'+name+'</h3><p>'+(i===1?t('دەروونپزیشکیی گەورەساڵان و بەساڵاچووان','الطب النفسي للبالغين وكبار السن','Adult and geriatric psychiatry'):t('ڕاوێژکاری دەروونپزیشکی','استشاري الطب النفسي','Consultant psychiatrist'))+'</p><a href="https://hmu.edu.krd/profile/?lecturer_id='+id+'" target="_blank" rel="noreferrer">'+t('پڕۆفایلی زانکۆ','الملف الجامعي','University profile')+' ↗</a></article>').join('');
+const hub=document.createElement('dialog');hub.id='hub';hub.setAttribute('aria-labelledby','hubTitle');
+hub.innerHTML='<div class="utility"><h2 id="hubTitle">'+hubTitle+'</h2><button id="hubClose" class="soft" aria-label="'+t('داخستن','إغلاق','Close')+'">×</button></div><b id="progressText"></b><progress id="weekBar" max="7" aria-labelledby="progressText"></progress><div class="hubLinks"><a href="'+home+'#challenge">'+t('٧ ڕۆژ بۆ خۆم','تحدّي الأسبوع (كردي)','7-day challenge (Kurdish)')+'</a><a href="'+home+'#journal">'+t('ڕۆژنامچەکەم','يومياتي (كردي)','Journal (Kurdish)')+'</a><a href="#doctors">'+special+'</a></div><h3>'+t('بابەتە پاشەکەوتکراوەکان','مواضيعي المحفوظة','Saved topics')+'</h3><p class="privacy">'+t('لە هەمان وێبگەڕدا دەبینرێن. لە ئامێری هاوبەشدا ئاگاداربە.','تظهر المحفوظات لمستخدمي هذا المتصفح. انتبه على الأجهزة المشتركة.','Anyone using this browser can see saved topics. Take care on shared devices.')+'</p><div id="saved"></div><p id="stateMsg" role="status"></p><h3>'+t('دامەزراندنی ئاگایی','تثبيت التطبيق','Install Agaii')+'</h3><p id="offline" role="status"></p><button id="install" class="solid" hidden>'+t('دامەزراندن','تثبيت','Install')+'</button><p class="privacy">'+t('لە سافاریی ئایفۆن، Share و پاشان Add to Home Screen هەڵبژێرە. لە ئەندرۆید لە لیستی وێبگەڕەکە Install app هەڵبژێرە. بەستەرە دەرەکییەکان ئینتەرنێتیان دەوێت.','في سفاري على آيفون اختر مشاركة ثم إضافة إلى الشاشة الرئيسية. على أندرويد اختر تثبيت التطبيق من قائمة المتصفح. تحتاج الروابط الخارجية إلى الإنترنت.','In Safari on iPhone, tap Share, then Add to Home Screen. On Android, look for Install app in the browser menu. External links need internet.')+'</p>';
+document.body.append(hub);
+get('hubClose').onclick=()=>hub.close();
+hub.addEventListener('click',e=>{if(e.target.closest('a'))hub.close()});
+const wellness=document.createElement('a');wellness.href=['wellness.html','wellness.html?lang=ar','wellness.html?lang=en'][n];wellness.textContent=t('کاتێک بۆ خۆم','وقت لنفسي','My wellness');hub.querySelector('.hubLinks').prepend(wellness);
+const learning=document.createElement('a');learning.href='paths.html?lang='+lang;learning.textContent=t('ڕێگای فێربوونم','مسارات التعلّم','My learning paths');hub.querySelector('.hubLinks').prepend(learning);
+const simLink=document.getElementById('simLink')||document.createElement('a');simLink.id='simLink';simLink.className='source';simLink.style.cssText='display:inline-flex;margin-inline-end:16px;min-height:44px;align-items:center';simLink.href='conversations.html?lang='+lang;simLink.textContent=['ڕاهێنانی گفتوگۆ','تدريب على الحوار','Conversation practice'][['ckb','ar','en'].indexOf(lang)];hub.querySelector('.hubLinks').prepend(simLink);
+const academy=document.createElement('a');academy.href='academy.html?lang='+lang;academy.textContent=t('ئەکادیمیا','الأكاديمية','Academy');hub.querySelector('.hubLinks').prepend(academy);
+const buttons=new Map(),saved=new Set();
+const issue=t('پاشەکەوتکردن لەم وێبگەڕەدا بەردەست نییە.','الحفظ غير متاح في هذا المتصفح.','Storage is unavailable in this browser.');
+function read(){
+ try{const ids=JSON.parse(localStorage.getItem(key)||'[]');saved.clear();topics.forEach(a=>{if(Array.isArray(ids)&&ids.includes(a.id))saved.add(a.id)})}catch{get('stateMsg').textContent=issue}
+}
+function change(id){
+ const next=new Set(saved);next.has(id)?next.delete(id):next.add(id);
+ try{localStorage.setItem(key,JSON.stringify([...next]));read();draw()}catch{get('stateMsg').textContent=issue;if(!hub.open)hub.showModal()}
+}
+for(const a of topics){
+ const b=document.createElement('button');b.className='soft saveTopic';
+ b.onclick=()=>change(a.id);buttons.set(a,b);a.querySelector(n?'.hubLinks':'.article').append(b)
+}
+function draw(){
+ const list=get('saved');list.replaceChildren();
+ let count=0;
+ try{count=n?new Set(JSON.parse(localStorage.getItem('agaii.week.v1')||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<7)).size:window.weekCount()}catch{}
+ get('progressText').textContent=t('پێشکەوتنی هەفتە','تقدّم الأسبوع المحفوظ','Saved week progress')+' · '+ String.fromCharCode(8294)+count+' / 7'+String.fromCharCode(8297);get('weekBar').value=count;
+ buttons.forEach((b,a)=>{
+ const active=saved.has(a.id);
+ b.setAttribute('aria-pressed',active);b.textContent=active?t('✓ پاشەکەوت کرا','✓ محفوظ','✓ Saved'):t('پاشەکەوتکردن','حفظ','Save');
+ b.setAttribute('aria-label',b.textContent+' · '+title(a));
+ if(!active)return;
+ const row=document.createElement('div');row.className='saveRow';
+ const link=document.createElement('a');link.href='#'+a.id;link.textContent=title(a);
+ const remove=document.createElement('button');remove.textContent=t('لابردن','إزالة','Remove');remove.setAttribute('aria-label',remove.textContent+' · '+title(a));remove.onclick=()=>{change(a.id);get('hubClose').focus()};
+ row.append(link,remove);list.append(row)
+ });
+ if(!list.children.length)list.textContent=t('بابەتێک بکەرەوە و «پاشەکەوتکردن» هەڵبژێرە.','اختر حفظ في أي موضوع ليظهر هنا.','Select Save on a topic to find it here.')
+}
+read();draw();get('openHub').onclick=()=>{read();draw();hub.showModal();hub.scrollTop=0};
+window.addEventListener('storage',()=>{read();draw()});
+window.addEventListener('pageshow',()=>{read();draw()});
+if(n){
+ const q=get('findTopics');
+ function filter(){let total=0;const term=q.value.trim().toLowerCase().replace(/[ً-ْ]/g,'');for(const a of topics){a.hidden=!a.textContent.toLowerCase().replace(/[ً-ْ]/g,'').includes(term);if(!a.hidden)total++}get('total').textContent=total+' / '+topics.length}
+ q.oninput=filter;filter();
+ document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){q.value='';filter()}});
+ window.addEventListener('hashchange',()=>{q.value='';filter();get(location.hash.slice(1))?.scrollIntoView()})
+}
+let prompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;get('install').hidden=false});
+get('install').onclick=async()=>{if(prompt){await prompt.prompt();prompt=null;get('install').hidden=true}};
+const off=get('offline'),unavailable=()=>off.textContent=t('بەردەستبوون بەبێ ئینتەرنێت پشتڕاست نەکراوەتەوە.','لم يتم تأكيد التوفر دون اتصال.','Offline access could not be confirmed.');
+unavailable();
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
+ const ch=new MessageChannel();ch.port1.onmessage=e=>{if(e.data===true)off.textContent=t('ئامادەیە بۆ بەکارهێنان بەبێ ئینتەرنێت','جاهز للاستخدام دون اتصال','Ready for offline use');else unavailable()};
+ r.active.postMessage('check',[ch.port2])
+ }).catch(unavailable)
+}
+})();

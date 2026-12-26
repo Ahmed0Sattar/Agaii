@@ -1,0 +1,16 @@
+nav button,nav button:first-child{padding:4px;background:none;border:none;color:var(--teal);font-size:15px}
+nav button[aria-pressed=true]{text-decoration:underline;text-underline-offset:7px}
+#paths{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
+#paths button{display:grid;gap:6px;text-align:start;align-content:start;padding:12px}
+#paths button,article button{background:var(--paper);border-color:var(--line);color:var(--ink);font-size:16px}
+#paths button[aria-pressed=true],button.go{background:#006c71;color:white}
+#paths svg{width:54px;border-radius:16px}
+#lesson h2{margin:10px 0 18px}
+#lesson button{display:block;width:100%;text-align:start;padding:13px;margin-top:10px}
+#lesson button:hover{border-color:var(--teal)}
+progress{width:100%;accent-color:var(--teal);height:12px}
+#lesson a{display:inline-block;margin-top:14px;font-size:16px}
+#summary{font-size:16px}
+#summary button{margin:6px 8px 6px 0}
+#summary p,#intro{color:var(--muted)}
+@media(max-width:540px){#paths{grid-template-columns:1fr}#paths button{display:flex;align-items:center;gap:10px;padding:8px}#paths svg{width:36px;flex-shrink:0}#paths bdi{margin-inline-start:auto;white-space:nowrap}nav{gap:4px}header{gap:4px}}

@@ -1,0 +1,24 @@
+#intro,small{display:block;color:var(--muted);font-size:16px;line-height:1.7}
+#panel{outline:none;margin-bottom:16px}
+#panel button,nav button{font-size:16px;min-height:46px;padding:9px 13px}
+body nav button:not([aria-pressed=true]),#panel button:not(.go){background:var(--paper);color:var(--ink);border-color:var(--line)}
+body nav button[aria-pressed=true],#panel button.go,#panel button[aria-pressed=true]{background:#006c71;color:white}
+#panel button:hover{border-color:var(--teal)}
+#panel article{padding:clamp(14px,4vw,28px);margin-bottom:15px}
+#panel h2{margin:8px 0 14px}
+#panel p{margin:10px 0}
+#panel .pick{display:flex;align-items:center;gap:14px;text-align:start;width:100%;margin:10px 0;font-size:18px}
+.pick svg{width:65px;border-radius:15px;flex:none}
+.pick::after{content:'›';margin-inline-start:auto;font:26px system-ui}
+[dir=rtl] .pick::after{content:'‹'}
+#panel .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#panel .choices{display:grid;gap:6px;margin:8px 0 16px}
+#panel .choices button{text-align:start;line-height:1.5}
+#panel .note{padding:12px;border-radius:14px;background:var(--bg);border-inline-start:4px solid var(--teal)}
+#panel input{cursor:text;padding:9px 10px;color:var(--ink);background:var(--bg)}
+#panel .code{font:700 30px/1.8 system-ui;letter-spacing:6px;text-align:center}
+#panel .tag{color:var(--teal);font-size:15px;font-weight:bold}
+#panel button:disabled{opacity:.5;cursor:default}
+#panel label{display:block;margin-top:12px;font-weight:bold}
+#panel progress{width:100%;accent-color:#08756b}
+#panel [role=status]:empty{display:none}

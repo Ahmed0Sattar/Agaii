@@ -1,0 +1,22 @@
+body{max-width:730px;font-size:17px}
+.row,.keep{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.row button{flex:1}
+main button,nav button{min-height:44px;font-size:16px;padding:7px 11px}
+:is(main,nav) button:not(.go):not([aria-pressed=true]){background:var(--paper);color:var(--teal);border-color:var(--line)}
+body button.go,body button[aria-pressed=true]{background:#006c71;color:white}
+details,article{background:var(--paper);border:1px solid var(--line);margin:12px 0;border-radius:18px;padding:10px 16px;color:var(--ink)}
+#stress{background:var(--bg)}
+label{display:block;font-size:16px;font-weight:bold}
+input:not([type=checkbox]),textarea{display:block;min-width:0;width:100%;margin:4px 0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px;cursor:text;font:16px/1.6 Agaii,Arial,sans-serif}
+#keep{width:22px;height:22px;accent-color:var(--teal)}
+h2{margin:10px 0;font-size:20px}
+small,#hint{display:block;color:var(--muted);line-height:1.6}
+#time{text-align:center;font:600 46px system-ui;font-variant-numeric:tabular-nums}
+#focus{border-top:5px solid var(--teal);outline:none}
+#answer,#prompt{white-space:pre-wrap}
+#answer{padding:12px;background:var(--bg);border-inline-start:4px solid var(--teal)}
+#stop{margin:10px 0}
+#schedule ol{padding-inline-start:23px}
+#message,#warn,#error{font-weight:bold}
+#cards article{padding:14px 18px}
+button:disabled{opacity:.6}

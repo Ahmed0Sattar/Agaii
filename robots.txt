@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://derun-psychology-guide.ramystarr1.chatgpt.site/sitemap.xml
