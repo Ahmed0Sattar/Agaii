@@ -11,7 +11,7 @@
 
 ### Daily Wellbeing & Personal Tools
 - **Floating SOS Calm & Panic Reset (`sos.js`):** 1-tap access from any page to a 4-4-6 interactive breathing orb, offline Web Audio soft rain, 5-4-3-2-1 grounding checklist, 1-tap WhatsApp support message, and Kurdistan/Iraq emergency numbers (`122`, `104`, `119`).
-- **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Auto-saves your progress locally by default (never sent to any server), lets you lock private pages with a SHA-256 hashed 4-digit PIN, and supports 1-tap JSON backup & restore across devices.
+- **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Saves progress on the device only when the visitor chooses to, hides private pages behind a 4-digit PIN (notes are not encrypted), and supports 1-tap JSON backup & restore across devices.
 - **Today (`daily.html`):** A five-minute routine with a mood check, one small step, a story and a question. My Day sits below it, with three priorities, a focus timer and habits.
 - **My Daily Practice (`today.html`):** 1-, 3-, or 5-minute daily exercises for Pause, Learn, or Connect.
 - **My Wellness & Weekly Insights (`wellness.html`, `weekly.html`):** Private journal, 7-day challenge, and weekly mood/habit summary.

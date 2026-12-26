@@ -116,7 +116,7 @@ function showPinModal({mode='unlock',onDone}){
     const sub=mode==='unlock'
       ? t('بۆ کردنەوەی تۆمار و پلانە تایبەتەکانت کۆدە ٤ ژمارەییەکەت بنووسە.|أدخل رمزك المكوّن من ٤ أرقام لفتح يومياتك وخططك الخاصة.|Enter your 4-digit PIN to open your private notes and plans.')
       : step===1
-        ? t('ئەم کۆدە پەڕە تایبەتەکانت لەسەر ئەم ئامێرە دەپارێزێت.|يحمي هذا الرمز صفحاتك الخاصة على هذا الجهاز.|This PIN protects your private pages on this device.'):
+        ? t('ئەم کۆدە پەڕە تایبەتەکانت لەسەر ئەم ئامێرە دەشارێتەوە.|يخفي هذا الرمز صفحاتك الخاصة على هذا الجهاز.|This PIN hides your private pages on this device.'):
           t('هەمان ٤ ژمارە دووبارە دابگرە.|أدخل الأرقام الأربعة نفسها مرة أخرى.|Enter the same 4 digits again.');
 
     box.innerHTML=
@@ -275,13 +275,14 @@ function renderDialog(statusText='',isErr=false){
       '<button type="button" class="vlt-close" id="vltClose" aria-label="'+t('داخستن|إغلاق|Close')+'">×</button>'+
     '</div>'+
     '<p style="margin:0;font-size:.93rem;color:var(--text,#405d70);line-height:1.75">'+
-      t('هەموو داتاکانت بە شێوەی خۆکار تەنها لەسەر ئامێرەکەی خۆت پاشەکەوت دەبن و بۆ هیچ سێرڤەرێک نانێردرێن.|تُحفظ بياناتك تلقائياً على جهازك فقط ولا تُرسل إلى أي خادم.|Your data auto-saves privately on this device only and is never sent to any server.')+
+      t('ئەوەی هەڵدەبژێریت بۆ پاشەکەوتکردن، تەنها لەم ئامێرەدا دەمێنێتەوە و بۆ هیچ سێرڤەرێک نانێردرێت.|ما تختار حفظه يبقى على هذا الجهاز فقط ولا يُرسل إلى أي خادم.|What you choose to save stays on this device and is never sent to a server.')+
     '</p>'+
 
     '<div class="vlt-card">'+
       '<h3>'+lockSvg+' '+t('قوفڵی ٤ ژمارەیی (PIN)|قفل برمز من ٤ أرقام (PIN)|4-Digit Privacy PIN')+' '+
       '<span class="vlt-badge'+(hasPin?'':' off')+'">'+(hasPin?t('چالاکە|مفعّل|Active'):t('ناچالاکە|غير مفعّل|Off'))+'</span></h3>'+
-      '<p>'+t('تۆمار، ڕۆژی من، هەفتەکەم و پەڕە تایبەتەکانت لە ئامێری هاوبەشدا بپارێزە.|احمِ يومياتك وخطتك اليومية وإحصائياتك على الأجهزة المشتركة.|Protect your journal, My Day, and weekly insights on shared phones or browsers.')+'</p>'+
+      '<p>'+t('پەڕە تایبەتەکانت لە کەسانی تری سەر ئەم ئامێرە دەشارێتەوە.|يخفي صفحاتك الخاصة عمن يستخدم هذا الجهاز معك.|Hides your private pages from others who use this device.')+'</p>'+
+      '<p><b>'+t('ئاگاداری:|تنبيه:|Please note:')+'</b> '+t('نووسینەکانت شفرە ناکرێن. کەسێکی شارەزا یان خاوەنی فایلی پاشەکەوت هێشتا دەتوانێت بیانخوێنێتەوە.|لا تُشفَّر كتاباتك. قد يتمكن شخص خبير، أو من لديه ملف النسخة الاحتياطية، من قراءتها.|Your notes are not encrypted. Someone with technical skills, or anyone holding your backup file, could still read them.')+'</p>'+
       '<div class="vlt-row" id="vltPinActions"></div>'+
     '</div>'+
 
