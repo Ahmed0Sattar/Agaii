@@ -89,7 +89,7 @@ box=>{
  else try{localStorage.removeItem(key);localStorage.setItem('agaii.daily.off','1');save=false;days=[day];$('error').textContent=''}catch{problem()}
  draw();box.querySelector('.keep input').focus({preventScroll:true})
  };
- add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم مۆبایلەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
+ add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم ئامێرەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
  const note=add(box,'section','','note');
  const h=add(note,'label',t(at(evening,day+ask)));h.htmlFor='line';
  add(note,'button',t('پرسیارێکی تر|سؤال آخر|Another question'),'plain',()=>{ask++;h.textContent=t(at(evening,day+ask))});

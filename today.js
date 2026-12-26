@@ -46,7 +46,7 @@ function draw(){
  document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);draw()}});
  $('home').href=['./','ar.html','en.html'][i];$('well').href=['media.html#relax','academy.html?lang='+lang,'conversations.html?lang='+lang][g];$('well').textContent=t(['پشوودانی دەنگی|استراحة صوتية|Try a soundscape','ئەکادیمیا|الأكاديمية|Open the Academy','ڕاهێنانی گفتوگۆ|تدريب الحوار|Practice a conversation'][g]);
  $('title').textContent=document.title=t('کاتی ئەمڕۆم|وقتي اليوم|My daily practice');
- $('intro').textContent=new Date().toLocaleDateString(lang,{weekday:'long',month:'long',day:'numeric'})+' · '+t('ئامانج و کات هەڵبژێرە|اختر هدفاً ووقتاً|Choose a goal and how long you have');
+ $('intro').textContent=(i?new Date().toLocaleDateString(lang,{weekday:'long',month:'long',day:'numeric'}):'یەکشەممە دووشەممە سێشەممە چوارشەممە پێنجشەممە هەینی شەممە'.split(' ')[new Date().getDay()]+'، '+String(new Date().getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[new Date().getMonth()])+' · '+t('ئامانج و کات هەڵبژێرە|اختر هدفاً ووقتاً|Choose a goal and how long you have');
  for(const id of ['paths','minutes','lesson','summary'])$(id).replaceChildren();
  goals.forEach((label,j)=>{let b=add($('paths'),'button',t(label),()=>{g=j;step=offset=0;persist();draw()});b.prepend(topicArt(['mindfulness','memory','relations'][j]));b.setAttribute('aria-pressed',j===g)});
  for(let j of [1,3,5])add($('minutes'),'button',j+t(' خولەک| د| min'),()=>{m=j;step=0;persist();draw()}).setAttribute('aria-pressed',m===j);
