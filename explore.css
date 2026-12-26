@@ -89,3 +89,9 @@ main .intro-grid,.compact main .welcome{grid-template-columns:1fr 32%;gap:10px;p
 .guides21 .why26{background:#d8efcc;color:#21402c;border-color:#c1deb6}
 .guides21 .study27{background:#16495a;color:white;border-color:#16495a}
 .guides21 .week28{background:#e1e7ff;color:#253862;border-color:#c7d2f1}
+
+.daily29{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;margin:0 0 12px;padding:20px 22px;border-radius:22px;background:linear-gradient(110deg,#114459,#087a74);color:white;text-decoration:none;line-height:1.6}
+.daily29 b{font-size:clamp(20px,5.4vw,25px)}
+.daily29 small{font-size:15px;color:#defffa}
+.daily29 strong{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffdeb1;color:#193854;font-size:22px}
+.daily29:hover{color:white;text-decoration:underline}
