@@ -78,6 +78,166 @@ function dailyLink(){
  const a=make('a','today16');a.href='today.html?lang='+lang;
  a.innerHTML='<span>'+icon('paths')+'</span><b>'+t('کاتی ئەمڕۆم|وقتي اليوم|My daily practice')+'</b><small>'+t('١، ٣ یان ٥ خولەک|١ أو ٣ أو ٥ دقائق|1, 3 or 5 min')+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
 }
+const topicNames={
+ "depression": "خەمۆکی|الاكتئاب|Depression",
+ "anxiety": "تێکچوونی نیگەرانی|القلق|Anxiety",
+ "bipolar": "تێکچوونی دووجەمسەری|اضطراب ثنائي القطب|Bipolar disorder",
+ "trauma": "تێکچوونی دوای ڕووداوی ترسناک|اضطراب ما بعد الصدمة|Post-traumatic stress",
+ "psychosis": "سایکۆز و شیزۆفرینیا|الذهان والفصام|Psychosis and schizophrenia",
+ "daily": "چاودێریی خۆت|العناية بالنفس|Self-care",
+ "adhd": "کەم‌سەرنجی و زۆرجووڵەیی|اضطراب نقص الانتباه وفرط الحركة|ADHD",
+ "ocd": "وەسواس و کرداری ناچاری|الوسواس القهري|OCD",
+ "relations": "پەیوەندیی تەندروست|العلاقات الصحية|Healthy relationships",
+ "personality": "کەسایەتی|الشخصية|Personality",
+ "sleep": "خەو و پشوودان|النوم والراحة|Sleep and rest",
+ "panic": "هێرشی پانیک|نوبات الهلع|Panic attacks",
+ "social": "نیگەرانیی کۆمەڵایەتی|القلق الاجتماعي|Social anxiety",
+ "phobias": "فۆبیا|الرهاب|Phobias",
+ "agoraphobia": "ئاگۆرافۆبیا|رهاب الساحات|Agoraphobia",
+ "gad": "نیگەرانیی گشتی|القلق المعمّم|Generalised anxiety",
+ "health-anxiety": "نیگەرانی لە تەندروستی|قلق المرض|Health anxiety",
+ "bdd": "نیگەرانیی توند لە ڕواڵەت|اضطراب تشوّه صورة الجسم|Body dysmorphic disorder",
+ "hoarding": "کۆکردنەوەی زۆری شت|اضطراب الاكتناز|Hoarding",
+ "postnatal": "خەمۆکیی دوای منداڵبوون|اكتئاب ما بعد الولادة|Postnatal depression",
+ "postpartum-psychosis": "سایکۆزی دوای منداڵبوون|ذهان ما بعد الولادة|Postpartum psychosis",
+ "pms": "نیشانەکانی پێش سووڕی مانگانە|أعراض ما قبل الحيض|Premenstrual symptoms",
+ "seasonal": "خەمۆکیی وەرزی|الاكتئاب الموسمي|Seasonal depression",
+ "grief": "شین و لەدەستدان|الحزن بعد الفقد|Grief",
+ "anger": "تووڕەیی|الغضب|Anger",
+ "esteem": "بەهادان بە خۆت|تقدير الذات|Self-esteem",
+ "loneliness": "هەستی تەنهایی|الوحدة|Loneliness",
+ "stress": "فشاری دەروونی|الضغط النفسي|Stress",
+ "reframe": "ڕوانینێکی تر بۆ بیرەکان|مراجعة الأفكار|Checking a thought",
+ "problem-solving": "چارەسەرکردنی کێشە|حلّ المشكلات|Problem solving",
+ "mindfulness": "ئاگایی لە ساتی ئێستا|اليقظة الذهنية|Mindful attention",
+ "insomnia": "بێخەوی|الأرق|Insomnia",
+ "apnoea": "وەستانی هەناسە لە خەودا|انقطاع النفس أثناء النوم|Sleep apnoea",
+ "nightmares": "کابووس و ترسی شەوانە|الكوابيس|Nightmares",
+ "paralysis": "فەلەجی خەو|شلل النوم|Sleep paralysis",
+ "legs": "بێئارامیی قاچ|تململ الساقين|Restless legs",
+ "autism": "ئۆتیزم لە منداڵاندا|التوحّد|Autism",
+ "mutism": "بێدەنگی لە دۆخی دیاریکراودا|الصمت الانتقائي|Selective mutism",
+ "separation": "نیگەرانیی جیابوونەوە|قلق الانفصال|Separation anxiety",
+ "dyslexia": "دیسلێکسیا لە گەورەساڵاندا|عسر القراءة|Dyslexia",
+ "tics": "تیکەکان|العرّات|Tics",
+ "anorexia": "ئەنۆرێکسیا|القهم العصبي|Anorexia nervosa",
+ "bulimia": "بولیمیا|النهام العصبي|Bulimia nervosa",
+ "binge": "تێکچوونی زۆرخواردن|نوبات الأكل بنهم|Binge eating",
+ "gambling": "زیانەکانی قومار|أضرار القمار|Gambling harms",
+ "alcohol": "وابەستەیی بە ئەلکحول|الاعتماد على الكحول|Alcohol dependence",
+ "smoking": "ئارەزووی جگەرە|الإقلاع عن التدخين|Quitting smoking",
+ "memory": "کێشەی بیرەوەری|مشاكل الذاكرة|Memory problems",
+ "dementia": "دیمێنشیا|الخرف|Dementia",
+ "cbt": "چارەسەریی هزری و ڕەفتاری|العلاج السلوكي المعرفي|Cognitive behavioural therapy",
+ "antidepressants": "دەرمانە دژەخەمۆکییەکان|مضادّات الاكتئاب|Antidepressants"
+};
+function fold(value){
+ return value.normalize('NFKC').toLowerCase()
+ .replace(/[\u064b-\u065f\u0640\u200b-\u200f]/g,'')
+ .replace(/[يىێ]/g,'ی').replace(/ك/g,'ک').replace(/[ۀة]/g,'ە')
+ .replace(/[أإآ]/g,'ا').replace(/ڕ/g,'ر').replace(/ڵ/g,'ل').replace(/ۆ/g,'و')
+ .replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+}
+function ranked(rows,input,category){
+ const query=fold(input),words=query.split(' ');
+ return rows.filter(r=>(!category||category===r.group)&&words.every(w=>r.key.includes(w)||r.body.includes(w)))
+ .map(r=>({r,score:!query?0:r.names.includes(query)?5:r.names.some(n=>n.startsWith(query))?4:
+  r.names.some(n=>n.includes(query))?3:r.key.includes(query)?2:words.every(w=>r.key.includes(w))?1:0}))
+ .sort((a,b)=>b.score-a.score).map(x=>x.r)
+}
+function installSearch(page){
+ const groups=['هەموو|الكل|All','ئامراز|أدوات|Tools','بابەت|مواضيع|Topics','یاری|ألعاب|Games','دەنگ|صوت|Audio'];
+ const rows=[],media=tools.media[0];
+ function add(group,url,names,extra='',body=''){
+  rows.push({group,url,title:t(names),names:names.split('|').map(fold),
+   key:fold(names+' '+extra+' '+groups[group]),body:fold(body)})
+ }
+ const names={
+ academy:'ئەکادیمیا|الأكاديمية|Academy',paths:'ڕێگای فێربوون|مسارات التعلم|Learning paths',
+ lab:'تاقیگە|المختبر|Psychology lab',conversations:'گفتوگۆ|تدريب الحوار|Conversations',
+ games:'یارییەکان|الألعاب|Games',podcast:'پۆدکاست|بودكاست سوراني|Sorani podcasts',
+ relax:'پشوودان|استراحة|Relax',media:'دەنگ و چیرۆک|صوت وقصص|Audio & stories',
+ wellness:'کات بۆ خۆم|وقت لنفسي|My wellness',doctors:'پزیشکانی هەولێر|أطباء أربيل|Erbil specialists'
+ };
+ for(const [id,label] of Object.entries(names)){
+  const aliases={doctors:'doctors psychiatrist doctor طبيب دكتور پزیشک',relax:'sleep sounds خەو نوم',podcast:'پودکاست پادکاست بودكاست'}
+  add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
+ }
+ add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة فریاکەوتن')
+ add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
+ for(const [id,label,extra] of [
+ ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
+ ['today','کاتی ئەمڕۆم|وقتي اليوم|Daily practice','today'],
+ ['study','پلانی تاقیکردنەوە|خطة الامتحانات|Exam planner','students study خوێندن دراسة'],
+ ['weekly','هەفتەکەم|أسبوعي|Weekly insights','report progress'],
+ ['now','ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','overthinking'],
+ ['say','چی بڵێم؟|ماذا أقول؟|What should I say?','communication boundaries'],
+ ['discover','خۆت بناسە|اكتشف نفسك|Discover yourself','personality'],
+ ['together','چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','friends'],
+ ['bonds','پەیوەندییەکان|العلاقات|Relationships','marriage couples الزواج هاوسەرگیری'],
+ ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour']
+ ])add(1,page(id),label,id+' '+extra)
+ for(const [id,label] of Object.entries({
+ pairs:'جووتەکان|لعبة الذاكرة|Memory pairs',pattern:'شوێنەکان|تسلسل الأضواء|Light patterns',
+ ink:'ڕەنگ و وشە|اللون والكلمة|Colour and word',reflect:'خۆناسین|فهم الذات|Self-reflection',
+ stories:'تۆ چی دەکەیت؟|ماذا تفعل؟|What would you do?'
+ }))add(3,media+'#'+id,label,id==='ink'?'color stroop':id)
+ ;['پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes','سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?','تەنها یەک دێڕ|سطر واحد فقط|Just one line'].forEach((name,j)=>
+  add(4,media+'#episode-'+(j+1),name,names.podcast+' podcast'))
+ // Preserve the Sorani guide's original keywords and full-text matches.
+ const originalEntries=!i&&typeof entries!=='undefined'?entries:[];
+ const aliases={sleep:'xew khaw xaw',depression:'xamoki khamoki خه‌موکی',anxiety:'nigarani nigerani worry',stress:'stress stres'}
+ for(const [id,label] of Object.entries(topicNames)){
+  const article=document.getElementById(id);
+  if(!article)continue;
+  const old=originalEntries.find(e=>e.id===id);
+  add(2,'#'+id,label,[id,aliases[id],old?.key].join(' '),old?.body||article.querySelector('p')?.textContent||'')
+ }
+ for(const e of originalEntries)if(!topicNames[e.id]&&!['pairs','pattern','ink','stories','reflect','doctors','games','help'].includes(e.id))
+  add(1,'#'+e.id,[e.title,e.title,e.title].join('|'),e.key,e.body)
+ const label=t('گەڕان لە ئاگایی|البحث في ئاگایی|Search Agaii');
+ const launch=make('button','find31',label),dlg=make('dialog','search31');
+ const hint=t('بابەت، یاری، پۆدکاست…|موضوع، لعبة، بودكاست…|Topic, game, podcast…');
+ launch.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
+ launch.append(label);launch.setAttribute('aria-haspopup','dialog');
+ dlg.setAttribute('aria-label',label);
+ const header=make('div','query31'),input=make('input',''),close=make('button','','×');
+ input.type='search';input.autocomplete='off';input.maxLength=100;input.placeholder=hint;input.setAttribute('aria-label',label);
+ close.setAttribute('aria-label',t('داخستن|إغلاق|Close'));close.onclick=()=>dlg.close();
+ header.append(input,close);
+ const filters=make('div','filters31'),status=make('div','count31'),list=make('div','hits31');
+ status.setAttribute('role','status');
+ dlg.append(header,filters,status,list);document.body.append(dlg);
+ let active=0;
+ function draw(){
+  const found=ranked(rows,input.value,active);
+  [...filters.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(active===j)));
+  list.replaceChildren();
+  status.textContent=found.length?t('ئەنجام|النتائج|Results')+' · '+found.length:
+   t('وشەیەکی تر تاقی بکەرەوە یان هەموو هەڵبژێرە.|جرّب كلمة أخرى أو اختر الكل.|Try another word or choose All.');
+  for(const r of found){
+   const a=make('a','',r.title);a.href=r.url;a.append(make('small','',t(groups[r.group])));
+   a.onclick=()=>dlg.close();list.append(a)
+  }
+  list.scrollTop=0
+ }
+ groups.forEach((name,j)=>{
+  const b=make('button','',t(name));b.onclick=()=>{active=j;draw()};filters.append(b)
+ });
+ input.oninput=draw;
+ dlg.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter'&&e.target===input){e.preventDefault();list.firstElementChild?.click();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key)||filters.contains(e.target))return;
+  const options=[input,...list.children],at=options.indexOf(e.target);
+  if(at<0)return;
+  e.preventDefault();options[(at+(e.key==='ArrowDown'?1:-1)+options.length)%options.length].focus()
+ };
+ launch.onclick=()=>{active=0;input.value='';draw();dlg.showModal();input.focus()};
+ dlg.onclose=()=>{input.value='';list.replaceChildren()};
+ const finder=q('.finder');if(finder)finder.hidden=true;
+ q('.heroLinks').before(launch)
+}
 function dashboard(page){
  const intro=q('.intro'),title=q('.intro h1');
  intro.classList.add('morning');
@@ -115,6 +275,7 @@ function dashboard(page){
   a.querySelector('b').textContent=t(label);a.append(make('small','',t(sub)));lanes.append(a)
  }
  intro.after(lanes);
+ installSearch(page);
 }
 function update(){
  lang=root.lang;i=langs.indexOf(lang);if(i<0)return;

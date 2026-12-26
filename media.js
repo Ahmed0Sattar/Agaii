@@ -161,7 +161,7 @@ function podcast(j=0){
  (n?'<details class="recall17"><summary lang="ckb" dir="rtl">دەقی سۆرانی</summary><p class="script17" lang="ckb" dir="rtl">'+ckb+'</p></details>':'')+
  '<aside class="recall17"><b>'+t(question)+'</b><details><summary>'+t('وەڵام ببینە|اعرض الإجابة|Reveal answer')+'</summary><p>'+t(answer)+'</p></details></aside>';
  pods.forEach((row,m)=>{
- const b=btn('list17','0'+(m+1)+' · '+t(row[1]),()=>{if(m!==j){podcast(m);$("ep17").focus({preventScroll:true});studio.scrollIntoView({block:'start'})}});
+ const b=btn('list17','0'+(m+1)+' · '+t(row[1]),()=>{if(m!==j){history.replaceState(null,'','#episode-'+(m+1));route();$("ep17").focus({preventScroll:true});studio.scrollIntoView({block:'start'})}});
  b.setAttribute('aria-pressed',String(m===j))
  });
  const box=$('listen17');
@@ -171,11 +171,11 @@ function podcast(j=0){
  player.onerror=()=>{box.lastChild.textContent=t('دەنگ بەردەست نییە. دەقەکە بخوێنەوە.|تعذر تشغيل الصوت. يمكنك قراءة النص.|Audio unavailable. You can still read the script.')};
 }
 function route(){
- stop();timer=null;const id=location.hash.slice(1),k=Object.hasOwn(gameGuide.items,id)?5:Math.max(0,keys.indexOf(id));
+ stop();timer=null;const id=location.hash.slice(1),episode=Number(/^episode-([1-9]\d*)$/.exec(id)?.[1]),k=episode<=pods.length?6:Object.hasOwn(gameGuide.items,id)?5:Math.max(0,keys.indexOf(id));
  [...$('tabs').children].forEach((a,j)=>{if(k===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- [...$('langs').children].forEach((a,j)=>{a.hash=k===5?id:keys[k];if(n===j)a.setAttribute('aria-current','page')});
+ [...$('langs').children].forEach((a,j)=>{a.hash=k===5||k===6?id:keys[k];if(n===j)a.setAttribute('aria-current','page')});
  studio.hidden=k===5;$('games').hidden=k!==5;gameGuide.visit(id);studio.replaceChildren();
- if(k===6)podcast();else if(k!==5)[stories,explain,relax,()=>exercise(false),()=>exercise(true)][k]();
+ if(k===6)podcast(episode?episode-1:0);else if(k!==5)[stories,explain,relax,()=>exercise(false),()=>exercise(true)][k]();
 }
 window.addEventListener('hashchange',route);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',e=>{if(e.persisted)route()});route()
 })();
