@@ -69,7 +69,7 @@ function render(){
  const code=langs[i],home=['./','ar.html','en.html'][i],media=['media.html','ar-media.html','en-media.html'][i],help=home+(i?'#support':'#help');
  root.lang=code;root.dir=i===2?'ltr':'rtl';$('home').href=home;
  const tools={
- plan:['day.html?lang='+code+'#plan','پلانی ڕۆژەکەم|خطتي اليومية|Open my planner'],
+ plan:['daily.html?lang='+code+'#plan','پلانی ڕۆژەکەم|خطتي اليومية|Open my planner'],
  talk:['conversations.html?lang='+code,'ڕاهێنانی گفتوگۆ|تدرّب على الحوار|Practice a conversation'],
  help:[help,'یارمەتی و پشتگیری|المساعدة والدعم|Find support'],
  senses:[media+'#senses','ڕاهێنانی هەستەکان|تمرين الحواس|Try grounding'],

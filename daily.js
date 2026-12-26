@@ -4,7 +4,7 @@ const {moods,actions,stories,questions}=window.dailyContent,$=id=>document.getEl
 const langs=['ckb','ar','en'],key='agaii.daily.v1',journalKey='agaii.journal.v1',root=document.documentElement,LAST=4;
 const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,t=s=>s.split('|')[i];
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
-let day=num(new Date()),step=0,mood=null,turn=0,answer=null,noted=false,draft='',days=[],save=false,done=false;
+let day=num(new Date()),ask=0,step=0,mood=null,turn=0,answer=null,noted=false,draft='',days=[],save=false,done=false;
 const problem=()=>{$('error').textContent=t('پاشەکەوتکردن لەم وێبگەڕەدا سەرکەوتوو نەبوو.|تعذّر الحفظ في هذا المتصفح.|Could not save in this browser.')};
 try{
  const a=JSON.parse(localStorage.getItem(key));
@@ -14,6 +14,13 @@ function persist(){
  if(!save)return true;
  try{localStorage.setItem(key,JSON.stringify({days}));$('error').textContent='';return true}catch{problem();return false}
 }
+// Evening questions from My Day, now the prompt for the journal line
+const evening=[
+'چی ئەمڕۆت کەمێک ئاسانتر کرد؟|ما الذي جعل يومك أسهل قليلاً؟|What made today a little easier?',
+'سبەی دەتەوێت چی دووبارە بکەیتەوە؟|ماذا تريد أن تكرر غداً؟|What would you like to repeat tomorrow?',
+'چی دەتوانێت تا سبەی چاوەڕێ بکات؟|ما الذي يمكن أن ينتظر حتى الغد؟|What can wait until tomorrow?',
+'کام ساتت دەوێت لەبیرت بمێنێت؟|أي لحظة تريد أن تتذكرها؟|Which moment would you like to remember?',
+'ئەمڕۆ لە چی هەوڵت دا، تەنانەت ئەگەر تەواو نەبوو؟|فيمَ بذلت جهداً اليوم حتى لو لم تكمله؟|What did you put effort into, even if it’s unfinished?'];
 function add(p,tag,text='',cls='',fn){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;p.append(e);return e}
 const at=(list,n)=>list[((n%list.length)+list.length)%list.length];
 const topic=id=>langs[i]+'-'+id+'.html',page=p=>p+'.html?lang='+langs[i];
@@ -83,8 +90,9 @@ box=>{
  };
  add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم مۆبایلەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
  const note=add(box,'section','','note');
- const h=add(note,'label',t('ئەگەر دەتەوێت، یەک دێڕ بنووسە|اكتب سطراً إن أردت|Write one line if you like'));h.htmlFor='line';
- const area=add(note,'textarea');area.id='line';area.rows=2;area.maxLength=600;area.dir='auto';area.autocomplete='off';area.value=draft;area.oninput=()=>{draft=area.value};
+ const h=add(note,'label',t(at(evening,day+ask)));h.htmlFor='line';
+ add(note,'button',t('پرسیارێکی تر|سؤال آخر|Another question'),'plain',()=>{ask++;h.textContent=t(at(evening,day+ask))});
+ const area=add(note,'textarea');area.id='line';area.placeholder=t('ئەگەر دەتەوێت، یەک دێڕ بنووسە|اكتب سطراً إن أردت|Write one line if you like');area.rows=2;area.maxLength=600;area.dir='auto';area.autocomplete='off';area.value=draft;area.oninput=()=>{draft=area.value};
  const write=add(note,'button',t('لە ڕۆژنامچە پاشەکەوتی بکە|احفظ في اليوميات|Save to my journal'),'plain'),status=add(note,'span');status.setAttribute('role','status');
  add(note,'small',t('هەست و نووسینەکەت تەنها بەم دوگمەیە پاشەکەوت دەبن. کەسانی تر کە ئەم وێبگەڕە بەکاردەهێنن دەتوانن بیانخوێننەوە.|لا يُحفظ مزاجك ونصك إلا بهذا الزر. يمكن لمن يستخدم هذا المتصفح قراءتهما.|Your mood and note are saved only with this button. Others using this browser can read them.'));
  const saved=()=>{write.disabled=area.disabled=true;status.textContent=t('✓ پاشەکەوت کرا|✓ تم الحفظ|✓ Saved')};
@@ -100,7 +108,7 @@ box=>{
  };
  const tomorrow=add(box,'div','','tomorrow');add(tomorrow,'small',t('چیرۆکی سبەی|قصة الغد|Tomorrow’s story'));add(tomorrow,'b',t(at(stories,day+1)[1]));
  const links=add(box,'div','','more');
- for(const [p,s] of [['day','پلانی ڕۆژەکەم|خطة يومي|Plan my day'],['today','ڕاهێنانی زیاتر|تمارين أكثر|More practice'],['weekly','هەفتەکەم|أسبوعي|My week']])add(links,'a',t(s)).href=page(p);
+ for(const [p,s] of [['#myday','پلانی ڕۆژەکەم|خطة يومي|Plan my day'],['today','ڕاهێنانی زیاتر|تمارين أكثر|More practice'],['weekly','هەفتەکەم|أسبوعي|My week']])add(links,'a',t(s)).href=p[0]==='#'?p:page(p);
  if(navigator.share)add(links,'button',t('بۆ هاوڕێیەک بینێرە|أرسلها لصديق|Send to a friend'),'plain',()=>navigator.share({title:t('ئەمڕۆ · ئاگایی|اليوم · Agaii|Today · Agaii'),url:new URL(page('daily'),location.href).href}).catch(()=>{}));
  add(links,'button',t('دووبارە بیبینە|شاهدها مجدداً|Go through it again'),'plain',()=>{answer=null;mood=null;turn=0;noted=false;draft='';go(0)})
 }];
@@ -113,7 +121,7 @@ function dateText(){
 }
 function draw(){
  const lang=langs[i],box=$('card');root.lang=lang;root.dir=i===2?'ltr':'rtl';
- document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);draw()}});
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);draw();document.dispatchEvent(new Event('agaii:lang'))}});
  $('home').href=['./','ar.html','en.html'][i];
  $('title').textContent=t('ئەمڕۆ|اليوم|Today');document.title=$('title').textContent+' · Agaii';
  $('intro').textContent=dateText()+' · '+t('نزیکەی ٥ خولەک|نحو ٥ دقائق|About 5 minutes');
@@ -125,7 +133,7 @@ function draw(){
 }
 function tick(){
  const n=num(new Date());if(n===day)return;
- day=n;step=0;mood=answer=null;turn=0;noted=false;draft='';done=days.includes(day);if(!save)days=[];draw()
+ day=n;ask=0;step=0;mood=answer=null;turn=0;noted=false;draft='';done=days.includes(day);if(!save)days=[];draw()
 }
 if(done)step=LAST;
 draw();window.addEventListener('pageshow',tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
