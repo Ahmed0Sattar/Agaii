@@ -95,3 +95,51 @@ main .intro-grid,.compact main .welcome{grid-template-columns:1fr 32%;gap:10px;p
 .daily29 small{font-size:15px;color:#defffa}
 .daily29 strong{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffdeb1;color:#193854;font-size:22px}
 .daily29:hover{color:white;text-decoration:underline}
+
+/* Daily landing page */
+.morning .kicker{display:none}
+.morning .intro-grid,.compact .morning .welcome{display:grid;grid-template-columns:54% 41%;justify-content:space-between;align-items:center;padding-block:36px;text-align:start}
+.morning .dateLine{font-size:1rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:10px}
+.dateLine:before{content:'';width:13px;height:13px;border-radius:50%;background:#efa853;box-shadow:0 0 0 4px #efa85328;margin-inline-start:4px}
+.morning.intro h1,.compact .morning.intro h1{font-size:clamp(32px,4vw,58px);margin:12px 0;line-height:1.3;color:var(--ink)}
+.morning .lead,.compact .morning .welcome p{font-size:1.12rem;line-height:1.75;color:var(--text);margin:0;max-width:46ch}
+.startRow{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.startRow a,.morning .heroLinks a{display:inline-flex;align-items:center;font-weight:700;color:var(--primary);min-height:44px}
+.startRow .startDay{border-radius:30px;background:var(--button);color:white;padding:12px 24px;box-shadow:0 5px 14px #00444921}
+.morning .heroLinks{margin:10px 0 0;gap:0 18px;justify-content:start}
+.morning .heroLinks a{font-size:.92rem;padding:0;background:none}
+.morning .hero-art,.compact .morning .welcome img{border-radius:48% 48% 24px 24px;width:100%;margin:0;animation:none}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-block:24px}
+.lanes .toolTile{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;text-align:start;align-content:center;padding:18px;background:var(--white);color:var(--ink);box-shadow:var(--shadow);line-height:1.45}
+.lanes .toolTile span{grid-row:1/3;border-radius:16px;background:#d9f4ed;color:#086757;width:48px;height:48px}
+.lanes a:nth-child(2) span{background:#e9e3ff;color:#5e479e}
+.lanes a:nth-child(3) span{background:#ffead3;color:#984717}
+.lanes a:nth-child(4) span{background:#ffe1eb;color:#913354}
+.lanes small{color:var(--text);font-size:.88rem}
+.lanes b{font-size:1.1rem}
+.moreGuides{margin-top:16px;border-block:1px solid var(--line)}
+.moreGuides summary{padding:14px 2px;font-weight:700;cursor:pointer;color:var(--primary)}
+.lanes a:hover,.morning a:hover{text-decoration:underline}
+@media(max-width:960px){
+.lanes{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+.morning .intro-grid,.compact .morning .welcome{display:block;padding-block:22px;position:relative}
+.morning .hero-art,.compact .morning .welcome img{position:absolute;inset-inline-end:0;top:15px;width:23%;height:76px;object-fit:cover;border-radius:50% 50% 16px 16px;box-shadow:none}
+.morning.intro h1,.compact .morning.intro h1{font-size:clamp(23px,6vw,32px);margin:8px 0 19px;max-width:75%;min-height:34px}
+.morning .dateLine{font-size:.9rem}
+.morning .lead,.compact .morning .welcome p{font-size:1rem}
+.startRow{margin-top:14px;gap:6px 16px;font-size:.95rem}
+.startRow .startDay{padding:10px 18px}
+.lanes{gap:10px;margin-block:16px}
+.lanes .toolTile{padding:14px 10px;gap:2px 8px}
+.lanes .toolTile span{width:34px;height:38px;border-radius:12px}
+.lanes small{font-size:.76rem}
+.lanes b{font-size:1rem}
+.morning .heroLinks{gap:0 12px}
+}
+@media(max-width:370px){.lanes .toolTile{grid-template-columns:1fr}.lanes .toolTile span{grid-row:auto}}
+.toolArea .moreGuides summary{padding-inline:18px;display:flex;justify-content:space-between}
+.moreGuides summary:after{content:'+'}
+.moreGuides[open] summary:after{content:'−'}
+.moreGuides .guides21{padding:0 14px 14px}
