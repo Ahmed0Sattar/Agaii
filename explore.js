@@ -90,7 +90,7 @@ function dashboard(page){
  start.href=page('daily');
  function refresh(){
   const d=new Date();
-  date.textContent=new Intl.DateTimeFormat(['ckb-IQ','ar-IQ','en-GB'][i],{weekday:'long',day:'numeric',month:'long'}).format(d);
+  date.textContent=i?new Intl.DateTimeFormat(['ckb-IQ','ar-IQ','en-GB'][i],{weekday:'long',day:'numeric',month:'long'}).format(d):'یەکشەممە دووشەممە سێشەممە چوارشەممە پێنجشەممە هەینی شەممە'.split(' ')[d.getDay()]+'، '+String(d.getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[d.getMonth()];
   const done=doneToday(d);
   start.textContent=done?t('✓ تەواوت کرد · پێداچوونەوە|✓ اكتملت · مراجعة|✓ Completed · Review'):t('دەست پێ بکە ←|ابدأ الآن ←|Start today →');
  }

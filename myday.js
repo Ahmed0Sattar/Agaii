@@ -99,7 +99,7 @@ function drawHabits(){
 function progress(){
  const a=rows(),count=a.filter(v=>v.done).length;
  const p=$('plan').querySelector('progress');p.value=count;p.setAttribute('aria-label',t('تەواوکراو|مكتمل|Completed'));
- $('stamp').textContent=date(tab).toLocaleDateString(['ckb-IQ','ar-IQ','en-GB'][i],{day:'numeric',month:'short'})+' · '+count+' / 3 '+t('تەواوکراو|مكتمل|done')
+ $('stamp').textContent=(i?date(tab).toLocaleDateString(['ckb-IQ','ar-IQ','en-GB'][i],{day:'numeric',month:'short'}):String(date(tab).getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[date(tab).getMonth()])+' · '+count+' / 3 '+t('تەواوکراو|مكتمل|done')
 }
 function draw(note=''){
  $('message').textContent=note;$('days').replaceChildren();$('tasks').replaceChildren();
