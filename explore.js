@@ -30,7 +30,7 @@ const original=q('.quick')||q('.welcome .hubLinks');
 if(isHome){
  const hero=make('div','heroLinks'),browse=make('a','browse14'),help=make('a','doctor14');
  browse.href='#topics';help.href='#doctors';hero.append(browse,help);original.replaceWith(hero);
- if(q('.welcome p'))q('.welcome p').textContent=root.lang==='en'?'Explore 51 topics, try a short exercise or practice a conversation.':'استكشف ٥١ موضوعاً، جرّب تمريناً قصيراً أو تدرّب على الحوار.';
+ 
  bar.append(make('h2','shortTitle'),edit,trigger);area.append(bar,grid);q('.intro').after(area);
 }else{
  bar.append(trigger,make('a','toolBack'));q('header').after(bar)
@@ -60,13 +60,61 @@ function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;
  a.innerHTML=icon('paths')+'<b>'+t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What should I do right now?')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';return a
 }
+function doneToday(d=new Date()){
+ try{
+  const days=JSON.parse(localStorage.getItem('agaii.daily.v1'))?.days;
+  return Array.isArray(days)&&days.includes(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)
+ }catch{return false}
+}
+function dailyCard(){
+ const a=make('a','daily29'),done=doneToday();a.href='daily.html?lang='+lang;
+ a.innerHTML='<b>'+t('ئەمڕۆ، ٥ خولەک بۆ خۆت|٥ دقائق لنفسك اليوم|Today, 5 minutes for you')+'</b><small>'+(done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):t('هەستێک، هەنگاوێک، چیرۆکێک و پرسیارێک|مزاج وخطوة وقصة وسؤال|A mood, a step, a story and a question'))+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
+}
 function planLink(){
- const a=make('a','today16 plan18');a.href='day.html?lang='+lang;
+ const a=make('a','today16 plan18');a.href='daily.html?lang='+lang+'#myday';
  a.innerHTML='<span>'+icon('wellness')+'</span><b>'+t('ڕۆژی من|يومي|My Day')+'</b><small>'+t('هەست، ئەرک و عادەتەکانم|مزاجي وأولوياتي وعاداتي|Mood, priorities and habits')+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
 }
 function dailyLink(){
  const a=make('a','today16');a.href='today.html?lang='+lang;
  a.innerHTML='<span>'+icon('paths')+'</span><b>'+t('کاتی ئەمڕۆم|وقتي اليوم|My daily practice')+'</b><small>'+t('١، ٣ یان ٥ خولەک|١ أو ٣ أو ٥ دقائق|1, 3 or 5 min')+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
+}
+function dashboard(page){
+ const intro=q('.intro'),title=q('.intro h1');
+ intro.classList.add('morning');
+ const date=make('div','dateLine');
+ title.before(date);
+ title.textContent=t('پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you');
+ const lead=q('.lead')||q('.welcome p');
+ lead.textContent=t('هەستەکەت هەڵبژێرە، چیرۆکێک بخوێنەوە و هەنگاوێکی بچووک بنێ.|اختر شعورك، واقرأ قصة قصيرة وجرّب خطوة صغيرة.|Check in with yourself, read a short story and try one small action.');
+ const row=make('div','startRow'),start=make('a','startDay');
+ start.href=page('daily');
+ function refresh(){
+  const d=new Date();
+  date.textContent=new Intl.DateTimeFormat(['ckb-IQ','ar-IQ','en-GB'][i],{weekday:'long',day:'numeric',month:'long'}).format(d);
+  const done=doneToday(d);
+  start.textContent=done?t('✓ تەواوت کرد · پێداچوونەوە|✓ اكتملت · مراجعة|✓ Completed · Review'):t('دەست پێ بکە ←|ابدأ الآن ←|Start today →');
+ }
+ refresh();
+ window.addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ const now=nowLink();now.className='helpNow';now.textContent=t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?');
+ row.append(start,now);lead.after(row);
+ const links=q('.heroLinks');links.append(planLink(),dailyLink());
+ for(const a of [...links.children].slice(2)){a.className='';a.textContent=a.querySelector('b').textContent}
+ const details=make('details','moreGuides');
+ details.append(make('summary','',t('ڕێبەرەکان و هەفتەکەم|الأدلة وأسبوعي|More guides and my week')),guideLinks());
+ area.append(details);
+ const lanes=make('div','lanes wrap');
+ for(const [key,label,sub] of [
+  ['academy','فێربە|تعلّم|Learn','ئەکادیمیا|الأكاديمية|Academy'],
+  ['games','یاری بکە|العب|Play','یارییەکانی بیرەوەری|ألعاب الذاكرة|Memory games'],
+  ['podcast','گوێ بگرە|استمع|Listen','پۆدکاستی سۆرانی|بودكاست سوراني|Sorani podcasts'],
+  ['conversations','گفتوگۆ|تدرّب|Practice','چی بڵێم؟|ماذا أقول؟|What should I say?']
+ ]){
+  const a=tile(key);if(key==='conversations')a.href=page('say');
+  a.querySelector('b').textContent=t(label);a.append(make('small','',t(sub)));lanes.append(a)
+ }
+ intro.after(lanes);
 }
 function update(){
  lang=root.lang;i=langs.indexOf(lang);if(i<0)return;
@@ -86,7 +134,8 @@ function update(){
  doctors:[home+'#doctors',t('پزیشکانی هەولێر|أطباء أربيل|Erbil specialists')]};
  trigger.innerHTML=icon('all')+t('هەموو ئامرازەکان|كل الأدوات|All tools');
  if(isHome){
- if(!area.querySelector('.today16')){const pair=make('div','pair18');pair.append(planLink(),dailyLink());area.prepend(guideLinks(),pair)}q('.browse14').textContent=t('٥١ بابەت ببینە|تصفّح ٥١ موضوعاً|Browse 51 topics');
+ if(!q('.lanes'))dashboard(page);
+ q('.browse14').textContent=t('٥١ بابەت ببینە|تصفّح ٥١ موضوعاً|Browse 51 topics');
  q('.doctor14').textContent=tools.doctors[1];q('.shortTitle').textContent=t('ئامرازەکانم|اختصاراتي|My shortcuts');
  edit.textContent=t('دەستکاری|تعديل|Edit');grid.replaceChildren(...pins.map(tile))
  }else{const a=bar.lastChild;a.textContent=t('یارمەتی|الدعم|Get help');a.href=home+(i?'#support':'#help')}
@@ -94,7 +143,7 @@ function update(){
 function open(editing){
  sheet.replaceChildren();const head=make('div','toolRow'),title=make('h2','',editing?t('چوار ئامراز هەڵبژێرە|اختر أربع أدوات|Choose four shortcuts'):trigger.textContent),close=make('button','close14','×');
  title.id='toolTitle';close.setAttribute('aria-label',t('داخستن|إغلاق|Close'));close.onclick=()=>sheet.close();head.append(title,close);sheet.append(head);
- if(editing)sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));const list=make('div','toolGrid');if(!editing)sheet.append(guideLinks());sheet.append(list);
+ if(editing)sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));const list=make('div','toolGrid');if(!editing)sheet.append(dailyCard(),guideLinks());sheet.append(list);
  if(!editing){
  list.append(...Object.keys(tools).map(tile));sheet.append(planLink(),dailyLink());
  const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";

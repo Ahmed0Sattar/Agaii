@@ -63,14 +63,16 @@
   }catch{q('.prefError').textContent=t('گۆڕانکارییەکان تەنها لەم پەڕەیەدا بەردەستن.','التغييرات متاحة لهذه الصفحة فقط.','Changes apply to this page only.');return}
   pref.close();if(selected.length)panel.scrollIntoView({block:'nearest'})
  };
- const tabs=idx?[['top','home',t('','الرئيسية','Home')],['topics','topics',t('','المواضيع','Topics')],['support','support',t('','الدعم','Help')],['doctors','doctors',t('','الأطباء','Doctors')]]:[['top','home','سەرەکی'],['topics','topics','بابەت'],['checkin','checkin','هەستم'],['games','games','یاری']];
- const dock=ui('div','dock',tabs.map(([id,k,title])=>'<a href="#'+id+'">'+icon(k)+title+'</a>').join('')+'<button>'+icon('hub')+t('پەڕەکەم','صفحتي','Saved')+'</button>');
+ const media=['media.html','ar-media.html','en-media.html'][idx];
+ const tabs=[['#top','home',t('سەرەکی','الرئيسية','Home')],['#topics','topics',t('فێربوون','تعلّم','Learn')],[media+'#games','games',t('یاری','العب','Play')],[media+'#podcast','listen',t('گوێگرتن','استمع','Listen')]];
+ icons.listen='M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z';
+ const dock=ui('div','dock',tabs.map(([url,k,title])=>'<a href="'+url+'">'+icon(k)+title+'</a>').join('')+'<button>'+icon('hub')+t('پەڕەکەم','صفحتي','Saved')+'</button>');
  dock.setAttribute('role','navigation');dock.setAttribute('aria-label',t('دەستگەیشتنی خێرا','تنقّل سريع','Quick navigation'));
  dock.querySelector('button').onclick=()=>q('#openHub').click();document.body.append(dock);
  const sections=[...document.querySelectorAll('main .section, #support')];
  function current(){
  const id=sections.filter(s=>s.getBoundingClientRect().top<150).pop()?.id||'top';
- for(const a of dock.querySelectorAll('a'))if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ for(const a of dock.querySelectorAll('a'))if(a.pathname===location.pathname&&a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
  }
  window.addEventListener('scroll',current,{passive:true});current();
  if(location.hash&&!idx)requestAnimationFrame(()=>{if(entries.some(a=>'#'+a.id===location.hash)){const block=matchMedia('(min-width:761px)').matches?q('.cards'):document.getElementById(location.hash.slice(1));block.scrollIntoView({block:'start'})}});
