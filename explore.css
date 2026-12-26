@@ -143,3 +143,4 @@ main .intro-grid,.compact main .welcome{grid-template-columns:1fr 32%;gap:10px;p
 .moreGuides summary:after{content:'+'}
 .moreGuides[open] summary:after{content:'−'}
 .moreGuides .guides21{padding:0 14px 14px}
+.guides21 .palace30{background:#d5f1f4;color:#0f3f55;border-color:#a9dbe2}
