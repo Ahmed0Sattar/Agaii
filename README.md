@@ -27,6 +27,7 @@
 - **Story Card Creator Studio (`creator.html`) & Podcast RSS (`podcast.xml`):** 1-click 1080×1920 vertical card exporter for Instagram/TikTok/Snapchat Stories and a standard Apple/Spotify RSS feed (`podcast.xml`).
 
 ### Interactive Games, Lab & Audio
+- **Memory and focus gym (`gym.html`):** 11 games that teach techniques: story chain, number pegs, chunking, names and faces, vanishing text, read-close-recall, number search, go/stop, n-back, breath counting and single-task timer.
 - **Memory Palace (`palace.html`):** A 3D palace with 10 rooms and 100 stations for remembering words, numbers or your own list. Built on a small WebGL engine (`palace-3d.js`) with no libraries.
 - **Agaii Mind Arcade (`arcade.html`):** Daily Kurdish Mind Connections puzzle (with shareable emoji grid), CBT Thought Trap Detector (2-step reframe game), 30-second Stroop Sprint with Personal Best, and Emotional Nuance Wheel.
 - **Psychology Lab (`lab.html`):** Interactive 3D brain model, optical illusions (Ebbinghaus, Müller-Lyer), framing bias experiment, reaction time, and attention memory.
