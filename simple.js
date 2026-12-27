@@ -28,6 +28,7 @@ const media=['media.html','ar-media.html','en-media.html'][i],page=p=>p+'.html?l
 const play=make('section','play32v');play.id='playroom';play.setAttribute('aria-labelledby','playTitle');
 const groups=[
  ['یاری|ألعاب|Games',[
+  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','٥ چیرۆک، ٢٠ کۆتایی|٥ قصص، ٢٠ نهاية|Life simulator · 5 stories, 20 endings'],
   [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','١١ یاری|١١ لعبة|11 games'],
   [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','١٠٠ وێستگە بە 3D|١٠٠ محطة ثلاثية الأبعاد|100 stations in 3D'],
   [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە|لغز يومي|A daily puzzle'],
