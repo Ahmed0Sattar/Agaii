@@ -24,13 +24,12 @@ try{const ids=JSON.parse(localStorage.getItem(key));if(Array.isArray(ids)&&ids.l
 if(!isHome&&q('link[href="topic.css"]')){const p=localStorage.getItem('agaii-theme');if(['midnight','dark','ocean','forest'].includes(p))root.dataset.palette=p}
 }catch{}
 const sheet=make('dialog','toolSheet');sheet.setAttribute('aria-labelledby','toolTitle');document.body.append(sheet);
-const trigger=make('button','toolOpen');trigger.onclick=()=>open(false);
-const bar=make('div','toolRow'),grid=make('div','toolGrid'),area=make('div','toolArea wrap'),edit=make('button','toolEdit');
+const trigger=(isHome&&q('.toolArea .toolOpen'))||make('button','toolOpen');trigger.onclick=()=>open(false);
+const bar=make('div','toolRow'),grid=make('div','toolGrid'),area=q('.toolArea')||make('div','toolArea wrap'),edit=make('button','toolEdit');
 edit.onclick=()=>open(true);
 const original=q('.quick')||q('.welcome .hubLinks');
 if(isHome){
- original.replaceWith(make('div','heroLinks'));
- bar.append(make('h2','shortTitle'),edit);area.append(trigger,bar,grid);q('.intro').after(area);
+ bar.append(make('h2','shortTitle'),edit);area.append(trigger,bar,grid);
 }else{
  bar.append(trigger,make('a','toolBack'));q('header').after(bar)
 }
@@ -170,7 +169,7 @@ function installSearch(page){
   const aliases={doctors:'doctors psychiatrist doctor طبيب دكتور پزیشک',relax:'sleep sounds خەو نوم',podcast:'پودکاست پادکاست بودكاست'}
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
- add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة فریاکەوتن')
+ add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
@@ -199,7 +198,8 @@ function installSearch(page){
   add(4,media+'#episode-'+(j+1),name,names.podcast+' podcast'))
  // Preserve the Sorani guide's original keywords and full-text matches.
  const originalEntries=!i&&typeof entries!=='undefined'?entries:[];
- const aliases={sleep:'xew khaw xaw',depression:'xamoki khamoki خه‌موکی',anxiety:'nigarani nigerani worry',stress:'stress stres'}
+ const aliases={sleep:'xew khaw xaw',depression:'xamoki khamoki خه‌موکی زۆر دڵتەنگم دڵتەنگ حزين حزن sad hopeless i feel very sad',anxiety:'nigarani nigerani worry زۆر بیر دەکەمەوە أفكر كثيرا قلق i worry too much overthinking',stress:'stress stres فشار ضغط',
+  insomnia:"ناتوانم بخەوم خەوم نایەت لا أستطيع النوم ما أنام i can't sleep cannot sleep",panic:'لەناکاو زۆر دەترسم دڵم خێرا لێدەدات خوف مفاجئ خفقان sudden fear heart racing',anger:'زوو تووڕە دەبم أغضب بسرعة عصبي angry temper',loneliness:'هەست بە تەنیایی دەکەم تەنیام أشعر بالوحدة lonely alone',adhd:"ناتوانم سەرنج بدەم لا أستطيع التركيز can't focus concentrate",grief:'مردن کۆچی دوایی موت فقدان death died loss',ocd:'دەستنوێژ نوێژ وضوء صلاة prayer washing checking',relations:'هاوسەر خێزان زواج عائلة marriage family partner'}
  for(const [id,label] of Object.entries(topicNames)){
   const article=document.getElementById(id);
   if(!article)continue;
@@ -209,10 +209,8 @@ function installSearch(page){
  for(const e of originalEntries)if(!topicNames[e.id]&&!['pairs','pattern','ink','stories','reflect','doctors','games','help'].includes(e.id))
   add(1,'#'+e.id,[e.title,e.title,e.title].join('|'),e.key,e.body)
  const label=t('گەڕان لە ئاگایی|البحث في ئاگایی|Search Agaii');
- const launch=make('button','find31',label),dlg=make('dialog','search31');
+ const launch=q('.find31'),dlg=make('dialog','search31');
  const hint=t('بابەت، یاری، پۆدکاست…|موضوع، لعبة، بودكاست…|Topic, game, podcast…');
- launch.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
- launch.append(label);launch.setAttribute('aria-haspopup','dialog');
  dlg.setAttribute('aria-label',label);
  const header=make('div','query31'),input=make('input',''),close=make('button','','×');
  input.type='search';input.autocomplete='off';input.maxLength=100;input.placeholder=hint;input.setAttribute('aria-label',label);
@@ -248,38 +246,23 @@ function installSearch(page){
  };
  launch.onclick=()=>{active=0;input.value='';draw();dlg.showModal();input.focus()};
  dlg.onclose=()=>{input.value='';list.replaceChildren()};
- const finder=q('.finder');if(finder)finder.hidden=true;
- q('.heroLinks').before(launch)
 }
 function dashboard(page){
- const intro=q('.intro'),title=q('.intro h1'),arrow=i===2?'→':'←';
- intro.classList.add('morning','calm32');
- const date=make('div','dateLine');
- title.before(date);
- title.textContent=t('چۆن یارمەتیت بدەین؟|كيف نساعدك اليوم؟|How can we help today?');
- (q('.lead')||q('.welcome p')).remove();
- // Four first choices. Everything else stays under "All tools" and the menu.
- const four=make('div','four32 wrap');four.setAttribute('role','navigation');four.setAttribute('aria-label',t('دەستپێک|البداية|Start here'));
- const choice=(cls,href,ico,label,sub)=>{
-  const a=make('a','choice32 '+cls);a.href=href;
-  a.innerHTML='<span>'+icon(ico)+'</span><b>'+t(label)+'</b><small>'+t(sub)+'</small><i aria-hidden="true">'+arrow+'</i>';four.append(a);return a
- };
- const today=choice('today32',page('daily'),'wellness','ئەمڕۆ|اليوم|Today','هەستێک، هەنگاوێک و چیرۆکێک · ٥ خولەک|مزاج وخطوة وقصة · ٥ دقائق|A mood, a step and a story · 5 minutes');
- choice('help32',i?'#support':'#help','help','ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now','ئارامبوونەوە، ژمارەی فریاکەوتن و پسپۆڕان|تهدئة وأرقام الطوارئ ومختصون|Calm down, emergency numbers, specialists');
- choice('topics32','#topics','topics','بابەتەکان|المواضيع|Topics','٥١ بابەت بە زمانی سادە|٥١ موضوعاً بلغة بسيطة|51 topics in plain language');
- choice('play32','#playroom','games','یاری و فێربوون|ألعاب وتعلّم|Games and learning','بیرەوەری، سەرنج، ئەکادیمیا و پۆدکاست|ذاكرة وتركيز وأكاديمية وبودكاست|Memory, focus, academy and podcasts');
- const small=today.querySelector('small'),plain=small.textContent;
+ // The four choices are in the page itself, so they appear at once. This adds the date, today's story and the search.
+ const date=q('.dateLine'),today=q('.today32'),small=today.querySelector('small'),plain=small.textContent;
  function refresh(){
   const d=new Date();
   date.textContent=i?new Intl.DateTimeFormat(['ckb-IQ','ar-IQ','en-GB'][i],{weekday:'long',day:'numeric',month:'long'}).format(d):'یەکشەممە دووشەممە سێشەممە چوارشەممە پێنجشەممە هەینی شەممە'.split(' ')[d.getDay()]+'، '+String(d.getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[d.getMonth()];
-  const done=doneToday(d);today.classList.toggle('done32',done);
-  small.textContent=done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):plain;
+  const done=doneToday(d),list=window.dailyContent?.stories,n=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+  today.classList.toggle('done32',done);
+  small.textContent=done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):list?t('چیرۆکی ئەمڕۆ: |قصة اليوم: |Today’s story: ')+t(list[n%list.length][1]):plain;
  }
  refresh();
+ const load=()=>{const s=make('script','');s.src='daily-content.js';s.onload=refresh;document.head.append(s)};
+ if(document.readyState==='complete')load();else window.addEventListener('load',load,{once:true});
  window.addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
- intro.after(four);
- installSearch(page);
+ installSearch(page);date.dataset.ready='1';
 }
 function update(){
  lang=root.lang;i=langs.indexOf(lang);if(i<0)return;
@@ -299,7 +282,7 @@ function update(){
  doctors:[home+'#doctors',t('پسپۆڕانی کوردستان|مختصو كوردستان|Kurdistan directory')]};
  trigger.innerHTML=icon('all')+t('هەموو ئامرازەکان|كل الأدوات|All tools');
  if(isHome){
- if(!q('.four32'))dashboard(page);
+ if(!q('.dateLine').dataset.ready)dashboard(page);
  // Shortcuts appear only for people who chose their own
  bar.hidden=grid.hidden=pins.join()===defaults.join();
  q('.shortTitle').textContent=t('ئامرازەکانم|اختصاراتي|My shortcuts');

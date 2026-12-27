@@ -1,14 +1,13 @@
 /* One part of the home page at a time (see simple.js) */
 .simple :is(#topics,#support,#help,#doctors,#checkin,#today,#games,#tools,#basics,#care,#listen,#questions,.intro-note,.editorial,.now32,.play32v):not(.on32){display:none!important}
 .simple #topics~.soft:not(.on32){display:none}
-.simple:not([data-view=home]) :is(.intro,.four32,.toolArea,.personal){display:none!important}
+.simple:not([data-view=home]) :is(.intro,.four32,.feel32,.toolArea,.personal){display:none!important}
 .back32{display:none}
 .simple:not([data-view=home]) .back32{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline:max(4.6vw,calc((100vw - 1180px)/2));color:var(--primary);font-weight:700;text-decoration:none}
 .simple main .section.on32{padding-top:10px;border-top:0}
 
 main .calm32 .intro-grid,.compact main .calm32 .welcome{padding-block:26px}
 .morning.calm32 h1,.compact .morning.calm32 h1{margin-bottom:0}
-.calm32 .heroLinks:empty{display:none}
 
 .four32{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:22px}
 .choice32{display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;align-items:center;padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--white);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);min-height:104px}
@@ -59,3 +58,21 @@ main .calm32 .intro-grid,.compact main .calm32 .welcome{padding-block:26px}
 }
 @media print{.back32{display:none!important}}
 .morning .find31{justify-content:flex-start}
+
+/* Hold space for what scripts add, so nothing jumps while loading */
+.simple :is(.finder,.quick,.calm32 .hubLinks){display:none}
+html:not(.simple) :is(.find31,.toolArea,.play32){display:none}
+.calm32 .dateLine{min-height:1.9em}
+.simple body>main:not(:has(>.utility))::before{content:"";display:block;height:58px}
+.simple .calm32 picture{display:contents}
+.today32 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice32{min-width:0}.choice32 :is(b,small){min-width:0}
+
+.feel32{margin-block:4px 20px}
+.feel32 h2{font-size:1.12rem;line-height:1.6;margin:0 0 9px}
+.feel32 div{display:flex;flex-wrap:wrap;gap:8px}
+.feel32 a{display:inline-flex;align-items:center;min-height:44px;padding:5px 15px;border-radius:22px;border:1px solid var(--line);background:var(--wash);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.5;text-decoration:none}
+.feel32 a:hover{border-color:var(--primary);text-decoration:underline}
+.feel32 a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media print{.feel32{display:none}}
+@media(max-width:970px){.simple #menu[hidden]{display:inline-flex!important;visibility:hidden}}
