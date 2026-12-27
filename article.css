@@ -7,3 +7,7 @@ article>ul li::marker{color:var(--teal)}
 .urgent h2{margin:0 0 6px;font-size:1.15em}
 .urgent p{margin:6px 0}
 .urgent a{display:inline-flex;align-items:center;min-height:46px;margin-top:6px;padding:4px 20px;border-radius:14px;background:#9b2c1f;color:white;text-decoration:none}
+.plan33{display:block;margin:26px 0 18px;padding:15px 18px;border-radius:18px;background:linear-gradient(112deg,#123855,#087a74);color:white;text-decoration:none;line-height:1.6}
+.plan33 b{display:block;font-size:1.1em}
+.plan33 small{color:#defffa}
+.plan33:hover b{text-decoration:underline}

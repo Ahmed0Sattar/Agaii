@@ -107,7 +107,9 @@ box=>{
  }catch{status.textContent=t('پاشەکەوت نەکرا.|لم يتم الحفظ.|Could not save.')}
  };
  const tomorrow=add(box,'div','','tomorrow');add(tomorrow,'small',t('چیرۆکی سبەی|قصة الغد|Tomorrow’s story'));add(tomorrow,'b',t(at(stories,day+1)[1]));
+ window.agaiiRemind?.(add(box,'div'),{lang:langs[i],days:30});
  const links=add(box,'div','','more');
+ add(links,'a',t('بەرنامەی کورت|برامج قصيرة|Short programmes')).href=page('program');
  for(const [p,s] of [['#myday','پلانی ڕۆژەکەم|خطة يومي|Plan my day'],['today','ڕاهێنانی زیاتر|تمارين أكثر|More practice'],['weekly','هەفتەکەم|أسبوعي|My week']])add(links,'a',t(s)).href=p[0]==='#'?p:page(p);
  if(navigator.share)add(links,'button',t('بۆ هاوڕێیەک بینێرە|أرسلها لصديق|Send to a friend'),'plain',()=>navigator.share({title:t('ئەمڕۆ · ئاگایی|اليوم · Agaii|Today · Agaii'),url:new URL(page('daily'),location.href).href}).catch(()=>{}));
  add(links,'button',t('دووبارە بیبینە|شاهدها مجدداً|Go through it again'),'plain',()=>{answer=null;mood=null;turn=0;noted=false;draft='';go(0)})

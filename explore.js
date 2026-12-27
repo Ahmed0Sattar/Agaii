@@ -60,7 +60,9 @@ function guideLinks(){
  gym.innerHTML=icon('games')+'<b>'+t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const palace=make('a','now20 palace30');palace.href='palace.html?lang='+lang;
  palace.innerHTML=icon('games')+'<b>'+t('کۆشکی بیرەوەری · ١٠٠ وێستگە|قصر الذاكرة · ١٠٠ محطة|Memory Palace · 100 stations')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
- group.append(nowLink(),dic,a,d,pair,bonds,why,gym,palace,study,week,creator);return group
+ const steps=make('a','now20 steps33');steps.href='program.html?lang='+lang;
+ steps.innerHTML=icon('wellness')+'<b>'+t('بەرنامەی کورت: خەو، نیگەرانی، تووڕەیی، خوێندن|برامج قصيرة: النوم والقلق والغضب والدراسة|Short programmes: sleep, worry, anger, study')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ group.append(nowLink(),steps,dic,a,d,pair,bonds,why,gym,palace,study,week,creator);return group
 }
 function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;
@@ -193,6 +195,7 @@ function installSearch(page){
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
  ['arcade','یاریگەی مێشک|ساحة العقل|Mind Arcade','brain puzzle connections']
  ])add(3,page(id),label,id+' '+extra)
+ add(1,page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','programme program plan course sleep anxiety anger study خەو نیگەرانی تووڕەیی خوێندن نوم قلق غضب دراسة reminder بیرهێنانەوە تذكير')
  add(1,page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','dictionary words terms زاراوە')
  ;['پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes','سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?','تەنها یەک دێڕ|سطر واحد فقط|Just one line','بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM','ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment','ئامادەکاریی ٥ خولەک بۆ خەوی ئارام|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down'].forEach((name,j)=>
   add(4,media+'#episode-'+(j+1),name,names.podcast+' podcast'))
@@ -257,6 +260,17 @@ function dashboard(page){
   today.classList.toggle('done32',done);
   small.textContent=done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):list?t('چیرۆکی ئەمڕۆ: |قصة اليوم: |Today’s story: ')+t(list[n%list.length][1]):plain;
  }
+ // Someone in a programme sees their next step first. The name stays off the home page for privacy.
+ const strip=q('.prog34 small'),usual=strip?.textContent;
+ function programme(){
+  if(!strip)return;let text=usual;
+  try{if(localStorage.getItem('agaii.vault.pin.v1'))return;const all=JSON.parse(localStorage.getItem('agaii.steps.v1')),len={sleep:7,anxiety:10,anger:7,study:14};
+   const now=Object.keys(len).filter(k=>Number.isInteger(all?.[k]?.done)&&all[k].done<len[k]).sort((a,b)=>(all[b].last||0)-(all[a].last||0))[0];
+   if(now){const n=String(all[now].done+1);text=t('بەردەوام بە: هەنگاوی |أكمل: الخطوة |Continue: step ')+(i===2?n:n.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]));q('.prog34').href=page('program')+'#'+now}
+   else q('.prog34').href=page('program')
+  }catch{}strip.textContent=text
+ }
+ programme();window.addEventListener('pageshow',programme);
  refresh();
  const load=()=>{const s=make('script','');s.src='daily-content.js';s.onload=refresh;document.head.append(s)};
  if(document.readyState==='complete')load();else window.addEventListener('load',load,{once:true});

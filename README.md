@@ -14,6 +14,8 @@
 - **One search in three languages:** topics, tools, games and podcast episodes.
 
 ### Daily Wellbeing & Personal Tools
+- **Short programmes (`program.html`):** 7 nights for sleep, 10 days for worry, 7 days for anger and 14 days for studying. One step a day, no lost streaks, and a before and after question. Progress is saved only if the visitor chooses.
+- **Daily reminder (`remind.js`):** A repeating event for Google Calendar, iPhone or other calendars. On Android, the installed app can also send a neutral notification about once a day.
 - **Floating SOS Calm & Panic Reset (`sos.js`):** 1-tap access from any page to a 4-4-6 interactive breathing orb, offline Web Audio soft rain, 5-4-3-2-1 grounding checklist, 1-tap WhatsApp support message, and Kurdistan/Iraq emergency numbers (`122`, `104`, `119`).
 - **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Saves progress on the device only when the visitor chooses to, hides private pages behind a 4-digit PIN (notes are not encrypted), and supports 1-tap JSON backup & restore across devices.
 - **Today (`daily.html`):** A five-minute routine with a mood check, one small step, a story and a question. My Day sits below it, with three priorities, a focus timer and habits.
