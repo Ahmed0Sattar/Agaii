@@ -63,3 +63,20 @@ header nav button[aria-pressed="true"]{background:var(--button,#006f79);color:#f
 }
 .dic-btn:hover{border-color:var(--primary,#006f79);color:var(--primary,#006f79)}
 .dic-empty{grid-column:1/-1;text-align:center;padding:32px;color:var(--text,#405d70);font-weight:700}
+
+#dicDay{background:linear-gradient(150deg,#14365a,#0a6d6c);color:#fff;border-radius:20px;padding:20px;margin-bottom:18px;display:grid;gap:8px}
+#dicDay small{color:#ffe0ae;font-weight:700;font-size:.9rem}
+#dicDay h2{margin:0;font-size:1.45rem;color:#fff}
+#dicDay h2:focus{outline:0}
+#dicDay p{margin:0;color:#fff;line-height:1.85}
+#dicDay .dic-ex{background:rgba(255,255,255,.12);border-color:#ffe0ae;color:#fff}
+#dicDay button{min-height:48px;font-size:1rem;font-weight:700;border-radius:13px;cursor:pointer}
+#dicDay .dic-start{background:#ffe0ae;color:#173654;border:0;padding:8px 18px;justify-self:start}
+#dicDay .dic-opt{background:#fff;color:#102e48;border:2px solid transparent;padding:8px 16px;text-align:start}
+#dicDay .dic-opt:disabled{opacity:1}
+#dicDay .dic-opt.right{background:#d4f5ed;border-color:#4bd0b0}
+#dicDay .dic-opt.right::after{content:' ✓'}
+#dicDay .dic-opt.wrong{background:#ffe2dc}
+#dicDay .dic-btn{justify-self:start;padding-inline:18px}
+.dic-more{grid-column:1/-1;min-height:52px;border-radius:15px;border:1.5px solid var(--primary,#006f79);background:var(--white,#fff);color:var(--primary,#006f79);font-size:1rem;font-weight:700;cursor:pointer}
+@media(max-width:720px){.dic-cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.dic-cat{flex:none;min-height:44px}}

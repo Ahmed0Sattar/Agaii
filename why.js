@@ -57,7 +57,67 @@ const data=`1 say ignoring messages ignored ghosting reply texting تجاهل ا
 3 day perfectionism perfect الكمال مثالية تەواوی
 بۆچی هەر کارەکەم دەستکاری دەکەمەوە؟|لماذا أكرر تعديل عملي؟|Why do I keep revising my work?
 ڕەنگە دەستکاریی ڕاپۆرتێک بۆ ماوەیەک نیگەرانیی هەڵە کەم بکاتەوە، بەڵام سنووری تەواوبوون ناڕوون بێت.|قد يخفف تعديل التقرير قلق الخطأ مؤقتاً، خصوصاً إذا لم تحدد متى ينتهي العمل.|Another edit may briefly ease worry about mistakes, especially when you haven’t defined “finished.”
-بۆ ڕەشنووسێکی سادە دوو مەرج دیاری بکە. یەک جار بیپشکنە و پاشان بۆ ڕاوێژ پیشانی بدە.|لمسودة بسيطة حدّد شرطين للإنجاز. راجعها مرة ثم اطلب رأياً.|For a low-stakes draft, set two criteria, check them once and ask for feedback.`.split('\n\n').map(s=>s.split('\n'));
+بۆ ڕەشنووسێکی سادە دوو مەرج دیاری بکە. یەک جار بیپشکنە و پاشان بۆ ڕاوێژ پیشانی بدە.|لمسودة بسيطة حدّد شرطين للإنجاز. راجعها مرة ثم اطلب رأياً.|For a low-stakes draft, set two criteria, check them once and ask for feedback.
+
+1 conversations parents family understand أهل والدين دایک باوک خێزان
+بۆچی دایک و باوکم لێم تێناگەن؟|لماذا لا يفهمني والداي؟|Why don’t my parents understand me?
+ئەوان لە سەردەمێکی تردا گەورە بوون. ڕەنگە ترس لە داهاتووت بە شێوەی فەرمان دەرببڕن.|نشآ في زمن مختلف. قد يعبّران عن خوفهما على مستقبلك بصيغة الأوامر.|They grew up in a different time. Worry about your future may come out as orders.
+یەک بابەت هەڵبژێرە و بپرسە «زۆرتر لە چی دەترسیت؟» پاشان یەک شت بڵێ کە دەتەوێت بیزانن.|اختر موضوعاً واحداً واسأل «ما أكثر ما يقلقك؟» ثم قل شيئاً واحداً تريدهما أن يعرفاه.|Pick one topic and ask, “What worries you most?” Then share one thing you want them to know.
+
+1 say phone mobile spouse ignored هاتف موبايل زوج هاوسەر مۆبایل
+بۆچی هاوسەرەکەم هەر بە مۆبایلەوەیە؟|لماذا ينشغل شريكي بالهاتف دائماً؟|Why is my spouse always on the phone?
+ڕەنگە دوای کار پشوو بدات، یان خووی پێوە گرتبێت. لە دەرەوە دیار نییە کامیانە.|ربما يستريح بعد العمل أو أصبحت عادة. لا يظهر السبب من الخارج.|They may be unwinding after work, or it may have become a habit. You can’t tell from outside.
+لە جیاتی «هەمیشە»، داوایەکی بچووک بکە: «دەتوانین نیو کاتژمێر بەبێ مۆبایل دابنیشین؟»|بدل كلمة «دائماً» اطلب شيئاً صغيراً: «ممكن نقعد نص ساعة بدون موبايل؟»|Instead of “always”, make a small request: “Could we sit for half an hour without phones?”
+
+1 say marriage private questions زواج أسئلة خصوصية هاوسەرگیری تایبەت
+بۆچی خزمەکانم پرسیاری تایبەتم لێ دەکەن؟|لماذا يسألني أقاربي أسئلة خاصة؟|Why do relatives ask such personal questions?
+لە خێزانە نزیکەکاندا پرسیار زۆرجار نیشانەی گرنگیدانە، تەنانەت ئەگەر تۆ وەک فشار هەستی پێ بکەیت.|في العائلات المتقاربة قد يكون السؤال اهتماماً، حتى لو شعرت به ضغطاً.|In close families a question is often meant as care, even when it feels like pressure.
+وەڵامێکی کورت ئامادە بکە: «کە هەواڵێک هەبوو پێت دەڵێم.» پاشان بابەتەکە بگۆڕە.|جهّز رداً قصيراً: «إذا صار شي جديد أخبرك». ثم غيّر الموضوع.|Prepare a short reply: “I’ll tell you when there’s news.” Then change the subject.
+
+1 bonds ex past missing someone اشتياق حبيب سابق بیرکردن کۆن
+بۆچی هێشتا بیری کەسێکی کۆن دەکەم؟|لماذا ما زلت أفكر في شخص من الماضي؟|Why do I still miss someone from my past?
+گۆرانییەک یان شوێنێک دەتوانێت یادەوەرییەک بگەڕێنێتەوە. بیرکردن مانای ئەوە نییە کە دەبێت بگەڕێیتەوە.|أغنية أو مكان قد يعيدان ذكرى. الاشتياق لا يعني أن عليك العودة.|A song or a place can bring a memory back. Missing someone doesn’t mean you should return.
+هەستەکە ناو بنێ. یەک شت کە ئازاری دەدایت و یەک شت کە بیری دەکەیت، هەردووکیان بنووسە.|سمّ الشعور. اكتب شيئاً كان يؤلمك وشيئاً تفتقده.|Name the feeling. Write down one thing that hurt and one thing you miss.
+
+2 discover shy quiet meeting speak خجل اجتماع شەرم کۆبوونەوە
+بۆچی لە کۆبوونەوەدا قسە ناکەم؟|لماذا لا أتكلم في الاجتماعات؟|Why do I stay silent in meetings?
+ڕەنگە چاوەڕێی ڕستەی تەواو بکەیت، و تا ئامادە دەبێت باسەکە گۆڕاوە.|ربما تنتظر الجملة المثالية، وحين تجهز يكون الموضوع قد تغيّر.|You may be waiting for the perfect sentence, and by then the topic has moved on.
+پێش کۆبوونەوەکە یەک پرسیار بنووسە. لە دە خولەکی یەکەمدا بیپرسە.|اكتب سؤالاً واحداً قبل الاجتماع واطرحه في الدقائق العشر الأولى.|Write one question beforehand and ask it in the first ten minutes.
+
+2 say help asking burden مساعدة عبء یارمەتی بار
+بۆچی ناتوانم داوای یارمەتی بکەم؟|لماذا يصعب عليّ طلب المساعدة؟|Why can’t I ask for help?
+ڕەنگە پێت وابێت دەبیتە بار بەسەر خەڵکەوە. زۆر کەس بە یارمەتیدان دڵخۆش دەبن.|قد تظن أنك ستكون عبئاً. كثيرون يسعدهم أن يساعدوا.|You may think you’ll be a burden. Many people are glad to be asked.
+داوایەکی بچووک و دیاریکراو بکە: «دەتوانیت دە خولەک گوێم لێ بگریت؟»|اطلب شيئاً صغيراً ومحدداً: «تقدر تسمعني عشر دقايق؟»|Ask for something small and specific: “Could you listen to me for ten minutes?”
+
+2 now cry crying tears angry بكاء دموع گریان فرمێسک
+بۆچی کاتێک تووڕە دەبم دەگریم؟|لماذا أبكي عندما أغضب؟|Why do I cry when I’m angry?
+هەستی بەهێز جەستە دەورووژێنێت و هەندێک کەس فرمێسکیان دێت. ئەمە نیشانەی لاوازی نییە.|الشعور القوي يثير الجسم، وبعض الناس تدمع عيونهم. هذا ليس ضعفاً.|Strong feelings stir up the body, and for some people tears come. It isn’t weakness.
+بڵێ «هێشتا دەمەوێت باسی بکەم، دوو خولەکم بدەرێ.» ئاو بخۆرەوە و بگەڕێوە.|قل «ما زلت أريد أن نتحدث، أعطني دقيقتين». اشرب ماءً وعد.|Say, “I still want to talk about this. Give me two minutes.” Have some water and come back.
+
+2 conversations advice listening نصيحة استماع ئامۆژگاری گوێگرتن
+بۆچی خەڵک ئامۆژگاریم دەکەن کە تەنها دەمەوێت گوێم لێ بگرن؟|لماذا ينصحني الناس وأنا أريد من يسمعني؟|Why do people give advice when I just want to be heard?
+زۆر کەس چارەسەرکردن بە یارمەتی دەزانن. ڕەنگە نەزانن ئێستا چیت دەوێت.|كثيرون يرون الحل هو المساعدة. ربما لا يعرفون ما تحتاجه الآن.|Many people see fixing as helping. They may not know what you need right now.
+لە سەرەتاوە پێیان بڵێ: «ئێستا چارەسەرم ناوێت، تەنها گوێم لێ بگرە.»|أخبرهم من البداية: «ما أريد حل، بس اسمعني».|Tell them at the start: “I don’t need a solution. Just listen.”
+
+3 day phone scrolling social media هاتف تصفح مۆبایل سکرۆڵ
+بۆچی ناتوانم مۆبایلەکەم دابنێم؟|لماذا لا أستطيع ترك هاتفي؟|Why can’t I put my phone down?
+هەر جارێک شتێکی نوێ چاوەڕێت دەکات، و ئەپەکان وا دروست کراون کە بمێنیتەوە.|في كل مرة ينتظرك شيء جديد، والتطبيقات مصممة لتبقى.|There’s always something new waiting, and apps are built to keep you there.
+مۆبایلەکە لە ژوورێکی تر دابنێ بۆ یەک کاری دیاریکراو. دوورییەکە یارمەتیدەرە.|ضع الهاتف في غرفة أخرى أثناء مهمة واحدة. المسافة تساعد.|Put the phone in another room for one task. The distance helps.
+
+3 now sleep late night tired نوم سهر خەو درەنگ شەو
+بۆچی ماندووم و دیسان درەنگ دەخەوم؟|لماذا أسهر رغم أنني متعب؟|Why do I stay up late when I’m tired?
+ئەگەر بە ڕۆژ کاتت بۆ خۆت نەبێت، ڕەنگە شەو تاکە کاتی خۆت بێت و نەتەوێت کۆتایی بێت.|إن لم تجد وقتاً لنفسك نهاراً، فقد يكون الليل وقتك الوحيد ولا تريده أن ينتهي.|If the day leaves no time for you, night may feel like your only free time, and you don’t want it to end.
+بیست خولەکی خۆت بخەرە پێش نانی ئێوارە. کاتێک بۆ داخستنی شاشە دیاری بکە.|اجعل لنفسك عشرين دقيقة قبل العشاء. حدّد وقتاً لإغلاق الشاشة.|Move twenty minutes of your own time to before dinner. Set a time for screens off.
+
+3 discover spending money shopping شراء مال تسوق پارە کڕین
+بۆچی شتێک دەکڕم کە پێویستم نییە؟|لماذا أشتري ما لا أحتاجه؟|Why do I buy things I don’t need?
+کڕین دەتوانێت بۆ ماوەیەکی کورت هەستت باشتر بکات، بە تایبەتی دوای ڕۆژێکی ناخۆش یان کە داشکاندن دەبینیت.|قد يحسّن الشراء مزاجك لوقت قصير، خاصة بعد يوم سيئ أو عند رؤية تخفيض.|Buying can lift your mood briefly, especially after a bad day or when you see a sale.
+بیست و چوار کاتژمێر چاوەڕێ بکە. شتەکە بنووسە و سبەی دیسان بڕیار بدە.|انتظر أربعاً وعشرين ساعة. اكتب الشيء وقرّر غداً.|Wait twenty-four hours. Write the item down and decide again tomorrow.
+
+3 day quit motivation start استمرار حماس دەستپێکردن بەردەوامی
+بۆچی دەست بە شتێک دەکەم و تەواوی ناکەم؟|لماذا أبدأ أشياء ولا أكملها؟|Why do I start things and not finish them?
+سەرەتا پڕە لە حەماس. کە حەماسەکە کەم دەبێتەوە، پلانێکی گەورە زوو قورس دەبێت.|البداية مليئة بالحماس. حين يخفّ، تصبح الخطة الكبيرة ثقيلة.|The start is full of excitement. When that fades, a big plan soon feels heavy.
+هەنگاوەکە ئەوەندە بچووک بکەرەوە کە لە ڕۆژێکی خراپیشدا بکرێت. تەنها یەک ئامانج هەڵبژێرە.|صغّر الخطوة حتى تستطيع فعلها في يوم سيئ أيضاً. اختر هدفاً واحداً.|Shrink the step until you could do it even on a bad day. Choose one goal only.`.split('\n\n').map(s=>s.split('\n'));
 const $=id=>document.getElementById(id),langs=['ckb','ar','en'],root=document.documentElement,t=s=>s.split('|')[i];
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),filter=0;
 const cats=['هەموو|الكل|All','پەیوەندی|العلاقات|Relationships','گفتوگۆ|التواصل|Communication','عادەت|العادات|Habits'];
