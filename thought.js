@@ -84,7 +84,7 @@ function render(){
     b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);render()};
   });
 
-  $('thtTitle').textContent=t('تاقیکردنەوەی بیرێک · ٣ خولەک (CBT)|مراجعة فكرة مقلقة · ٣ دقائق (CBT)|3-Minute Personal CBT Thought Refrainer');
+  $('thtTitle').textContent=t('تاقیکردنەوەی بیرێک · ٣ خولەک (CBT)|مراجعة فكرة مقلقة · ٣ دقائق (CBT)|3-Minute Personal CBT Thought Check');
   document.title=$('thtTitle').textContent+' · Agaii';
   $('thtSub').textContent=t(
     'هەموو بیرێک کە دێتە مێشکت ١٠٠٪ ڕاستی نییە. بیرە نیگەرانکەرەکەی خۆت بنووسە و لە ٤ هەنگاوی سادەدا قورساییەکەی کەم بکەرەوە.|ليست كل فكرة تخطر ببالك حقيقة مطلقة. اكتب الفكرة التي تزعجك الآن وخفّف ثقلها في ٤ خطوات عملية.|Not every loud thought in your head is a fact. Walk your own worry through 4 gentle CBT steps to take its power down.'
