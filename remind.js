@@ -11,10 +11,10 @@ const store=async s=>(await caches.open(BOX)).put(STATE,new Response(JSON.string
 // Visiting today means no notification today
 if('caches' in window)load().then(s=>{if(s)store({...s,seen:day()})}).catch(()=>{});
 let url,time='20:00';
-window.agaiiRemind=(box,{lang,days=30,program=false})=>{
+window.agaiiRemind=(box,{lang,days=30,program=false,page})=>{
  const i=Math.max(0,['ckb','ar','en'].indexOf(lang)),t=s=>s.split('|')[i],digits=n=>i===2?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
  const add=(p,tag,text,cls,fn)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(tag==='button')e.type='button';if(fn)e.onclick=fn;p.append(e);return e};
- const title=t('٥ خولەک بۆ خۆم|٥ دقائق لنفسي|5 minutes for myself'),link=new URL((program?'program':'daily')+'.html?lang='+lang,location.href).href;
+ const title=t('٥ خولەک بۆ خۆم|٥ دقائق لنفسي|5 minutes for myself'),link=new URL((page||(program?'program':'daily'))+'.html?lang='+lang,location.href).href;
  box.replaceChildren();const card=add(box,'section','','remind33');
  add(card,'h2',t('ڕۆژانە بەبیرم بهێنەرەوە|ذكّرني كل يوم|Remind me every day'));
  const l=add(card,'label',t('کاتژمێر|الوقت|Time'),'time33'),input=add(l,'input');input.type='time';input.value=time;
