@@ -145,3 +145,24 @@ main .intro-grid,.compact main .welcome{grid-template-columns:1fr 32%;gap:10px;p
 .moreGuides .guides21{padding:0 14px 14px}
 .guides21 .palace30{background:#d5f1f4;color:#0f3f55;border-color:#a9dbe2}
 .guides21 .gym31{background:#e6e0fa;color:#33245c;border-color:#cbbff0}
+
+/* Shared homepage search */
+.morning .find31{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;border-radius:18px;border:1px solid var(--line);background:var(--white);color:var(--text);padding:14px 18px;box-shadow:var(--shadow);font:inherit;text-align:start}
+.find31 svg{color:var(--primary)}
+body .search31{width:min(640px,94vw);max-width:94vw;height:min(660px,85vh);height:min(660px,85dvh);max-height:94dvh;overflow:auto;background:var(--white);color:var(--ink);border:1px solid var(--line);padding:clamp(12px,3vw,24px);border-radius:24px;margin:auto;box-shadow:0 20px 90px #001c3640}
+.search31[open]{display:flex;flex-direction:column;gap:12px}
+.search31::backdrop{background:#081e34a6}
+.query31,.filters31,.hits31 a{display:flex;align-items:center;gap:8px}
+.query31 input{background:var(--wash);color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:12px 14px;font:inherit;font-size:1rem;min-width:0;flex:1}
+.query31 button,.filters31 button{color:var(--primary);background:var(--wash);border-radius:20px;min-height:44px;font:inherit;padding:4px 13px}
+.query31 button{font-size:24px;min-width:44px}
+.filters31{flex-wrap:wrap;font-size:.92rem}
+.filters31 [aria-pressed=true]{background:var(--button);color:white}
+.count31,.hits31 small{color:var(--text);font-size:.88rem}
+.hits31{overflow:auto;overscroll-behavior:contain;min-height:80px;padding:4px}
+.hits31 a{justify-content:space-between;padding:13px 9px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none;line-height:1.6}
+.hits31 a:hover{background:var(--wash)}
+.hits31 small{font-weight:400;flex:none}
+.search31 :focus-visible,.find31:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+@media(max-width:480px){.filters31{gap:5px}.filters31 button{padding-inline:9px;font-size:.84rem}}
+@media(max-height:470px){.search31[open]{gap:5px}.filters31{flex-wrap:nowrap;overflow:auto;flex-shrink:0}}

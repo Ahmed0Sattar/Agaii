@@ -320,9 +320,9 @@ function podcast(j=0){
  halt=()=>{clearTimeout(podSleepTimer);stopMixer();podRainOn=false};
 }
 function route(){
- stop();stopMixer();timer=null;const id=location.hash.slice(1),k=Object.hasOwn(gameGuide.items,id)?5:Math.max(0,keys.indexOf(id));
+ stop();stopMixer();timer=null;const id=location.hash.slice(1),episode=Number(/^episode-([1-9]\d*)$/.exec(id)?.[1]),k=episode<=pods.length?6:Object.hasOwn(gameGuide.items,id)?5:Math.max(0,keys.indexOf(id));
  [...$('tabs').children].forEach((a,j)=>{if(k===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- [...$('langs').children].forEach((a,j)=>{a.hash=k===5?id:keys[k];if(n===j)a.setAttribute('aria-current','page')});
+ [...$('langs').children].forEach((a,j)=>{a.hash=k===5||episode?id:keys[k];if(n===j)a.setAttribute('aria-current','page')});
  studio.hidden=k===5;$('games').hidden=k!==5;
  if(k===5&&!$('games').querySelector('.arc-banner')){
   const b=document.createElement('div');b.className='arc-banner';
@@ -330,7 +330,7 @@ function route(){
   $('games').prepend(b);
  }
  gameGuide.visit(id);studio.replaceChildren();
- if(k===6)podcast();else if(k!==5)[stories,explain,relax,()=>exercise(false),()=>exercise(true)][k]();
+ if(k===6)podcast(episode?episode-1:0);else if(k!==5)[stories,explain,relax,()=>exercise(false),()=>exercise(true)][k]();
 }
 window.addEventListener('hashchange',route);window.addEventListener('pagehide',()=>{stop();stopMixer()});window.addEventListener('pageshow',e=>{if(e.persisted)route()});route()
 })();
