@@ -63,7 +63,7 @@ function guideLinks(){
  const steps=make('a','now20 steps33');steps.href='program.html?lang='+lang;
  steps.innerHTML=icon('wellness')+'<b>'+t('بەرنامەی کورت: خەو، نیگەرانی، تووڕەیی، خوێندن|برامج قصيرة: النوم والقلق والغضب والدراسة|Short programmes: sleep, worry, anger, study')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const thought=make('a','now20 tht35');thought.href='thought.html?lang='+lang;
- thought.innerHTML=icon('paths')+'<b>'+t('تاقیکردنەوەی بیرێک · ٣ خولەک (CBT)|مراجعة فكرة مقلقة · ٣ دقائق (CBT)|3-Minute CBT Thought Refrainer')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ thought.innerHTML=icon('paths')+'<b>'+t('تاقیکردنەوەی بیرێک · ٣ خولەک (CBT)|مراجعة فكرة مقلقة · ٣ دقائق (CBT)|3-Minute CBT Thought Check')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const visit=make('a','now20 vis35');visit.href='visit.html?lang='+lang;
  visit.innerHTML=icon('doctors')+'<b>'+t('ئامادەکاری بۆ دیداری پزیشک (کوردی ↔ ئینگلیزی)|التحضير لزيارة الطبيب (عربي ↔ إنجليزي)|Bilingual Doctor Appointment Prep')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  group.append(nowLink(),thought,visit,steps,dic,a,d,pair,bonds,why,gym,palace,study,week,creator);return group
@@ -176,7 +176,7 @@ function installSearch(page){
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
- add(1,page('founder'),'شوێنی کارەکانم|مساحة عملي|Founder Mode','personal dashboard private workspace yaro یارۆ journal goals tasks')
+ add(1,page('course'),'کۆرسی CBT|دورة CBT|CBT course','cbt course therapy lessons cognitive behavioural چارەسەری هزری ڕەفتاری کۆرس وانە دورة علاج معرفي سلوكي دروس exposure socratic formulation')
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
@@ -190,7 +190,7 @@ function installSearch(page){
  ['bonds','پەیوەندییەکان|العلاقات|Relationships','marriage couples الزواج هاوسەرگیری'],
  ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour'],
  ['visit','ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','doctor appointment psychiatrist clinic symptoms نۆرە پزیشک کلینیک نیشانە دیدار طبيب موعد عيادة أعراض'],
- ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Refrainer','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
+ ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
  for(const [id,label] of Object.entries({
  pairs:'جووتەکان|لعبة الذاكرة|Memory pairs',pattern:'شوێنەکان|تسلسل الأضواء|Light patterns',
@@ -325,7 +325,7 @@ function open(editing){
  list.append(...Object.keys(tools).map(tile));sheet.append(planLink(),dailyLink());
  const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";
  const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='12px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
- const workspace=make('a','toolBack',t('شوێنی کارەکانم|مساحة عملي|Founder Mode'));workspace.href='founder.html?lang='+lang;sheet.append(workspace,vaultBtn,about);
+ sheet.append(vaultBtn,about);
  if(isHome){const own=make('button','toolBack',t('کورتەڕێگاکانی خۆم هەڵبژێرە|اختر اختصاراتي|Choose my own shortcuts'));own.type='button';own.onclick=()=>{sheet.close();open(true)};sheet.append(own)}
  if(isHome&&!i){const extra=make('div','extra14');extra.append(...[...original.cloneNode(true).querySelectorAll('a')].filter(a=>a.hash&&a.hash!=='#doctors'));extra.onclick=()=>sheet.close();sheet.append(extra)}
  }else{

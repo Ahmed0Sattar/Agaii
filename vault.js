@@ -4,7 +4,7 @@ if(window.agaiiVault)return;
 
 const PIN_KEY='agaii.vault.pin.v1';
 const UNLOCK_KEY='agaii.vault.unlocked';
-const PRIVATE_PAGES=['daily.html','day.html','wellness.html','weekly.html','today.html','program.html','visit.html'];
+const PRIVATE_PAGES=['daily.html','day.html','wellness.html','weekly.html','today.html','program.html','course.html','visit.html'];
 const BACKUP_ALLOW=/^(agaii\.[a-z0-9._-]+|agaii-theme)$/i;
 const SKIP_EXPORT=new Set([PIN_KEY]);
 

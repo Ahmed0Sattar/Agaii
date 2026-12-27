@@ -18,7 +18,7 @@
 
 ### Daily Wellbeing & Personal Tools
 - **Bilingual Doctor Appointment Prep Builder (`visit.html`):** Lets patients select symptoms, duration, daily impact, sleep/medications, and questions in Sorani Kurdish, Arabic, or English, and generates a side-by-side Patient Copy + **Clinical English Summary for the Physician** with Fullscreen Doctor View, Print/PDF, Copy Text, and optional 1-tap 28-day Agaii Journal stats import.
-- **3-Minute Personal CBT Thought Refrainer (`thought.html`):** Interactive 4-step CBT worksheet to write your own anxious thought, rate intensity (`0–100%`), identify cognitive distortions, test evidence (Camera Fact + Compassionate Friend checks), craft a balanced thought, see the Before → After intensity shift, and optionally save to the Agaii Journal.
+- **3-Minute Personal CBT Thought Check (`thought.html`):** Interactive 4-step CBT worksheet to write your own anxious thought, rate intensity (`0–100%`), identify cognitive distortions, test evidence (Camera Fact + Compassionate Friend checks), craft a balanced thought, see the Before → After intensity shift, and optionally save to the Agaii Journal.
 - **Short programmes (`program.html`):** 7 nights for sleep, 10 days for worry, 7 days for anger and 14 days for studying. One step a day, no lost streaks, and a before and after question. Progress is saved only if the visitor chooses.
 - **Question of the day (`question.html`):** 63 questions for couples, families and friends, sent through WhatsApp or as a story picture. The link carries only the language, group and question number.
 - **Daily reminder (`remind.js`):** A repeating event for Google Calendar, iPhone or other calendars. On Android, the installed app can also send a neutral notification about once a day.
