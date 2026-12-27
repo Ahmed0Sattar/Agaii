@@ -1,0 +1,24 @@
+.lead33{margin:0 0 14px;line-height:1.8}
+.progs33{display:grid;gap:11px}
+.prog33{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;line-height:1.6}
+.prog33:hover{border-color:var(--teal)}
+.prog33 span{grid-row:1/3;font-size:34px;line-height:1.3}
+.prog33 b{font-size:18px}
+.prog33 small{grid-column:2;color:var(--muted);font-size:15px}
+.prog33 progress{grid-column:1/-1;width:100%;height:8px;margin-top:10px;accent-color:#08817a}
+.care33{border-inline-start:4px solid #d98a3d;padding-inline-start:14px}
+.scale33{border:0;padding:0;margin:16px 0 8px;min-width:0}
+.scale33 legend{font-weight:bold;margin-bottom:8px;line-height:1.6}
+.scale33 div{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.panel .scale33 button{min-height:46px;padding:0;font-size:16px;border-radius:11px}
+.panel .ends33{display:flex;justify-content:space-between;margin:5px 0 0;color:var(--muted);font-size:14px}
+.panel .task33{font-size:1.17em;line-height:1.85;margin:14px 0}
+.panel .why33{background:var(--bg);border-radius:16px;padding:12px 16px}
+.link33{display:inline-flex;align-items:center;min-height:46px;font-weight:bold}
+.compare33{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin:14px 0 4px}
+.compare33 div{background:var(--bg);border-radius:16px;padding:10px}
+.compare33 b{display:block;font-size:36px;line-height:1.4;color:var(--teal)}
+.forget33 button{min-height:46px;border:0;background:none;color:var(--muted);font-size:15px;text-decoration:underline;padding:0}
+#safe{font-size:15px;line-height:1.8;color:var(--muted);margin-top:22px}
+@media(max-width:430px){.scale33 div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.progs33 .prog33{margin:0}.panel .row{align-items:stretch}.panel .row a{margin:0}
