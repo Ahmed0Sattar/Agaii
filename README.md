@@ -13,6 +13,9 @@
 - **Four first choices (`simple.js`):** Today, I need help now, Topics, and Games and learning. Every other section opens on its own, and the full page still shows if JavaScript is off.
 - **One search in three languages:** topics, tools, games and podcast episodes.
 
+### Everyday Life
+- **Four guides in three languages:** money worries, job interviews, parenting without shouting or hitting, and family and in-law problems.
+
 ### Daily Wellbeing & Personal Tools
 - **Short programmes (`program.html`):** 7 nights for sleep, 10 days for worry, 7 days for anger and 14 days for studying. One step a day, no lost streaks, and a before and after question. Progress is saved only if the visitor chooses.
 - **Question of the day (`question.html`):** 63 questions for couples, families and friends, sent through WhatsApp or as a story picture. The link carries only the language, group and question number.

@@ -86,3 +86,4 @@ html:not(.simple) :is(.find31,.toolArea,.play32){display:none}
 .prog34:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .strips34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:0 18px}
 @media(max-width:760px){.strips34{grid-template-columns:minmax(0,1fr)}}
+.feel32 .life35{margin-top:18px}
