@@ -87,3 +87,32 @@ html:not(.simple) :is(.find31,.toolArea,.play32){display:none}
 .strips34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:0 18px}
 @media(max-width:760px){.strips34{grid-template-columns:minmax(0,1fr)}}
 .feel32 .life35{margin-top:18px}
+
+
+/* Keep the four main routes prominent. Only ongoing programmes need a second card. */
+.simple .strips34:not(:has(.resume)),.simple .strips34 .ask34,
+.simple .toolArea [hidden],.play32v [hidden]{display:none!important}
+.simple .strips34{grid-template-columns:minmax(0,1fr)}
+.simple .four32{margin-bottom:14px}
+.simple .choice32{grid-template-columns:auto minmax(0,1fr) auto;box-shadow:0 3px 12px #163a4508}
+.simple .choice32:hover{border-color:var(--primary)}
+.simple .today32 small{white-space:normal;overflow-wrap:anywhere}
+.simple .feel32:has(.pathsMenu){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:14px}
+.pathsMenu{border:1px solid var(--line);border-radius:17px;background:var(--white)}
+.pathsMenu summary{padding:14px 18px;cursor:pointer;font-weight:700;line-height:1.6;color:var(--primary)}
+.pathsMenu[open] div{padding:0 14px 16px}
+.playFilters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.playFilters button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.45;min-height:44px;cursor:pointer;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:28px;padding:7px 15px}
+.playFilters button[aria-pressed=true]{background:var(--button);color:white;border-color:transparent}
+.playFilters button:focus-visible,.pathsMenu summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.play32v h3{font-size:1.18rem;margin-top:24px}
+.list32 a{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}
+@media(min-width:761px){
+ .next32{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .list32 a:nth-child(even){border-inline-start:1px solid var(--line)}
+}
+@media(max-width:760px){
+ .simple .feel32:has(.pathsMenu){grid-template-columns:minmax(0,1fr);gap:9px}
+ .simple .choice32{column-gap:10px}
+ .playFilters button{padding-inline:12px}
+}
