@@ -197,6 +197,12 @@ function installSearch(page){
  ])add(3,page(id),label,id+' '+extra)
  add(3,page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','question whatsapp couple family friends پرسیار واتساپ هاوسەر خێزان هاوڕێ سؤال واتساب زوج عائلة صديق')
  add(1,page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','programme program plan course sleep anxiety anger study خەو نیگەرانی تووڕەیی خوێندن نوم قلق غضب دراسة reminder بیرهێنانەوە تذكير')
+ for(const [id,label,extra] of [
+  ['money','نیگەرانیی پارە|القلق بسبب المال|Money worries','money debt loan salary poor bills قەرز پارە مووچە بێکاری کرێ دين ديون راتب مال بطالة إيجار'],
+  ['interview','چاوپێکەوتنی کار|مقابلة العمل|Job interviews','interview job work cv کار چاوپێکەوتن دامەزراندن مقابلة عمل وظيفة سيرة'],
+  ['parenting','پەروەردەی منداڵ|تربية الأطفال|Parenting','child children baby shouting hitting منداڵ پەروەردە گوێ ناگرێت لێدان هاوار طفل أطفال تربية ضرب صراخ my child won\'t listen'],
+  ['family','کێشەی خێزان و خەزووران|مشاكل العائلة وأهل الزوج|Family and in-law problems','family in-laws mother-in-law husband wife خێزان خەزوور خەسوو هاوسەر دایک باوک میرات عائلة حماة زوج أهل ميراث']
+ ])add(2,lang+'-'+id+'.html',label,id+' '+extra)
  add(1,page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','dictionary words terms زاراوە')
  ;['پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes','سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?','تەنها یەک دێڕ|سطر واحد فقط|Just one line','بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM','ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment','ئامادەکاریی ٥ خولەک بۆ خەوی ئارام|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down'].forEach((name,j)=>
   add(4,media+'#episode-'+(j+1),name,names.podcast+' podcast'))
