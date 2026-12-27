@@ -1,0 +1,178 @@
+/* Agaii Bilingual Doctor Visit Prep Builder */
+header nav button{padding:6px 12px;border-radius:999px;font-weight:700;border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);color:var(--ink,#102e48)}
+header nav button[aria-pressed="true"]{background:var(--button,#006f79);color:#fff;border-color:transparent}
+
+.vis-main{max-width:980px;margin:0 auto;padding:18px 16px 110px}
+.vis-hero{
+  padding:22px 24px;border-radius:22px;
+  background:linear-gradient(135deg,var(--hero,#e6f7fc),var(--wash,#f1f8fa));
+  border:1px solid var(--line,#d9e6eb);margin-bottom:14px;
+}
+.vis-hero h1{margin:0 0 8px;font-size:clamp(1.5rem,2.7vw,2.05rem);text-wrap:balance}
+.vis-hero p{margin:0;color:var(--text,#405d70);font-size:.96rem;line-height:1.75}
+.vis-hero .vis-priv{
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#d9e6eb);
+  font-size:.88rem;font-weight:700;color:var(--primary,#006f79);
+}
+
+.vis-urgent{
+  padding:13px 16px;border-radius:16px;margin-bottom:16px;
+  background:var(--wash,#f1f8fa);border:1px solid var(--line,#d9e6eb);
+  border-inline-start:4px solid #c72a34;font-size:.9rem;line-height:1.7;
+  color:var(--ink,#102e48);
+}
+.vis-urgent a{color:#c72a34;font-weight:700;text-decoration:underline}
+:root.dark .vis-urgent a{color:#ff9ba3}
+
+.vis-form{display:grid;gap:16px}
+.vis-card{
+  margin:0;padding:20px 22px;border-radius:20px;
+  background:var(--white,#fff);border:1px solid var(--line,#d9e6eb);
+  box-shadow:var(--shadow,0 6px 20px rgba(18,60,80,.05));
+}
+fieldset.vis-card legend{
+  font-weight:700;font-size:1.14rem;color:var(--ink,#102e48);
+  padding:0 4px;margin-bottom:4px;
+}
+.vis-card h2{margin:0 0 12px;font-size:1.14rem;color:var(--ink,#102e48)}
+.vis-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.vis-two{grid-template-columns:1fr}}
+
+.vis-field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.vis-field:last-child{margin-bottom:0}
+.vis-field label{font-weight:700;font-size:.95rem;color:var(--ink,#102e48)}
+.vis-hint{margin:0 0 6px;font-size:.86rem;color:var(--text,#405d70);line-height:1.6}
+
+.vis-field input,
+.vis-field textarea,
+.vis-field select{
+  font:inherit;
+  font-size:max(1rem,1em);
+  min-height:48px;
+  padding:10px 13px;
+  border-radius:13px;
+  border:1.5px solid #8aa4b3;
+  background:var(--wash,#f1f8fa);
+  color:var(--ink,#102e48);
+  width:100%;
+}
+.vis-field textarea{min-height:76px;resize:vertical}
+.vis-field input:focus-visible,
+.vis-field textarea:focus-visible,
+.vis-field select:focus-visible{
+  outline:3px solid #d88930;outline-offset:2px;border-color:var(--primary,#006f79);
+}
+
+.vis-sym-group{margin-top:14px}
+.vis-sym-group h3{
+  margin:0 0 8px;font-size:.96rem;color:var(--primary,#006f79);
+  border-bottom:1px solid var(--line,#d9e6eb);padding-bottom:4px;
+}
+.vis-sym-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:680px){.vis-sym-grid{grid-template-columns:1fr}}
+
+.vis-checks,.vis-radios{display:grid;gap:8px;margin-top:8px}
+.vis-choice{
+  display:flex;align-items:flex-start;gap:10px;
+  min-height:48px;padding:10px 12px;border-radius:13px;
+  border:1px solid var(--line,#d9e6eb);background:var(--wash,#f1f8fa);
+  transition:border-color .15s,background .15s;
+}
+.vis-choice:hover{border-color:var(--primary,#006f79)}
+.vis-choice:has(input:checked){
+  border-color:var(--primary,#006f79);
+  background:color-mix(in srgb,var(--primary,#006f79) 11%,var(--white,#fff));
+}
+.vis-choice input{
+  width:20px;height:20px;min-width:20px;margin-top:3px;
+  accent-color:var(--button,#006f79);cursor:pointer;
+}
+.vis-choice label{
+  flex:1;cursor:pointer;font-size:.94rem;line-height:1.55;color:var(--ink,#102e48);
+}
+.vis-choice label small{
+  display:block;font:600 .8rem/1.4 Arial,sans-serif;color:var(--text,#405d70);direction:ltr;text-align:start;margin-top:2px;
+}
+
+.vis-save-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 20px;border-radius:18px;background:var(--wash,#f1f8fa);border:1px solid var(--line,#d9e6eb);
+}
+.vis-check-line{display:flex;align-items:center;gap:10px;min-height:44px}
+.vis-check-line input{width:20px;height:20px;accent-color:var(--button,#006f79);cursor:pointer}
+.vis-check-line label{font-size:.92rem;font-weight:700;cursor:pointer}
+
+.vis-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vis-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:10px 18px;border-radius:13px;
+  border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);
+  color:var(--ink,#102e48);font-weight:700;font-size:.94rem;cursor:pointer;
+  text-decoration:none;
+}
+.vis-btn:hover{border-color:var(--primary,#006f79)}
+.vis-btn.soft{background:var(--wash,#f1f8fa)}
+.vis-btn.go{background:var(--button,#006f79);color:#fff;border-color:transparent}
+.vis-btn.go:hover{filter:brightness(.93)}
+.vis-status{display:inline-block;font-size:.88rem;font-weight:700;color:var(--primary,#006f79);margin-inline-start:6px}
+
+/* Bilingual Doctor Handout Sheet */
+.vis-sheet-wrap{margin-top:26px}
+.vis-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;
+}
+.vis-toolbar h2{margin:0;font-size:1.3rem}
+
+.vis-sheet{
+  background:#fff;color:#102e48;
+  border:2px solid #006f79;border-radius:20px;padding:24px;
+  box-shadow:0 14px 36px rgba(10,36,54,.1);
+}
+:root.dark .vis-sheet{background:#102636;color:#f2f9fd;border-color:#5ed0c8}
+
+.vis-sheet-top{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid var(--line,#d9e6eb);
+}
+.vis-sheet-top h3{margin:0;font-size:1.18rem;color:var(--primary,#006f79)}
+.vis-sheet-top small{display:block;color:var(--text,#405d70);font-size:.85rem}
+
+.vis-bilingual{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;
+}
+@media(max-width:740px){.vis-bilingual{grid-template-columns:1fr}}
+
+.vis-col{
+  padding:16px 18px;border-radius:16px;
+  background:var(--wash,#f4f9fb);border:1px solid var(--line,#d9e6eb);
+}
+.vis-col h4{
+  margin:0 0 10px;font-size:1.03rem;color:var(--primary,#006f79);
+  border-bottom:1px solid var(--line,#d9e6eb);padding-bottom:6px;
+}
+.vis-col h5{margin:12px 0 4px;font-size:.9rem;color:var(--ink,#102e48)}
+.vis-col p,.vis-col ul{margin:0;font-size:.91rem;line-height:1.7;color:var(--ink,#102e48)}
+.vis-col ul{padding-inline-start:18px}
+.vis-sheet-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid var(--line,#d9e6eb);
+  font-size:.82rem;color:var(--text,#405d70);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+}
+
+/* Full-screen Doctor Hand-Across-Desk Mode */
+body.doctor-screen .no-print,
+body.doctor-screen #agaiiSosBtn,
+body.doctor-screen .toolRow{display:none!important}
+body.doctor-screen .vis-main{max-width:1040px;padding:14px}
+.vis-exit-doc{
+  display:none;margin-bottom:12px;width:100%;
+}
+body.doctor-screen .vis-exit-doc{display:inline-flex}
+
+@media print{
+  .no-print,#agaiiSosBtn,.toolRow,.vis-exit-doc,header,nav{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .vis-main{max-width:100%;padding:0;margin:0}
+  .vis-sheet{box-shadow:none;border:1.5px solid #006f79;padding:16px;background:#fff!important;color:#000!important}
+  .vis-bilingual{grid-template-columns:1fr 1fr!important;gap:14px}
+  .vis-col{background:#f8fbfc!important;color:#000!important;border:1px solid #cbdbe2;break-inside:avoid}
+}

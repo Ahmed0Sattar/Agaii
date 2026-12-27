@@ -62,7 +62,11 @@ function guideLinks(){
  palace.innerHTML=icon('games')+'<b>'+t('کۆشکی بیرەوەری · ١٠٠ وێستگە|قصر الذاكرة · ١٠٠ محطة|Memory Palace · 100 stations')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
  const steps=make('a','now20 steps33');steps.href='program.html?lang='+lang;
  steps.innerHTML=icon('wellness')+'<b>'+t('بەرنامەی کورت: خەو، نیگەرانی، تووڕەیی، خوێندن|برامج قصيرة: النوم والقلق والغضب والدراسة|Short programmes: sleep, worry, anger, study')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
- group.append(nowLink(),steps,dic,a,d,pair,bonds,why,gym,palace,study,week,creator);return group
+ const thought=make('a','now20 tht35');thought.href='thought.html?lang='+lang;
+ thought.innerHTML=icon('paths')+'<b>'+t('تاقیکردنەوەی بیرێک · ٣ خولەک (CBT)|مراجعة فكرة مقلقة · ٣ دقائق (CBT)|3-Minute CBT Thought Refrainer')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ const visit=make('a','now20 vis35');visit.href='visit.html?lang='+lang;
+ visit.innerHTML=icon('doctors')+'<b>'+t('ئامادەکاری بۆ دیداری پزیشک (کوردی ↔ ئینگلیزی)|التحضير لزيارة الطبيب (عربي ↔ إنجليزي)|Bilingual Doctor Appointment Prep')+'</b><span aria-hidden="true">'+(i===2?'→':'←')+'</span>';
+ group.append(nowLink(),thought,visit,steps,dic,a,d,pair,bonds,why,gym,palace,study,week,creator);return group
 }
 function nowLink(){
  const a=make('a','now20');a.href='now.html?lang='+lang;
@@ -184,7 +188,9 @@ function installSearch(page){
  ['discover','خۆت بناسە|اكتشف نفسك|Discover yourself','personality'],
  ['together','چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','friends'],
  ['bonds','پەیوەندییەکان|العلاقات|Relationships','marriage couples الزواج هاوسەرگیری'],
- ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour']
+ ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour'],
+ ['visit','ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','doctor appointment psychiatrist clinic symptoms نۆرە پزیشک کلینیک نیشانە دیدار طبيب موعد عيادة أعراض'],
+ ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Refrainer','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
  for(const [id,label] of Object.entries({
  pairs:'جووتەکان|لعبة الذاكرة|Memory pairs',pattern:'شوێنەکان|تسلسل الأضواء|Light patterns',

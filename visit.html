@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ئامادەکاری بۆ دیداری پزیشک · Agaii Doctor Visit Prep</title>
+<meta name="description" content="لە ٢ خولەکدا نیشانەکان و پرسیارەکانت بە کوردی دیاری بکە و پەڕەیەکی دووزمانە (کوردی + ئینگلیزیی پزیشکی) بۆ پزیشکەکەت ئامادە بکە.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="visit.css">
+<script defer src="visit.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<header class="no-print">
+  <a id="home" href="./"><img src="logo.webp" width="36" height="36" alt="">Agaii</a>
+  <nav dir="ltr" aria-label="Language">
+    <button type="button" data-lang="ckb">کوردی</button>
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="en">English</button>
+  </nav>
+</header>
+<main class="vis-main">
+  <div class="vis-hero no-print">
+    <h1 id="visTitle" tabindex="-1">ئامادەکاری بۆ دیداری پزیشک</h1>
+    <p id="visSub"></p>
+    <p class="vis-priv" id="visPriv"></p>
+  </div>
+
+  <aside class="vis-urgent no-print" id="visUrgent"></aside>
+
+  <form id="visForm" class="vis-form no-print" aria-labelledby="visTitle" novalidate>
+    <div class="vis-card">
+      <div class="vis-field">
+        <label for="visReason" id="lblReason"></label>
+        <p class="vis-hint" id="hintReason"></p>
+        <textarea id="visReason" name="reason" rows="2" maxlength="320" dir="auto" aria-describedby="hintReason"></textarea>
+      </div>
+      <button type="button" class="vis-btn soft" id="visImportJournal"></button>
+      <span class="vis-status" id="visImportMsg" role="status"></span>
+    </div>
+
+    <fieldset class="vis-card" id="fsSymptoms">
+      <legend id="legSymptoms"></legend>
+      <p class="vis-hint" id="hintSymptoms"></p>
+      <div id="symGroups"></div>
+    </fieldset>
+
+    <div class="vis-two">
+      <fieldset class="vis-card">
+        <legend id="legDuration"></legend>
+        <div class="vis-radios" id="durOptions"></div>
+      </fieldset>
+
+      <fieldset class="vis-card">
+        <legend id="legImpact"></legend>
+        <div class="vis-checks" id="impOptions"></div>
+      </fieldset>
+    </div>
+
+    <div class="vis-card">
+      <h2 id="hdContext"></h2>
+      <div class="vis-two">
+        <div class="vis-field">
+          <label for="visSleep" id="lblSleep"></label>
+          <select id="visSleep" name="sleep"></select>
+        </div>
+        <div class="vis-field">
+          <label for="visPrev" id="lblPrev"></label>
+          <select id="visPrev" name="prev"></select>
+        </div>
+      </div>
+      <div class="vis-field">
+        <label for="visMeds" id="lblMeds"></label>
+        <p class="vis-hint" id="hintMeds"></p>
+        <input type="text" id="visMeds" name="meds" maxlength="200" dir="auto" aria-describedby="hintMeds">
+      </div>
+    </div>
+
+    <fieldset class="vis-card">
+      <legend id="legQuestions"></legend>
+      <div class="vis-checks" id="qOptions"></div>
+      <div class="vis-field" style="margin-top:12px">
+        <label for="visCustomQ" id="lblCustomQ"></label>
+        <input type="text" id="visCustomQ" name="custom_q" maxlength="200" dir="auto">
+      </div>
+    </fieldset>
+
+    <div class="vis-save-bar">
+      <div class="vis-check-line">
+        <input type="checkbox" id="visRemember" name="remember">
+        <label for="visRemember" id="lblRemember"></label>
+      </div>
+      <div class="vis-actions">
+        <button type="submit" class="vis-btn go" id="btnBuild"></button>
+        <button type="button" class="vis-btn" id="btnClear"></button>
+      </div>
+    </div>
+  </form>
+
+  <section class="vis-sheet-wrap" id="visOutput" aria-labelledby="sheetHeading">
+    <div class="vis-toolbar no-print">
+      <h2 id="sheetHeading" tabindex="-1"></h2>
+      <div class="vis-actions">
+        <button type="button" class="vis-btn go" id="btnPrint"></button>
+        <button type="button" class="vis-btn" id="btnDoctorScreen"></button>
+        <button type="button" class="vis-btn" id="btnCopy"></button>
+      </div>
+      <span class="vis-status" id="visCopyMsg" role="status"></span>
+    </div>
+    <div class="vis-sheet" id="visSheet"></div>
+  </section>
+</main>
+</body>
+</html>

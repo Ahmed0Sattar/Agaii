@@ -44,6 +44,7 @@ let curCity='all';
 directory.innerHTML=
  '<h2>'+special+'</h2>'+
  '<p>'+t("ئەمە لیستێکی تەواو نییە. ناوەکان لە سەرچاوەی گشتییەوە هاتوون و بەپێی پیت ڕیزکراون، نەک بەپێی باشی. ڕیکلام نییە. پێش سەردان ناونیشان و کاتی دەوام پشتڕاست بکەرەوە.","هذه ليست قائمة كاملة. الأسماء من مصادر عامة ومرتبة أبجدياً لا حسب الأفضلية، وليست إعلاناً. تأكّد من العنوان وأوقات الدوام قبل الزيارة.","This is not a complete list. Names come from public sources and are in alphabetical order, not ranked. It is not advertising. Confirm the address and hours before you go.")+'</p>'+
+ '<p style="margin:12px 0"><a class="fv-btn" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;background:var(--button);color:#fff;font-weight:700;text-decoration:none" href="visit.html?lang='+lang+'">🩺 '+t('ئامادەکاریی ٢ خولەک بۆ دیداری پزیشک (پەڕەی کوردی ↔ ئینگلیزی)','تحضير دقيقتين لزيارة الطبيب (عربي ↔ إنجليزي)','2-Minute Bilingual Doctor Visit Prep (Kurdish ↔ English)')+'</a></p>'+
  '<div class="doc-filters" id="docFilters"></div>'+
  '<div id="docList"></div>'+
  '<details class="first-visit"><summary>'+t('یەکەم سەردانت لای پزیشک یان دەروونناس چۆنە؟ (بۆ لابردنی ترس)','ماذا يحدث في زيارتك الأولى للطبيب أو المعالج النفسي؟','What happens at your first mental health appointment?')+'</summary>'+
@@ -53,7 +54,7 @@ directory.innerHTML=
   '<li>'+t('ئاساییە تێبینییەکانت لەگەڵ خۆت ببەیت: پێویست ناکات هەموو شتێکت لەبیر بێت — بنووسە نیشانەکان کەی دەستیان پێکردووە.','من الرائع إحضار ملاحظاتك: لا تحتاج لتذكّر كل شيء؛ اكتب متى بدأت الأعراض وكيف تؤثر في يومك.','Bring notes with you: You do not need to memorize everything — jot down when symptoms started and how they affect daily life.')+'</li>'+
   '<li>'+t('سێ پرسیاری باش بۆ یەکەم دیدار: «تێگەیشتنت چییە لە دۆخەکەم؟»، «بژاردەکانی چارەسەر چین؟»، «چەند کات دەخایەنێت تا هەست بە گۆڕان بکەم؟»','ثلاثة أسئلة ممتازة: «ما تقييمك لحالتي؟»، «ما خيارات العلاج المتاحة؟»، «متى أتوقع بداية التحسن؟»','Three helpful questions to ask: “What do you think is going on?”, “What are my options?”, and “When should we review progress?”')+'</li>'+
  '</ul>'+
- '<a class="fv-btn" href="weekly.html?lang='+lang+'">🖨 '+t('پوختەی ٢٨ ڕۆژت بۆ دیداری پزیشک ئامادە بکە','جهّز ملخص آخر ٢٨ يوماً لزيارة الطبيب','Prepare your 28-day Doctor Visit Summary')+'</a>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="fv-btn" href="visit.html?lang='+lang+'">🩺 '+t('پەڕەی دووزمانەی نیشانەکانم ئامادە بکە','جهّز ورقة الأعراض ثنائية اللغة','Build Bilingual Symptom Handout')+'</a><a class="fv-btn" href="weekly.html?lang='+lang+'">🖨 '+t('پوختەی ٢٨ ڕۆژی ڕۆژنامچە','ملخص ٢٨ يوماً','28-Day Log Summary')+'</a></div>'+
  '</details>'+
  '<p style="margin-top:12px">'+t('پشکنینی سەرچاوە','مراجعة المصادر','Sources checked')+' · 2026-12-27</p><p><a href="'+lang+'-about.html#report">'+t("پزیشکیت و دەتەوێت زانیارییەکەت زیاد بکرێت، ڕاست بکرێتەوە یان لاببرێت؟","هل أنت طبيب وتريد إضافة بياناتك أو تصحيحها أو حذفها؟","Are you a doctor? Ask to be added, corrected or removed.")+'</a></p>';
 function renderDocs(){
