@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),root=document.documentElement;
 const langs=['ckb','ar','en'];
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
-let cat='all',query='';
+let cat='all',query='',limit=12,quiz=null;
 const t=s=>s.split('|')[i];
 const homeUrl=()=>['./','ar.html','en.html'][i];
 
@@ -87,7 +87,62 @@ const TERMS=[
 ];
 
 function norm(s){
-  return s.toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+  return s.normalize('NFKC').toLowerCase().replace(/[\u064b-\u065fـ\u200c\u200d]/g,'').replace(/[يىێ]/g,'ی').replace(/ك/g,'ک').replace(/[إآأ]/g,'ا').replace(/[ةە]/g,'ه').replace(/ڕ/g,'ر').replace(/ڵ/g,'ل').replace(/ۆ/g,'و').trim();
+}
+const nameOf=item=>item[[1,2,0][i]];
+const midnight=new Date();
+const today=Math.floor(Date.UTC(midnight.getFullYear(),midnight.getMonth(),midnight.getDate())/864e5);
+const digits=v=>i===2?String(v):String(v).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
+
+// Word of the day: a fixed walk through all terms, one per calendar day.
+function wordOfDay(){
+  const box=$('dicDay'),item=TERMS[(today*7)%TERMS.length];
+  box.replaceChildren();
+  const h=document.createElement('small');h.textContent=t('وشەی ئەمڕۆ|كلمة اليوم|Word of the day');
+  const w=document.createElement('h2');w.textContent=nameOf(item);
+  const p=document.createElement('p');p.textContent=t(item[4]);
+  const e=document.createElement('p');e.className='dic-ex';e.textContent=t(item[5]);
+  const go=document.createElement('button');go.type='button';go.className='dic-start';
+  go.textContent=t('٥ وشە تاقی بکەرەوە|اختبر ٥ كلمات|Try 5 words');go.onclick=startQuiz;
+  box.append(h,w,p,e,go);
+}
+
+function mix(a){for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
+// A definition that contains its own term would give the answer away.
+const fair=item=>!norm(t(item[4])).includes(norm(nameOf(item)));
+function startQuiz(){
+  quiz={at:0,score:0,rows:mix(TERMS.filter(fair)).slice(0,5).map(item=>{
+    const near=mix(TERMS.filter(x=>x!==item&&x[3]===item[3])),far=mix(TERMS.filter(x=>x[3]!==item[3]));
+    return [item,mix([item,...near.concat(far).slice(0,2)])];
+  })};
+  drawQuiz();
+}
+function drawQuiz(){
+  const box=$('dicDay');box.replaceChildren();
+  const make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;box.append(e);return e};
+  const button=(text,cls,fn)=>{const b=make('button',text,cls);b.type='button';b.onclick=fn;return b};
+  if(quiz.at===5){
+    const h=make('h2',t('تەواو بوو!|انتهيت!|Done!'));h.tabIndex=-1;
+    make('p',digits(quiz.score)+' / '+digits(5)+' · '+(quiz.score>3?t('زۆر باشە.|ممتاز.|Well done.'):t('هەر جارێک دەیکەیت زیاتر لەبیرت دەمێنێت.|كل محاولة تثبّت المعنى أكثر.|Each try helps the meanings stick.')));
+    button(t('٥ وشەی تر|٥ كلمات أخرى|Another 5'),'dic-start',startQuiz);
+    button(t('داخستن|إغلاق|Close'),'dic-btn',()=>{quiz=null;wordOfDay();$('dicDay').scrollIntoView({block:'nearest'})});
+    h.focus({preventScroll:true});return;
+  }
+  const [item,choices]=quiz.rows[quiz.at];
+  make('small',digits(quiz.at+1)+' / '+digits(5));
+  const h=make('h2',t('ئەمە کام وشەیە؟|ما هذه الكلمة؟|Which word is this?'));h.tabIndex=-1;
+  make('p',t(item[4]));
+  const opts=[];
+  choices.forEach(c=>{
+    const b=button(nameOf(c),'dic-opt',()=>{
+      opts.forEach(([x,o])=>{x.disabled=true;if(o===item)x.classList.add('right')});
+      if(c===item)quiz.score++;else b.classList.add('wrong');
+      const say=make('p',(c===item?t('✓ دروستە. |✓ صحيح. |✓ Correct. '):t('وەڵامەکە: |الإجابة: |The answer: ')+nameOf(item)+'. ')+t(item[5]),'dic-ex');say.setAttribute('role','status');
+      button(t('دواتر|التالي|Next'),'dic-start',()=>{quiz.at++;drawQuiz()}).focus({preventScroll:true});
+    });
+    opts.push([b,c]);
+  });
+  h.focus({preventScroll:true});
 }
 
 function render(){
@@ -95,22 +150,23 @@ function render(){
   $('home').href=homeUrl();
   document.querySelectorAll('header nav button').forEach((b,j)=>{
     b.setAttribute('aria-pressed',String(j===i));
-    b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);render()};
+    b.onclick=()=>{i=j;quiz=null;history.replaceState(null,'','?lang='+langs[i]);render()};
   });
   $('dicTitle').textContent=t('فەرهەنگی دەروونناسی کوردی|قاموس علم النفس الكردي والعربي|Kurdish Psychology Dictionary');
   document.title=$('dicTitle').textContent+' · Agaii';
   $('dicSub').textContent=t(
     '٦٠ زاراوەی گرنگی دەروونناسی بە کوردیی سۆرانی، ئینگلیزی و عەرەبی — بە زمانی سادە و نموونەی ڕۆژانە بگەڕێ و هاوبەشی بکە.|٦٠ مصطلحاً أساسياً في علم النفس بالكردية والعربية والإنجليزية مع شرح بسيط ومثال يومي.|60 essential psychology terms in Sorani Kurdish, Arabic, and English with plain explanations and everyday examples.'
   );
+  if(!quiz)wordOfDay();
   const qInput=$('dicQuery');
-  qInput.placeholder=t('بگەڕێ بە کوردی، ئینگلیزی یان عەرەبی (بۆ نموونە: Burnout، سنوور، قلق)…|ابحث بالكردية أو العربية أو الإنجليزية (مثلاً: Burnout، حدود، قلق)…|Search in English, Sorani, or Arabic (e.g., Burnout, Gaslighting, سنوور)…');
+  qInput.placeholder=t('گەڕان: سنوور، قلق، Burnout|ابحث: حدود، قلق، Burnout|Search: burnout, سنوور');
 
   const catsBox=$('dicCats');catsBox.replaceChildren();
   CATS.forEach(([id,lbl])=>{
     const b=document.createElement('button');b.type='button';b.className='dic-cat';
     b.setAttribute('role','tab');b.setAttribute('aria-selected',String(cat===id));
     b.textContent=t(lbl);
-    b.onclick=()=>{cat=id;render()};
+    b.onclick=()=>{cat=id;limit=12;render()};
     catsBox.append(b);
   });
 
@@ -130,7 +186,7 @@ function render(){
   }
 
   const catName=id=>t((CATS.find(c=>c[0]===id)||CATS[0])[1]);
-  filtered.forEach(item=>{
+  filtered.slice(0,limit).forEach(item=>{
     const [en,ckb,ar,cId,def,ex,slug]=item;
     const card=document.createElement('article');card.className='dic-card';
     const mainHeading=i===0?ckb:i===1?ar:en;
@@ -166,8 +222,14 @@ function render(){
     }
     list.append(card);
   });
+  if(filtered.length>limit){
+    const more=document.createElement('button');more.type='button';more.className='dic-more';
+    more.textContent=t('وشەی زیاتر|كلمات أكثر|More words')+' ('+digits(filtered.length-limit)+')';
+    more.onclick=()=>{const from=limit;limit+=12;render();const next=list.children[from].querySelector('h2');next.tabIndex=-1;next.focus()};
+    list.append(more);
+  }
 }
 
-$('dicQuery').addEventListener('input',e=>{query=e.target.value;render()});
+$('dicQuery').addEventListener('input',e=>{query=e.target.value;limit=12;render()});
 render();
 })();
