@@ -195,6 +195,7 @@ function installSearch(page){
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
  ['arcade','یاریگەی مێشک|ساحة العقل|Mind Arcade','brain puzzle connections']
  ])add(3,page(id),label,id+' '+extra)
+ add(3,page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','question whatsapp couple family friends پرسیار واتساپ هاوسەر خێزان هاوڕێ سؤال واتساب زوج عائلة صديق')
  add(1,page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','programme program plan course sleep anxiety anger study خەو نیگەرانی تووڕەیی خوێندن نوم قلق غضب دراسة reminder بیرهێنانەوە تذكير')
  add(1,page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','dictionary words terms زاراوە')
  ;['پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes','سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?','تەنها یەک دێڕ|سطر واحد فقط|Just one line','بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM','ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment','ئامادەکاریی ٥ خولەک بۆ خەوی ئارام|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down'].forEach((name,j)=>
