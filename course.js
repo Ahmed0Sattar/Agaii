@@ -17,13 +17,15 @@ const sources={
  ng116:['NICE NG116','https://www.nice.org.uk/guidance/ng116/chapter/Recommendations'],
  sleep:['European Insomnia Guideline 2023','https://doi.org/10.1111/jsr.14035'],
  rcpsych:['Royal College of Psychiatrists','https://www.rcpsych.ac.uk/mental-health/treatments-and-wellbeing/cognitive-behavioural-therapy-(cbt)'],
+ iocdf:['IOCDF','https://iocdf.org/faith-ocd/living-with-ocd-religious-traditions/islam-and-ocd/'],
+ concordia:['Concordia University','https://www.eurekalert.org/pub_releases/2014-04/cu-tst040814.php'],
  ucl:['UCL CBT competences','https://www.ucl.ac.uk/pals/sites/pals/files/cbt_competences_map.pdf'],
  ctsr:['CTS-R manual','https://sheffield.ac.uk/media/37021/download']
 };
-const tools={'panic-course.html':'کۆرسی تەواوی پانیک: ٨ وانە|دورة الهلع الكاملة: ٨ دروس|Full panic course: 8 lessons','thought.html':'بیرێکی خۆت تاقی بکەرەوە|افحص فكرة لديك|Test one of your own thoughts','now.html':'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','visit.html':'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Prepare for an appointment','program.html':'بەرنامەی ڕۆژانە|البرنامج اليومي|The daily programme'};
+const tools={'ocd-course.html':'کۆرسی تەواوی وەسواس: ٩ وانە|دورة الوسواس الكاملة: ٩ دروس|Full OCD course: 9 lessons','panic-course.html':'کۆرسی تەواوی پانیک: ٨ وانە|دورة الهلع الكاملة: ٨ دروس|Full panic course: 8 lessons','thought.html':'بیرێکی خۆت تاقی بکەرەوە|افحص فكرة لديك|Test one of your own thoughts','now.html':'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','visit.html':'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Prepare for an appointment','program.html':'بەرنامەی ڕۆژانە|البرنامج اليومي|The daily programme'};
 const lessons=(X.data||window.cbtCourse).flatMap((src,part)=>src.split('\n\n').map(block=>{
- const [head,...rest]=block.split('\n'),[id,icon,read,source]=head.slice(2).split('|'),l={id,icon,read,source,part,text:[],wrong:[]};
- for(const line of rest){const v=line.slice(2);if(line[0]==='P')l.text.push(v);else if(line[0]==='-')l.wrong.push(v);else l[line[0]]=v}
+ const [head,...rest]=block.split('\n'),[id,icon,read,source]=head.slice(2).split('|'),l={id,icon,read,source,part,text:[],wrong:[],rows:[]};
+ for(const line of rest){const v=line.slice(2);if(line[0]==='P')l.text.push(v);else if(line[0]==='-')l.wrong.push(v);else if(line[0]==='B')l.rows.push(v);else l[line[0]]=v}
  return l
 })),N=lessons.length;
 
@@ -83,6 +85,7 @@ function lesson(l){
  const h=add(a,'h1',l.icon+' '+t(l.T));h.tabIndex=-1;h.id='heading';
  if(l.C)box(a,'گرنگ|مهم|Important',l.C,'care');
  for(const x of l.text)add(a,'p',t(x));
+ if(l.rows.length){const tb=add(a,'table','','cmp');l.rows.forEach((x,k)=>{const tr=add(tb,'tr');for(const c of t(x).split(' / ')){const d=add(tr,k?'td':'th',c);if(!k)d.scope='col'}})}
  if(l.E)box(a,'نموونە|مثال|Example',l.E,'');
  if(l.S)box(a,X.story||'نموونە|مثال|Example',l.S,'');
  if(l.K){const d=add(a,'div','','talk');add(d,'b',t('لە ژووری چارەسەردا|في غرفة العلاج|In the therapy room'));for(const line of t(l.K).split(' / ')){const at=line.indexOf(':'),p=add(d,'p','',/^(چارەسەرکار|المعالج|Therapist)/.test(line)?'':'mine');add(p,'strong',line.slice(0,at+1));p.append(line.slice(at+1))}}

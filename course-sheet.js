@@ -4,6 +4,8 @@
 const typed={},P='percent';
 const sheets={
  circle:['بازنەی من|حلقتي|My circle',['دەستپێکەر|المُثير|Trigger','هەستی جەستە|إحساس الجسم|Body sensation','بیری ترسناک|الفكرة المخيفة|Frightening thought','ترس|الخوف|Fear','چی دەکەم|ما أفعله|What I do']],
+ ocdcircle:['بازنەی من|حلقتي|My circle',['دەستپێکەر|المُثير|Trigger','بیر|الفكرة|Thought','مانایەک کە پێی دەدەم|المعنى الذي أعطيه لها|The meaning I give it','نیگەرانی|القلق|Anxiety','کرداری دووبارە|الفعل المتكرر|Repeated act']],
+ ocdplan:['پلانی داهاتووم|خطتي للمستقبل|My plan',['نیشانە زووەکانم|علاماتي المبكرة|My early signs','یەکەم هەنگاوم|خطوتي الأولى|My first step','کام کردار ناکەم|أي فعل لن أقوم به|Which act I won’t do','کێ یارمەتیم دەدات و چی دەڵێت|من يساعدني وماذا يقول|Who helps me, and what they’ll say','کەی پسپۆڕ دەبینم|متى أراجع مختصاً|When I’ll see a specialist']],
  test:['تاقیکردنەوەکەم|اختباري|My experiment',['پێشبینییەکەم: ئەگەر … ئەوا …|توقّعي: إذا … فإن …|My prediction: if … then …',['باوەڕم پێش تاقیکردنەوە|تصديقي قبل الاختبار|Belief before',P],'چی دەکەم، کەی و لە کوێ|ماذا أفعل، متى وأين|What I’ll do, when and where','چ خۆپاراستنێک بەجێ دەهێڵم|أي سلوك أمان أتركه|Which safety behaviour I’ll drop','بەڕاستی چی ڕوویدا|ماذا حدث فعلاً|What really happened',['باوەڕم دوای تاقیکردنەوە|تصديقي بعد الاختبار|Belief after',P],'چی فێر بووم|ماذا تعلّمت|What I learned']],
  ladder:['پلێکانەکەم|سلّمي|My ladder',[1,2,3,4,5].map(n=>['هەنگاوی |الخطوة |Step '.split('|').map((s,k)=>s+(k<2?'٠١٢٣٤٥'[n]:n)).join('|'),'rung'])],
  plan:['پلانی دوای کۆرس|خطة ما بعد الدورة|My plan',['بە یەک ڕستە: چی پانیکەکەمی بەردەوام دەکرد؟|في جملة: ما الذي كان يبقي الهلع؟|In one sentence: what kept my panic going?','ئەو تاقیکردنەوەیەی زۆرترین شتی فێر کردم|الاختبار الذي علّمني أكثر|The experiment that taught me most','نیشانە زووەکانم|علاماتي المبكرة|My early signs','لە هەفتەی یەکەمی گەڕانەوەدا چی دەکەم|ماذا أفعل في أول أسبوع إن عادت|What I’ll do in the first week if it returns','پەیوەندی بە کێوە دەکەم|بمن أتصل|Who I’ll contact']]
@@ -16,18 +18,18 @@ function picture(labels){
  const mk=(n,o)=>{const x=document.createElementNS(NS,n);for(const k in o)x.setAttribute(k,o[k]);svg.append(x);return x};
  mk('circle',{cx:160,cy:125,r:92,fill:'none',stroke:'#08817a','stroke-width':3,'stroke-dasharray':'5 6'});
  for(let k=0;k<5;k++){const m=(-90+72*k+36)*Math.PI/180,x=160+92*Math.cos(m),y=125+92*Math.sin(m),g=mk('path',{d:'M-6 -7L7 0L-6 7Z',fill:'#08817a'});g.setAttribute('transform','translate('+x+' '+y+') rotate('+(-90+72*k+36+90)+')')}
- for(let k=0;k<5;k++){const [x,y]=pt(k);mk('circle',{cx:x,cy:y,r:24,fill:k===2?'#d9782f':'#0b5563'});const n=mk('text',{x,y:y+7,'text-anchor':'middle',fill:'#fff','font-size':20,'font-weight':700});n.textContent=labels.num[k]}
+ for(let k=0;k<5;k++){const [x,y]=pt(k);mk('circle',{cx:x,cy:y,r:24,fill:k===(labels.hot??2)?'#d9782f':'#0b5563'});const n=mk('text',{x,y:y+7,'text-anchor':'middle',fill:'#fff','font-size':20,'font-weight':700});n.textContent=labels.num[k]}
  return svg
 }
 window.courseSheet=(parent,id,i)=>{
  const t=s=>s.split('|')[i],num=n=>i===2?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),[title,fields]=sheets[id],v=typed[id]??={};
  const box=e(parent,'section','','sheet');e(box,'h2','📝 '+t(title));
  e(box,'p',t('ئەوەی لێرە دەینووسیت پاشەکەوت ناکرێت و بۆ کەس نانێردرێت. ئەگەر دەتەوێت بیهێڵیتەوە، چاپی بکە یان کۆپی بکە.|ما تكتبه هنا لا يُحفظ ولا يُرسل. إن أردت الاحتفاظ به فاطبعه أو انسخه.|What you write here isn’t saved or sent anywhere. To keep it, print or copy it.'),'review');
- if(id==='circle'){const l=fields.map(t);l.num=[1,2,3,4,5].map(num);box.append(picture(l))}
+ if(/circle/.test(id)){const l=fields.map(t);l.num=[1,2,3,4,5].map(num);if(id==='ocdcircle')l.hot=4;box.append(picture(l))}
  fields.forEach((f,k)=>{
   const [name,type]=Array.isArray(f)?f:[f],row=e(box,'label','',type==='rung'?'rung':'');
   if(type===P){const o=e(row,'span',t(name)+': '),b=e(o,'b',num(v[k]??50)),r=e(row,'input');r.type='range';r.min=0;r.max=100;r.step=5;r.value=v[k]??50;r.oninput=()=>{v[k]=+r.value;b.textContent=num(r.value)};return}
-  e(row,'span',(id==='circle'?num(k+1)+'. ':'')+t(name));
+  e(row,'span',(/circle/.test(id)?num(k+1)+'. ':'')+t(name));
   const a=e(row,'textarea');a.rows=type==='rung'?1:2;a.maxLength=400;a.dir='auto';a.value=v[k]||'';a.oninput=()=>{v[k]=a.value};
   if(type==='rung'){const s=e(row,'input');s.type='number';s.min=0;s.max=100;s.step=5;s.placeholder='٠–١٠٠|٠–١٠٠|0–100'.split('|')[i];s.setAttribute('aria-label',t('ترس لە ٠ تا ١٠٠|الخوف من ٠ إلى ١٠٠|Fear from 0 to 100'));s.value=v['n'+k]??'';s.oninput=()=>{v['n'+k]=s.value}}
  });
