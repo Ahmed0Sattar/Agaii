@@ -145,6 +145,7 @@ Q بۆچی هەڵاتن لە شوێنەکە کێشەکە درێژ دەکاتەو
 - چونکە هەڵاتن دڵ لاواز دەکات|لأن الهروب يضعف القلب|Because escaping weakens the heart
 - چونکە خەڵک لێم تووڕە دەبن|لأن الناس يغضبون مني|Because people get angry with me
 W ئارامبوونەوەی خێرا هەڵاتنەکە بەهێز دەکات، و جاری داهاتوو ترسەکە زووتر دێت.|الراحة السريعة تقوّي الهروب، فيأتي الخوف أسرع في المرة القادمة.|Quick relief rewards escaping, so fear comes sooner next time.
+L panic-course.html
 
 # social|👥|social|cg159
 T ترسی کۆمەڵایەتی: سەرنج بۆ دەرەوە|القلق الاجتماعي: انقل انتباهك للخارج|Social anxiety: turn attention outward
