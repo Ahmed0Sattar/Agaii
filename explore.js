@@ -203,6 +203,7 @@ function installSearch(page){
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
  ['arcade','یاریگەی مێشک|ساحة العقل|Mind Arcade','brain puzzle connections']
  ])add(3,page(id),label,id+' '+extra)
+ add(3,page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','detective mystery clues psychology evidence یاری بەڵگە أدلة تحقيق');
  add(3,page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','question whatsapp couple family friends پرسیار واتساپ هاوسەر خێزان هاوڕێ سؤال واتساب زوج عائلة صديق')
  add(1,page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','programme program plan course sleep anxiety anger study خەو نیگەرانی تووڕەیی خوێندن نوم قلق غضب دراسة reminder بیرهێنانەوە تذكير')
  for(const [id,label,extra] of [
@@ -324,6 +325,7 @@ function open(editing){
  if(editing)sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));const list=make('div','toolGrid');if(!editing)sheet.append(dailyCard(),guideLinks());sheet.append(list);
  if(!editing){
  list.append(...Object.keys(tools).map(tile));sheet.append(planLink(),dailyLink());
+ const detective=make('a','toolBack',t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective'));detective.href='detective.html?lang='+lang;sheet.append(detective);
  const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";
  const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='12px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
  const life=make('a','toolBack',t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator'));life.href='life.html?lang='+lang;sheet.append(life,vaultBtn,about);
