@@ -198,6 +198,7 @@ function installSearch(page){
  stories:'تۆ چی دەکەیت؟|ماذا تفعل؟|What would you do?'
  }))add(3,media+'#'+id,label,id==='ink'?'color stroop':id)
  for(const [id,label,extra] of [
+ ['focuslab','تاقیگەی مێشک|مختبر العقل|Mind Lab','advanced psychological games flanker rotation switch یاری ألعاب تركيز'],
  ['life','ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','life simulator scenarios stories چیرۆک محاكاة قصص'],
  ['gym','ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','memory focus attention technique'],
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
@@ -326,7 +327,7 @@ function open(editing){
  list.append(...Object.keys(tools).map(tile));sheet.append(planLink(),dailyLink());
  const about=make("a","toolBack",t("دەربارەی ئاگایی|عن ئاگایی|About Agaii"));about.href=lang+"-about.html";
  const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='12px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
- const life=make('a','toolBack',t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator'));life.href='life.html?lang='+lang;sheet.append(life,vaultBtn,about);
+ const life=make('a','toolBack',t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator'));life.href='life.html?lang='+lang;const labLink=make('a','toolBack',t('تاقیگەی مێشک|مختبر العقل|Mind Lab'));labLink.href='focuslab.html?lang='+lang;sheet.append(labLink,life,vaultBtn,about);
  if(isHome){const own=make('button','toolBack',t('کورتەڕێگاکانی خۆم هەڵبژێرە|اختر اختصاراتي|Choose my own shortcuts'));own.type='button';own.onclick=()=>{sheet.close();open(true)};sheet.append(own)}
  if(isHome&&!i){const extra=make('div','extra14');extra.append(...[...original.cloneNode(true).querySelectorAll('a')].filter(a=>a.hash&&a.hash!=='#doctors'));extra.onclick=()=>sheet.close();sheet.append(extra)}
  }else{
