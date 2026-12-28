@@ -50,7 +50,7 @@ const lessons=`بێ سەیرکردن|من دون النظر|Recall before lookin
 هەڵەی بە دڵنیایی باشترین شوێن پیشان دەدات بۆ ڕاهێنانی داهاتوو.|الخطأ مع الثقة يدلّك على أفضل مكان للتدريب التالي.|A confident mistake shows exactly where to practise next.
 
 بینین و لێکدانەوە|الملاحظة والتفسير|Observation or interpretation
-ئەوەی کامێرا تۆماری دەکات لەوەی تۆ لێکی دەدەیتەوە جیا بکەوە. بێدەنگی چاوەدێری دەکرێت، هۆکارەکەی نا.|افصل ما تسجّله الكاميرا عن تفسيرك. يمكنك ملاحظة الصمت دون معرفة سببه.|Separate what a camera could record from what you infer. You can observe silence without knowing its cause.
+ئەوەی کامێرا تۆماری دەکات لەوەی تۆ لێکی دەدەیتەوە جیا بکەرەوە. بێدەنگی چاوەدێری دەکرێت، هۆکارەکەی نا.|افصل ما تسجّله الكاميرا عن تفسيرك. يمكنك ملاحظة الصمت دون معرفة سببه.|Separate what a camera could record from what you infer. You can observe silence without knowing its cause.
 کامەیان چاوەدێرییە؟|أيّهما ملاحظة؟|Which is an observation?
 لە کۆبوونەوەکەدا قسەی نەکرد|لم تتكلّم في الاجتماع|She said nothing in the meeting
 حەزی لە بیرۆکەکەم نەبوو|لم تعجبها فكرتي|She disliked my idea
