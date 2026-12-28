@@ -25,9 +25,77 @@
  function paint(v){root.dataset.palette=v;root.classList.toggle('dark',v==='midnight');q('meta[name="theme-color"]').content=({forest:'#e7f3e6',ocean:'#e6f7fc',midnight:'#12213d'})[v]}
  paint(themeName);
  const panel=ui('section','personal wrap','<div class="prefTop"><h2>'+t('بۆ تۆ','لك','For you')+'</h2><button>'+settings+'</button></div><div class="picks"></div>');
- q('.intro').after(panel);
+ (q('.four32')||q('.intro')).after(panel);
+ // Each row follows the interest order above. First four prompts rotate,
+ // then the longer versions add one or two follow-up steps.
+ const practices=[
+ [
+ 'یەک شت دیاری بکە کە دەتوانێت تا بەیانی چاوەڕێ بکات.|حدّد أمراً يمكنه الانتظار حتى الصباح.|Name one thing that can wait until morning.',
+ 'بۆ ئەمشەو شوێنێک بۆ دانانی مۆبایلەکەت هەڵبژێرە.|اختر مكاناً تضع فيه هاتفك الليلة.|Choose where to leave your phone tonight.',
+ 'بیر لە شەوێکی ئارام بکەرەوە. چی جیاواز بوو؟|تذكّر ليلة هادئة. ما الذي كان مختلفاً؟|Think of a peaceful evening. What was different?',
+ 'پێش خەوتن حەز دەکەیت گوێ لە چ دەنگێک بگریت؟|أي صوت تحب سماعه قبل النوم؟|What sound would you enjoy before bed?',
+ 'دوو کاری سادە بۆ کۆتایی شەوەکەت ڕیز بکە.|رتّب خطوتين بسيطتين لإنهاء يومك.|Put two simple evening activities in order.',
+ 'چی لەوانەیە ڕێگرت لێ بکات؟ پلانێکی کورتتر دابنێ.|ما الذي قد يعطّلك؟ حضّر نسخة أقصر من خطتك.|What might get in the way? Make a shorter version of your plan.'
+ ],[
+ 'سێ ڕەنگ لە دەوروبەرت بدۆزەرەوە.|ابحث عن ثلاثة ألوان حولك.|Find three colours around you.',
+ 'گوێ لە دەنگێکی نزیک و دەنگێکی دوور بگرە.|انتبه لصوت قريب وآخر بعيد.|Notice one nearby sound and one far away.',
+ 'تێبینی بکە پێیەکانت چۆن بەر زەوی دەکەون.|لاحظ كيف تلامس قدماك الأرض.|Notice how your feet meet the floor.',
+ 'شتێک هەڵبژێرە و سێ وردەکاریی تێدا بدۆزەرەوە.|اختر شيئاً ولاحظ فيه ثلاث تفاصيل.|Pick an object and notice three small details.',
+ 'وەسفی ئەوە بکە کە تێبینیت کرد، بەبێ هەڵسەنگاندن.|صِف ما لاحظته من دون تقييمه.|Describe what you noticed without judging it.',
+ 'بۆ دوو خولەک سەرنج بدەوە بە دەوروبەرت. چی گۆڕاوە؟|راقب محيطك لدقيقتين. ما الذي تغيّر؟|Spend two minutes noticing your surroundings again. What changed?'
+ ],[
+ 'بیر لە کەسێک بکەرەوە کە دەتەوێت سوپاسی بکەیت. بۆچی؟|فكّر بشخص تود شكره. لماذا؟|Think of someone you want to thank. What did they do?',
+ 'پرسیارێک بۆ هاوڕێیەک ئامادە بکە کە وەڵامەکەی بەڵێ یان نەخێر نەبێت.|حضّر سؤالاً لصديق لا يُجاب عنه بنعم أو لا.|Think of a question for a friend that needs more than a yes or no.',
+ 'بیر لە جارێک بکەرەوە کە کەسێک بە باشی گوێی لێ گرتیت.|تذكّر مرّة أنصت لك فيها أحد باهتمام.|Remember a time someone really listened to you.',
+ 'ڕستەیەک بۆ داواکردنی کەمێک کات بۆ خۆت دابڕێژە.|صغ جملة تطلب فيها بعض الوقت لنفسك.|Find a kind way to ask for a little time to yourself.',
+ 'ئەوەی دەتەوێت بیڵێیت بە دوو ڕستە تاقی بکەرەوە.|تدرّب على ما تريد قوله بجملتين.|Practise what you might say in two sentences.',
+ 'خۆت لە جێی بەرامبەرەکەت دابنێ. کام وشە دەگۆڕیت؟|تخيّل نفسك مكان الطرف الآخر. أي كلمة ستغيّر؟|Imagine hearing those words. Which one would you change?'
+ ],[
+ 'بەبێ سەیرکردنی تێبینییەکانت سێ خاڵ لە وانەی دوێنێ بهێنەرەوە یاد.|استرجع ثلاث نقاط من درس الأمس دون ملاحظاتك.|Recall three points from yesterday’s lesson without notes.',
+ 'چەمکێکی نوێ بە یەک ڕستە ڕوون بکەرەوە.|اشرح مفهوماً جديداً بجملة واحدة.|Explain a new idea in one sentence.',
+ 'بابەتێکی سەخت بکە بە پرسیارێک.|حوّل موضوعاً صعباً إلى سؤال.|Turn a difficult topic into a question.',
+ 'دوو چەمک کە تێکەڵیان دەکەیت بەراورد بکە.|قارن بين مفهومين يختلطان عليك.|Compare two ideas you often mix up.',
+ 'وەڵامەکەت بە تێبینییەکانت بەراورد بکە. چی لەبیر چوو؟|قارن إجابتك بملاحظاتك. ماذا فاتك؟|Check your notes. What did you miss?',
+ 'تێبینییەکانت دابخە و بە نموونەیەک باسی بکەوە.|أغلق ملاحظاتك واشرح الفكرة بمثال.|Close your notes and teach the idea using an example.'
+ ],[
+ 'بە وشەیەکی ورد ناوی هەستی ئێستات بنێ.|سمِّ شعورك الآن بكلمة دقيقة.|Find a precise word for how you feel right now.',
+ 'ئەمڕۆ چی وزەی پێ بەخشیت؟|ما الذي منحك طاقة اليوم؟|What gave you energy today?',
+ 'یەک بڕیاری بچووک کە شانازی پێوە دەکەیت بهێنەرەوە یاد.|تذكّر قراراً صغيراً تفتخر به.|Recall a small choice you are proud of.',
+ 'ئەمڕۆ چیت پێویست بوو و داوات نەکرد؟|ماذا احتجت اليوم ولم تطلبه؟|What did you need today but leave unspoken?',
+ 'پێش ئەو ساتە چی ڕوویدا؟ تەنها ئەوە بڵێ کە دەیزانیت.|ماذا حدث قبل تلك اللحظة؟ اكتفِ بما تعرفه.|What happened just before that moment? Stick to what you know.',
+ 'ئەگەر هاوڕێیەکت لە جێی تۆ بووایە چیت پێ دەگوت؟|ماذا كنت ستقول لصديق في مكانك؟|What would you tell a friend in your position?'
+ ]];
+ function choosePractice(interests,day,offset,minutes){
+  const pool=interests.length?interests:groups.map((_,i)=>i);
+  const turn=day+offset,group=pool[turn%pool.length],row=practices[group];
+  const first=Math.floor(turn/pool.length)%4;
+  return {group,steps:[row[first],row[4],row[5]].slice(0,(minutes+1)/2).map(s=>s.split('|')[idx])};
+ }
+ const practice=ui('div','practice30','');
+ const times=ui('div','minutes30',''),steps=ui('ol','steps30',''),reason=ui('b','reason30','');
+ const next=ui('button','next30',t('پێشنیارێکی تر','اقتراح آخر','Another idea'));
+ const live=ui('div','live30','');
+ live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');
+ live.append(reason,steps);practice.append(times,live,next);
+ panel.querySelector('.picks').before(practice);
+ let minutes=1,offset=0,lastDay;
+ for(const m of [1,3,5]){
+  const b=ui('button','',new Intl.NumberFormat(lang).format(m)+t(' خولەک',' د',' min'));
+  b.onclick=()=>{minutes=m;renderPractice()};times.append(b)
+ }
+ function renderPractice(){
+  const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+  if(day!==lastDay){lastDay=day;offset=0}
+  const {group,steps:items}=choosePractice(selected,day,offset,minutes);
+  reason.textContent=(selected.length?t('لە حەزەکانت','من اهتماماتك','From your interests'):t('پێشنیاری ئەمڕۆ','اقتراح اليوم','Today’s pick'))+' · '+groups[group][0];
+  steps.replaceChildren(...items.map(s=>ui('li','',s)));
+  [...times.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(minutes===2*i+1)))
+ }
+ next.onclick=()=>{offset++;renderPractice()};
+ window.addEventListener('pageshow',renderPractice);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderPractice()});
  function showPicks(){
-  panel.hidden=!selected.length;const list=q('.picks');list.replaceChildren();
+  offset=0;renderPractice();const list=q('.picks');list.hidden=!selected.length;list.replaceChildren();
   for(let j=1;j<=3;j++)for(const i of selected){
    if(list.children.length>=6)break;
    const id=groups[i][j],a=document.getElementById(id);
