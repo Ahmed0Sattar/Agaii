@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>یارمەتیی گونجاو بدۆزەرەوە · Agaii</title>
+<style>
+@font-face{font-family:Agaii;src:url(Regular.woff);font-display:swap}
+@font-face{font-family:Agaii;src:url(Bold.woff);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#102e48;--muted:#405d70;--teal:#006970;--paper:white;--bg:#f1f8fa;--line:#d5e5ea;--alert:#8d3625;--warm:#fff3eb}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#f3faff;--muted:#bed0dc;--teal:#74ded7;--paper:#102a39;--bg:#091e2b;--line:#345365;--alert:#ffcab9;--warm:#422924}
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Agaii,Arial,sans-serif}
+:lang(en) body{font-family:system-ui,sans-serif}
+header,main{width:min(100% - 32px,720px);margin:auto}
+header,nav,.brand,footer,summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:14px 0}
+a{color:var(--teal);font-weight:700;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.brand,nav a,footer a{text-decoration:none}
+nav a,footer a{padding:5px 14px;background:var(--paper);border:1px solid var(--line);border-radius:24px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.32;letter-spacing:normal;margin:16px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+aside{background:var(--warm);border-inline-start:4px solid var(--alert);padding:14px 18px 6px;border-radius:14px;margin:20px 0}
+aside,aside a{color:var(--alert)}
+details{border:1px solid var(--line);border-radius:18px;background:var(--paper);margin:10px 0}
+summary{list-style:none;cursor:pointer;font-weight:700;padding:17px 20px;flex-wrap:nowrap;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--teal);font:24px Arial}
+details[open] summary:after{content:'−'}
+details[open] summary{color:var(--teal)}
+article{padding:0 20px 12px}
+blockquote{margin:12px 0 0;background:var(--bg);padding:12px 16px;border-radius:12px}
+footer{margin:22px 0 12px}
+small{display:block;color:var(--muted);margin-bottom:32px}
+</style>
+</head>
+<body>
+<header><a class="brand" id="home" href="./"><img src="logo.webp" width="38" height="38" alt="">Agaii</a>
+<nav><a lang="ckb" href="?lang=ckb">کوردی</a><a lang="ar" href="?lang=ar">عربي</a><a lang="en" href="?lang=en">EN</a></nav></header>
+<main>
+<noscript><a href="./#help">یارمەتی</a> · <a href="ar.html#support">المساعدة</a> · <a href="en.html#support">Get help</a></noscript>
+<h1></h1><p id="intro"></p>
+<aside><strong></strong><br><a id="urgent"></a></aside>
+<div id="paths"></div>
+<footer></footer>
+<small></small>
+</main>
+<script>
+const languages=['ckb','ar','en'];
+const i=Math.max(0,languages.indexOf(new URLSearchParams(location.search).get('lang')));
+const lang=languages[i], home=['./','ar.html','en.html'][i];
+const t=s=>s.split('|')[i], find=s=>document.querySelector(s);
+document.documentElement.lang=lang;
+document.documentElement.dir=i===2?'ltr':'rtl';
+find('#home').href=home;
+find('nav a[lang="'+lang+'"]').remove();
+const title=t('یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help');
+document.title=title+' · Agaii';
+find('h1').textContent=title;
+find('#intro').textContent=t('ئەوە هەڵبژێرە کە لە دۆخەکەت نزیکە. ئەمە ڕێنماییە، نەک دەستنیشانکردنی نەخۆشی. هەڵبژاردنەکانت پاشەکەوت ناکرێن.|اختار الأقرب لوضعك. هذا دليل مو تشخيص. ما نخزّن اختياراتك.|Choose what feels closest. This guide offers options, not a diagnosis. Your choices aren’t saved.');
+find('aside strong').textContent=t('ئەگەر ناتوانیت خۆت یان کەسێکی تر بە سەلامەتی بهێڵیتەوە، ئێستا پەیوەندی بە فریاکەوتن بکە یان بڕۆ بۆ نزیکترین بەشی فریاکەوتن.|إذا ما تگدر تحافظ على سلامتك أو سلامة شخص ثاني، اتصل بالطوارئ هسّه أو روح لأقرب قسم طوارئ.|If you can’t keep yourself or someone else safe, call local emergency services or go to the nearest emergency department now.');
+find('#urgent').href=home+(i?'#support':'#help');
+find('#urgent').textContent=t('ژمارەکانی فریاکەوتن|أرقام الطوارئ|Emergency contacts');
+const directory=[home+'#doctors','پسپۆڕێک بدۆزەرەوە|دَوّر على مختص|Find a specialist'];
+const visit=['visit.html?lang='+lang,'خۆت بۆ سەردانەکە ئامادە بکە|حضّر نفسك للموعد|Prepare for a visit'];
+const paths=[
+ [
+  'ئەمڕۆ پێویستم بە یارمەتییە|أحتاج مساعدة اليوم|I need help today',
+  'ئەگەر دۆخت بە خێرایی خراپتر دەبێت، ئەمڕۆ پەیوەندی بە پزیشک یان بنکەی تەندروستی بکە و داوای هەڵسەنگاندنی خێرا بکە. ئەگەر سەلامەت نیت، چاوەڕێی وادە مەکە.|إذا وضعك دا يسوء بسرعة، اتصل بطبيب أو مركز صحي اليوم واطلب تقييم عاجل. إذا سلامتك بخطر، لا تنتظر موعد.|If things are getting worse quickly, contact a doctor or health centre today for an urgent assessment. If you’re unsafe, don’t wait for an appointment.',
+  'دۆخم خراپتر دەبێت. دەتوانن ئەمڕۆ بمبینن؟|وضعي دا يسوء. تگدرون تشوفوني اليوم؟|I’m getting worse. Can someone see me today?',
+  [find('#urgent').getAttribute('href'),'بژاردەکانی یارمەتیی خێرا|خيارات المساعدة العاجلة|Urgent support options']
+ ],
+ [
+  'نازانم لە کوێوە دەست پێ بکەم|ما أدري منين أبدي|I’m unsure where to start',
+  'لە پزیشکی خێزان یان بنکەی تەندروستیی نزیکەوە دەست پێ بکە. بڵێ چی گۆڕاوە، لە کەیەوە و چۆن کاری لە ژیانی ڕۆژانەت کردووە. ئەگەر پێویست بوو دەتنێرن بۆ پسپۆڕ.|ابدي بطبيب العائلة أو أقرب مركز صحي. احچي شنو تغيّر، من يا وكت وشلون أثّر على يومك. إذا تحتاج مختص، يگدرون يحوّلوك.|Start with a family doctor or local health centre. Describe what changed, when it started and how it affects your day. They can refer you if needed.',
+  'خەو و سەرنجدانم گۆڕاون. دەتوانین باسی هۆکارەکان بکەین؟|نومي وتركيزي تغيّروا. ممكن نحچي عن الأسباب؟|My sleep and concentration have changed. Can we talk about possible causes?',
+  visit
+ ],
+ [
+  'دەمەوێت لەگەڵ پسپۆڕێک قسە بکەم|أريد أحچي ويا مختص|I want talking therapy',
+  'بەدوای دەروونناسێکی کلینیکی یان چارەسەرکارێکی دەروونیی مۆڵەتپێدراودا بگەڕێ. پێش وەرگرتنی وادە لە زمان، تێچوو و نهێنیپارێزی بپرسە.|دوّر على اختصاصي علم نفس سريري أو معالج نفسي مرخّص. قبل الحجز اسأل عن اللغة، أجور الجلسة وحدود السرّية.|Look for a clinical psychologist or licensed therapist. Before booking, ask about language, fees and the limits of confidentiality.',
+  'دانیشتنی یەکەم چۆن دەبێت و تێچووەکەی چەندە؟|شلون تكون أول جلسة وشكد أجورها؟|What happens in the first session and how much does it cost?',
+  directory
+ ],
+ [
+  'پرسیارم لەبارەی دەرمانەوە هەیە|عندي سؤال عن الدوا|I have a medication question',
+  'لەگەڵ پزیشکی نووسەری دەرمانەکە یان پزیشکی دەروونی قسە بکە. ناوی دەرمانەکان و بڕەکانیان لەگەڵ خۆت بهێنە. بەبێ ڕاوێژی پزیشکی بڕەکە مەگۆڕە و دەرمانەکە مەوەستێنە.|احچي ويا الطبيب اللي وصف الدوا أو طبيب نفسي. جيب أسماء أدويتك وجرعاتها. لا تغيّر الجرعة ولا توقف الدوا من دون استشارة طبية.|Talk with your prescriber or a psychiatrist. Bring medication names and doses. Get medical advice before changing a dose or stopping medication.',
+  'چ سوود و کاریگەرییە لاوەکییانە چاوەڕێ بکەم؟|شنو الفوائد والأعراض الجانبية اللي أتوقعها؟|What benefits and side effects should I expect?',
+  visit
+ ],
+ [
+  'نیگەرانم بۆ کەسێکی تر|قلقان على شخص يهمّني|I’m worried about someone else',
+  'کاتێکی ئارام هەڵبژێرە و بەبێ حوکمدان گوێ بگرە. پێشنیاری ئەوە بکە کە لەگەڵی بچیت بۆ لای پزیشک. ئەگەر مەترسییەکی دەستبەجێ هەیە، داوای فریاکەوتن بکە.|اختار وكت هادئ واسمع بدون أحكام. اعرض تروح وياه للموعد. إذا أكو خطر مباشر، اتصل بالطوارئ.|Choose a quiet moment and listen without judging. Offer to go to an appointment together. If there’s immediate danger, call emergency services.',
+  'تێبینیم کردووە ئەم دواییە بۆت سەخت بووە. دەتەوێت گوێت لێ بگرم؟|لاحظت هالفترة صعبة عليك. تحب أسمعك؟|I’ve noticed things seem hard lately. Would you like me to listen?',
+  directory
+ ]
+];
+function append(parent,tag,label){
+ const element=document.createElement(tag);
+ element.textContent=label;
+ parent.append(element);
+ return element;
+}
+function link(parent,[url,label]){
+ append(parent,'a',t(label)).href=url;
+}
+for(const [question,advice,example,action] of paths){
+ const item=append(find('#paths'),'details','');
+ append(item,'summary',t(question));
+ const body=append(item,'article','');
+ append(body,'p',t(advice));
+ append(body,'blockquote','“'+t(example)+'”');
+ link(body,action);
+}
+link(find('footer'),directory);
+link(find('footer'),visit);
+find('small').append(t('سەرچاوەکان بە ئینگلیزی|مصادر بالإنكليزي|Sources in English')+' · ');
+append(find('small'),'a','NIMH').href='https://www.nimh.nih.gov/health/find-help';
+find('small').append(' · ');
+append(find('small'),'a','NHS (UK)').href='https://www.nhs.uk/every-mind-matters/urgent-support/';
+</script>
+</body>
+</html>
