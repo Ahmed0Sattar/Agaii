@@ -11,9 +11,10 @@ if(!document.querySelector('link[href="remind.css"]')){
   const l=document.createElement('link');l.rel='stylesheet';l.href='remind.css';document.head.append(l);
 }
 
-// Optional free Cloudflare Worker Web Push config (see push-worker/README.md).
-// Leave empty to use built-in PeriodicSync, active-tab reminders, and exact-time calendar alarms.
-const PUSH_CONFIG=window.AGAII_PUSH_CONFIG||{endpoint:'',vapidPublicKey:''};
+// Real push while the site is closed. push-config.json is filled in by the "Turn on notifications" action (see push-worker/README.md).
+// While it is empty, nothing is contacted and no invitation is shown.
+let pushConfig=null;
+const getPush=()=>pushConfig??=fetch('push-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>c.endpoint&&c.vapidPublicKey?c:null).catch(()=>{pushConfig=null;return null});
 const BOX='agaii-notify',STATE='./notify-state',LANGS=['ckb','ar','en'];
 const dayNum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 const langIdx=(l)=>{const i=LANGS.indexOf((l||document.documentElement.lang||'ckb').toLowerCase());return i<0?0:i};
@@ -25,27 +26,26 @@ function urlBase64ToUint8(b64){
   const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
   return Uint8Array.from(raw,ch=>ch.charCodeAt(0));
 }
+const sameKey=(sub,key)=>{const k=sub.options?.applicationServerKey;return !k||String(new Uint8Array(k))===String(key)};
+const tellPush=(c,path,data)=>fetch(c.endpoint+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
 async function syncWebPush(reg,times,subscribe){
-  if(!PUSH_CONFIG?.endpoint||!PUSH_CONFIG?.vapidPublicKey||!reg?.pushManager)return false;
+  const c=await getPush();
+  if(!c||!reg?.pushManager)return false;
   try{
     let sub=await reg.pushManager.getSubscription();
     if(!subscribe){
       if(sub){
-        await fetch(PUSH_CONFIG.endpoint+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});
+        await tellPush(c,'/unsubscribe',{endpoint:sub.endpoint}).catch(()=>{});
         await sub.unsubscribe().catch(()=>{});
       }
       return true;
     }
-    if(!sub){
-      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8(PUSH_CONFIG.vapidPublicKey)});
-    }
-    const hours=[...new Set(times.map(tm=>Number(tm.split(':')[0])).filter(Number.isInteger))];
-    const res=await fetch(PUSH_CONFIG.endpoint+'/subscribe',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({subscription:sub.toJSON(),hours,tzOffsetMin:new Date().getTimezoneOffset()})
-    });
-    return res.ok;
+    const key=urlBase64ToUint8(c.vapidPublicKey);
+    if(sub&&!sameKey(sub,key)){await sub.unsubscribe();sub=null}
+    sub||=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    // Chosen times as minutes of the UTC day
+    const slots=times.map(tm=>{const [h,m]=tm.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);return d.getUTCHours()*60+d.getUTCMinutes()});
+    return (await tellPush(c,'/subscribe',{endpoint:sub.endpoint,slots})).ok;
   }catch{return false}
 }
 
@@ -196,6 +196,12 @@ load().then(s=>{
   if(s){
     store({...s,seen:dayNum()}).catch(()=>{});
     if('Notification' in window&&Notification.permission==='granted')startTicker();
+    // Connect people who said yes earlier, and refresh the connection once a week
+    if('Notification' in window&&Notification.permission==='granted'&&dayNum()-(s.pushDay||0)>=7){
+      navigator.serviceWorker?.getRegistration().then(async reg=>{
+        if(reg&&await syncWebPush(reg,s.times?.length?s.times:['21:00'],true)){const now=await load();if(now)await store({...now,pushDay:dayNum()})}
+      }).catch(()=>{});
+    }
   }
   syncAppBadge();
 }).catch(()=>{});
@@ -462,7 +468,7 @@ function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}
             }
           }catch{}
         }
-        await store({lang:curLang,times,focus:selectedFocus,seen:dayNum(),shown:0,shownDay:0,shownSlots:[]});
+        await store({lang:curLang,times,focus:selectedFocus,seen:dayNum(),shown:0,shownDay:0,shownSlots:[],pushDay:pushOk?dayNum():0});
         startTicker();
         await syncAppBadge();
         await fireBrowserNotification({
@@ -551,4 +557,62 @@ window.agaiiRemindCenter={
   },
   syncBadge:syncAppBadge
 };
+
+/* Invitation for every visitor: one small bar, one tap. The phone itself then asks for permission. */
+(()=>{
+const KEY='agaii.invite.v1',QUIET=/\/(now|help|chat|visit|founder|creator)(\.html)?$/;
+const memory=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
+const remember=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
+const needsInstall=isIOS()&&!isStandalone();
+const usable=()=>needsInstall||('Notification' in window&&Notification.permission==='default'&&'PushManager' in window&&'serviceWorker' in navigator);
+const busy=()=>document.hidden||document.querySelector('dialog[open],#game.big')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+
+async function offer(){
+  if(QUIET.test(location.pathname)||!usable())return;
+  const m=memory();
+  if((m.no||0)>=3||(m.no&&dayNum()-m.day<7))return;
+  if(await load()||!await getPush())return;
+  let tries=0;
+  const wait=setInterval(()=>{if(!busy()){clearInterval(wait);show()}else if(++tries>40)clearInterval(wait)},3000);
+}
+function show(){
+  const lang=LANGS[langIdx()],t=s=>tr(s,lang);
+  const bar=document.createElement('section');
+  bar.className='remInvite';bar.setAttribute('aria-labelledby','remInviteT');
+  const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(tag==='button')e.type='button';return e};
+  const h=el('strong',t('🔔 ڕۆژانە یەک بیرهێنانەوەی هێمن؟|🔔 تذكير هادئ واحد كل يوم؟|🔔 One gentle reminder a day?'));h.id='remInviteT';
+  const p=el('p',needsInstall
+    ?t('لە iPhone سەرەتا ئاگایی بخەرە سەر شاشەی سەرەکی، دواتر لەوێوە بیکەرەوە و چالاکی بکە.|على iPhone أضف ئاگایی إلى الشاشة الرئيسية أولاً، ثم افتحه منها وفعّل التذكير.|On iPhone, first add Agaii to your home screen, then open it from there and turn this on.')
+    :t('نزیکەی کاتژمێر ٩ی شەو. نووسینەکە سادەیە و هیچ شتێکی تایبەتت دەرناخات. تەنها ناونیشانی ئاگادارکردنەوەی مۆبایلەکەت و کاتەکە هەڵدەگیرێن. هەرکات بتەوێت دەیکوژێنیتەوە.|نحو الساعة ٩ مساءً. نص بسيط لا يكشف شيئاً خاصاً. نحفظ فقط عنوان إشعارات هاتفك والوقت، ويمكنك إيقافه متى شئت.|Around 9 pm. The words are neutral and show nothing private. We keep only your phone’s notification address and the time. Turn it off whenever you like.'));
+  const row=el('div','','remInviteRow');
+  const yes=el('button',needsInstall?t('چۆن؟|كيف؟|Show me how'):t('بەڵێ، چالاکی بکە|نعم، فعّله|Yes, turn it on'),'yes'),no=el('button',t('ئێستا نا|ليس الآن|Not now'));
+  const st=el('p','','remInviteSt');st.setAttribute('role','status');
+  no.onclick=()=>{const m=memory();remember({no:(m.no||0)+1,day:dayNum()});bar.remove()};
+  yes.onclick=async()=>{
+    if(needsInstall){remember({no:1,day:dayNum()});bar.remove();openCenter({lang});return}
+    yes.disabled=true;
+    let perm='denied';try{perm=await Notification.requestPermission()}catch{}
+    if(perm!=='granted'){
+      yes.disabled=false;remember({no:(memory().no||0)+1,day:dayNum()});
+      announce(st,t('مۆبایلەکە ڕێگەی نەدا. دەتوانیت دواتر لە «هەموو ئامرازەکان» چالاکی بکەیت.|لم يسمح الهاتف بذلك. يمكنك تفعيله لاحقاً من «كل الأدوات».|Your phone didn’t allow it. You can turn it on later from “All tools”.'));
+      no.textContent=t('داخستن|إغلاق|Close');return;
+    }
+    announce(st,t('کەمێک چاوەڕێ بە…|لحظة…|One moment…'));
+    const times=['21:00'];let ok=false;
+    try{await navigator.serviceWorker.register('./sw.js');ok=await syncWebPush(await navigator.serviceWorker.ready,times,true)}catch{}
+    if(!ok){
+      yes.disabled=false;
+      announce(st,t('پەیوەندییەکە سەرکەوتوو نەبوو. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.|لم ينجح الاتصال. تحقق من الإنترنت وحاول مرة أخرى.|That didn’t connect. Check your internet and try again.'));return;
+    }
+    await store({lang,times,focus:'daily',seen:dayNum(),shown:0,shownDay:0,shownSlots:[],pushDay:dayNum()});
+    startTicker();document.dispatchEvent(new CustomEvent('agaii:remindchange'));
+    h.textContent=t('✓ چالاک کرا|✓ تم التفعيل|✓ It’s on');
+    p.textContent=t('شەوانە نزیکەی کاتژمێر ٩ بیرت دەهێنینەوە.|سنذكّرك كل مساء نحو الساعة ٩.|We’ll remind you each evening around 9 pm.');
+    st.textContent='';yes.disabled=false;yes.textContent=t('گۆڕینی کات|تغيير الوقت|Change the time');yes.onclick=()=>{bar.remove();openCenter({lang})};
+    no.textContent=t('داخستن|إغلاق|Close');no.onclick=()=>bar.remove();
+  };
+  row.append(yes,no);bar.append(h,p,row,st);document.body.append(bar);
+}
+setTimeout(()=>offer().catch(()=>{}),5000);
+})();
 })();
