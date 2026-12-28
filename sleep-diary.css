@@ -1,0 +1,25 @@
+.diary form{display:grid;gap:14px}
+.diary label{display:grid;gap:4px;font-weight:bold;font-size:17px;line-height:1.6}
+.diary label small{font-weight:normal;color:var(--muted)}
+.diary input{width:100%;min-width:0;box-sizing:border-box;min-height:50px;font:inherit;font-weight:normal;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.two>*{min-width:0}
+.diary fieldset{border:0;margin:0;padding:0;min-width:0}
+.diary legend{font-weight:bold;font-size:17px;padding:0;margin-bottom:6px}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rate button{min-height:56px;padding:4px 0;font-size:25px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
+.rate button[aria-pressed=true]{border-color:#006c71;background:#d9f5ea;outline:2px solid #006c71}
+.main1{width:100%;min-height:56px;font-weight:bold;font-size:18px}
+.msg{min-height:1.6em;margin:0;font-weight:bold;color:var(--teal);line-height:1.8}
+.msg.bad{color:#a5341f}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.nums div{padding:12px 6px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-align:center;line-height:1.5}
+.nums b{display:block;font-size:24px;color:var(--teal)}
+.nums small{font-size:14.5px;color:var(--muted)}
+.bars{display:block;width:100%;height:auto;margin:0 0 10px}
+.nights{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.nights button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font-weight:normal;text-align:start}
+.diary section{margin-top:26px}
+.diary h2{font-size:21px;margin:0 0 8px}
+@media print{form,.nights,#again{display:none!important}}
+.diary .main1{background:#006c71;color:#fff;border-color:#006c71}

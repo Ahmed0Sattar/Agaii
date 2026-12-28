@@ -15,6 +15,10 @@ const sources={
  cg159:['NICE CG159','https://www.nice.org.uk/guidance/cg159/chapter/Recommendations'],
  cg31:['NICE CG31','https://www.nice.org.uk/guidance/cg31/chapter/Recommendations'],
  ng116:['NICE NG116','https://www.nice.org.uk/guidance/ng116/chapter/Recommendations'],
+ nhsi:['NHS insomnia','https://www.nhs.uk/conditions/insomnia/'],
+ aasm:['AASM: brief behavioural treatment for insomnia','https://aasm.org/wp-content/uploads/2025/11/ProviderFS_BBTI_updated-2025_final.pdf'],
+ caffeine:['Drake 2013','https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807'],
+ ng215:['NICE NG215','https://nice.org.uk/guidance/ng215/resources/patient-decision-aid-pdf-13072600333'],
  sleep:['European Insomnia Guideline 2023','https://doi.org/10.1111/jsr.14035'],
  rcpsych:['Royal College of Psychiatrists','https://www.rcpsych.ac.uk/mental-health/treatments-and-wellbeing/cognitive-behavioural-therapy-(cbt)'],
  who:['WHO','https://www.who.int/en/news-room/fact-sheets/detail/Depression'],
@@ -25,7 +29,7 @@ const sources={
  ucl:['UCL CBT competences','https://www.ucl.ac.uk/pals/sites/pals/files/cbt_competences_map.pdf'],
  ctsr:['CTS-R manual','https://sheffield.ac.uk/media/37021/download']
 };
-const tools={'depression-course.html':'کۆرسی تەواوی خەمۆکی: ٩ وانە|دورة الاكتئاب الكاملة: ٩ دروس|Full depression course: 9 lessons','ocd-course.html':'کۆرسی تەواوی وەسواس: ٩ وانە|دورة الوسواس الكاملة: ٩ دروس|Full OCD course: 9 lessons','panic-course.html':'کۆرسی تەواوی پانیک: ٨ وانە|دورة الهلع الكاملة: ٨ دروس|Full panic course: 8 lessons','thought.html':'بیرێکی خۆت تاقی بکەرەوە|افحص فكرة لديك|Test one of your own thoughts','now.html':'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','visit.html':'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Prepare for an appointment','program.html':'بەرنامەی ڕۆژانە|البرنامج اليومي|The daily programme'};
+const tools={'sleep-course.html':'کۆرسی تەواوی خەو: ١٠ وانە|دورة النوم الكاملة: ١٠ دروس|Full sleep course: 10 lessons','sleep-diary.html':'ڕۆژانەی خەو بکەرەوە|افتح يوميات النوم|Open the sleep diary','depression-course.html':'کۆرسی تەواوی خەمۆکی: ٩ وانە|دورة الاكتئاب الكاملة: ٩ دروس|Full depression course: 9 lessons','ocd-course.html':'کۆرسی تەواوی وەسواس: ٩ وانە|دورة الوسواس الكاملة: ٩ دروس|Full OCD course: 9 lessons','panic-course.html':'کۆرسی تەواوی پانیک: ٨ وانە|دورة الهلع الكاملة: ٨ دروس|Full panic course: 8 lessons','thought.html':'بیرێکی خۆت تاقی بکەرەوە|افحص فكرة لديك|Test one of your own thoughts','now.html':'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','visit.html':'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Prepare for an appointment','program.html':'بەرنامەی ڕۆژانە|البرنامج اليومي|The daily programme'};
 const lessons=(X.data||window.cbtCourse).flatMap((src,part)=>src.split('\n\n').map(block=>{
  const [head,...rest]=block.split('\n'),[id,icon,read,source]=head.slice(2).split('|'),l={id,icon,read,source,part,text:[],wrong:[],rows:[]};
  for(const line of rest){const v=line.slice(2);if(line[0]==='P')l.text.push(v);else if(line[0]==='-')l.wrong.push(v);else if(line[0]==='B')l.rows.push(v);else l[line[0]]=v}
@@ -58,6 +62,7 @@ function hub(){
  const next=lessons.find(l=>!done.has(l.id));
  if(next){const a=link(stage,'',next.id,'next');add(a,'small',done.size?t('بەردەوام بە|أكمل|Continue')+' · '+num(done.size)+' / '+num(N):t('لێرەوە دەست پێ بکە|ابدأ من هنا|Start here'));add(a,'b',next.icon+' '+t(next.T));if(done.size){const b=add(a,'progress');b.max=N;b.value=done.size;b.setAttribute('aria-hidden','true')}}
  else{const d=add(stage,'div','','next');add(d,'small',num(N)+' / '+num(N));add(d,'b',t('پیرۆزە! هەموو کۆرسەکەت تەواو کرد.|مبارك! أكملت الدورة كلها.|Well done! You finished the whole course.'));add(d,'span',t('ئەمە فێربوونی خۆتە. مۆڵەتی چارەسەرکردنی خەڵکی تر نییە.|هذا تعلّم ذاتي، وليس تأهيلاً لعلاج الآخرين.|This is your own learning. It doesn’t qualify you to treat others.'))}
+ if(X.tool){const [u,ic,n,d]=X.tool,a=add(add(stage,'section','','part'),'a');a.href=u+'?lang='+langs[i];add(a,'span',ic).setAttribute('aria-hidden','true');const b=add(a,'b',t(n));add(b,'small',t(d)).style.cssText='display:block;font-weight:normal;color:var(--muted)'}
  parts.forEach(([name,sub],p)=>{const s=add(stage,'section','','part');add(s,'h2',t(name));add(s,'p',t(sub));const o=add(s,'ol');
   lessons.forEach((l,n)=>{if(l.part!==p)return;const a=link(add(o,'li'),'',l.id);add(a,'span',l.icon).setAttribute('aria-hidden','true');add(a,'b',num(n+1)+'. '+t(l.T));if(done.has(l.id))add(a,'i','✓').setAttribute('aria-label',t('تەواوکراو|مكتمل|Completed'))})});
  if(X.test){const a=link(add(stage,'section','','part'),'','test');add(a,'span','🎓').setAttribute('aria-hidden','true');add(a,'b',t('تاقیکردنەوەی کۆتایی|الاختبار النهائي|Final test')+' · '+num(X.test.length)+t(' پرسیار| أسئلة| questions'))}
@@ -82,7 +87,7 @@ function test(){
   if(answer!==null)add(add(a,'div','','go2'),'button',at<n-1?t('پرسیاری دواتر|السؤال التالي|Next question'):t('ئەنجام ببینە|اعرض النتيجة|See my result'),'main',()=>{at++;move=true;draw()})
  }else{
   const h=add(a,'h1',num(score)+' / '+num(n));h.id='heading';h.tabIndex=-1;
-  add(a,'p',score>=n-1?t('زۆر باشە! باش لە بازنەکە تێگەیشتوویت.|ممتاز! فهمت الحلقة جيداً.|Excellent. You understand the circle well.'):score>=n/2?t('باشە. ئەو وانانە دووبارە بخوێنەوە کە پرسیارەکانیان سەخت بوون.|جيد. أعد قراءة الدروس التي صعبت أسئلتها.|Good. Reread the lessons whose questions felt hard.'):t('هیچ کێشە نییە. وانەکان لە سەرەتاوە بخوێنەوە و دووبارە تاقی بکەرەوە.|لا بأس. أعد الدروس من البداية وجرّب ثانية.|That’s all right. Go through the lessons again and try once more.'));
+  add(a,'p',score>=n-1?t('زۆر باشە! باش لە وانەکان تێگەیشتوویت.|ممتاز! فهمت الدروس جيداً.|Excellent. You understand the lessons well.'):score>=n/2?t('باشە. ئەو وانانە دووبارە بخوێنەوە کە پرسیارەکانیان سەخت بوون.|جيد. أعد قراءة الدروس التي صعبت أسئلتها.|Good. Reread the lessons whose questions felt hard.'):t('هیچ کێشە نییە. وانەکان لە سەرەتاوە بخوێنەوە و دووبارە تاقی بکەرەوە.|لا بأس. أعد الدروس من البداية وجرّب ثانية.|That’s all right. Go through the lessons again and try once more.'));
   add(a,'p',t('ئەم نمرەیە تێگەیشتنت لە وانەکان پیشان دەدات، نەک تەندروستیت.|هذه الدرجة تقيس فهمك للدروس لا صحتك.|This score shows how well you understood the lessons, not your health.'),'review');
   const g=add(a,'div','','go2');add(g,'button',t('دووبارە تاقی بکەرەوە|أعد الاختبار|Try again'),'',()=>{at=score=0;move=true;draw()});link(g,t('هەموو وانەکان|كل الدروس|All lessons'),'','main')
  }
