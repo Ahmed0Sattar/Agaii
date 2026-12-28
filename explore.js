@@ -176,6 +176,7 @@ function installSearch(page){
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
+ add(1,page('depression-course'),'کۆرسی خەمۆکی|دورة الاكتئاب|Depression course','depression course sad low mood no energy tired hopeless behavioural activation خەمۆکی دڵتەنگ خەم وزە بێهیوا كآبة اكتئاب حزن تعب')
  add(1,page('ocd-course'),'کۆرسی وەسواس|دورة الوسواس|OCD course','ocd course obsessive compulsive washing checking intrusive thoughts scrupulosity wudu وەسواس شوشتن پشکنین دەستنوێژ نوێژ وسواس قهري وضوء غسل صلاة erp')
  add(1,page('panic-course'),'کۆرسی پانیک|دورة الهلع|Panic course','panic attack course fear heart racing palpitations dying هێرشی پانیک ترس دڵەکوتە دەمرم نوبة هلع خفقان خوف دورة')
  add(1,page('course'),'کۆرسی CBT|دورة CBT|CBT course','cbt course therapy lessons cognitive behavioural چارەسەری هزری ڕەفتاری کۆرس وانە دورة علاج معرفي سلوكي دروس exposure socratic formulation')
