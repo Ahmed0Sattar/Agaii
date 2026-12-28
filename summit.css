@@ -122,3 +122,35 @@ html.simple main .intro.calm32 h1:lang(en){font:500 clamp(2.8rem,4.4vw,4rem)/1.0
  .simple .launchers .start39{padding-inline:11px}
  .simple .launchers{column-gap:10px}
 }
+
+/* Audience switcher and learning spaces */
+.simple:not([data-view=home]) :is(.modes40,.space40),
+.simple[data-space]:not([data-space="0"]) :is(.four32,.dailyHub,.personal,.feel32,.strips34),
+.simple .space40[hidden]{display:none!important}
+.simple .modes40,.simple .resources40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.simple .modes40 button,.simple .resources40 a{background:var(--white);border:1px solid var(--line);border-radius:16px;color:var(--ink);min-width:0;box-shadow:var(--shadow);text-align:start;line-height:1.5}
+.simple .modes40 button{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:1rem;font-weight:700;min-height:56px}
+.simple .modes40 svg{flex:none;width:24px;height:24px;color:var(--primary)}
+.simple .modes40 button[aria-pressed=true]{background:var(--button);color:white;border-color:transparent}
+.simple .modes40 [aria-pressed=true] svg{color:inherit}
+.simple .modes40 button:hover,.simple .resources40 a:hover{border-color:var(--primary)}
+.simple .space40{padding:clamp(16px,2.1vw,28px);background:var(--wash);border-radius:22px;margin-bottom:24px}
+.simple .space40 h3{font-size:1.4rem;margin:0}
+.simple .space40 p{font-size:1rem;margin:4px 0 16px;line-height:1.6}
+.simple .resources40 a{display:grid;grid-template-columns:1fr auto;align-content:start;padding:16px;gap:6px;text-decoration:none}
+.simple .resources40 small{grid-column:1/-1;color:var(--text);font-size:.94rem}
+.simple .resources40 i{grid-column:2;grid-row:1;color:var(--primary);font-style:normal}
+.simple .practice40{padding:0 16px;background:var(--white);border-radius:14px}
+.simple .practice40 summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0;min-height:48px;color:var(--primary);font-weight:700}
+.simple .practice40 p{padding-bottom:16px;margin-bottom:0}
+.simple .notice40{display:block;color:var(--text);margin-top:16px;line-height:1.65}
+@media(max-width:970px){
+ .simple .modes40,.simple .resources40{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .simple .modes40 button{padding:9px;gap:7px;font-size:.9rem;min-height:50px}
+ .simple .modes40 svg{width:20px;height:20px}
+ .simple .resources40 a{padding:12px;font-size:.94rem}
+}
+@media(max-width:480px){.simple .resources40{grid-template-columns:1fr}}
+@media(max-width:355px){.simple .modes40 svg{display:none}}
+.simple .practice40 summary:after{content:"+";font:1.3rem system-ui}
+.simple .practice40[open] summary:after{content:"−"}
