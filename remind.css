@@ -1,13 +1,47 @@
-.remind33{margin:20px 0;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.remind33 h2,.panel .remind33 h2{margin:0 0 10px;font-size:1.12em;line-height:1.6}
-.time33{display:flex;align-items:center;gap:12px;font-weight:bold}
-.time33 input{font:inherit;min-height:48px;padding:4px 12px;border-radius:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+/* Agaii Daily Reminders, Notifications & App Install Hub */
+.remind33{margin:20px 0;padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:var(--bg,var(--wash));color:var(--ink)}
+.remind33 h2,.panel .remind33 h2{margin:0 0 10px;font-size:1.15em;line-height:1.55}
+.remSlots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.remSlot{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper,var(--white));color:var(--ink);font:700 .92rem/1.4 Agaii,Arial,sans-serif;cursor:pointer}
+.remSlot[aria-pressed=true]{background:var(--button,#006c71);border-color:transparent;color:#fff}
+.remSlot:focus-visible,.time33 input:focus-visible,.remSelect:focus-visible,.ways33 a:focus-visible,.bell33 button:focus-visible,.remClose:focus-visible,.remInstallBtn:focus-visible{outline:3px solid var(--primary,var(--teal,#006c71));outline-offset:2px}
+.remRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
+.time33,.remPick{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;flex:1 1 180px}
+.time33{white-space:nowrap}
+.time33 input,.remSelect{font:inherit;min-height:46px;padding:6px 12px;border-radius:13px;border:1px solid var(--line);background:var(--paper,var(--white));color:var(--ink);flex:1 1 auto;min-width:0}
 .ways33{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ways33[hidden]{display:none}
-.ways33 a,.bell33 button{flex:1 1 170px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 14px;border-radius:15px;background:#006c71;border:1px solid #006c71;color:white;font-weight:bold;line-height:1.5;text-decoration:none}
-.bell33{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
-.panel .bell33 button,.bell33 button{background:var(--paper);color:var(--teal);border:1px solid var(--line);font-size:16px}
-.remind33 .soft33{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
-.remind33 .soft33:empty{display:none}
-.time33{white-space:nowrap}.time33 input{flex:1 1 auto;min-width:0;width:auto}
+.ways33 a,.bell33 button,.remInstallBtn{flex:1 1 170px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:48px;padding:8px 14px;border-radius:15px;background:var(--button,#006c71);border:1px solid transparent;color:#fff;font:700 .96rem/1.45 Agaii,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.bell33{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:10px}
+.panel .bell33 button,.bell33 button{background:var(--paper,var(--white));color:var(--primary,var(--teal,#006c71));border:1px solid var(--line)}
+.bell33 .remPrimary{background:var(--button,#006c71);color:#fff;border-color:transparent}
+.bell33 b{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--primary,#006c71) 14%,var(--paper,#fff));color:var(--primary,#006c71);font-size:.92rem}
+.remind33 .soft33,.remindModal .soft33{margin:10px 0 0;font-size:.92rem;line-height:1.68;color:var(--muted,var(--text))}
+.remind33 .soft33:empty,.remindModal .soft33:empty{display:none}
 .ways33 a,.panel .ways33 a{margin:0}
+.remPreview{margin:12px 0 0;padding:12px 14px;border-radius:16px;border:1px dashed var(--line);background:var(--paper,var(--white));font-size:.9rem;line-height:1.6}
+.remPreview small{display:block;color:var(--muted,var(--text));font-size:.82rem;margin-bottom:3px}
+.remPreview strong{display:block;color:var(--ink)}
+.remInstallBox{margin-top:14px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--primary,#006c71) 7%,var(--paper,#fff))}
+.remInstallBox h3{margin:0 0 6px;font-size:1rem;color:var(--ink)}
+.remInstallBox p{margin:0 0 10px;font-size:.9rem;line-height:1.6;color:var(--muted,var(--text))}
+.remSteps{margin:8px 0 0;padding-inline-start:20px;font-size:.9rem;line-height:1.7;color:var(--ink)}
+
+/* Native Modal Dialog for Global Notification Center (MWG scroll containment) */
+dialog.remindModal{width:min(94vw,600px);max-height:90dvh;margin:auto;padding:20px 22px;border:1px solid var(--line);border-radius:26px;background:var(--paper,var(--white,#fff));color:var(--ink);box-shadow:0 22px 70px #061c3445}
+dialog.remindModal:modal{overscroll-behavior:contain}
+dialog.remindModal::backdrop{background:#071f3ec2;overflow:hidden;overscroll-behavior:contain}
+.remHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.remHead h1{margin:0;font-size:1.3rem;line-height:1.4;color:var(--ink)}
+.remClose{min-width:44px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg,var(--wash));color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.remindModal .remind33{margin:10px 0 0;padding:0;border:0;background:transparent}
+.remindModal .remind33 h2{display:none}
+.remSection{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.remSection h2{margin:0 0 8px;font-size:1.02rem;color:var(--primary,var(--teal,#006c71))}
+@media(max-width:520px){
+  dialog.remindModal{padding:16px}
+  .remHead h1{font-size:1.14rem}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.remindModal,dialog.remindModal::backdrop{transition:none!important;animation:none!important}
+}

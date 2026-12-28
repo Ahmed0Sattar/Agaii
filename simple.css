@@ -1,7 +1,7 @@
 /* One part of the home page at a time (see simple.js) */
 .simple :is(#topics,#support,#help,#doctors,#checkin,#today,#games,#tools,#basics,#care,#listen,#questions,.intro-note,.editorial,.now32,.play32v):not(.on32){display:none!important}
 .simple #topics~.soft:not(.on32){display:none}
-.simple:not([data-view=home]) :is(.intro,.four32,.strips34,.feel32,.toolArea,.personal){display:none!important}
+.simple:not([data-view=home]) :is(.intro,.four32,.dailyHub,.strips34,.feel32,.toolArea,.personal){display:none!important}
 .back32{display:none}
 .simple:not([data-view=home]) .back32{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline:max(4.6vw,calc((100vw - 1180px)/2));color:var(--primary);font-weight:700;text-decoration:none}
 .simple main .section.on32{padding-top:10px;border-top:0}

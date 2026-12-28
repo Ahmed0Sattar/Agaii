@@ -1,56 +1,508 @@
-// A daily reminder that the visitor chooses. Two ways:
-// 1. a repeating event in their own calendar (works on every phone)
-// 2. a notification from this browser, only where it can wake up by itself (installed app on Android)
+// Agaii Smart Daily Reminder, Notification & PWA Install Engine
+// Works on every device with zero backend servers:
+// 1. Browser / PWA notifications (instant test, active-tab scheduler, App Badge, and Android/Chromium Periodic Background Sync)
+// 2. Exact-time native phone calendar alarms (Google Calendar + multi-slot .ics for iPhone / Android)
+// 3. 1-tap PWA Install (beforeinstallprompt) + clean iOS Add-to-Home-Screen guide
+// Privacy-first: settings are saved in Cache Storage ONLY after the visitor turns notifications on.
 (()=>{
 'use strict';
-if(window.agaiiRemind)return;
-if(!document.querySelector('link[href="remind.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='remind.css';document.head.append(l)}
-const BOX='agaii-notify',STATE='./notify-state',day=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
-const load=async()=>{try{return await (await (await caches.open(BOX)).match(STATE))?.json()||null}catch{return null}};
-const store=async s=>(await caches.open(BOX)).put(STATE,new Response(JSON.stringify(s)));
-// Visiting today means no notification today
-if('caches' in window)load().then(s=>{if(s)store({...s,seen:day()})}).catch(()=>{});
-let url,time='20:00';
-window.agaiiRemind=(box,{lang,days=30,program=false,page})=>{
- const i=Math.max(0,['ckb','ar','en'].indexOf(lang)),t=s=>s.split('|')[i],digits=n=>i===2?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
- const add=(p,tag,text,cls,fn)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(tag==='button')e.type='button';if(fn)e.onclick=fn;p.append(e);return e};
- const title=t('٥ خولەک بۆ خۆم|٥ دقائق لنفسي|5 minutes for myself'),link=new URL((page||(program?'program':'daily'))+'.html?lang='+lang,location.href).href;
- box.replaceChildren();const card=add(box,'section','','remind33');
- add(card,'h2',t('ڕۆژانە بەبیرم بهێنەرەوە|ذكّرني كل يوم|Remind me every day'));
- const l=add(card,'label',t('کاتژمێر|الوقت|Time'),'time33'),input=add(l,'input');input.type='time';input.value=time;
- const r=add(card,'div','','ways33'),g=add(r,'a','Google Calendar'),f=add(r,'a',t('iPhone یان ڕۆژژمێری تر|iPhone أو تقويم آخر|iPhone or other calendar'));
- g.target='_blank';g.rel='noopener noreferrer';f.download='agaii.ics';
- add(card,'p',t('بیرهێنانەوەکە بۆ |يستمر التذكير |The reminder repeats for ')+digits(days)+t(' ڕۆژ دووبارە دەبێتەوە. لە ڕۆژژمێرەکەتدا تەنها نووسراوە «| يوماً. لا يظهر في تقويمك إلا «| days. Your calendar only shows “')+title+t('» و بەستەری ماڵپەڕەکە.|» ورابط الموقع.|” and the site link.'),'soft33');
- const pad=x=>String(x).padStart(2,'0'),local=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
- function build(){
-  const ok=/^\d\d:\d\d$/.test(input.value);r.hidden=!ok;if(!ok)return;time=input.value;
-  const [h,m]=time.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);
-  // In a programme today's step is already done, so start tomorrow
-  if(program||d<=new Date())d.setDate(d.getDate()+1);const end=new Date(+d+6e5),rule='RRULE:FREQ=DAILY;COUNT='+days;
-  const q=new URLSearchParams({action:'TEMPLATE',text:title,details:link,dates:local(d)+'/'+local(end),recur:rule});
-  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;if(zone)q.set('ctz',zone);g.href='https://calendar.google.com/calendar/render?'+q;
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Agaii//Reminder//EN','BEGIN:VEVENT','UID:'+Date.now()+'@agaii','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+local(d),'DTEND:'+local(end),rule,'SUMMARY:'+title,'URL:'+link,'CLASS:PRIVATE','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
-  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));f.href=url
- }
- input.oninput=build;build();
- // Notifications from this browser
- if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PeriodicSyncManager' in window))return;
- const n=add(card,'div','','bell33'),say=add(card,'p','','soft33');say.setAttribute('role','status');
- async function show(){
-  const s=await load(),on=!!s&&Notification.permission==='granted';n.replaceChildren();
-  if(on){add(n,'b',t('🔔 ئاگادارکردنەوەی ئاگایی چالاکە|🔔 إشعارات ئاگایی مفعّلة|🔔 Agaii notifications are on'));add(n,'button',t('ناچالاکی بکە|أوقفها|Turn off'),'',off)}
-  else add(n,'button',t('🔔 ئاگادارکردنەوە لەم مۆبایلەدا چالاک بکە|🔔 فعّل الإشعارات على هذا الهاتف|🔔 Turn on notifications on this phone'),'',start)
- }
- async function off(){try{const reg=await navigator.serviceWorker.getRegistration();await reg?.periodicSync?.unregister('agaii-daily')}catch{}await caches.delete(BOX);say.textContent=t('ناچالاک کرا.|تم الإيقاف.|Turned off.');show()}
- async function start(){
-  let can='denied';try{can=(await navigator.permissions.query({name:'periodic-background-sync'})).state}catch{}
-  if(can!=='granted'){say.textContent=t('سەرەتا ئاگایی دابمەزرێنە: لە لیستی Chrome دا «Add to Home screen» هەڵبژێرە، پاشان لەوێوە بیکەرەوە و دووبارە هەوڵ بدەرەوە.|ثبّت ئاگایی أولاً: اختر «Add to Home screen» من قائمة Chrome، ثم افتحه من هناك وحاول مجدداً.|Install Agaii first: choose “Add to Home screen” in the Chrome menu, open it from there and try again.');return}
-  if(await Notification.requestPermission()!=='granted'){say.textContent=t('ڕێگە بە ئاگادارکردنەوە نەدراوە. دەتوانیت ڕۆژژمێر بەکاربهێنیت.|لم يُسمح بالإشعارات. يمكنك استعمال التقويم.|Notifications weren’t allowed. You can use the calendar instead.');return}
-  try{await navigator.serviceWorker.register('./sw.js');const reg=await navigator.serviceWorker.ready;await reg.periodicSync.register('agaii-daily',{minInterval:72e6});await store({lang,seen:day(),shown:0});
-   say.textContent=t('چالاک کرا. نزیکەی ڕۆژی جارێک دێت، بەڵام کاتەکەی مۆبایلەکەت دیاری دەکات. بۆ کاتێکی دیاریکراو، ڕۆژژمێر بەکاربهێنە.|تم التفعيل. يصل نحو مرة يومياً، لكن هاتفك يحدّد الوقت. لوقت محدد استعمل التقويم.|Turned on. It comes about once a day, but your phone chooses the time. For an exact time, use the calendar.')
-  }catch{say.textContent=t('لەم مۆبایلەدا کار ناکات. ڕۆژژمێر بەکاربهێنە.|لا تعمل على هذا الهاتف. استعمل التقويم.|This doesn’t work on this phone. Use the calendar instead.')}
-  show()
- }
- show()
+if(window.agaiiRemind&&window.agaiiRemindCenter)return;
+if(!document.querySelector('link[href="remind.css"]')){
+  const l=document.createElement('link');l.rel='stylesheet';l.href='remind.css';document.head.append(l);
 }
+
+const BOX='agaii-notify',STATE='./notify-state',LANGS=['ckb','ar','en'];
+const dayNum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const langIdx=(l)=>{const i=LANGS.indexOf((l||document.documentElement.lang||'ckb').toLowerCase());return i<0?0:i};
+const tr=(s,l)=>s.split('|')[langIdx(l)];
+const digits=(n,l)=>langIdx(l)===2?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+const load=async()=>{
+  if(!('caches' in window))return null;
+  try{return await (await (await caches.open(BOX)).match(STATE))?.json()||null}catch{return null}
+};
+const store=async s=>{
+  if(!('caches' in window))return;
+  await (await caches.open(BOX)).put(STATE,new Response(JSON.stringify(s),{headers:{'Content-Type':'application/json'}}));
+};
+
+// Capture standard PWA install prompt globally as early as possible
+let deferredInstall=null;
+const isStandalone=()=>window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstall=e;
+  document.dispatchEvent(new CustomEvent('agaii:installable'));
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstall=null;
+  document.dispatchEvent(new CustomEvent('agaii:installed'));
+});
+
+function announce(el,msg){
+  if(el)el.textContent=msg;
+  try{if(typeof document.ariaNotify==='function')document.ariaNotify(msg)}catch{}
+}
+
+const PRESETS=[
+  {id:'morning',time:'09:00',label:'🌅 بەیانی (٠٩:٠٠)|🌅 الصباح (٠٩:٠٠)|🌅 Morning (09:00)'},
+  {id:'afternoon',time:'14:30',label:'🌤 پاشنیوەڕۆ (١٤:٣٠)|🌤 بعد الظهر (١٤:٣٠)|🌤 Afternoon (14:30)'},
+  {id:'evening',time:'21:00',label:'🌙 شەو (٢١:٠٠)|🌙 المساء (٢١:٠٠)|🌙 Evening (21:00)'}
+];
+
+const FOCUSES=[
+  {id:'daily',page:'daily',label:'پێنج خولەک بۆ خۆت (ئەمڕۆ)|خمس دقائق لنفسك (اليوم)|Today’s 5-min check-in'},
+  {id:'arena',page:'arena',label:'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena'},
+  {id:'podcast',page:'media',hash:'#podcast',label:'ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio'},
+  {id:'program',page:'program',label:'بەرنامەی کورت|برامج قصيرة|Short programmes'}
+];
+
+const NEUTRAL_COPY={
+  ckb:['کاتی پێنج خولەک بۆ خۆت هاتووە.','چیرۆک و هەنگاوی ئەمڕۆت ئامادەن.','کەمێک بوەستە و هەناسەیەکی هێمن بدە.','ئەمڕۆ چۆنیت؟ کەمێک کات بۆ خۆت تەرخان بکە.'],
+  ar:['حان وقت خمس دقائق لنفسك.','قصة اليوم وخطوتك الصغيرة جاهزتان.','توقّف قليلاً وخذ نفساً هادئاً.','كيف حالك اليوم؟ خصّص لحظة هادئة لنفسك.'],
+  en:['Time for five calm minutes for yourself.','Today’s story and small step are ready.','Pause for a moment and take a slow breath.','How are you today? Take a quiet minute for yourself.']
+};
+
+function focusUrl(focusId,lang){
+  const f=FOCUSES.find(x=>x.id===focusId)||FOCUSES[0];
+  if(f.id==='podcast'){
+    const m=lang==='ar'?'ar-media.html':lang==='en'?'en-media.html':'media.html';
+    return m+'#podcast';
+  }
+  return f.page+'.html?lang='+lang+(f.hash||'');
+}
+
+function isDailyDone(){
+  try{
+    const a=JSON.parse(localStorage.getItem('agaii.daily.v1')||'null');
+    if(Array.isArray(a?.days)&&a.days.includes(dayNum()))return true;
+    const h=JSON.parse(localStorage.getItem('agaii.hub.v1')||'null');
+    if(h&&h.day===dayNum()&&h.done)return true;
+  }catch{}
+  return false;
+}
+
+async function syncAppBadge(){
+  if(!('setAppBadge' in navigator))return;
+  try{
+    const s=await load();
+    if(!s||Notification.permission!=='granted'||isDailyDone()){
+      await navigator.clearAppBadge?.();
+    }else{
+      await navigator.setAppBadge(1);
+    }
+  }catch{}
+}
+
+async function fireBrowserNotification({title,body,lang,url}){
+  const dir=lang==='en'?'ltr':'rtl';
+  const opts={body,lang,dir,icon:'icon192.png',badge:'icon192.png',tag:'agaii-daily',data:url};
+  if('serviceWorker' in navigator){
+    try{
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg?.showNotification){
+        await reg.showNotification(title,opts);
+        return true;
+      }
+    }catch{}
+  }
+  if('Notification' in window&&Notification.permission==='granted'){
+    const n=new Notification(title,opts);
+    n.onclick=()=>{window.focus();location.href=url;n.close()};
+    return true;
+  }
+  return false;
+}
+
+// Active / resumed tab scheduler (works on ALL browsers when notifications are enabled)
+let ticker=null;
+async function checkScheduledSlot(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const s=await load();
+  if(!s||!Array.isArray(s.times)||!s.times.length)return;
+  const now=new Date(),today=dayNum(now);
+  const mins=now.getHours()*60+now.getMinutes();
+  const shownToday=(s.shownDay===today&&Array.isArray(s.shownSlots))?s.shownSlots:[];
+  for(const slot of s.times){
+    if(shownToday.includes(slot))continue;
+    const [h,m]=slot.split(':').map(Number);
+    const target=h*60+m;
+    // Fire if current time is within [target, target+90 min]
+    if(mins>=target&&mins<=target+90){
+      const l=LANGS.includes(s.lang)?s.lang:'ckb';
+      const lines=NEUTRAL_COPY[l]||NEUTRAL_COPY.ckb;
+      const body=lines[(today+h)%lines.length];
+      const ok=await fireBrowserNotification({
+        title:'ئاگایی · Agaii',
+        body,
+        lang:l,
+        url:focusUrl(s.focus||'daily',l)
+      });
+      if(ok){
+        await store({...s,seen:today,shown:today,shownDay:today,shownSlots:[...shownToday,slot]});
+        document.dispatchEvent(new CustomEvent('agaii:notified'));
+      }
+      break;
+    }
+  }
+  syncAppBadge();
+}
+
+function startTicker(){
+  if(ticker)return;
+  checkScheduledSlot();
+  ticker=setInterval(checkScheduledSlot,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkScheduledSlot()});
+}
+
+// Mark visit today (when already opted in) and kick off local scheduler + badge sync
+load().then(s=>{
+  if(s){
+    store({...s,seen:dayNum()}).catch(()=>{});
+    if('Notification' in window&&Notification.permission==='granted')startTicker();
+  }
+  syncAppBadge();
+}).catch(()=>{});
+
+// Light-dismiss fallback for browsers without native dialog[closedby] (per Modern Web Guidance)
+function attachLightDismiss(dlg){
+  if('closedBy' in HTMLDialogElement.prototype)return;
+  const outside=(e)=>{
+    const r=dlg.getBoundingClientRect();
+    return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+  };
+  let downOut=false;
+  dlg.addEventListener('pointerdown',e=>{downOut=outside(e)});
+  dlg.addEventListener('pointerup',e=>{if(downOut&&outside(e))dlg.close()});
+}
+
+function buildInstallSection(parent,lang){
+  const t=s=>tr(s,lang);
+  const box=document.createElement('div');
+  box.className='remInstallBox';
+  const h=document.createElement('h3');
+  h.textContent=t('📲 ئاگایی وەک ئەپ دابمەزرێنە|📲 ثبّت ئاگایی كتطبيق|📲 Install Agaii as an App');
+  box.append(h);
+
+  const p=document.createElement('p');
+  if(isStandalone()){
+    p.textContent=t('✓ ئاگایی وەک ئەپ دامەزراوە لەسەر ئامێرەکەت. بە یەک کرتە هەموو ڕۆژێک دەیکەیتەوە.|✓ ئاگایی مثبّت كتطبيق على جهازك. افتحه بلمسة واحدة كل يوم.|✓ Agaii is installed as an app on your device for 1-tap daily access.');
+    box.append(p);
+    parent.append(box);
+    return;
+  }
+
+  p.textContent=t('دامەزراندنی لەسەر شاشەی سەرەکی خۆڕاییە، بەبێ ئینتەرنێت کار دەکات و یارمەتی ئاگادارکردنەوەی ڕۆژانە دەدات.|تثبيته على الشاشة الرئيسية مجاني، يعمل دون إنترنت ويدعم الإشعارات اليومية.|Putting Agaii on your home screen is free, works offline, and improves daily reminders.');
+  box.append(p);
+
+  if(deferredInstall){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='remInstallBtn';
+    btn.textContent=t('📲 دامەزراندنی ئەپی ئاگایی ئێستا|📲 تثبيت تطبيق ئاگایی الآن|📲 Install Agaii App Now');
+    const st=document.createElement('p');st.className='soft33';st.setAttribute('role','status');
+    btn.onclick=async()=>{
+      if(!deferredInstall)return;
+      try{
+        deferredInstall.prompt();
+        const choice=await deferredInstall.userChoice;
+        if(choice?.outcome==='accepted'){
+          announce(st,t('✓ داواکاریی دامەزراندن پەسەند کرا.|✓ تم قبول التثبيت.|✓ Installation started.'));
+          btn.disabled=true;
+        }
+      }catch{}
+    };
+    box.append(btn,st);
+  }else{
+    const ol=document.createElement('ol');ol.className='remSteps';
+    const steps=isIOS()?[
+      t('لە Safari دوگمەی Share (⎋) لە خوارەوە دابگرە.|في Safari اضغط زر المشاركة (⎋) في الأسفل.|In Safari, tap the Share button (⎋) at the bottom.'),
+      t('بڕۆ خوارەوە و «Add to Home Screen» هەڵبژێرە.|اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).|Scroll down and choose “Add to Home Screen”.'),
+      t('ئەپەکە لە شاشەی سەرەکی بکەرەوە بۆ ئاگادارکردنەوە و کاری خێرا.|افتح التطبيق من الشاشة الرئيسية للوصول السريع والإشعارات.|Open Agaii from your home screen for 1-tap access and notifications.')
+    ]:[
+      t('لە Chrome یان Edge لیستی گۆشەی سەرەوە (⋮) بکەرەوە.|في Chrome أو Edge افتح القائمة (⋮) في الأعلى.|Open the browser menu (⋮) in Chrome or Edge.'),
+      t('«Install app» یان «Add to Home screen» هەڵبژێرە.|اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».|Select “Install app” or “Add to Home screen”.'),
+      t('ئەپەکە لە شاشەی سەرەکی بکەرەوە تا ئاگادارکردنەوەی پاشبنەماش چالاک بێت.|افتحه من الشاشة الرئيسية لتفعيل إشعارات الخلفية أيضاً.|Open it from your home screen to also unlock background notifications.')
+    ];
+    steps.forEach(txt=>{const li=document.createElement('li');li.textContent=txt;ol.append(li)});
+    box.append(ol);
+  }
+  parent.append(box);
+}
+
+// Shared builder used by both inline window.agaiiRemind and global modal agaiiRemindCenter
+let icsUrl=null;
+function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}){
+  const curLang=LANGS.includes(lang)?lang:(LANGS[langIdx()]||'ckb');
+  const t=s=>tr(s,curLang);
+  const add=(p,tag,text,cls,fn)=>{
+    const e=document.createElement(tag);
+    if(text)e.textContent=text;
+    if(cls)e.className=cls;
+    if(tag==='button')e.type='button';
+    if(fn)e.onclick=fn;
+    p.append(e);return e;
+  };
+
+  let selectedTimes=['21:00'];
+  let selectedFocus=program?'program':page==='arena'?'arena':page==='media'?'podcast':'daily';
+
+  box.replaceChildren();
+  const card=add(box,'section','','remind33');
+  add(card,'h2',t('🔔 ڕۆژانە بەبیرم بهێنەرەوە|🔔 ذكّرني كل يوم|🔔 Daily reminders & notifications'));
+
+  // 1. Multi-slot schedule chips
+  const slotsWrap=add(card,'div','','remSlots');
+  slotsWrap.setAttribute('role','group');
+  slotsWrap.setAttribute('aria-label',t('کاتەکانی بیرهێنانەوە|أوقات التذكير|Reminder times'));
+
+  // 2. Custom time + focus row
+  const row=add(card,'div','','remRow');
+  const timeLbl=add(row,'label',t('کاتی تایبەت|وقت مخصّص|Custom time'),'time33');
+  const timeInput=add(timeLbl,'input');timeInput.type='time';timeInput.value='21:00';
+
+  const focusLbl=add(row,'label',t('چی بکاتەوە؟|ماذا يفتح؟|Open'),'remPick');
+  const focusSel=add(focusLbl,'select','','remSelect');
+  FOCUSES.forEach(f=>{
+    const o=document.createElement('option');o.value=f.id;o.textContent=t(f.label);
+    if(f.id===selectedFocus)o.selected=true;
+    focusSel.append(o);
+  });
+
+  // 3. Neutral lock-screen preview
+  const preview=add(card,'div','','remPreview');
+  preview.innerHTML='<small>'+t('🔒 پاراستنی نهێنی لەسەر شاشەی قوفڵکراو|🔒 نص محايد وآمن على شاشة القفل|🔒 Neutral lock-screen preview (private)')+'</small><strong>ئاگایی · Agaii — '+NEUTRAL_COPY[curLang][0]+'</strong>';
+
+  // 4. Browser & Phone Notifications block
+  const bellWrap=add(card,'div','','bell33');
+  const statusEl=add(card,'p','','soft33');statusEl.setAttribute('role','status');
+
+  // 5. Calendar Alarms block (works on 100% of phones even when browser is closed)
+  const calWrap=add(card,'div','','remSection');
+  add(calWrap,'h2',t('📅 زەنگی ڕۆژژمێری مۆبایل (کاتی ورد بۆ iPhone و Android)|📅 منبّه تقويم الهاتف (وقت دقيق لـ iPhone و Android)|📅 Exact-time phone calendar alarms (iPhone & Android)'));
+  const ways=add(calWrap,'div','','ways33');
+  const gCal=add(ways,'a','Google Calendar');gCal.target='_blank';gCal.rel='noopener noreferrer';
+  const icsLink=add(ways,'a',t('iPhone / ڕۆژژمێری مۆبایل (.ics)|iPhone / تقويم الهاتف (.ics)|iPhone / Calendar alarm (.ics)'));
+  icsLink.download='agaii-daily-reminder.ics';
+  add(calWrap,'p',t('بیرهێنانەوەکە بۆ |يستمر التذكير |Repeats for ')+digits(days,curLang)+t(' ڕۆژ دووبارە دەبێتەوە، تەنانەت کاتێک وێبگەڕ داخراوە. تەنها ناونیشانێکی سادە دەردەکەوێت.| يوماً حتى لو كان المتصفح مغلقاً، بعنوان محايد وبسيط.| days even when the browser is closed, using a neutral title.'),'soft33');
+
+  // 6. Install App section (shown in modal, or if installable inline)
+  const installHost=add(card,'div');
+
+  const title=t('٥ خولەک بۆ خۆم|٥ دقائق لنفسي|5 minutes for myself');
+  const pad=x=>String(x).padStart(2,'0');
+  const localStamp=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+
+  function getActiveTimes(){
+    const list=[...new Set(selectedTimes.filter(v=>/^\d\d:\d\d$/.test(v)))];
+    return list.length?list:[/^\d\d:\d\d$/.test(timeInput.value)?timeInput.value:'21:00'];
+  }
+
+  function rebuildCalendar(){
+    const times=getActiveTimes();
+    const targetUrl=new URL(focusUrl(selectedFocus,curLang),location.href).href;
+    const rule='RRULE:FREQ=DAILY;COUNT='+days;
+    const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const dtStamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+
+    // Google Calendar uses the first selected slot
+    const [h0,m0]=times[0].split(':').map(Number);
+    const d0=new Date();d0.setHours(h0,m0,0,0);
+    if(program||d0<=new Date())d0.setDate(d0.getDate()+1);
+    const end0=new Date(+d0+6e5);
+    const q=new URLSearchParams({action:'TEMPLATE',text:title,details:targetUrl,dates:localStamp(d0)+'/'+localStamp(end0),recur:rule});
+    if(zone)q.set('ctz',zone);
+    gCal.href='https://calendar.google.com/calendar/render?'+q;
+
+    // .ics includes ALL selected daily slots!
+    const events=times.map((tm,idx)=>{
+      const [h,m]=tm.split(':').map(Number);
+      const d=new Date();d.setHours(h,m,0,0);
+      if(program||d<=new Date())d.setDate(d.getDate()+1);
+      const end=new Date(+d+6e5);
+      return ['BEGIN:VEVENT','UID:'+Date.now()+'-'+idx+'@agaii','DTSTAMP:'+dtStamp,'DTSTART:'+localStamp(d),'DTEND:'+localStamp(end),rule,'SUMMARY:'+title,'URL:'+targetUrl,'CLASS:PRIVATE','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+title,'END:VALARM','END:VEVENT'].join('\r\n');
+    }).join('\r\n');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Agaii//DailyReminder//EN',events,'END:VCALENDAR',''].join('\r\n');
+    if(icsUrl)URL.revokeObjectURL(icsUrl);
+    icsUrl=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    icsLink.href=icsUrl;
+  }
+
+  function syncSlots(){
+    slotsWrap.replaceChildren();
+    PRESETS.forEach(p=>{
+      const on=selectedTimes.includes(p.time);
+      const b=add(slotsWrap,'button',t(p.label),'remSlot',()=>{
+        if(selectedTimes.includes(p.time)){
+          if(selectedTimes.length>1)selectedTimes=selectedTimes.filter(x=>x!==p.time);
+        }else{
+          selectedTimes=[...selectedTimes,p.time].sort();
+        }
+        timeInput.value=selectedTimes[0];
+        syncSlots();rebuildCalendar();saveIfEnabled();
+      });
+      b.setAttribute('aria-pressed',String(on));
+    });
+  }
+
+  timeInput.oninput=()=>{
+    if(!/^\d\d:\d\d$/.test(timeInput.value))return;
+    // Keep any preset slots that are still selected and add/update custom time
+    const presetTimes=new Set(PRESETS.map(p=>p.time));
+    const kept=selectedTimes.filter(x=>presetTimes.has(x));
+    selectedTimes=[...new Set([...kept,timeInput.value])].sort();
+    if(!selectedTimes.includes(timeInput.value))selectedTimes=[timeInput.value];
+    syncSlots();rebuildCalendar();saveIfEnabled();
+  };
+  focusSel.onchange=()=>{selectedFocus=focusSel.value;rebuildCalendar();saveIfEnabled()};
+
+  async function saveIfEnabled(){
+    const s=await load();
+    if(!s)return;
+    await store({...s,lang:curLang,times:getActiveTimes(),focus:selectedFocus});
+    document.dispatchEvent(new CustomEvent('agaii:remindchange'));
+  }
+
+  async function renderBellControls(){
+    bellWrap.replaceChildren();
+    if(!('Notification' in window)){
+      add(bellWrap,'span',t('ئەم وێبگەڕە ئاگادارکردنەوەی ناوخۆیی نییە — زەنگی ڕۆژژمێر لە خوارەوە بەکاربهێنە.|هذا المتصفح لا يدعم الإشعارات — استخدم منبّه التقويم أدناه.|This browser doesn’t support web notifications — use the exact-time calendar alarm below.'),'soft33');
+      return;
+    }
+    const s=await load();
+    const active=!!s&&Notification.permission==='granted';
+    if(active){
+      add(bellWrap,'b',t('🔔 ئاگادارکردنەوە چالاکە|🔔 الإشعارات مفعّلة|🔔 Notifications ON'));
+      add(bellWrap,'button',t('تاقیکردنەوەی ئاگادارکردنەوە|جرّب إشعاراً الآن|Send test notification'),'',async()=>{
+        const ok=await fireBrowserNotification({
+          title:'ئاگایی · Agaii',
+          body:NEUTRAL_COPY[curLang][0],
+          lang:curLang,
+          url:focusUrl(selectedFocus,curLang)
+        });
+        announce(statusEl,ok
+          ?t('✓ ئاگادارکردنەوەی تاقیکاری نێردرا.|✓ تم إرسال إشعار تجريبي.|✓ Test notification sent.')
+          :t('ئاگادارکردنەوە نەدەرکەوت — دڵنیابە لە مۆڵەتی سیستەم.|لم يظهر الإشعار — تحقّق من أذونات الجهاز.|Notification blocked by device settings.'));
+      });
+      add(bellWrap,'button',t('ناچالاککردن|إيقاف|Turn off'),'',async()=>{
+        try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.periodicSync?.unregister('agaii-daily')}catch{}
+        if('caches' in window)await caches.delete(BOX);
+        await syncAppBadge();
+        announce(statusEl,t('ئاگادارکردنەوە ناچالاک کرا.|تم إيقاف الإشعارات.|Notifications turned off.'));
+        document.dispatchEvent(new CustomEvent('agaii:remindchange'));
+        renderBellControls();
+      });
+    }else{
+      add(bellWrap,'button',t('🔔 چالاککردنی ئاگادارکردنەوەی ڕۆژانە|🔔 فعّل الإشعارات اليومية|🔔 Turn on daily notifications'),'remPrimary',async()=>{
+        let perm=Notification.permission;
+        if(perm!=='granted'){
+          try{perm=await Notification.requestPermission()}catch{perm='denied'}
+        }
+        if(perm!=='granted'){
+          announce(statusEl,t('ڕێگە بە ئاگادارکردنەوە نەدراوە. دەتوانیت زەنگی ڕۆژژمێر لە خوارەوە بەکاربهێنیت.|لم يُسمح بالإشعارات. يمكنك استخدام منبّه التقويم أدناه.|Notifications were blocked. You can still use the exact-time calendar alarm below.'));
+          return;
+        }
+        let bgOk=false;
+        if('serviceWorker' in navigator){
+          try{
+            await navigator.serviceWorker.register('./sw.js');
+            const reg=await navigator.serviceWorker.ready;
+            if('periodicSync' in reg){
+              const permSync=await navigator.permissions?.query({name:'periodic-background-sync'}).catch(()=>null);
+              if(permSync?.state==='granted'){
+                await reg.periodicSync.register('agaii-daily',{minInterval:12*60*60*1000});
+                bgOk=true;
+              }
+            }
+          }catch{}
+        }
+        const times=getActiveTimes();
+        await store({lang:curLang,times,focus:selectedFocus,seen:dayNum(),shown:0,shownDay:0,shownSlots:[]});
+        startTicker();
+        await syncAppBadge();
+        await fireBrowserNotification({
+          title:'ئاگایی · Agaii',
+          body:t('✓ ئاگادارکردنەوەی ڕۆژانەت چالاک کرا!|✓ تم تفعيل تذكيرك اليومي!|✓ Your daily Agaii reminder is now on!'),
+          lang:curLang,
+          url:focusUrl(selectedFocus,curLang)
+        });
+        announce(statusEl,bgOk
+          ?t('✓ چالاک کرا لەگەڵ ئاگادارکردنەوەی پاشبنەما! بۆ کاتی سەد لە سەد ورد، ڕۆژژمێریش دابنێ.|✓ تم التفعيل مع إشعارات الخلفية! لوقت دقيق تماماً أضف التقويم أيضاً.|✓ Turned on with background sync! Add a calendar alarm below too for exact lock-screen timing.')
+          :t('✓ چالاک کرا! کاتێک ئاگایی کراوەیە ئاگادارت دەکاتەوە. بۆ زەنگی کاتی ورد کاتێک وێبگەڕ داخراوە، ئەپەکە دابمەزرێنە یان ڕۆژژمێر هەڵبژێرە.|✓ تم التفعيل! سيذكّرك عند فتح المتصفح، وللتنبيه الدقيق عند إغلاقه ثبّت التطبيق أو أضف التقويم أدناه.|✓ Turned on! You’ll get reminders while Agaii is open. For exact alerts when closed, install the app or tap Calendar Alarm below.'));
+        document.dispatchEvent(new CustomEvent('agaii:remindchange'));
+        renderBellControls();
+      });
+    }
+  }
+
+  // Hydrate previously saved preferences if notifications are active
+  load().then(s=>{
+    if(s){
+      if(Array.isArray(s.times)&&s.times.length){selectedTimes=s.times;timeInput.value=s.times[0]}
+      if(s.focus&&FOCUSES.some(f=>f.id===s.focus)){selectedFocus=s.focus;focusSel.value=s.focus}
+    }
+    syncSlots();
+    rebuildCalendar();
+    renderBellControls();
+    if(inModal||deferredInstall||!isStandalone())buildInstallSection(installHost,curLang);
+  }).catch(()=>{
+    syncSlots();rebuildCalendar();renderBellControls();
+    if(inModal||deferredInstall)buildInstallSection(installHost,curLang);
+  });
+}
+
+// Backwards-compatible inline API
+window.agaiiRemind=(box,opts={})=>renderReminderUI(box,{...opts,inModal:false});
+
+// Global Notification & Install Center Modal (<dialog closedby="any">)
+let modal=null;
+function openCenter(opts={}){
+  const curLang=LANGS.includes(opts.lang)?opts.lang:(LANGS[langIdx()]||'ckb');
+  const t=s=>tr(s,curLang);
+  if(!modal){
+    modal=document.createElement('dialog');
+    modal.className='remindModal';
+    modal.setAttribute('closedby','any');
+    modal.setAttribute('aria-labelledby','remModalTitle');
+    document.body.append(modal);
+    attachLightDismiss(modal);
+  }
+  modal.replaceChildren();
+  const head=document.createElement('div');head.className='remHead';
+  const title=document.createElement('h1');title.id='remModalTitle';
+  title.textContent=t('🔔 ئاگادارکردنەوە و بیرهێنانەوەی ڕۆژانە|🔔 الإشعارات والتذكير اليومي|🔔 Daily Notifications & Reminders');
+  const close=document.createElement('button');close.type='button';close.className='remClose';close.textContent='×';
+  close.setAttribute('aria-label',t('داخستن|إغلاق|Close'));
+  close.onclick=()=>modal.close();
+  head.append(title,close);
+  const body=document.createElement('div');
+  modal.append(head,body);
+  renderReminderUI(body,{...opts,lang:curLang,inModal:true});
+  modal.showModal();
+  modal.scrollTop=0;
+}
+
+window.agaiiRemindCenter={
+  open:openCenter,
+  getState:async()=>{
+    const s=await load();
+    return {
+      enabled:!!s&&('Notification' in window)&&Notification.permission==='granted',
+      times:s?.times||[],
+      focus:s?.focus||'daily',
+      installed:isStandalone(),
+      canInstall:!!deferredInstall
+    };
+  },
+  canInstall:()=>!!deferredInstall,
+  isInstalled:isStandalone,
+  promptInstall:async()=>{
+    if(!deferredInstall)return false;
+    deferredInstall.prompt();
+    const res=await deferredInstall.userChoice.catch(()=>null);
+    return res?.outcome==='accepted';
+  },
+  syncBadge:syncAppBadge
+};
 })();

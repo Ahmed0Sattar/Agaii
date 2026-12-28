@@ -19,11 +19,15 @@ function collectActivityMap(){
   const td=readJSON('agaii.today.v1',null);
   if(Array.isArray(td?.days))td.days.forEach(d=>bump(d,1));
 
-  // 3. Mind Arcade active days
+  // 3. Mind Arcade & 3D Mind Arena active days
   const arc=readJSON('agaii.arcade.v1',null);
   if(Array.isArray(arc?.daysPlayed))arc.daysPlayed.forEach(d=>bump(d,1));
+  const arena=readJSON('agaii.arena.v1',null);
+  if(Array.isArray(arena?.days))arena.days.forEach(d=>bump(d,1));
 
-  // 4. Podcast listened days
+  // 4. Homepage Daily Hub & Podcast listened days
+  const hub=readJSON('agaii.hub.v1',null);
+  if(Array.isArray(hub?.days))hub.days.forEach(d=>bump(d,1));
   const pod=readJSON('agaii.podcast.v1',null);
   if(Array.isArray(pod?.days))pod.days.forEach(d=>bump(d,1));
 

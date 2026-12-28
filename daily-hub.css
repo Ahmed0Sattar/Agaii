@@ -1,0 +1,54 @@
+/* Homepage Everyday Habit Hub — 1-tap mood pulse, rotating 3-part daily loop, and notification bar */
+.dailyHub{margin-block:6px 18px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(155deg,color-mix(in srgb,var(--primary,#006f79) 7%,var(--white,#fff)),var(--white,#fff));box-shadow:var(--shadow);color:var(--ink)}
+.dhTop{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
+.dhTitleWrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dhTop h2{margin:0;font-size:clamp(1.1rem,2.8vw,1.32rem);line-height:1.4;color:var(--ink)}
+.dhBadge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--primary,#006f79) 13%,var(--white,#fff));color:var(--primary,#006f79);font-size:.86rem;font-weight:700}
+.dhActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dhBtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white,#fff);color:var(--primary,#006f79);font:700 .9rem/1.4 Agaii,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.dhBtn.primary{background:var(--button,#006f79);border-color:transparent;color:#fff}
+.dhBtn .dhDot{width:9px;height:9px;border-radius:50%;background:#18a974;box-shadow:0 0 0 3px #18a97433}
+.dhBtn:hover{border-color:var(--primary,#006f79)}
+.dhBtn.primary:hover{filter:brightness(1.06)}
+.dhBtn:focus-visible,.dhMood button:focus-visible,.dhCard a:focus-visible,.dhCheck:focus-visible,.dhKeep input:focus-visible,.dhTip a:focus-visible{outline:3px solid var(--primary,#006f79);outline-offset:2px}
+
+/* 1-tap mood pulse */
+.dhMoodRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dhMoodLbl{font-size:.9rem;font-weight:700;color:var(--text);margin-inline-end:4px}
+.dhMood{display:flex;flex-wrap:wrap;gap:6px}
+.dhMood button{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--wash,#f3f8f9);color:var(--ink);font:700 .88rem/1.35 Agaii,Arial,sans-serif;cursor:pointer}
+.dhMood button[aria-pressed=true]{background:var(--button,#006f79);border-color:transparent;color:#fff}
+.dhTip{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:0 0 14px;padding:12px 15px;border-radius:16px;background:color-mix(in srgb,var(--primary,#006f79) 10%,var(--wash,#f3f8f9));border:1px solid color-mix(in srgb,var(--primary,#006f79) 24%,transparent);font-size:.93rem;line-height:1.6}
+.dhTip[hidden]{display:none}
+.dhTip p{margin:0;flex:1 1 220px}
+.dhTip a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:5px 14px;border-radius:12px;background:var(--button,#006f79);color:#fff;font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap}
+
+/* 3-part rotating Daily Loop grid */
+.dhGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dhCard{position:relative;display:grid;grid-template-columns:1fr auto;align-items:stretch;border-radius:18px;border:1px solid var(--line);background:var(--white,#fff);overflow:hidden}
+.dhCard.done{border-color:color-mix(in srgb,#18a974 50%,var(--line));background:color-mix(in srgb,#18a974 7%,var(--white,#fff))}
+.dhCard a{display:grid;gap:3px;padding:13px 14px;text-decoration:none;color:var(--ink);min-width:0}
+.dhCard a:hover b{text-decoration:underline}
+.dhKicker{font-size:.78rem;font-weight:700;color:var(--primary,#006f79);display:flex;align-items:center;gap:5px}
+.dhCard b{font-size:.98rem;line-height:1.45;overflow-wrap:anywhere}
+.dhCard small{font-size:.83rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.dhCheck{min-width:44px;min-height:44px;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--text);font-size:1.1rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.dhCheck[aria-pressed=true]{color:#128057;background:color-mix(in srgb,#18a974 14%,transparent)}
+
+/* Progress bar + opt-in footer */
+.dhFoot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.dhProgWrap{display:flex;align-items:center;gap:10px;flex:1 1 200px}
+.dhProgWrap progress{flex:1;height:8px;border-radius:99px;accent-color:var(--primary,#006f79)}
+.dhProgTxt{font-size:.86rem;font-weight:700;color:var(--primary,#006f79);white-space:nowrap}
+.dhKeep{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);cursor:pointer;min-height:44px}
+.dhKeep input{width:19px;height:19px;accent-color:var(--primary,#006f79);margin:0;cursor:pointer}
+.dhSoft{width:100%;margin:2px 0 0;font-size:.82rem;color:var(--text)}
+
+@media(max-width:860px){
+  .dhGrid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .dailyHub{padding:14px}
+  .dhTop{gap:8px}
+}
+@media print{.dailyHub{display:none!important}}

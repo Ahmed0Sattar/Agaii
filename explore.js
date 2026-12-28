@@ -202,6 +202,7 @@ function installSearch(page){
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
+ add(1,'#notifications','🔔 ئاگادارکردنەوە و بیرهێنانەوەی ڕۆژانە|🔔 الإشعارات والتذكير اليومي|🔔 Daily Notifications & Reminders','notification notifications remind reminder alarm calendar install app pwa ئاگادارکردنەوە بیرهێنانەوە زەنگ دامەزراندن إشعار إشعارات تذكير منبه تثبيت التطبيق')
  add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');
  add(1,page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','worry anxiety course gad overthinking what if stress uncertainty نیگەرانی بیرکردنەوەی زۆر دڵەڕاوکێ قلق توتر تفكير زائد')
  add(1,page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','worry journal prediction overthinking diary نیگەرانی پێشبینی دەفتەر قلق دفتر توقع')
@@ -287,7 +288,7 @@ function installSearch(page){
    t('وشەیەکی تر تاقی بکەرەوە یان هەموو هەڵبژێرە.|جرّب كلمة أخرى أو اختر الكل.|Try another word or choose All.');
   for(const r of found){
    const a=make('a','',r.title);a.href=r.url;a.append(make('small','',t(groups[r.group])));
-   a.onclick=()=>dlg.close();list.append(a)
+   a.onclick=e=>{dlg.close();if(r.url==='#notifications'){e.preventDefault();window.agaiiRemindCenter?.open({lang})}};list.append(a)
   }
   list.scrollTop=0
  }
@@ -369,8 +370,9 @@ function open(editing){
  if(!editing){
  sheet.append(directory());
  const about=make('a','toolBack',t('دەربارەی ئاگایی|عن ئاگایی|About Agaii'));about.href=lang+'-about.html';
- const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='12px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
- sheet.append(vaultBtn,about);
+ const notifyBtn=make('button','vlt-trigger',t('🔔 ئاگادارکردنەوە و بیرهێنانەوەی ڕۆژانە|🔔 الإشعارات والتذكير اليومي|🔔 Daily Notifications & Reminders'));notifyBtn.type='button';notifyBtn.style.marginTop='12px';notifyBtn.onclick=()=>{sheet.close();window.agaiiRemindCenter?.open({lang})};
+ const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='8px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
+ sheet.append(notifyBtn,vaultBtn,about);
  if(isHome){const own=make('button','toolBack',t('کورتەڕێگاکانی خۆم هەڵبژێرە|اختر اختصاراتي|Choose my own shortcuts'));own.type='button';own.onclick=()=>{sheet.close();open(true)};sheet.append(own)}
  }else{
  sheet.append(make('p','hint14',t('یەکێک لە هەڵبژێردراوەکان لابەرە، پاشان یەکێکی تر هەڵبژێرە.|ألغِ اختيار أداة لإضافة أخرى مكانها.|Deselect a shortcut to choose a replacement.')));
@@ -387,6 +389,6 @@ function open(editing){
  sheet.showModal();sheet.scrollTop=0
 }
 update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
-for(const href of ['vault.css','sos.css']){if(!document.querySelector('link[href="'+href+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}}
-for(const src of ['vault.js','sos.js']){if(!document.querySelector('script[src="'+src+'"]')){const s=document.createElement('script');s.defer=true;s.src=src;document.head.append(s)}}
+for(const href of ['vault.css','sos.css','remind.css']){if(!document.querySelector('link[href="'+href+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}}
+for(const src of ['vault.js','sos.js','remind.js']){if(!document.querySelector('script[src="'+src+'"]')){const s=document.createElement('script');s.defer=true;s.src=src;document.head.append(s)}}
 })();

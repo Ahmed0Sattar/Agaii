@@ -1,1 +1,42 @@
-{"name":"ئاگایی · Agaii","short_name":"Agaii","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#006f79","icons":[{"src":"icon192.png","sizes":"192x192","type":"image/png"},{"src":"icon512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "id": "./",
+  "name": "ئاگایی · Agaii",
+  "short_name": "Agaii",
+  "description": "Free, privacy-first mental wellbeing, 3D mind games, and podcasts in Sorani Kurdish, Arabic, and English.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#006f79",
+  "categories": ["health", "lifestyle", "education"],
+  "icons": [
+    {"src": "icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {
+      "name": "ئەمڕۆ · Today (5 min)",
+      "short_name": "Today",
+      "url": "./daily.html?lang=ckb",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "یاریگەی 3D · 3D Mind Arena",
+      "short_name": "3D Arena",
+      "url": "./arena.html?lang=ckb",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "پۆدکاست · Podcast Studio",
+      "short_name": "Podcasts",
+      "url": "./media.html#podcast",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "تاقیکردنەوەی بیر · CBT Check",
+      "short_name": "CBT Check",
+      "url": "./thought.html?lang=ckb",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    }
+  ]
+}

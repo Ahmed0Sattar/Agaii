@@ -12,13 +12,15 @@ try{
   if(p){root.dataset.palette=p;root.classList.toggle('dark',p==='midnight'||p==='dark')}
 }catch{}
 
-/* Opt-in local high scores (only saved when visitor checks #arenaKeep) */
-let keep=false,best={matrix3d:0,tunnel3d:0,zen3d:0};
+/* Opt-in local high scores & active days (only saved when visitor checks #arenaKeep) */
+const dayNum=()=>{const x=new Date();return Math.floor(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5)};
+let keep=false,best={matrix3d:0,tunnel3d:0,zen3d:0,days:[]};
 try{
   const raw=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
   if(raw&&typeof raw==='object'){
     keep=true;
     for(const k of ['matrix3d','tunnel3d','zen3d'])if(Number.isFinite(raw[k]))best[k]=raw[k];
+    if(Array.isArray(raw.days))best.days=[...new Set(raw.days.filter(x=>Number.isInteger(x)))].slice(-60);
   }
 }catch{}
 function saveBest(){
@@ -28,7 +30,11 @@ function saveBest(){
   }catch{}
 }
 function recordScore(game,score){
-  if(score>best[game]){best[game]=score;saveBest();renderBest();return true}
+  let changed=false;
+  const today=dayNum();
+  if(score>0&&!best.days.includes(today)){best.days.push(today);changed=true}
+  if(score>best[game]){best[game]=score;changed=true;saveBest();renderBest();return true}
+  if(changed)saveBest();
   return false;
 }
 

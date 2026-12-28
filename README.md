@@ -11,7 +11,8 @@
 
 ### Home Page
 - **Four first choices (`simple.js`):** Today, I need help now, Topics, and Games and learning. Every other section opens on its own, and the full page still shows if JavaScript is off.
-- **One search in three languages:** topics, tools, games and podcast episodes.
+- **Everyday Habit Hub (`daily-hub.js`, `daily-hub.css`):** Live time-of-day greeting, 1-tap mood pulse with tailored tool links, a rotating 3-part Daily Loop (5-min Mind Check-in, Today’s 3D Brain Challenge, Today’s Podcast Pick), opt-in daily tracking, and 1-tap Notification & App Install buttons.
+- **One search in three languages:** topics, tools, games, courses, podcast episodes, and reminders.
 
 ### Everyday Life
 - **Four guides in three languages:** money worries, job interviews, parenting without shouting or hitting, and family and in-law problems.
@@ -21,7 +22,7 @@
 - **3-Minute Personal CBT Thought Check (`thought.html`):** Interactive 4-step CBT worksheet to write your own anxious thought, rate intensity (`0–100%`), identify cognitive distortions, test evidence (Camera Fact + Compassionate Friend checks), craft a balanced thought, see the Before → After intensity shift, and optionally save to the Agaii Journal.
 - **Short programmes (`program.html`):** 7 nights for sleep, 10 days for worry, 7 days for anger and 14 days for studying. One step a day, no lost streaks, and a before and after question. Progress is saved only if the visitor chooses.
 - **Question of the day (`question.html`):** 63 questions for couples, families and friends, sent through WhatsApp or as a story picture. The link carries only the language, group and question number.
-- **Daily reminder (`remind.js`):** A repeating event for Google Calendar, iPhone or other calendars. On Android, the installed app can also send a neutral notification about once a day.
+- **Smart Daily Notifications, Calendar Alarms & App Install Hub (`remind.js`, `sw.js`, `app.webmanifest`):** Accessible from the homepage and `All tools` on every page — supports multi-slot schedules (Morning/Afternoon/Evening/Custom), neutral lock-screen privacy wording, instant test notifications, active-tab reminders, PWA App Icon Badges, Periodic Background Sync on installed Android/Chromium PWAs, exact-time Google Calendar & multi-slot `.ics` alarms, and 1-tap PWA install with home-screen shortcuts.
 - **Floating SOS Calm & Panic Reset (`sos.js`):** 1-tap access from any page to a 4-4-6 interactive breathing orb, offline Web Audio soft rain, 5-4-3-2-1 grounding checklist, 1-tap WhatsApp support message, and Kurdistan/Iraq emergency numbers (`122`, `104`, `119`).
 - **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Saves progress on the device only when the visitor chooses to, hides private pages behind a 4-digit PIN (notes are not encrypted), and supports 1-tap JSON backup & restore across devices.
 - **Today (`daily.html`):** A five-minute routine with a mood check, one small step, a story and a question. My Day sits below it, with three priorities, a focus timer and habits.
