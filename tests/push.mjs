@@ -57,6 +57,7 @@ const srv = createServer((q, r) => { let b = ''; q.setEncoding('latin1'); q.on('
   if (q.url.endsWith('/secrets')) return secretsSet ? out(200, [{ name: 'VAPID_PUBLIC_KEY' }, { name: 'VAPID_PRIVATE_JWK' }]) : out(404);
   if (q.method === 'PUT' && q.url.endsWith('/agaii-push')) { assert.equal(b.includes('VAPID_PRIVATE_JWK","text'), !secretsSet); assert.equal(b.includes('keep_bindings'), secretsSet); assert.ok(b.includes('"namespace_id":"K"')); secretsSet = true; return out(200, {}); }
   if (q.method === 'GET' && q.url.endsWith('/workers/subdomain')) return log.filter(x => x === 'GET ' + q.url).length > 1 ? out(200, { subdomain: 'sub' }) : out(404);
+  if (q.url.endsWith('/schedules') && !log.some(x => x === 'PUT /accounts/A/workers/subdomain')) return out(403);
   if (q.method === 'PUT' && q.url.endsWith('/workers/subdomain')) return out(200, { subdomain: 'sub' });
   out(200, {});
 }); }).listen(0);

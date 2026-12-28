@@ -39,11 +39,12 @@ const form = new FormData();
 form.set('metadata', new Blob([JSON.stringify({ main_module: 'worker.js', compatibility_date: '2026-01-01', bindings, ...(keep ? { keep_bindings: ['secret_text'] } : {}) })], { type: 'application/json' }));
 form.set('worker.js', new Blob([await readFile(new URL('./worker.js', import.meta.url))], { type: 'application/javascript+module' }), 'worker.js');
 await cf('PUT', script, form);
-await cf('PUT', script + '/schedules', [{ cron: '*/2 * * * *' }]);
 
+// A new Cloudflare account has no web address yet, and the timer needs one first
 let sub = (await cf('GET', base + '/workers/subdomain', null, true))?.subdomain;
 if (!sub) sub = (await cf('PUT', base + '/workers/subdomain', { subdomain: 'agaii-' + Math.random().toString(36).slice(2, 8) })).subdomain;
 await cf('POST', script + '/subdomain', { enabled: true });
+await cf('PUT', script + '/schedules', [{ cron: '*/2 * * * *' }]);
 
 await writeFile(CONFIG, JSON.stringify({ endpoint: `https://${NAME}.${sub}.workers.dev`, vapidPublicKey: publicKey }, null, 1) + '\n');
 console.log(keep ? 'Updated. Existing keys kept.' : 'Set up with new keys.');
