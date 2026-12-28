@@ -85,6 +85,7 @@ const PRESETS=[
 
 const FOCUSES=[
   {id:'daily',page:'daily',label:'پێنج خولەک بۆ خۆت (ئەمڕۆ)|خمس دقائق لنفسك (اليوم)|Today’s 5-min check-in'},
+  {id:'news',page:'news',label:'هەواڵی ڕۆژانەی دەروونناسی و دەروونپزیشکی|أخبار علم النفس والطب النفسي اليومية|Daily Psych & Psychiatry News'},
   {id:'cards',page:'cards',label:'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards'},
   {id:'arena',page:'arena',hash:'#daily',label:'تەحەدای ڕۆژانەی 3D|تحدّي 3D اليومي|Daily 3D Challenge'},
   {id:'night',page:'night',label:'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary (Bedtime)'},

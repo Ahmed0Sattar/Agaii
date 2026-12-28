@@ -56,6 +56,7 @@ function directory(){
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
   ['ڕۆژی من|يومي|My day',[
    [page('daily'),t('ئەمڕۆ|اليوم|Today')],
+   [page('news'),t('هەواڵی ڕۆژانەی دەروونناسی|أخبار الطب النفسي اليومية|Daily Psych & Psychiatry News')],
    [page('cards'),t('٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards')],
    [page('night'),t('پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary')],
    [page('daily')+'#myday',t('پلانی ڕۆژ و عادەتەکان|خطة اليوم والعادات|Planner and habits')],
@@ -227,6 +228,7 @@ function installSearch(page){
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
+ ['news','هەواڵی ڕۆژانەی دەروونناسی و دەروونپزیشکی|أخبار علم النفس والطب النفسي اليومية|Everyday Psychology & Psychiatry News','news psychiatry psychology research study journal pubmed lancet jama who nimh science briefing هەواڵ توێژینەوە دەروونپزیشکی دەروونناسی زانست أخبار أبحاث دراسات الطب النفسي علم النفس'],
  ['cards','٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','cards swipe story 5 cards daily instagram tiktok whatsapp کارت ستۆری پێنج کارت بطاقات ستوري'],
  ['night','پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','night sleep sanctuary insomnia bedtime amber rain breathing 4-7-8 خەو شەو بێخەوی خەوم نایەت پەناگە نوم ليل أرق تنفس مطر'],
  ['study','پلانی تاقیکردنەوە|خطة الامتحانات|Exam planner','students study خوێندن دراسة'],
