@@ -111,7 +111,7 @@ P چالاککردنەوەی ڕەفتاری بازنەکە دەشکێنێت: چ�
 P سێ جۆر کار تێکەڵ بکە: ڕۆژانە (خۆشوشتن)، پێویست (پارەدانی پسوولە)، خۆش (چای لەگەڵ کەسێک). ڕێنمایی NICE، CBT و چالاککردنەوەی ڕەفتاری هەردووکیان وەک هەڵبژاردە ناو دەبات، زۆرجار نزیکەی ٨ دانیشتن.|امزج ثلاثة أنواع: روتيني (الاستحمام)، ضروري (دفع فاتورة)، ممتع (شاي مع أحد). يذكر دليل NICE كلاً من CBT والتنشيط السلوكي كخيارين، غالباً نحو ٨ جلسات.|Mix three kinds: routine (a shower), necessary (paying a bill), pleasant (tea with someone). NICE lists both CBT and behavioural activation as options, usually about 8 sessions.
 E کاوە دەیگوت «هیچ سوودێکی نییە.» ڕۆژانە ٥ خولەک لەبەر دەرگا دادەنیشت. ڕۆژی چوارەم لەگەڵ دراوسێکەی قسەی کرد. چێژ: لە ٥ بۆ ٣٠.|كان كاوه يقول «لا فائدة». صار يجلس ٥ دقائق يومياً أمام الباب. في اليوم الرابع تحدّث مع جاره. المتعة: من ٥ إلى ٣٠.|Kawa said, “There’s no point.” He sat outside his door for 5 minutes a day. On day four he chatted with a neighbour. Pleasure: from 5 to 30.
 D بۆ سبەی یەک کاری ٥ خولەکی دابنێ: چی، کەی، لە کوێ. پێش و دوای ئەوە هەستەکەت بپێوە.|حدّد لغدٍ فعلاً من ٥ دقائق: ماذا، متى، أين. قِس شعورك قبله وبعده.|Plan one 5-minute action for tomorrow: what, when, where. Rate your mood before and after.
-C ئەگەر بیر لە مردن یان ئازاردانی خۆت دەکەیتەوە، یان ناتوانیت بخۆیت و هەستیتەوە، ئەم ڕاهێنانە بەس نییە. ئێستا یارمەتی وەربگرە. دەرمانەکەت بەبێ پزیشک مەوەستێنە.|إن كنت تفكّر في الموت أو إيذاء نفسك، أو لا تستطيع الأكل أو النهوض، فهذا التمرين لا يكفي. اطلب المساعدة الآن. لا توقف دواءك دون الطبيب.|If you think about death or hurting yourself, or can’t eat or get up, this exercise isn’t enough. Get help now. Don’t stop medicine without your doctor.
+C ئەگەر بیر لە مردن یان ئازاردانی خۆت دەکەیتەوە، یان ناتوانیت بخۆیت و هەستیتەوە، ئەم ڕاهێنانە بەس نییە. ئێستا یارمەتی وەربگرە. دەرمانەکەت بەبێ پزیشک مەوەستێنە. ئەگەر پێشتر ماوەیەکت هەبووە زۆر کەم خەوتوویت و هێشتا وزەت زۆر بووە، پێش دەرمان بە پزیشک بڵێ.|إن كنت تفكّر في الموت أو إيذاء نفسك، أو لا تستطيع الأكل أو النهوض، فهذا التمرين لا يكفي. اطلب المساعدة الآن. لا توقف دواءك دون الطبيب. وإن مررت بفترة نمت فيها قليلاً جداً مع طاقة عالية فأخبر الطبيب قبل أي دواء.|If you think about death or hurting yourself, or can’t eat or get up, this exercise isn’t enough. Get help now. Don’t stop medicine without your doctor. If you’ve ever had a spell of very little sleep but lots of energy, tell the doctor before starting medicine.
 Q کەی دەست بە کارە بچووکەکە دەکەیت؟|متى تبدأ الفعل الصغير؟|When do you start the small action?
 + لە کاتی دیاریکراودا، تەنانەت بەبێ حەز|في وقته المحدد، حتى دون رغبة|At the planned time, even without motivation
 - کاتێک حەزم گەڕایەوە|حين تعود رغبتي|When my motivation returns
@@ -145,6 +145,7 @@ Q بۆچی هەڵاتن لە شوێنەکە کێشەکە درێژ دەکاتەو
 - چونکە هەڵاتن دڵ لاواز دەکات|لأن الهروب يضعف القلب|Because escaping weakens the heart
 - چونکە خەڵک لێم تووڕە دەبن|لأن الناس يغضبون مني|Because people get angry with me
 W ئارامبوونەوەی خێرا هەڵاتنەکە بەهێز دەکات، و جاری داهاتوو ترسەکە زووتر دێت.|الراحة السريعة تقوّي الهروب، فيأتي الخوف أسرع في المرة القادمة.|Quick relief rewards escaping, so fear comes sooner next time.
+L panic-course.html
 
 # social|👥|social|cg159
 T ترسی کۆمەڵایەتی: سەرنج بۆ دەرەوە|القلق الاجتماعي: انقل انتباهك للخارج|Social anxiety: turn attention outward
@@ -186,6 +187,7 @@ Q لە ERPدا «ڕێگرتن لە وەڵامدانەوە» چییە؟|ما مع
 - ڕاگرتنی بیرەکە بە زۆر|إيقاف الفكرة بالقوة|Forcing the thought to stop
 - دوورکەوتنەوە لە هەموو شتێک|تجنّب كل شيء|Avoiding everything
 W ڕاگرتنی بیر بە زۆر زۆرجار دەیگەڕێنێتەوە. ئەوەی دەگۆڕێت کردارەکەیە.|إيقاف الفكرة بالقوة يعيدها غالباً. ما نغيّره هو الفعل.|Pushing a thought away often brings it back. What changes is the ritual.
+L ocd-course.html
 
 # trauma|🕊️|trauma|ng116
 T دوای تراوما: چی بەتەنها بکەیت و چی نەکەیت|بعد الصدمة: ما تفعله وحدك وما لا تفعله|After trauma: what to do alone, and what not to
