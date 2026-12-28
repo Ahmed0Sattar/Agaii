@@ -217,7 +217,7 @@ Q خەوت نایەت و تووڕە بوویت. چی دەکەیت؟|لا يأت�
 - لە جێگادا خۆم ناچاری خەو دەکەم|أجبر نفسي على النوم في السرير|Stay in bed and force sleep
 - سەیری کاتژمێر دەکەم|أراقب الساعة|Watch the clock
 W مێشک فێر دەبێت جێگا بە خەوەوە ببەستێتەوە، نەک بە فشار.|يتعلّم الدماغ ربط السرير بالنوم لا بالتوتر.|The brain learns to link bed with sleep, not with tension.
-L program.html#sleep
+L sleep-course.html
 
 # anger|🔥|anger|nhs
 T تووڕەیی و خۆڕەخنەگرتن|الغضب ونقد الذات|Anger and self-criticism
