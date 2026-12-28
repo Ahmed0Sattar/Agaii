@@ -62,6 +62,7 @@ function directory(){
   ['بابەت و کۆرس|المواضيع والدورات|Topics and courses',[
    tools.topics,tools.academy,tools.paths,
    [page('course'),t('کۆرسی CBT|دورة CBT|CBT course')],
+   [page('depression-course'),t('کۆرسی خەمۆکی|دورة الاكتئاب|Depression course')],
    [page('ocd-course'),t('کۆرسی وەسواس|دورة الوسواس|OCD course')],
    [page('panic-course'),t('کۆرسی پانیک|دورة الهلع|Panic course')],
    [page('dictionary'),t('فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary')],
@@ -74,7 +75,7 @@ function directory(){
    [page('why'),t('بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?')],
    [page('discover'),t('خۆت بناسە|اكتشف نفسك|Discover yourself')]]],
   ['یاری و بیرەوەری|الألعاب والذاكرة|Games and memory',[
-   tools.games,tools.lab,[page('focuslab'),t('تاقیگەی مێشک|مختبر العقل|Mind Lab')],[page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
+   tools.games,tools.lab,[page('detective'),t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective')],[page('focuslab'),t('تاقیگەی مێشک|مختبر العقل|Mind Lab')],[page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
    [page('gym'),t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')],
    [page('palace'),t('کۆشکی بیرەوەری|قصر الذاكرة|Memory palace')],
    [tools.media[0]+'#games',t('یارییە کورتەکان|ألعاب قصيرة|Short games')]]],
@@ -191,9 +192,11 @@ function installSearch(page){
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
  add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');
+ add(1,page('depression-course'),'کۆرسی خەمۆکی|دورة الاكتئاب|Depression course','depression course sad low mood no energy tired hopeless behavioural activation خەمۆکی دڵتەنگ خەم وزە بێهیوا كآبة اكتئاب حزن تعب')
  add(1,page('ocd-course'),'کۆرسی وەسواس|دورة الوسواس|OCD course','ocd course obsessive compulsive washing checking intrusive thoughts scrupulosity wudu وەسواس شوشتن پشکنین دەستنوێژ نوێژ وسواس قهري وضوء غسل صلاة erp')
  add(1,page('panic-course'),'کۆرسی پانیک|دورة الهلع|Panic course','panic attack course fear heart racing palpitations dying هێرشی پانیک ترس دڵەکوتە دەمرم نوبة هلع خفقان خوف دورة')
  add(1,page('course'),'کۆرسی CBT|دورة CBT|CBT course','cbt course therapy lessons cognitive behavioural چارەسەری هزری ڕەفتاری کۆرس وانە دورة علاج معرفي سلوكي دروس exposure socratic formulation')
+ add(3,page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','detective mystery clues psychology evidence یاری بەڵگە أدلة تحقيق');
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
