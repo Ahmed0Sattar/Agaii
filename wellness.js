@@ -115,7 +115,7 @@ function trends(){
 const tasks=[
 'ئێستا چ هەستێکت هەیە؟ لە کوێی جەستەت هەستی پێ دەکەیت؟|ما شعورك الآن؟ أين تحسّ به في جسمك؟|Name a feeling. Where do you notice it in your body?',
 'ئەگەر هاوڕێکەت هەمان بیری ناخۆشی هەبووایە، چیت پێ دەگوت؟|ماذا تقول لصديق تراوده الفكرة المزعجة نفسها؟|What would you tell a friend having the same difficult thought?',
-'یەک خولەک بە ئاسایی هەناسە بدە. چیت تێبینی کرد؟ ئەگەر نارەحەت بوویت بوەستە.|لاحظ تنفّسك الطبيعي لدقيقة. توقّف إن شعرت بانزعاج. ماذا لاحظت؟|Notice your natural breathing for a minute. Stop if uncomfortable. What did you notice?',
+'یەک خولەک بە ئاسایی هەناسە بدە. چیت تێبینی کرد؟ ئەگەر ناڕەحەت بوویت بوەستە.|لاحظ تنفّسك الطبيعي لدقيقة. توقّف إن شعرت بانزعاج. ماذا لاحظت؟|Notice your natural breathing for a minute. Stop if uncomfortable. What did you notice?',
 'نیو کاتژمێر پێش خەو مۆبایلەکەت دابنێ. بۆ سبەی کاتی هەستان دیاری بکە.|ضع الهاتف جانباً قبل النوم بنصف ساعة وحدّد موعد الاستيقاظ.|Put your phone aside half an hour before bed and choose a wake-up time.',
 'ئەمڕۆ بۆ چی سوپاسگوزاریت؟ بۆچی؟|ما الشيء الصغير الذي امتننت له اليوم؟ لماذا؟|What small thing did you appreciate today and why?',
 'لە هاوڕێیەکی نزیک بپرسە ڕۆژەکەی چۆن بوو.|اسأل صديقاً مقرباً كيف كان يومه.|Ask a close friend how their day went.',

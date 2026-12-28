@@ -46,7 +46,7 @@ anger:{icon:'🔥',name:'٧ ڕۆژ بۆ هێمنکردنەوەی تووڕەیی|
 study:{icon:'📚',name:'١٤ ڕۆژ بۆ خوێندنی باشتر|١٤ يوماً لدراسة أفضل|14 days to better studying',
  short:'سەرنج، بیرەوەری و پلان|تركيز وذاكرة وخطة|Focus, memory and planning',
  rate:'ئەم ڕۆژانە چەند لە خوێندنەکەت ڕازیت؟|كم أنت راضٍ عن دراستك هذه الأيام؟|How happy are you with your studying these days?',
- care:'ئەگەر فشاری خوێندن خەو یان خواردنت تێک دەدات، یان هەست بە بێئومێدی دەکەیت، لەگەڵ کەسێکی متمانەپێکراو یان پسپۆڕێک قسە بکە.|إذا أفسد ضغط الدراسة نومك أو طعامك أو شعرت باليأس، فتحدّث إلى شخص تثق به أو مختص.|If study pressure upsets your sleep or eating, or you feel hopeless, talk to someone you trust or a professional.',
+ care:'ئەگەر فشاری خوێندن خەو یان خواردنت تێک دەدات، یان هەست بە بێهیوایی دەکەیت، لەگەڵ کەسێکی متمانەپێکراو یان پسپۆڕێک قسە بکە.|إذا أفسد ضغط الدراسة نومك أو طعامك أو شعرت باليأس، فتحدّث إلى شخص تثق به أو مختص.|If study pressure upsets your sleep or eating, or you feel hopeless, talk to someone you trust or a professional.',
  read:'stress',
  days:[
  ['شوێن و کات|المكان والوقت|Place and time','یەک شوێن و یەک کات بۆ خوێندن هەڵبژێرە. ئەمڕۆ تەنها ١٥ خولەک لەوێ بخوێنە.|اختر مكاناً ووقتاً للدراسة. ادرس هناك اليوم ١٥ دقيقة فقط.|Choose one place and one time for studying. Study there today for just 15 minutes.','دەستپێکی بچووک ئاسانترە بۆ دووبارەکردنەوە.|البداية الصغيرة أسهل في التكرار.|A small start is easier to repeat.'],

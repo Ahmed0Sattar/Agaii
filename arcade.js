@@ -49,7 +49,7 @@ const BOARDS=[
     {name:'سنووری تەندروست لە پەیوەندی|حدود صحية في العلاقات|Healthy boundaries',words:['وتنی نەخێر|قول لا|Saying no','داوای کات|طلب مهلة|Asking for time','گوێگرتنی چالاک|الإصغاء الفعّال|Active listening','بەڕێزەوە دەربڕین|التعبير باحترام|Respectful honesty']}
   ],
   [
-    {name:'هەستە تێکەڵاوەکان|مشاعر دقيقة|Nuanced emotions',words:['شەرم|خجل|Shame','تاوانباری|ذنب|Guilt','تەنهایی|وحدة|Loneliness','بێزاری|ملل|Restlessness']},
+    {name:'هەستە تێکەڵاوەکان|مشاعر دقيقة|Nuanced emotions',words:['شەرم|خجل|Shame','تاوانباری|ذنب|Guilt','تەنیایی|وحدة|Loneliness','بێزاری|ملل|Restlessness']},
     {name:'ڕێگاکانی ئارامبوونەوە|طرق التهدئة السريعة|Quick calm tools',words:['هەناسەی ٤-٤-٦|تنفّس ٤-٤-٦|4-4-6 breathing','ئاوی سارد|ماء بارد|Cool water','پیاسەی کورت|مشي قصير|Short walk','پێنج هەست|الحواس الخمس|5-4-3-2-1 grounding']},
     {name:'فشاری خوێندن و پۆلی ١٢|ضغط الدراسة والامتحانات|Study & exam hurdles',words:['دواخستن|التسويف|Procrastination','ترسی تاقیکردنەوە|رهبة الامتحان|Exam anxiety','کەم‌خەوی|قلة النوم|Sleep loss','بەراوردکردن|المقارنة|Comparison']},
     {name:'شتەکان بۆ بەیانی ئارام|عادات صباح هادئ|Calm morning habits',words:['تیشکی خۆر|ضوء الشمس|Morning light','پەرداخێک ئاو|كوب ماء|Glass of water','سێ ئەرکی گرنگ|٣ أولويات|Top 3 priorities','پێنج خولەک بێدەنگی|٥ دقائق هدوء|5 quiet minutes']}
@@ -137,9 +137,9 @@ const EMOTIONS=[
   },
   {
     prompt:'لە ناو کۆمەڵێک خەڵکدا دانیشتوویت، بەڵام هەست دەکەیت هیچ کەسێک بەڕاستی لێت تێناگات. ئەمە کام هەستەیە؟|تجلس وسط الكثير من الناس لكنك تشعر أن لا أحد يفهمك حقاً. ما هذا الشعور؟|You are sitting in a room full of people, yet you feel nobody truly understands you. What is this?',
-    opts:['تەنهایی (Loneliness)|الوحدة العاطفية (Loneliness)|Loneliness','تەنهابوونی فیزیکی (Solitude)|الخلوة الإيجابية (Solitude)|Solitude','تووڕەیی|الغضب|Anger'],
+    opts:['تەنیایی (Loneliness)|الوحدة العاطفية (Loneliness)|Loneliness','تەنهابوونی فیزیکی (Solitude)|الخلوة الإيجابية (Solitude)|Solitude','تووڕەیی|الغضب|Anger'],
     ans:0,
-    why:'تەنهابوون بە تەنها (Solitude) دەکرێت ئارامبەخش بێت؛ بەڵام تەنهایی (Loneliness) هەستی کەمیی پەیوەندیی قووڵە تەنانەت لە قەرەباڵغیشدا.|الخلوة قد تكون مريحة ومغذّية، أما الوحدة فهي غياب الشعور بالاتصال العميق حتى وسط الزحام.|Solitude can feel peaceful and restoring; loneliness is feeling disconnected even in a crowd.'
+    why:'تەنهابوون بە تەنها (Solitude) دەکرێت ئارامبەخش بێت؛ بەڵام تەنیایی (Loneliness) هەستی کەمیی پەیوەندیی قووڵە تەنانەت لە قەرەباڵغیشدا.|الخلوة قد تكون مريحة ومغذّية، أما الوحدة فهي غياب الشعور بالاتصال العميق حتى وسط الزحام.|Solitude can feel peaceful and restoring; loneliness is feeling disconnected even in a crowd.'
   },
   {
     prompt:'چەند هەفتەیەکە بەبێ پشوو کار و خوێندن دەکەیت. دەتەوێت دەست پێ بکەیت بەڵام جەستە و مێشکت هیچ وزەیەکیان تێدا نەماوە. ئەمە چییە؟|تعمل وتدرس لأسابيع دون راحة. تريد أن تبدأ لكن جسدك وعقلك بلا طاقة تماماً. ما هذا؟|You’ve pushed nonstop for weeks. You want to start, yet your body and brain feel completely empty. What is this?',
