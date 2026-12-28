@@ -9,7 +9,12 @@ bar.innerHTML='<div class="locales">'+paths.map((path,i)=>'<a href="'+path+'" hr
 document.querySelector('main').prepend(bar);
 function locales(){
  const id=location.hash.slice(1);
- [...bar.querySelectorAll('a')].forEach((a,i)=>a.href=paths[i]+(topics.some(x=>x.id===id)||['doctors','topics'].includes(id)?'#'+id:''))
+ [...bar.querySelectorAll('a')].forEach((a,i)=>{
+  const shared=topics.some(x=>x.id===id)||['doctors','topics','playroom'].includes(id);
+  const help=['support','help'].includes(id);
+  const target=help?(i?'support':'help'):shared?id:'';
+  a.href=paths[i]+(target?'#'+target:'');
+ });
 }
 locales();window.addEventListener('hashchange',locales);document.addEventListener('click',()=>queueMicrotask(locales));
 const directory=get('doctors');
