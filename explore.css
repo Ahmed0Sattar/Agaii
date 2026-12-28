@@ -183,3 +183,7 @@ body .search31{width:min(640px,94vw);max-width:94vw;height:min(660px,85vh);heigh
  .toolSheet .shelfLinks{grid-template-columns:minmax(0,1fr)}
  .toolSheet .shelfLinks a:nth-child(even){border-inline-start:0}
 }
+/* A chosen colour theme must replace every colour, or half of the phone's own dark or light set shows through. */
+html[data-palette=ocean]:has(link[href="topic.css"]){--text:var(--muted);--primary:var(--teal);--button:#08695f;--panel:#fff;--white:#fff;--wash:#e6f3f3;--shadow:0 5px 20px #173d3609,0 1px 3px #173d3605}
+html[data-palette=forest]:has(link[href="topic.css"]){--text:var(--muted);--primary:var(--teal);--button:#225e43;--panel:#fffef8;--white:#fffef8;--wash:#e7f0e2;--shadow:0 5px 20px #173d3609,0 1px 3px #173d3605}
+html:is([data-palette=dark],[data-palette=midnight]):has(link[href="topic.css"]){--text:var(--muted);--primary:var(--teal);--button:#22677a;--panel:var(--paper);--white:var(--paper);--wash:#22385a;--shadow:none}
