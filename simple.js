@@ -7,6 +7,10 @@ if(i<0||!wrap){root.classList.remove('simple');return}
 const lang=root.lang,arrow=i===2?'→':'←',helpId=i?'support':'help';
 const make=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
 
+const chat=make('a','chat37',t('چاتی ئاگایی|دردشة ئاگایی|Agaii Chat'));
+chat.href='chat.html?lang='+lang;
+q('.find31')?.after(chat);
+
 /* Way back to the four choices */
 const back=make('a','back32','<span aria-hidden="true">'+(i===2?'←':'→')+'</span> '+t('سەرەکی|الرئيسية|Home'));back.href='#top';
 wrap.before(back);
