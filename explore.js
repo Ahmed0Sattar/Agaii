@@ -49,6 +49,8 @@ function directory(){
  const sections=[
   ['یارمەتی و چاودێری|الدعم والرعاية|Help and care',[
    [home+(i?'#support':'#help'),t('ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now')],
+   [page('chat'),t('چاتی ئاگایی|دردشة ئاگایی|Agaii Chat')],
+   [page('help'),t('یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help')],
    tools.doctors,
    [page('now'),t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?')],
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
@@ -66,6 +68,7 @@ function directory(){
    tools.topics,tools.academy,tools.paths,
    [page('start'),t('کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?')],
    [page('course'),t('کۆرسی CBT|دورة CBT|CBT course')],
+   [page('social-course'),t('کۆرسی ترس لە خەڵک|دورة القلق الاجتماعي|Social anxiety course')],
    [page('anxiety-course'),t('کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course')],
    [page('sleep-course'),t('کۆرسی خەو|دورة النوم|Sleep course')],
    [page('depression-course'),t('کۆرسی خەمۆکی|دورة الاكتئاب|Depression course')],
@@ -137,7 +140,7 @@ const topicNames={
  "grief": "شین و لەدەستدان|الحزن بعد الفقد|Grief",
  "anger": "تووڕەیی|الغضب|Anger",
  "esteem": "بەهادان بە خۆت|تقدير الذات|Self-esteem",
- "loneliness": "هەستی تەنهایی|الوحدة|Loneliness",
+ "loneliness": "هەستی تەنیایی|الوحدة|Loneliness",
  "stress": "فشاری دەروونی|الضغط النفسي|Stress",
  "reframe": "ڕوانینێکی تر بۆ بیرەکان|مراجعة الأفكار|Checking a thought",
  "problem-solving": "چارەسەرکردنی کێشە|حلّ المشكلات|Problem solving",
@@ -156,7 +159,7 @@ const topicNames={
  "bulimia": "بولیمیا|النهام العصبي|Bulimia nervosa",
  "binge": "تێکچوونی زۆرخواردن|نوبات الأكل بنهم|Binge eating",
  "gambling": "زیانەکانی قومار|أضرار القمار|Gambling harms",
- "alcohol": "وابەستەیی بە ئەلکحول|الاعتماد على الكحول|Alcohol dependence",
+ "alcohol": "وابەستەیی بە ئەلکهول|الاعتماد على الكحول|Alcohol dependence",
  "smoking": "ئارەزووی جگەرە|الإقلاع عن التدخين|Quitting smoking",
  "memory": "کێشەی بیرەوەری|مشاكل الذاكرة|Memory problems",
  "dementia": "دیمێنشیا|الخرف|Dementia",
@@ -205,9 +208,13 @@ function installSearch(page){
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
+ add(1,page('chat'),'چاتی ئاگایی|دردشة ئاگایی|Agaii Chat','chatbot chat bot assistant چات دردشة بوت');
+ add(1,page('help'),'یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help','therapy therapist psychiatrist referral معالج نفسي علاج نفسي دەروونناس چارەسەر');
  add(1,'#notifications','🔔 ئاگادارکردنەوە و بیرهێنانەوەی ڕۆژانە|🔔 الإشعارات والتذكير اليومي|🔔 Daily Notifications & Reminders','notification notifications remind reminder alarm calendar install app pwa ئاگادارکردنەوە بیرهێنانەوە زەنگ دامەزراندن إشعار إشعارات تذكير منبه تثبيت التطبيق')
  add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');
  add(1,page('start'),'لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?','start here which course guide where do i begin help me choose کام کۆرس لە کوێوە دەستپێک ڕێنیشاندەر من أين أبدأ أي دورة دليل')
+ add(1,page('social-course'),'کۆرسی ترس لە خەڵک|دورة القلق الاجتماعي|Social anxiety course','social anxiety shy shyness course public speaking blushing judged شەرم شەرمن ترس لە خەڵک قسەکردن خجل خوف من الناس رهاب اجتماعي')
+ add(1,page('brave'),'هەنگاوی بوێری|خطوات شجاعة صغيرة|Small brave steps','brave steps social practice exposure confidence shy بوێری متمانە شەرم شجاعة ثقة خجل')
  add(1,page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','worry anxiety course gad overthinking what if stress uncertainty نیگەرانی بیرکردنەوەی زۆر دڵەڕاوکێ قلق توتر تفكير زائد')
  add(1,page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','worry journal prediction overthinking diary نیگەرانی پێشبینی دەفتەر قلق دفتر توقع')
  add(1,page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','sleep course insomnia cbt-i cannot sleep wake at night tired ramadan fajr night shift بێخەوی خەوم نایەت شەو ڕەمەزان أرق لا أنام نوم رمضان')

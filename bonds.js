@@ -92,7 +92,7 @@ const groups=`بەها و باوەڕ|القيم والمعتقدات|Values and 
 چۆن باسی ئیرەیی بکەین بەبێ تۆمەت؟|كيف نناقش الغيرة دون اتهام؟|How could we talk about jealousy without accusations?
 چۆن کات بۆ هاوڕێکانمان بپارێزین؟|كيف نحافظ على وقت الأصدقاء؟|How would we make time for friends?
 کاتێک سەرقاڵین چ چاوەڕوانییەک بۆ وەڵامدانەوە هەیە؟|متى نتوقع الرد أثناء الانشغال؟|What reply times feel reasonable on busy days?
-چەند کاتی تەنهایی پێویستە؟|كم نحتاج من الوقت بمفردنا؟|How much time alone do we need?
+چەند کاتی تەنیایی پێویستە؟|كم نحتاج من الوقت بمفردنا؟|How much time alone do we need?
 ئەگەر بەڵێنێک جێبەجێ نەکرا چی بکەین؟|ماذا نفعل إن لم نَفِ بوعد؟|How would we handle a broken promise?
 
 نزیکی و چاودێری|القرب والرعاية|Closeness and care

@@ -1,0 +1,17 @@
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.lv button{min-height:56px;padding:6px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font-weight:bold;line-height:1.4}
+.lv button[aria-pressed=true]{border-color:#006c71;background:#d9f5ea;color:#0c3d33;outline:2px solid #006c71}
+.mission{padding:22px 20px;border-radius:22px;background:linear-gradient(120deg,#12365a,#006c71);color:#fff;margin:0 0 16px}
+.mission small{color:#ffe08a;font-size:16px;font-weight:bold}
+.mission p{margin:6px 0 0;font-size:21px;font-weight:bold;line-height:1.7;color:#fff}
+.tips{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.tips li{display:flex;gap:12px;align-items:center;min-height:54px;padding:8px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);line-height:1.6}
+.tips span{font-size:23px;flex:none}
+.pots{display:flex;flex-wrap:wrap;gap:4px;font-size:27px;line-height:1.4;margin:0 0 6px}
+.diary .two{align-items:stretch}
+.diary .two button{min-height:54px}
+.ghost{background:var(--paper);color:var(--teal);border:1.5px solid var(--line)}
+.diary .habits{gap:8px}
+.diary form .habits button{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);font-weight:normal}
+.diary form .habits button[aria-pressed=true]{background:#d9f5ea;color:#0c3d33;border-color:#006c71;outline:2px solid #006c71}
+.main1+.ghost{margin-top:12px}
