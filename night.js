@@ -1,4 +1,4 @@
-// Agaii Night Sanctuary — Zero-blue-light bedtime companion
+// Agaii Night Sanctuary — Warm, dim bedtime companion
 // Strict opt-in privacy: Worry Parking Lot saves to localStorage ONLY when visitor checks #ngKeep.
 (()=>{
 'use strict';
@@ -237,7 +237,7 @@ function render(){
   });
   $('ngTitle').textContent=t('پەناگەی شەو|ملاذ الليل|Night Sanctuary');
   document.title=$('ngTitle').textContent+' · Agaii';
-  $('ngBadge').textContent=t('🌙 دۆخی شەوانە · بێ تیشکی شین|🌙 وضع ليلي دافئ · بلا ضوء أزرق|🌙 NIGHT SANCTUARY · ZERO BLUE LIGHT');
+  $('ngBadge').textContent=t('🌙 دۆخی شەوانە · ڕووناکیی کز و گەرم|🌙 وضع ليلي · ضوء خافت ودافئ|🌙 NIGHT SANCTUARY · WARM, DIM LIGHT');
   $('ngSub').textContent=t('شاشەیەکی گەرم و هێمن بۆ ئەو شەوانەی خەوت لێ ناکەوێت — هەناسەی هێواش، پارککردنی بیرەکان و دەنگی خەو.|شاشة دافئة وهادئة لليالي الأرق — تنفّس بطيء وإيداع الأفكار وأصوات نوم تتلاشى تدريجياً.|A warm amber screen for sleepless nights — slow 4-7-8 breathing, worry parking, and auto-fading sleep audio.');
   $('ngDimLbl').textContent=t('ڕووناکی شاشە|سطوع الشاشة|Screen warmth');
 
@@ -247,6 +247,8 @@ function render(){
   syncBreathUI();
 
   $('ngParkTitle').textContent=t('٢ · بیرەکانت تا بەیانی پارک بکە|٢ · أودِع أفكارك حتى الصباح|2 · Worry Parking Lot');
+  $('ngBreathCare').textContent=t('ئەگەر ڕاگرتنی هەناسە ناخۆشە یان سەرت سووڕا، بوەستە و بە ئاسایی هەناسە بدە. ئەگەر دووگیانیت یان نەخۆشیی دڵ یان سییەکانت هەیە، هەناسەکەت ڕامەگرە.|إن كان حبس النفس مزعجاً أو شعرت بدوار فتوقف وتنفس عادياً. وإن كنتِ حاملاً أو لديك مرض قلب أو رئة فلا تحبس نفسك.|If holding your breath feels bad or you get dizzy, stop and breathe normally. If you’re pregnant or have heart or lung disease, skip the hold.');
+  $('ngCare').innerHTML=t('بیری مردن یان زیانگەیاندن بە خۆت تا بەیانی هەڵمەگرە. ئێستا بە کەسێک بڵێ و پەیوەندی بکە: کوردستان <a href="tel:122">١٢٢</a>، شوێنەکانی تری عێراق <a href="tel:911">٩١١</a>.|لا تؤجل أفكار الموت أو إيذاء النفس حتى الصباح. أخبر أحداً الآن واتصل: كوردستان <a href="tel:122">١٢٢</a>، باقي العراق <a href="tel:911">٩١١</a>.|Don’t park thoughts of death or hurting yourself until morning. Tell someone now and call: Kurdistan <a href="tel:122">122</a>, rest of Iraq <a href="tel:911">911</a>.');
   $('ngParkSub').textContent=t('مێشکت بەردەوام بیر لە کارێک یان نیگەرانییەک دەکاتەوە؟ لێرە بینووسە تا بەیانی بە سەلامەتی هەڵبگیرێت.|فكرة تقلقك وتمنعك من النوم؟ اكتبها هنا لتتركها بأمان حتى الصباح.|Brain replaying a worry or to-do? Write it here and park it until morning.');
   $('ngW1Lbl').textContent=t('بیری ١|الفكرة ١|Thought 1');
   $('ngW2Lbl').textContent=t('بیری ٢ (ئارەزوومەندانە)|الفكرة ٢ (اختياري)|Thought 2 (optional)');
