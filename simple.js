@@ -99,7 +99,27 @@ wrap.append(play);
 // Keep support actions together and avoid a second directory link below them.
 if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
 {const start=make('a','start39','<span aria-hidden="true">🧭</span><b>'+t('لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?')+'</b><small>'+t('یەک خولەک، یەک هەنگاوی گونجاو بۆ تۆ|دقيقة واحدة وخطوة تناسبك|One minute, one step that fits you')+'</small><i aria-hidden="true">'+arrow+'</i>');
- start.href=page('start');q('.four32')?.append(start);}
+ start.href=page('start');const choices=q('.four32');
+ if(choices){
+  const row=make('div','wayfinding wrap');
+  const heading=make('h2','',t('بەشەکان|استكشف ئاگایی|Explore Agaii'));
+  const tools=make('button','browseTools',t('هەموو ئامرازەکان|كل الأدوات|All tools')+' '+arrow);
+  tools.type='button';
+  tools.setAttribute("aria-haspopup","dialog");
+  tools.onclick=()=>q(".toolOpen")?.click();
+  row.append(heading);
+  if(q('.toolOpen'))row.append(tools);
+  choices.before(row);
+  chat.after(start);
+  const actions=make('div','launchers');
+  chat.before(actions);
+  actions.append(start,chat);
+  if(i){
+   const menu=make('nav','wideLinks');
+   for(const link of document.querySelectorAll('.dock a'))menu.append(link.cloneNode(true));
+   if(menu.childElementCount)q('.header .brand')?.after(menu);
+  }
+ }}
 const feel=q('.feel32');
 if(feel){
  for(const heading of [...feel.querySelectorAll('h2')]){
@@ -133,7 +153,7 @@ function show(id){
 }
 // Whole sections start at the way back; single topics and exercises start at themselves
 const place=id=>{if(view==='home')scrollTo(0,0);else if(id===view)back.scrollIntoView({block:'start'})};
-function dock(){for(const a of document.querySelectorAll('.dock a'))if(a.pathname===location.pathname){if((view==='home'&&a.hash==='#top')||a.hash==='#'+view)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+function dock(){for(const a of document.querySelectorAll('.dock a,.wideLinks a'))if(a.pathname===location.pathname){if((view==='home'&&a.hash==='#top')||a.hash==='#'+view)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
 
 if(window.reveal){ // Sorani page: app.js opens every section through reveal()
  const old=window.reveal;

@@ -1,0 +1,81 @@
+/* Shared across the home, reader, chat, games and independent tools. */
+html:root{
+ --ink:#163e3e;--muted:#4b6664;--text:var(--muted);--line:#d7e5df;
+ --teal:#096a60;--primary:var(--teal);--button:#08695f;--wash:#edf6f1;
+ --bg:#f5f8f5;--paper:#fff;--panel:#fff;--white:#fff;
+ --shadow:0 5px 20px #173d3609,0 1px 3px #173d3605;
+ --display:Georgia,"Times New Roman",serif;
+}
+html:root.dark{
+ --ink:#f3fbf7;--muted:#c2d8d2;--line:#355451;--teal:#93e5cc;
+ --bg:#0c2124;--paper:#142f32;--panel:var(--paper);--white:var(--paper);--wash:#203e40;--shadow:none
+}
+html body :focus-visible{outline:3px solid var(--teal);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}
+html body header a img[src="logo.webp"]{content:url("bloom.svg");border-radius:0}
+html body header nav a{border-radius:12px;text-underline-offset:6px}
+html body header nav a:hover{color:var(--teal)}
+html body:lang(en){font-family:system-ui,sans-serif}
+html body:lang(en) :is(h1,h2,h3){letter-spacing:-.025em;text-wrap:balance}
+html body:lang(en) :is(article h1,.banner h1,.bar h1){font-family:var(--display);font-weight:500;line-height:1.14}
+html body:has(article) article{border-radius:22px;box-shadow:var(--shadow)}
+html body article[data-topic]{padding:clamp(18px,5vw,46px);line-height:1.88}
+html body article[data-topic] .heading{padding-block-end:22px;border-bottom:1px solid var(--line)}
+html body article[data-topic] h1{font-size:clamp(2rem,5vw,3.1rem)}
+html body article[data-topic]>h2{color:var(--teal);font-size:1.35em}
+html body article[data-topic] :is(.takeaway,.reference){border-radius:14px;background:var(--bg);padding:16px}
+html body article[data-topic] .reference{font-size:.94em}
+html body .toolRow .toolOpen,html body .toolRow .toolBack{border-radius:14px}
+html body dialog{border-radius:24px;box-shadow:0 30px 80px #06211f30}
+html body dialog::backdrop{background:#082d2b66;backdrop-filter:blur(5px)}
+html body:has(.banner+#stage),html body:has(main>.banner){background:#f4f8f4}
+html body .banner~section{box-shadow:var(--shadow);border:1px solid #d5e5de;border-radius:22px}
+html body .banner~section .choice{border-radius:16px;text-align:start}
+html body:has(.compose) main{border:1px solid var(--line);box-shadow:var(--shadow)}
+html body .bar h1:lang(en){font-size:1.9rem}
+html body .compose{padding-top:10px;border-top:1px solid var(--line)}
+html body .compose #send,html body .bubble.mine{background:#07675b}
+html body #choices button{border-radius:18px}
+html body #choices button:hover{border-color:var(--teal)}
+@media(prefers-reduced-motion:reduce){
+ html:root{scroll-behavior:auto}
+ html body :is(a,button,dialog,.toolTile,.choice32){animation:none!important;transition:none!important}
+}
+@media print{html body article[data-topic]{box-shadow:none;padding:0;border:none}}
+/* Narrow screens need room for three independent safety and navigation controls. */
+html body>.toolRow.sos-bar{width:min(100%,1000px);gap:4px;flex-wrap:wrap}
+@media(max-width:360px){
+ html body>.toolRow.sos-bar .sos-fab.sos-inline{padding-inline:8px;font-size:.8rem}
+ html body>.toolRow.sos-bar :is(.toolOpen,.toolBack){padding-inline:3px;gap:4px}
+}
+html body header :is(#back,#home):not(:has(img)):before{
+ content:"";display:inline-block;vertical-align:middle;width:32px;height:32px;
+ background:url(bloom.svg) center/contain no-repeat;margin-inline-end:8px
+}
+html body header nav :is(a,button){min-height:44px;align-content:center}
+html body header nav a[aria-current=page]{color:var(--teal)}
+html body:has(#back) main>section{border-radius:20px;box-shadow:var(--shadow)}
+html body main :is(.vis-card,.opts button,.part a,#card,#plan,#habits,.vis-hero){
+ box-shadow:var(--shadow);border-radius:18px
+}
+html body main :is(.vis-hero,.takeaway){background:var(--wash)}
+html body main .part a:hover,html body main .opts button:hover{outline:2px solid var(--teal);outline-offset:1px}
+html body main .part ol{gap:14px}
+html body main .part a{padding:16px;min-height:76px}
+html body main .part h2{color:var(--teal);margin-block-end:8px}
+html body main #stage>.next{background:linear-gradient(110deg,#133a38,#086a5c);padding:24px}
+html body:lang(en) main :is(#stage>h1,.vis-hero h1,#title,#card h2){font:500 clamp(1.8rem,5vw,2.55rem)/1.16 var(--display);letter-spacing:-.025em}
+html body main #steps{gap:10px;margin-block:18px}
+html body main #steps li{padding-top:10px}
+html body main #steps [aria-current]{border-color:var(--teal)}
+html body :is(input,textarea,select){accent-color:var(--button)}
+html body .search31 input{border-radius:14px}
+html body .toolSheet .toolTile{border-radius:18px;border:1px solid var(--line)}
+html body .toolSheet .toolTile[aria-pressed=true]{border-color:var(--teal)}
+html body main .bubble:not(.mine){border:1px solid var(--line)}
+html body main .bar{padding-block:5px}
+html body main .compose input{padding-inline:16px}
+@media(min-width:721px){
+ html body:has(.compose){width:min(92%,810px)}
+ html body:has(.compose) main{padding:20px 28px;margin-bottom:24px}
+ html body main .bubble{max-width:80%}
+}

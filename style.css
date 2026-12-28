@@ -1,3 +1,4 @@
+@import url("base-ui.css");
 @font-face{font-family:Agaii;src:url(Regular.woff) format('woff');font-display:swap}
 @font-face{font-family:Agaii;src:url(Bold.woff) format('woff');font-weight:700;font-display:swap}
 :root{--ink:#102e48;--text:#405d70;--primary:#006f79;--line:#d9e6eb;--white:#fff;--wash:#f1f8fa;--hero:#e6f7fc;--button:#006f79;--head:84px;--shadow:0 8px 25px #123c500d}
