@@ -133,7 +133,7 @@ function show(){
  n++;
  const d=add(box,'details','');d.open=opened.has(j);d.ontoggle=()=>{if(d.isConnected){if(d.open)opened.add(j);else opened.delete(j)}};
  add(d,'summary',t(q));add(d,'b',t('ڕوونکردنەوەیەکی ئەگەری|تفسير محتمل|One possibility'));add(d,'p',t(why));
- add(d,'b',t('تاقی بکەرەوە|جرّب|Try this'));add(d,'p',t(act));add(d,'a',t(tools[path])).href=path+'.html?lang='+langs[i]
+ add(d,'b',t('تاقی بکەرەوە|جرّب|Try this'));add(d,'p',t(act));add(d,'a',t(tools[path])).href=(path==='day'?'daily':path)+'.html?lang='+langs[i]+(path==='day'?'#myday':'')
  });
  $('count').textContent=n+' / '+data.length+' · '+t(cats[filter]);
  if(!n){add(box,'p',t('وشەیەکی تر تاقی بکەرەوە.|جرّب كلمة أخرى.|Try a shorter search or another topic.'));add(box,'button',t('هەموو پیشان بدە|عرض الكل|Show all')).onclick=()=>{filter=0;$('search').value='';render();$('search').focus()}}

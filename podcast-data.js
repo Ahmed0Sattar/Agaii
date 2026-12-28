@@ -188,7 +188,7 @@ window.agaiiPodcasts={
       takeaways:[
         'خەڵک زۆربەی کات بیر لە ژیان و خەمی خۆیان دەکەنەوە.|أغلب الناس منشغلون بحياتهم الخاصة أكثر مما نتصور.|People are largely focused on their own inner worlds, not yours.',
         'ڕازیبوونی هەمووان مەحاڵە؛ ئامانجت ڕاستگۆیی بێت لەگەڵ خۆت.|إرضاء الجميع مستحيل؛ اختر الصدق مع نفسك.|Trying to please everyone quietly costs you your own peace.',
-        'پرسیاری «ئایا دوای ساڵێک ئەمە گرنگە؟» ترسەکە دادەبەزێنێت.|سؤال «هل سيهم هذا بعد سنة؟» يخفف التوتر فوراً.|The one-year test instantly shrinks social anxiety.'
+        'پرسیاری «ئایا دوای ساڵێک ئەمە گرنگە؟» دەکرێت یارمەتیت بدات لە دوورترەوە سەیری بکەیت.|سؤال «هل سيهم هذا بعد سنة؟» قد يساعدك على رؤية الأمر من مسافة أبعد.|Asking “Will this matter in a year?” can help you step back from it.'
       ],
       action:{href:'thought.html',label:'پشکنینی ترسی قسەی خەڵک لە CBT|فحص فكرة الخوف من الناس|Reframe social worry in CBT Tool'},
       quote:'«دوای ساڵێک، بۆچوونی کێ بەڕاستی گرنگە؟»|«بعد سنة، رأي من يهمني فعلاً؟»|“A year from now, whose opinion truly matters?”',

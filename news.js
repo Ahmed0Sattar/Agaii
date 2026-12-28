@@ -27,6 +27,7 @@ const editionNum=()=>Math.max(1,dayNum()-Math.floor(Date.UTC(2026,0,1)/864e5)+1)
 try{
   const p=localStorage.getItem('agaii-theme');
   if(p&&['midnight','dark','ocean','forest'].includes(p))root.dataset.palette=p;
+  else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.palette='dark';
 }catch{}
 
 // Strict opt-in reading list state (zero auto-writes to localStorage)

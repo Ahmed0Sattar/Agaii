@@ -55,7 +55,7 @@ function render(){
  $('intro').textContent=t('پوختەی تۆمارە پاشەکەوتکراوەکانی ئەم وێبگەڕە. دەقی ڕۆژنامچە و ناوی ئەرکەکان پیشان نادرێن. بەکارهێنەرانی ئەم وێبگەڕە دەتوانن پوختەکە بکەنەوە.|ملخص لما حفظته في هذا المتصفح. لا يعرض نصوص اليوميات أو أسماء المهام. يستطيع مستخدمو المتصفح فتحه.|Based on saved records in this browser. Journal text and task names stay out of the report. Anyone using this browser can open it.');
  $('toggle').textContent=t(open?'شاردنەوە|إخفاء|Hide report':'بینینی پوختە|عرض ملخصي|Show my report');$('toggle').setAttribute('aria-expanded',String(open));box.replaceChildren();$('warning').textContent='';
  if(open)try{summarize()}catch{error()}
- const links=$('links');links.replaceChildren();['day','wellness','today'].forEach((page,j)=>el(links,'a',t(['ڕۆژی من|يومي|My Day','ڕۆژنامچە|يومياتي|Journal','ڕاهێنانی ڕۆژانە|تمرين يومي|Daily practice'][j])).href=(page==='day'?'daily':page)+'.html?lang='+lang+(page==='day'?'#myday':''))
+ const links=$('links');links.replaceChildren();['day','wellness','today'].forEach((page,j)=>el(links,'a',t(['ڕۆژی من|يومي|My Day','ڕۆژنامچە|يومياتي|Journal','ڕاهێنانی ڕۆژانە|تمرين يومي|Daily practice'][j])).href=({day:'daily',today:'daily'}[page]||page)+'.html?lang='+lang+(page==='day'?'#myday':''))
 }
 $('toggle').onclick=()=>{open=!open;render()};
 function hide(){if(open){open=false;render()}}

@@ -50,7 +50,7 @@
 
 /* Markers (non-color active distinction + >=28px hit target per MWG) */
 .dc-markers{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:12px}
-.dc-markers button{position:relative;min-width:28px;min-height:28px;padding:8px 4px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.dc-markers button{position:relative;min-width:34px;min-height:44px;padding:8px 4px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
 .dc-markers button span{display:block;width:10px;height:10px;border-radius:999px;background:var(--line);border:1px solid var(--muted,var(--text));transition:width .2s ease,background .2s ease}
 .dc-markers button[aria-current="true"] span{width:28px;background:var(--primary,var(--teal));border-color:var(--primary,var(--teal))}
 
