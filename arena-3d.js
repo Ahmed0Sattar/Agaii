@@ -228,8 +228,25 @@ const ZEN_LEVELS=[
   }
 ];
 
+/* ==================== Deterministic Seeded PRNG ==================== */
+function hashSeed(str){
+  let h=2166136261>>>0;
+  for(let k=0;k<str.length;k++){h^=str.charCodeAt(k);h=Math.imul(h,16777619)}
+  return h>>>0;
+}
+function mulberry32(a){
+  return function(){
+    let t=a+=0x6D2B79F5;
+    t=Math.imul(t^(t>>>15),t|1);
+    t^=t+Math.imul(t^(t>>>7),t|61);
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+
 /* ==================== Engine Factory ==================== */
 window.Arena3D=function(canvas,cb){
+  let rng=Math.random;
+  const setSeed=s=>{rng=s?mulberry32(hashSeed(String(s))):Math.random};
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const gl=canvas.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});
   if(!gl)return {ok:false};
@@ -348,7 +365,7 @@ window.Arena3D=function(canvas,cb){
     const len=Math.min(mat.cubes.length-1,2+mat.level);
     const pool=mat.cubes.map(c=>c.id),seq=[];
     while(seq.length<len){
-      const id=pool[Math.floor(Math.random()*pool.length)];
+      const id=pool[Math.floor(rng()*pool.length)];
       if(id!==seq[seq.length-1])seq.push(id);
     }
     mat.seq=seq;mat.showIdx=-1;mat.showT=.6;mat.recallIdx=0;mat.lit={};mat.wrongId=-1;
@@ -470,13 +487,13 @@ window.Arena3D=function(canvas,cb){
   for(let k=0;k<12;k++)tun.rings.push({z:-k*5.5,rot:k*.3});
 
   function spawnWave(){
-    const safeLane=Math.floor(Math.random()*3);
+    const safeLane=Math.floor(rng()*3);
     const waveNum=tun.attempts+tun.waves.length;
     const rule=tun.rule; // safe color matches current rule
     const decoys=waveNum>=2;
     const lanes=[0,1,2].map(l=>{
       if(l===safeLane)return {type:'safe',color:rule};
-      if(decoys&&Math.random()<.55)return {type:'decoy',color:1-rule};
+      if(decoys&&rng()<.55)return {type:'decoy',color:1-rule};
       return {type:'wall',color:2};
     });
     tun.waves.push({z:-56,lanes,scored:false});
@@ -801,7 +818,8 @@ window.Arena3D=function(canvas,cb){
       else if(id==='tunnel3d')tun.phase='idle';
       else zen.phase='idle';
     },
-    start(){
+    start(seed){
+      setSeed(seed);
       if(game==='matrix3d')startMatrix();
       else if(game==='tunnel3d')startTunnel();
       else startZen(0);

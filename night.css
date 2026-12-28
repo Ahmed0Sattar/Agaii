@@ -1,0 +1,97 @@
+/* Night Sanctuary — Zero-blue-light warm amber sleep environment (color-scheme: only dark) */
+:root,body{
+  color-scheme:only dark;
+  --bg:#120d0a;
+  --paper:#1b130e;
+  --white:#1b130e;
+  --wash:#241912;
+  --ink:#f7dfc2;
+  --text:#cbb092;
+  --muted:#b79a7b;
+  --line:#3a281c;
+  --teal:#f0a85b;
+  --primary:#f0a85b;
+  --button:#b66524;
+  background:#120d0a;
+  color:#f7dfc2;
+  accent-color:#f0a85b;
+}
+body{min-height:100dvh}
+.night-dimmer{position:fixed;inset:0;background:#090503;opacity:.1;pointer-events:none;z-index:900;transition:opacity .25s ease}
+header{background:#16100c;border-bottom:1px solid var(--line)}
+header a,header nav button{color:var(--ink)}
+header nav button[aria-pressed=true]{background:var(--button);color:#fff;border-color:transparent}
+body>.toolRow{border-bottom-color:var(--line)}
+
+.ng-main{width:min(94%,780px);margin:10px auto 72px;display:grid;gap:18px}
+.ng-hero{padding:22px 24px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 80% 0%,#3c2310,#1b130e 68%)}
+.ng-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#2f1d11;border:1px solid #59381f;color:#f6ba74;font-size:.8rem;font-weight:700;letter-spacing:.03em}
+.ng-hero h1{margin:10px 0 6px;font-size:clamp(1.65rem,4.5vw,2.2rem);color:#ffebd2}
+.ng-hero p{margin:0 0 14px;color:var(--text);line-height:1.7}
+.ng-dim-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:#140e0a;border:1px solid var(--line);font-weight:700;font-size:.92rem}
+.ng-dim-ctrl input{flex:1 1 160px;min-height:36px;accent-color:#f0a85b}
+.ng-dim-ctrl output{min-width:44px;text-align:end;color:#f6ba74}
+
+.ng-card{padding:20px 22px;border-radius:24px;border:1px solid var(--line);background:var(--paper)}
+.ng-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ng-card h2{margin:0 0 6px;font-size:1.2rem;color:#ffebd2}
+.ng-soft{margin:0 0 14px;color:var(--text);font-size:.95rem;line-height:1.7}
+.ng-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#2b1c12;border:1px solid #4c311d;color:#f6ba74;font-size:.86rem;font-weight:700}
+.ng-pill:empty{display:none}
+
+/* Breathing orb */
+.ng-orb-stage{display:grid;place-items:center;padding:22px 0}
+.ng-orb{width:196px;height:196px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e28e3e44,#8f4c1722 55%,transparent 72%);border:2px solid #754621;box-shadow:0 0 42px #d9822b26;transition:transform 4s ease-in-out,box-shadow 4s ease-in-out,border-color 1s ease}
+.ng-orb[data-phase=in]{transform:scale(1.18);border-color:#f6ba74;box-shadow:0 0 65px #f0a85b48;transition-duration:4s}
+.ng-orb[data-phase=hold]{transform:scale(1.18);border-color:#ffcf8f;box-shadow:0 0 70px #f0a85b52;transition-duration:.8s}
+.ng-orb[data-phase=out]{transform:scale(.88);border-color:#8a5328;box-shadow:0 0 26px #b6652424;transition-duration:8s}
+.ng-orb-core{text-align:center;padding:10px}
+.ng-orb-core strong{display:block;font-size:1.08rem;color:#ffebd2}
+.ng-orb-core span{display:block;margin-top:4px;font-size:1.35rem;font-weight:700;color:#f6ba74}
+
+/* Controls */
+.ng-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ng-btn{min-height:48px;padding:8px 18px;border-radius:16px;border:1px solid var(--line);background:var(--wash);color:var(--ink);font:700 .96rem/1.4 Agaii,Arial,sans-serif;cursor:pointer}
+.ng-btn.primary{background:var(--button);border-color:transparent;color:#fff}
+.ng-btn:hover{border-color:#f0a85b}
+.ng-btn.primary:hover{filter:brightness(1.08)}
+.ng-status{margin:10px 0 0;min-height:1.4em;color:#f6ba74;font-size:.92rem;font-weight:700}
+
+/* Worry Parking Lot */
+.ng-park-inputs{display:grid;gap:10px;transition:opacity .45s ease,transform .45s ease}
+.ng-park-inputs.tucked{opacity:.35;transform:scale(.98)}
+.ng-field{display:grid;gap:5px;font-size:.9rem;font-weight:700;color:var(--text)}
+.ng-field input{min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:#140e0a;color:#ffebd2;font:inherit}
+.ng-keep{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:.9rem;color:var(--text);cursor:pointer}
+.ng-keep input{width:20px;height:20px;accent-color:#f0a85b;margin:0}
+.ng-parked-box{margin-top:14px;padding:14px 16px;border-radius:16px;background:#241911;border:1px solid #593920}
+.ng-parked-box p{margin:0 0 8px;color:#ffdeb3;font-weight:700}
+.ng-parked-box summary{cursor:pointer;color:#f6ba74;font-weight:700;min-height:36px;display:flex;align-items:center}
+.ng-parked-box ul{margin:8px 0 0;padding-inline-start:20px;color:var(--text);line-height:1.7}
+
+/* Soundscape */
+.ng-sliders{display:grid;gap:10px;margin-bottom:10px}
+.ng-sl{display:grid;grid-template-columns:130px 1fr 48px;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.ng-sl input{min-height:36px;accent-color:#f0a85b}
+.ng-sl output{text-align:end;color:#f6ba74;font-size:.88rem}
+.ng-timers{display:flex;gap:8px;flex-wrap:wrap}
+.ng-chip{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#140e0a;color:var(--ink);font:700 .9rem/1.3 Agaii,Arial,sans-serif;cursor:pointer}
+.ng-chip[aria-pressed=true]{background:var(--button);border-color:transparent;color:#fff}
+
+/* Footer sleep links */
+.ng-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ng-links a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none}
+.ng-links a span{font-size:1.5rem}
+.ng-links a b{display:block;font-size:.95rem;color:#ffebd2}
+.ng-links a small{display:block;font-size:.82rem;color:var(--text)}
+.ng-links a:hover{border-color:#f0a85b}
+
+:is(.ng-btn,.ng-chip,.ng-field input,.ng-keep input,.ng-links a,.ng-parked-box summary,input[type=range]):focus-visible{outline:3px solid #f6ba74;outline-offset:2px}
+
+@media(max-width:680px){
+  .ng-links{grid-template-columns:1fr}
+  .ng-sl{grid-template-columns:110px 1fr 44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ng-orb,.ng-park-inputs,.night-dimmer{transition:none!important;transform:none!important}
+}

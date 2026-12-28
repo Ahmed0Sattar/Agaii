@@ -29,7 +29,7 @@ const media=['media.html','ar-media.html','en-media.html'][i],page=p=>p+'.html?l
 const play=make('section','play32v');play.id='playroom';play.setAttribute('aria-labelledby','playTitle');
 const groups=[
  ['یارییە ٣ ڕەهەندییەکان و پێشکەوتوو|ألعاب ثلاثية الأبعاد ومتقدمة|3D & Advanced Games',[
-  [page('arena'),'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena','کوبی بیرەوەری، تونێلی سەرنج، متاهە|مكعب الذاكرة ونفق التركيز والمتاهة|Cube Matrix, Focus Tunnel & Labyrinth'],
+  [page('arena'),'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena','تەحەدای ڕۆژانە، کوبی بیرەوەری، تونێل و متاهە|تحدّي يومي، مكعب الذاكرة، نفق ومتاهة|Daily Seed Challenge, Cube Matrix, Tunnel & Labyrinth'],
   [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','١٠٠ وێستگە بە 3D|١٠٠ محطة ثلاثية الأبعاد|100 stations in 3D'],
   [page('focuslab'),'تاقیگەی مێشک|مختبر العقل|Mind Lab','٣ یاریی نوێ|٣ ألعاب جديدة|3 advanced psychology games'],
   [page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','٤ کەیس|٤ قضايا|4 mysteries'],
@@ -52,6 +52,8 @@ const groups=[
   [page('study'),'خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams','پلان بۆ قوتابیان|خطة للطلبة|A plan for students'],
   [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms']]],
  ['ڕاهێنان و چاودێری|التمارين والرعاية|Practice & Care',[
+  [page('cards'),'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','٥ کارتی هێمن و ستۆریی ١٠٨٠×١٩٢٠|٥ بطاقات هادئة وتصدير ستوري|5 daily psychology cards & Story PNG'],
+  [page('night'),'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','تیشکی گەرم، هەناسەی ٤-٧-٨ و دەنگی شەو|ضوء دافئ وتنفس ٤-٧-٨ وصوتيات نوم|Warm amber light, 4-7-8 breath & sleep audio'],
   [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps'],
   [page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','پەڕەی کوردی و ئینگلیزیی پزیشکی|ورقة بلغتك وبالإنجليزية الطبية|Kurdish ↔ Clinical English sheet'],
   [page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','پێشبینی بکە، دواتر بیپشکنە|توقّع ثم تحقّق|Predict, then check'],

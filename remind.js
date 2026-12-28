@@ -11,11 +11,43 @@ if(!document.querySelector('link[href="remind.css"]')){
   const l=document.createElement('link');l.rel='stylesheet';l.href='remind.css';document.head.append(l);
 }
 
+// Optional free Cloudflare Worker Web Push config (see push-worker/README.md).
+// Leave empty to use built-in PeriodicSync, active-tab reminders, and exact-time calendar alarms.
+const PUSH_CONFIG=window.AGAII_PUSH_CONFIG||{endpoint:'',vapidPublicKey:''};
 const BOX='agaii-notify',STATE='./notify-state',LANGS=['ckb','ar','en'];
 const dayNum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 const langIdx=(l)=>{const i=LANGS.indexOf((l||document.documentElement.lang||'ckb').toLowerCase());return i<0?0:i};
 const tr=(s,l)=>s.split('|')[langIdx(l)];
 const digits=(n,l)=>langIdx(l)===2?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+function urlBase64ToUint8(b64){
+  const pad='='.repeat((4-b64.length%4)%4);
+  const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from(raw,ch=>ch.charCodeAt(0));
+}
+async function syncWebPush(reg,times,subscribe){
+  if(!PUSH_CONFIG?.endpoint||!PUSH_CONFIG?.vapidPublicKey||!reg?.pushManager)return false;
+  try{
+    let sub=await reg.pushManager.getSubscription();
+    if(!subscribe){
+      if(sub){
+        await fetch(PUSH_CONFIG.endpoint+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});
+        await sub.unsubscribe().catch(()=>{});
+      }
+      return true;
+    }
+    if(!sub){
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8(PUSH_CONFIG.vapidPublicKey)});
+    }
+    const hours=[...new Set(times.map(tm=>Number(tm.split(':')[0])).filter(Number.isInteger))];
+    const res=await fetch(PUSH_CONFIG.endpoint+'/subscribe',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({subscription:sub.toJSON(),hours,tzOffsetMin:new Date().getTimezoneOffset()})
+    });
+    return res.ok;
+  }catch{return false}
+}
 
 const load=async()=>{
   if(!('caches' in window))return null;
@@ -53,7 +85,9 @@ const PRESETS=[
 
 const FOCUSES=[
   {id:'daily',page:'daily',label:'پێنج خولەک بۆ خۆت (ئەمڕۆ)|خمس دقائق لنفسك (اليوم)|Today’s 5-min check-in'},
-  {id:'arena',page:'arena',label:'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena'},
+  {id:'cards',page:'cards',label:'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards'},
+  {id:'arena',page:'arena',hash:'#daily',label:'تەحەدای ڕۆژانەی 3D|تحدّي 3D اليومي|Daily 3D Challenge'},
+  {id:'night',page:'night',label:'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary (Bedtime)'},
   {id:'podcast',page:'media',hash:'#podcast',label:'ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio'},
   {id:'program',page:'program',label:'بەرنامەی کورت|برامج قصيرة|Short programmes'}
 ];
@@ -360,7 +394,9 @@ function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}
   async function saveIfEnabled(){
     const s=await load();
     if(!s)return;
-    await store({...s,lang:curLang,times:getActiveTimes(),focus:selectedFocus});
+    const times=getActiveTimes();
+    await store({...s,lang:curLang,times,focus:selectedFocus});
+    try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await syncWebPush(reg,times,true)}catch{}
     document.dispatchEvent(new CustomEvent('agaii:remindchange'));
   }
 
@@ -386,7 +422,13 @@ function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}
           :t('ئاگادارکردنەوە نەدەرکەوت — دڵنیابە لە مۆڵەتی سیستەم.|لم يظهر الإشعار — تحقّق من أذونات الجهاز.|Notification blocked by device settings.'));
       });
       add(bellWrap,'button',t('ناچالاککردن|إيقاف|Turn off'),'',async()=>{
-        try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.periodicSync?.unregister('agaii-daily')}catch{}
+        try{
+          const reg=await navigator.serviceWorker?.getRegistration();
+          if(reg){
+            await syncWebPush(reg,[],false);
+            await reg.periodicSync?.unregister('agaii-daily');
+          }
+        }catch{}
         if('caches' in window)await caches.delete(BOX);
         await syncAppBadge();
         announce(statusEl,t('ئاگادارکردنەوە ناچالاک کرا.|تم إيقاف الإشعارات.|Notifications turned off.'));
@@ -403,11 +445,13 @@ function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}
           announce(statusEl,t('ڕێگە بە ئاگادارکردنەوە نەدراوە. دەتوانیت زەنگی ڕۆژژمێر لە خوارەوە بەکاربهێنیت.|لم يُسمح بالإشعارات. يمكنك استخدام منبّه التقويم أدناه.|Notifications were blocked. You can still use the exact-time calendar alarm below.'));
           return;
         }
-        let bgOk=false;
+        const times=getActiveTimes();
+        let bgOk=false,pushOk=false;
         if('serviceWorker' in navigator){
           try{
             await navigator.serviceWorker.register('./sw.js');
             const reg=await navigator.serviceWorker.ready;
+            pushOk=await syncWebPush(reg,times,true);
             if('periodicSync' in reg){
               const permSync=await navigator.permissions?.query({name:'periodic-background-sync'}).catch(()=>null);
               if(permSync?.state==='granted'){
@@ -417,7 +461,6 @@ function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}
             }
           }catch{}
         }
-        const times=getActiveTimes();
         await store({lang:curLang,times,focus:selectedFocus,seen:dayNum(),shown:0,shownDay:0,shownSlots:[]});
         startTicker();
         await syncAppBadge();
@@ -427,9 +470,11 @@ function renderReminderUI(box,{lang,days=30,program=false,page,inModal=false}={}
           lang:curLang,
           url:focusUrl(selectedFocus,curLang)
         });
-        announce(statusEl,bgOk
-          ?t('✓ چالاک کرا لەگەڵ ئاگادارکردنەوەی پاشبنەما! بۆ کاتی سەد لە سەد ورد، ڕۆژژمێریش دابنێ.|✓ تم التفعيل مع إشعارات الخلفية! لوقت دقيق تماماً أضف التقويم أيضاً.|✓ Turned on with background sync! Add a calendar alarm below too for exact lock-screen timing.')
-          :t('✓ چالاک کرا! کاتێک ئاگایی کراوەیە ئاگادارت دەکاتەوە. بۆ زەنگی کاتی ورد کاتێک وێبگەڕ داخراوە، ئەپەکە دابمەزرێنە یان ڕۆژژمێر هەڵبژێرە.|✓ تم التفعيل! سيذكّرك عند فتح المتصفح، وللتنبيه الدقيق عند إغلاقه ثبّت التطبيق أو أضف التقويم أدناه.|✓ Turned on! You’ll get reminders while Agaii is open. For exact alerts when closed, install the app or tap Calendar Alarm below.'));
+        announce(statusEl,pushOk
+          ?t('✓ ئاگادارکردنەوەی ڕاستەقینەی سەر شاشە چالاک کرا! بەبێ هیچ نووسینێکی تایبەت.|✓ تم تفعيل إشعارات شاشة القفل بنجاح وبخصوصية تامة!|✓ Lock-screen Web Push turned on with zero personal text sent!')
+          :bgOk
+            ?t('✓ چالاک کرا لەگەڵ ئاگادارکردنەوەی پاشبنەما! بۆ کاتی سەد لە سەد ورد، ڕۆژژمێریش دابنێ.|✓ تم التفعيل مع إشعارات الخلفية! لوقت دقيق تماماً أضف التقويم أيضاً.|✓ Turned on with background sync! Add a calendar alarm below too for exact lock-screen timing.')
+            :t('✓ چالاک کرا! کاتێک ئاگایی کراوەیە ئاگادارت دەکاتەوە. بۆ زەنگی کاتی ورد کاتێک وێبگەڕ داخراوە، ئەپەکە دابمەزرێنە یان ڕۆژژمێر هەڵبژێرە.|✓ تم التفعيل! سيذكّرك عند فتح المتصفح، وللتنبيه الدقيق عند إغلاقه ثبّت التطبيق أو أضف التقويم أدناه.|✓ Turned on! You’ll get reminders while Agaii is open. For exact alerts when closed, install the app or tap Calendar Alarm below.'));
         document.dispatchEvent(new CustomEvent('agaii:remindchange'));
         renderBellControls();
       });

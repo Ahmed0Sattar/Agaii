@@ -22,8 +22,8 @@ const HUB_KEY='agaii.hub.v1';
 
 // Rotating daily 3D / Brain Challenges (6 advanced experiences)
 const CHALLENGES=[
-  {href:page('arena')+'#matrix3d',name:'کوبی بیرەوەریی 3D|مكعب الذاكرة ثلاثي الأبعاد|3D Spatial Cube Matrix',sub:'ڕیزبەندیی خۆڕاگری و سووڕاندنی بینایی|تسلسل مكاني وتدوير ذهني|Mental rotation sequence memory'},
-  {href:page('arena')+'#tunnel3d',name:'تونێلی سەرنجی 3D|نفق التركيز ثلاثي الأبعاد|3D Focus Tunnel Runner',sub:'بڕیاردانی خێرا و سترۆپی سێ ڕەهەندی|تركيز سريع وتجاهل المشتتات|Fast Stroop gates & rule shifts'},
+  {href:page('arena')+'&game=matrix3d#daily',name:'تەحەدای ڕۆژانەی کوبی 3D|تحدّي مكعب الذاكرة اليومي 3D|Daily 3D Cube Matrix Seed',sub:'هەمان ڕیزبەندی بۆ هەموو کەسێک ئەمڕۆ · هاوڕێیەک بانگهێشت بکە|نفس التسلسل للجميع اليوم · تحدَّ صديقاً|Same daily seed for everyone · Challenge a friend'},
+  {href:page('arena')+'&game=tunnel3d#daily',name:'تەحەدای ڕۆژانەی تونێلی 3D|تحدّي نفق التركيز اليومي 3D|Daily 3D Focus Tunnel Seed',sub:'بڕیاردانی خێرا و سترۆپی ٣ ڕەهەندی بە سیدی ئەمڕۆ|تركيز سريع وتجاهل المشتتات بتحدّي اليوم|Fast Stroop gates & rule shifts · Today’s seed'},
   {href:page('arena')+'#zen3d',name:'متاهەی هاوسەنگیی 3D|متاهة التوازن ثلاثية الأبعاد|3D Mind Labyrinth',sub:'کۆکردنەوەی کریستاڵ بە هێمنی|اجمع البلورات بهدوء وتوازن|Calm balance through 5 levels'},
   {href:page('palace'),name:'کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|3D Memory Palace',sub:'١٠ ژوور و ١٠٠ وێستگە بۆ بیرەوەری|١٠ غرف و١٠٠ محطة للذاكرة|10 rooms, 100 stations in 3D'},
   {href:page('focuslab'),name:'تاقیگەی مێشک|مختبر العقل|Mind Lab',sub:'٣ ڕاهێنانی پێشکەوتووی سەرنج|٣ ألعاب نفسية متقدمة|3 advanced focus & switching drills'},
@@ -46,11 +46,11 @@ const PODCASTS=[
 
 // 1-tap mood pulse suggestions
 const MOODS=[
-  {e:'😌',lbl:'ئارام|هادئ|Calm',tip:'کاتێکی باشە بۆ گفتوگۆیەکی جوان لەگەڵ کەسێکی نزیک یان پێنج خولەکی سوپاسگوزاری.|وقت رائع لحوار لطيف مع شخص قريب أو خمس دقائق امتنان.|Great moment for a warm chat with someone close or a 5-minute gratitude note.',cta:'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day',href:page('question')},
+  {e:'😌',lbl:'ئارام|هادئ|Calm',tip:'کاتێکی باشە بۆ ٥ کارتی هێمنی ئەمڕۆ یان گفتوگۆیەکی جوان لەگەڵ کەسێکی نزیک.|وقت رائع لـ ٥ بطاقات هادئة اليوم أو حوار لطيف مع شخص قريب.|Great moment for today’s 5 calm psychology cards or a warm chat with someone close.',cta:'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards',href:page('cards')},
   {e:'😟',lbl:'نیگەران|قلق|Worried',tip:'مێشکت زۆر بیر دەکاتەوە؟ لە ٣ خولەکدا بیرەکەت بپشکنە و فشارەکەی کەم بکەرەوە.|هل يكثر تفكيرك؟ افحص الفكرة في ٣ دقائق وخفّف توترها.|Racing thoughts? Test one worry in 3 minutes and lower its intensity.',cta:'تاقیکردنەوەی بیر (CBT)|فحص فكرة (CBT)|3-Min CBT Check',href:page('thought')},
   {e:'🌧',lbl:'دڵتەنگ|حزين|Low',tip:'پێویست ناکات هەموو شتێک ئەمڕۆ چاک بکەیت — تەنها یەک هەنگاوی زۆر بچووک بەسە.|لا يلزم أن تحل كل شيء اليوم — خطوة صغيرة واحدة تكفي.|You don’t have to fix everything today — one gentle small step is enough.',cta:'کۆرسی نەرمی خەمۆکی|دورة الاكتئاب اللطيفة|Gentle Mood Course',href:page('depression-course')},
-  {e:'😴',lbl:'ماندوو|متعب|Tired',tip:'مێشکت پێویستی بە پشوودانە. دەتوانیت گوێ لە تێکەڵکەری دەنگی ئارام بگریت.|ذهنك يحتاج استراحة. جرّب مازج الأصوات الهادئة أو جلسة النوم.|Your brain is asking for rest. Try the offline Calm Sound Mixer or Sleep guide.',cta:'تێکەڵکەری دەنگی ئارام|مازج الأصوات|Calm Sound Mixer',href:media+'#relax'},
-  {e:'⚡',lbl:'ئامادە|نشيط|Ready',tip:'وزەت باشە! مێشکت بە یارییەکی ٣ ڕەهەندی چالاک بکە یان وانەیەک لە کۆرسی CBT تەواو بکە.|طاقتك جيدة! نشّط ذهنك بلعبة ثلاثية الأبعاد أو درس من دورة CBT.|Great energy! Challenge your focus in the 3D Mind Arena or take a CBT lesson.',cta:'یاریگەی ٣ ڕەهەندی|ألعاب ثلاثية الأبعاد|3D Mind Arena',href:page('arena')}
+  {e:'😴',lbl:'ماندوو|متعب|Tired',tip:'مێشکت پێویستی بە پشوودانە. بچۆ ناو پەناگەی شەو بۆ تیشکی گەرم، هەناسەی ٤-٧-٨ و دەنگی باران.|ذهنك يحتاج استراحة. ادخل ملاذ الليل لضوء دافئ وتنفس ٤-٧-٨ وصوت مطر.|Your brain is asking for rest. Step into Night Sanctuary for warm amber light, 4-7-8 breath, and rain.',cta:'پەناگەی شەو|ملاذ الليل|Night Sanctuary',href:page('night')},
+  {e:'⚡',lbl:'ئامادە|نشيط|Ready',tip:'وزەت باشە! تەحەدای ڕۆژانەی 3D تاقی بکەرەوە و نمرەکەت بۆ هاوڕێیەک بنێرە.|طاقتك جيدة! جرّب تحدّي 3D اليومي وتحدَّ صديقاً بنتيجتك.|Great energy! Play today’s Daily 3D Challenge and send your score to a friend.',cta:'تەحەدای ڕۆژانەی 3D|تحدّي 3D اليومي|Daily 3D Challenge',href:page('arena')+'#daily'}
 ];
 
 function readJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
@@ -127,8 +127,16 @@ function render(){
   const storyTitle=window.dailyContent?.stories?t(window.dailyContent.stories[today%window.dailyContent.stories.length][1]):t('هەست، هەنگاو، چیرۆک و پرسیار|مزاج وخطوة وقصة وسؤال|Mood, step, story & question');
   const doneCount=hubState.checks.filter(Boolean).length;
   const mDays=monthActiveCount();
+  const hr=new Date().getHours();
 
   sec.replaceChildren();
+
+  // Gentle auto-suggested Night Sanctuary banner after 10 PM or before 5 AM
+  if(hr>=22||hr<5){
+    const nb=document.createElement('a');nb.className='dhNight';nb.href=page('night');
+    nb.innerHTML='<span>🌙 '+t('درەنگی شەوە و خەوت نایەت؟ تیشکی گەرم، هەناسەی ٤-٧-٨ و دەنگی باران ئامادەن.|وقت متأخر ويصعب النوم؟ ضوء دافئ وتنفس ٤-٧-٨ وصوت المطر بانتظارك.|Late night and can’t sleep? Warm amber light, 4-7-8 breath & rain are ready.')+'</span><b>'+t('پەناگەی شەو|ملاذ الليل|Enter Night Sanctuary')+(i===2?' →':' ←')+'</b>';
+    sec.append(nb);
+  }
 
   // Header
   const top=document.createElement('div');top.className='dhTop';
@@ -228,6 +236,19 @@ function render(){
     grid.append(card);
   });
   sec.append(grid);
+
+  // 1-Tap Daily Highlights Strip (5 Daily Cards · Daily 3D Seed · Night Sanctuary)
+  const quick=document.createElement('div');quick.className='dhQuick';
+  [
+    {href:page('cards'),text:'✨ '+t('٥ کارتی ئەمڕۆ (ستۆری)|٥ بطاقات لليوم (ستوري)|5 Daily Cards (Story PNG)'),cls:''},
+    {href:page('arena')+'#daily',text:'📅 '+t('تەحەدای 3Dی ئەمڕۆ لەگەڵ هاوڕێ|تحدّي 3D اليومي مع صديق|Daily 3D Friend Challenge'),cls:''},
+    {href:page('night'),text:'🌙 '+t('پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary'),cls:'nightPill'}
+  ].forEach(item=>{
+    const qa=document.createElement('a');qa.href=item.href;qa.textContent=item.text;
+    if(item.cls)qa.className=item.cls;
+    quick.append(qa);
+  });
+  sec.append(quick);
 
   // Progress bar & Opt-in privacy footer
   const foot=document.createElement('div');foot.className='dhFoot';

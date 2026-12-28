@@ -104,9 +104,19 @@ const GAMES={
   }
 };
 
-let activeGame='matrix3d',engine=null,playing=false;
+const todayIso=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const puzzleNum=iso=>{const [y,m,dd]=iso.split('-').map(Number);return Math.max(1,Math.floor((Date.UTC(y,m-1,dd)-Date.UTC(2026,0,1))/864e5)+1)};
+const params=new URLSearchParams(location.search);
+let activeGame='matrix3d',engine=null,playing=false,lastRun=null;
+let dailyMode=false,dailySeed=todayIso(),beatTarget=0;
+if(/^\d{4}-\d{2}-\d{2}$/.test(params.get('seed')||'')){dailySeed=params.get('seed');dailyMode=true}
+const bVal=parseInt(params.get('beat')||'',10);
+if(Number.isFinite(bVal)&&bVal>0){beatTarget=Math.min(99999,bVal);dailyMode=true}
+const qGame=params.get('game');
 const h=location.hash.slice(1);
+if(h==='daily'){dailyMode=true;activeGame=(puzzleNum(dailySeed)%2===0)?'tunnel3d':'matrix3d'}
 if(Object.hasOwn(GAMES,h))activeGame=h;
+if(Object.hasOwn(GAMES,qGame))activeGame=qGame;
 
 function renderBest(){
   const box=$('arnBest');
@@ -191,16 +201,53 @@ function updateHud(id,st){
   }
 }
 
+function buildChallengeUrl(id,score){
+  const u=new URL(location.pathname,location.href);
+  u.searchParams.set('lang',langs[i]);
+  u.searchParams.set('seed',dailySeed);
+  u.searchParams.set('game',id);
+  if(score>0)u.searchParams.set('beat',String(score));
+  u.hash='daily';
+  return u.href;
+}
+
+function buildScoreCard(id,st){
+  const pNum=puzzleNum(dailySeed),sc=st.score||0;
+  const blocks=id==='matrix3d'
+    ?'🟦'.repeat(Math.min(8,Math.max(1,(st.level||1))))+(st.lives>0?'✨':'🟨')
+    :id==='tunnel3d'
+      ?'🟩'.repeat(Math.min(8,Math.max(1,Math.ceil((st.passed||0)/3))))+'⚡'
+      :'🔮'.repeat(5)+'🏆';
+  const gName=t(GAMES[id].tab).replace(/^\S+\s+/,'');
+  return [
+    t('ئاگایی 3D #|ئاگایی 3D #|Agaii 3D #')+pNum+' · '+gName,
+    blocks,
+    t('خاڵ|النقاط|Score')+': '+sc+(id==='matrix3d'?' · '+t('ئاست|المستوى|Lv')+' '+(st.level||1):id==='tunnel3d'?' · ×'+(st.peakCombo||1):''),
+    t('دەتوانیت لە من باشتر بیت لە هەمان یاریی 3D؟|هل يمكنك تخطّي نتيجتي في نفس جولة 3D؟|Can you beat my score on the exact same 3D run?'),
+    buildChallengeUrl(id,sc)
+  ].join('\n');
+}
+
 function showGameOver(id,st){
   playing=false;
-  const isNew=recordScore(id,st.score||0);
+  lastRun={id,st};
+  const sc=st.score||0;
+  const isNew=recordScore(id,sc);
+  const beatWin=dailyMode&&beatTarget>0&&sc>beatTarget;
   $('arnOverlay').hidden=false;
   $('arnRestart').hidden=true;
   $('arnRule').hidden=true;
-  $('ovTitle').textContent=id==='zen3d'?t('🏆 هەر ٥ ئاستەکەت تەواو کرد!|🏆 أكملت المستويات الخمسة!|🏆 All 5 Labyrinths Completed!'):t('خولی یاری تەواو بوو|انتهت الجولة|Run Complete');
-  $('ovBody').textContent=(isNew?t('🎉 ژمارەی پێوانەیی نوێ! |🎉 رقم قياسي جديد! |🎉 New personal best! '):'')+t('دەستت خۆش — مێشکت چالاکییەکی باشی کرد.|عمل رائع — تمرين ممتاز لتركيزك.|Great focus session — play again anytime to sharpen your flow.');
+  $('ovNote').textContent='';
+  $('ovTitle').textContent=beatWin
+    ?t('🏆 لە خاڵی هاوڕێکەت بردتەوە!|🏆 تخطّيت نتيجة صديقك!|🏆 You Beat Your Friend’s Score!')
+    :id==='zen3d'?t('🏆 هەر ٥ ئاستەکەت تەواو کرد!|🏆 أكملت المستويات الخمسة!|🏆 All 5 Labyrinths Completed!')
+    :t('خولی یاری تەواو بوو|انتهت الجولة|Run Complete');
+  $('ovBody').textContent=(beatWin?t('ئافەرین! خاڵی ئامانج ('+d(beatTarget)+')ت تێپەڕاند. |أحسنت! تجاوزت هدف ('+d(beatTarget)+'). |Awesome! You topped the target ('+d(beatTarget)+'). '):'')
+    +(isNew?t('🎉 ژمارەی پێوانەیی نوێ! |🎉 رقم قياسي جديد! |🎉 New personal best! '):'')
+    +t('ئەنجامەکەت لەگەڵ هاوڕێیەک هاوبەش بکە تا هەمان یاری تاقی بکاتەوە.|شارك نتيجتك مع صديق ليلعب نفس الجولة تماماً.|Share your score card so a friend can try the exact same 3D run.');
   const stats=$('ovStats');stats.hidden=false;
-  const pills=['<span>'+t('خاڵ|النقاط|Score')+': '+d(st.score||0)+'</span>','<span>🏆 '+t('باشترین|الأفضل|Best')+': '+d(best[id])+'</span>'];
+  const pills=['<span>'+t('خاڵ|النقاط|Score')+': '+d(sc)+'</span>','<span>🏆 '+t('باشترین|الأفضل|Best')+': '+d(best[id])+'</span>'];
+  if(dailyMode)pills.push('<span>📅 #'+d(puzzleNum(dailySeed))+'</span>');
   if(id==='matrix3d')pills.push('<span>'+t('ئاست|المستوى|Level')+': '+d(st.level||1)+'</span>');
   if(id==='tunnel3d'){
     const acc=st.attempts?Math.round((st.passed/st.attempts)*100):0;
@@ -209,6 +256,10 @@ function showGameOver(id,st){
   }
   stats.innerHTML=pills.join('');
   $('ovGo').textContent=t('دووبارە یاری بکە|العب مجدداً|Play Again');
+  $('ovShare').hidden=false;
+  $('ovShare').textContent=t('📋 کارتی ئەنجام|📋 نسخ بطاقة النتيجة|📋 Share Score Card');
+  $('ovChallenge').hidden=false;
+  $('ovChallenge').textContent=t('🤝 چاڵێنجی هاوڕێ|🤝 تحدَّ صديقاً|🤝 Challenge a Friend');
 }
 
 function showIntroOverlay(){
@@ -217,10 +268,15 @@ function showIntroOverlay(){
   $('arnOverlay').hidden=false;
   $('arnRestart').hidden=true;
   $('arnRule').hidden=true;
-  $('ovTitle').textContent=t(g.title);
-  $('ovBody').textContent=t(g.intro);
+  $('ovShare').hidden=true;
+  $('ovChallenge').hidden=true;
+  $('ovNote').textContent='';
+  $('ovTitle').textContent=(dailyMode?'📅 #'+d(puzzleNum(dailySeed))+' · ':'')+t(g.title);
+  $('ovBody').textContent=(dailyMode&&beatTarget>0
+    ?t('🏆 هاوڕێیەکت چاڵێنجت دەکات: دەتوانیت لە '+d(beatTarget)+' خاڵ زیاتر بهێنیت لە هەمان یاریی 3D؟ |🏆 صديق يتحدّاك: هل يمكنك تخطّي '+d(beatTarget)+' نقطة في نفس الجولة؟ |🏆 Friend Challenge: Can you beat '+d(beatTarget)+' points on the exact same 3D run? ')
+    :'')+t(g.intro);
   $('ovStats').hidden=true;
-  $('ovGo').textContent=t('دەستپێکردن (3D)|ابدأ اللعب (3D)|Play in 3D');
+  $('ovGo').textContent=dailyMode?t('دەستپێکردنی چاڵێنجی ڕۆژانە|ابدأ التحدي اليومي|Play Daily Seed (3D)'):t('دەستپێکردن (3D)|ابدأ اللعب (3D)|Play in 3D');
   $('hudLevel').textContent=t('ئاست|المستوى|Level')+': '+d(1);
   $('hudScore').textContent=t('خاڵ|النقاط|Score')+': '+d(0);
   $('hudExtra').textContent=activeGame==='zen3d'?'💎 0':'🛡 '+d(3);
@@ -232,7 +288,7 @@ function startRun(){
   playing=true;
   $('arnOverlay').hidden=true;
   $('arnRestart').hidden=false;
-  engine.start();
+  engine.start(dailyMode?(dailySeed+':'+activeGame):null);
   sfx('rule');
   $('arenaCanvas').focus?.();
 }
@@ -242,7 +298,7 @@ function render(){
   $('home').href=homeUrl();
   document.querySelectorAll('header nav button').forEach((b,j)=>{
     b.setAttribute('aria-pressed',String(j===i));
-    b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]+'#'+activeGame);render()};
+    b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]+'#'+(dailyMode?'daily':activeGame));render()};
   });
   $('arnTitle').textContent=t('یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena');
   document.title=$('arnTitle').textContent+' · Agaii';
@@ -262,6 +318,20 @@ function render(){
   $('arnPanel').setAttribute('aria-labelledby','tab-'+activeGame);
   $('arnStart').textContent=t('دەستپێکردن|ابدأ|Start');
   $('arnRestart').textContent=t('سەرلەنوێ|إعادة|Restart');
+  $('arnDaily').setAttribute('aria-pressed',String(dailyMode));
+  $('arnDaily').textContent=dailyMode
+    ?'📅 '+t('چاڵێنجی ڕۆژانە #|التحدي اليومي #|Daily Seed #')+d(puzzleNum(dailySeed))
+    :'📅 '+t('چاڵێنجی ڕۆژانە|التحدي اليومي|Daily Seed');
+
+  const banner=$('arnDailyBanner');
+  banner.hidden=!dailyMode;
+  if(dailyMode){
+    banner.innerHTML='<span><strong>📅 '+t('چاڵێنجی جیهانیی ئەمڕۆ #|تحدّي اليوم الموحّد #|Global Daily Seed #')+d(puzzleNum(dailySeed))+' ('+dailySeed+')</strong> — '
+      +(beatTarget>0
+        ?t('ئامانجی هاوڕێکەت: |هدف صديقك: |Friend’s score to beat: ')+'<b>'+d(beatTarget)+'</b>'
+        :t('هەموو یاریزانەکان ئەمڕۆ هەمان ڕیزبەندیی 3D یاری دەکەن!|يلعب الجميع اليوم نفس الترتيب ثلاثي الأبعاد تماماً!|Everyone plays the exact same 3D sequence today!'))+'</span>';
+  }
+
   $('arnSound').textContent=soundOn?t('🔊 دەنگ|🔊 الصوت|🔊 Sound'):t('🔇 بێدەنگ|🔇 مكتوم|🔇 Muted');
   $('arnSound').setAttribute('aria-pressed',String(soundOn));
   $('arnFull').textContent=document.fullscreenElement?t('دەرچوون لە پڕشاشە|إنهاء ملء الشاشة|Exit Fullscreen'):t('⛶ پڕشاشە|⛶ ملء الشاشة|⛶ Fullscreen');
@@ -289,6 +359,31 @@ function render(){
 }
 
 $('arnStart').onclick=$('arnRestart').onclick=$('ovGo').onclick=startRun;
+$('arnDaily').onclick=()=>{
+  dailyMode=!dailyMode;
+  if(dailyMode&&!dailySeed)dailySeed=todayIso();
+  if(!dailyMode)beatTarget=0;
+  playing=false;
+  engine?.setGame(activeGame);
+  render();
+};
+$('ovShare').onclick=async()=>{
+  if(!lastRun)return;
+  const text=buildScoreCard(lastRun.id,lastRun.st);
+  if(navigator.share){
+    try{await navigator.share({title:'Agaii 3D Mind Arena',text});$('ovNote').textContent=t('✓ هاوبەش کرا!|✓ تمت المشاركة!|✓ Shared!');return}catch{}
+  }
+  try{await navigator.clipboard.writeText(text);$('ovNote').textContent=t('✓ کارتی ئەنجام کۆپی کرا — لە واتساپ یان ستۆری داینێ!|✓ تم نسخ بطاقة النتيجة للمشاركة!|✓ Score card copied — paste in WhatsApp or Stories!')}catch{}
+};
+$('ovChallenge').onclick=async()=>{
+  if(!lastRun)return;
+  const url=buildChallengeUrl(lastRun.id,lastRun.st.score||0);
+  const text=t('دەتوانیت لە خاڵی من ('+d(lastRun.st.score||0)+') زیاتر بهێنیت لە یاریی 3D ی ئاگایی؟|هل يمكنك تخطّي نتيجتي ('+d(lastRun.st.score||0)+') في ألعاب ئاگایی 3D؟|Can you beat my score ('+d(lastRun.st.score||0)+') in Agaii 3D Mind Arena?');
+  if(navigator.share){
+    try{await navigator.share({title:'Agaii 3D Challenge',text,url});$('ovNote').textContent=t('✓ لینکی چاڵێنج نێردرا!|✓ تم إرسال رابط التحدي!|✓ Challenge link sent!');return}catch{}
+  }
+  try{await navigator.clipboard.writeText(text+'\n'+url);$('ovNote').textContent=t('✓ لینکی چاڵێنج کۆپی کرا بۆ هاوڕێکەت!|✓ تم نسخ رابط التحدي لصديقك!|✓ Friend challenge link copied!')}catch{}
+};
 $('arnSound').onclick=()=>{soundOn=!soundOn;render()};
 $('arnFull').onclick=async()=>{
   try{

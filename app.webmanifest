@@ -15,27 +15,27 @@
   ],
   "shortcuts": [
     {
+      "name": "٥ کارتی ئەمڕۆ · 5 Daily Cards",
+      "short_name": "5 Cards",
+      "url": "./cards.html?lang=ckb",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "تەحەدای 3D · Daily 3D Arena",
+      "short_name": "3D Daily",
+      "url": "./arena.html?lang=ckb#daily",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "پەناگەی شەو · Night Sanctuary",
+      "short_name": "Night",
+      "url": "./night.html?lang=ckb",
+      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+    },
+    {
       "name": "ئەمڕۆ · Today (5 min)",
       "short_name": "Today",
       "url": "./daily.html?lang=ckb",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "یاریگەی 3D · 3D Mind Arena",
-      "short_name": "3D Arena",
-      "url": "./arena.html?lang=ckb",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "پۆدکاست · Podcast Studio",
-      "short_name": "Podcasts",
-      "url": "./media.html#podcast",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "تاقیکردنەوەی بیر · CBT Check",
-      "short_name": "CBT Check",
-      "url": "./thought.html?lang=ckb",
       "icons": [{"src": "icon192.png", "sizes": "192x192"}]
     }
   ]

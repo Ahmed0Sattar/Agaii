@@ -35,6 +35,20 @@
 .dhCheck{min-width:44px;min-height:44px;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--text);font-size:1.1rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
 .dhCheck[aria-pressed=true]{color:#128057;background:color-mix(in srgb,#18a974 14%,transparent)}
 
+/* Late-night warm amber Night Sanctuary suggestion banner */
+.dhNight{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:0 0 12px;padding:11px 15px;border-radius:16px;color-scheme:only dark;background:linear-gradient(135deg,#21160f,#160f0b);border:1px solid #4a311f;color:#f7dfc2;text-decoration:none}
+.dhNight:hover{border-color:#f0a85b}
+.dhNight span{font-size:.92rem;font-weight:700;line-height:1.5}
+.dhNight b{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#f0a85b;color:#1b1109;font-size:.84rem;white-space:nowrap}
+.dhNight:focus-visible,.dhQuick a:focus-visible{outline:3px solid var(--primary,#006f79);outline-offset:2px}
+
+/* Compact 1-tap shortcuts to 5 Daily Cards, Daily 3D Seed, and Night Sanctuary */
+.dhQuick{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.dhQuick a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--wash,#f3f8f9);color:var(--ink);font-size:.86rem;font-weight:700;text-decoration:none}
+.dhQuick a:hover{border-color:var(--primary,#006f79);color:var(--primary,#006f79)}
+.dhQuick a.nightPill{background:#21160f;border-color:#4a311f;color:#f7dfc2}
+.dhQuick a.nightPill:hover{border-color:#f0a85b;color:#ffd093}
+
 /* Progress bar + opt-in footer */
 .dhFoot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .dhProgWrap{display:flex;align-items:center;gap:10px;flex:1 1 200px}

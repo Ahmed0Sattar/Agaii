@@ -40,11 +40,14 @@
     <button type="button" class="arn-tab" role="tab" id="tab-zen3d" data-game="zen3d" aria-selected="false"></button>
   </div>
 
+  <div class="arn-daily-banner" id="arnDailyBanner" hidden></div>
+
   <section class="arn-stage-wrap" id="arnPanel" role="tabpanel" aria-labelledby="tab-matrix3d">
     <div class="arn-toolbar" role="toolbar" aria-label="Game controls">
       <div class="arn-bar-group" role="group" aria-label="Session">
         <button type="button" class="arn-btn primary" id="arnStart"></button>
         <button type="button" class="arn-btn" id="arnRestart" hidden></button>
+        <button type="button" class="arn-btn" id="arnDaily" aria-pressed="false"></button>
       </div>
       <div class="arn-bar-group" role="group" aria-label="Display and audio">
         <button type="button" class="arn-btn" id="arnSound" aria-pressed="true"></button>
@@ -65,7 +68,12 @@
           <h2 id="ovTitle"></h2>
           <p id="ovBody"></p>
           <div class="arn-ov-stats" id="ovStats" hidden></div>
-          <button type="button" class="arn-btn primary lg" id="ovGo"></button>
+          <div class="arn-ov-actions">
+            <button type="button" class="arn-btn primary lg" id="ovGo"></button>
+            <button type="button" class="arn-btn" id="ovShare" hidden></button>
+            <button type="button" class="arn-btn" id="ovChallenge" hidden></button>
+          </div>
+          <p class="arn-ov-note" id="ovNote" role="status" aria-live="polite"></p>
         </div>
       </div>
       <p class="arn-nogl" id="arnNoGl" hidden></p>

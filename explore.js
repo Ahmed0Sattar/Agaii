@@ -54,6 +54,8 @@ function directory(){
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
   ['ڕۆژی من|يومي|My day',[
    [page('daily'),t('ئەمڕۆ|اليوم|Today')],
+   [page('cards'),t('٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards')],
+   [page('night'),t('پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary')],
    [page('daily')+'#myday',t('پلانی ڕۆژ و عادەتەکان|خطة اليوم والعادات|Planner and habits')],
    [page('worry-journal'),t('دەفتەری نیگەرانی|دفتر القلق|Worry journal')],
    [page('sleep-diary'),t('ڕۆژانەی خەو|يوميات النوم|Sleep diary')],
@@ -198,7 +200,7 @@ function installSearch(page){
    doctors:'doctors psychiatrist doctor طبيب دكتور پزیشک',
    relax:'sleep sounds rain ocean forest brown noise خەو نوم',
    podcast:'پودکاست پادکاست بودكاست podcast audio guided session',
-   games:'arena 3d game cube matrix tunnel labyrinth balance spatial یاری سێ ڕەهەندی تونێل مێشک لعبة ثلاثية الأبعاد متاهة مكعب نفق'
+   games:'arena 3d game cube matrix tunnel labyrinth balance spatial daily seed challenge یاری سێ ڕەهەندی تونێل مێشک تەحەدا لعبة ثلاثية الأبعاد متاهة مكعب نفق تحدي'
   }
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
@@ -218,6 +220,8 @@ function installSearch(page){
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
+ ['cards','٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','cards swipe story 5 cards daily instagram tiktok whatsapp کارت ستۆری پێنج کارت بطاقات ستوري'],
+ ['night','پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','night sleep sanctuary insomnia bedtime amber rain breathing 4-7-8 خەو شەو بێخەوی خەوم نایەت پەناگە نوم ليل أرق تنفس مطر'],
  ['study','پلانی تاقیکردنەوە|خطة الامتحانات|Exam planner','students study خوێندن دراسة'],
  ['weekly','هەفتەکەم|أسبوعي|Weekly insights','report progress'],
  ['now','ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','overthinking'],

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>٥ کارتی ئەمڕۆ · Agaii Daily 5 Cards</title>
+<meta name="description" content="٥ کارتی کورت و بەسوود هەموو بەیانییەک بە کوردی، عەرەبی و ئینگلیزی — بەبێ سکرۆڵکردنی بێکۆتایی و بە هاوبەشکردنی یەک-کرتە بۆ ستۆری.">
+<link rel="canonical" href="https://ahmed0sattar.github.io/Agaii/cards.html">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="cards.css">
+<script defer src="cards.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<header>
+  <a id="home" href="./"><img src="logo.webp" width="36" height="36" alt="">Agaii</a>
+  <nav dir="ltr" aria-label="Language">
+    <button type="button" data-lang="ckb">کوردی</button>
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="en">English</button>
+  </nav>
+</header>
+<main class="dc-main">
+  <div class="dc-head">
+    <div>
+      <span class="dc-date" id="dcDate"></span>
+      <h1 id="dcTitle" tabindex="-1">٥ کارتی ئەمڕۆ</h1>
+      <p id="dcSub"></p>
+    </div>
+    <span class="dc-counter" id="dcCounter" dir="ltr">1 / 6</span>
+  </div>
+
+  <section class="dc-carousel" id="dcCarousel" role="region" aria-roledescription="carousel" aria-labelledby="dcTitle">
+    <div class="dc-controls">
+      <button type="button" class="dc-nav" id="dcPrev"></button>
+      <button type="button" class="dc-nav" id="dcNext"></button>
+    </div>
+
+    <div class="dc-track" id="dcTrack" tabindex="0" role="group" aria-label="Daily cards"></div>
+
+    <p class="dc-sr" id="dcLive" role="status" aria-live="polite"></p>
+    <nav class="dc-markers" id="dcMarkers" aria-label="Choose a card"></nav>
+  </section>
+
+  <p class="dc-toast" id="dcToast" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
