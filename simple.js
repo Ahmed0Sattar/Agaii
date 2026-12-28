@@ -98,7 +98,7 @@ play.querySelector('h2').after(filters);
 wrap.append(play);
 // Keep support actions together and avoid a second directory link below them.
 if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
-{const start=make('a','start39','<span aria-hidden="true">🧭</span><b>'+t('لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?')+'</b><small>'+t('یەک خولەک، یەک هەنگاوی گونجاو بۆ تۆ|دقيقة واحدة وخطوة تناسبك|One minute, one step that fits you')+'</small><i aria-hidden="true">'+arrow+'</i>');
+{const start=make('a','start39','<span aria-hidden="true">🧭</span><b>'+t('لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?')+'</b><small>'+t('ڕێنیشاندەری ئاگایی · هەنگاوی داهاتووت|دليل ئاگایی · خطوتك الجاية|Agaii Navigator · Find your next step')+'</small><i aria-hidden="true">'+arrow+'</i>');
  start.href=page('start');const choices=q('.four32');
  if(choices){
   const row=make('div','wayfinding wrap');
