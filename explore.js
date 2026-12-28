@@ -62,6 +62,7 @@ function directory(){
   ['بابەت و کۆرس|المواضيع والدورات|Topics and courses',[
    tools.topics,tools.academy,tools.paths,
    [page('course'),t('کۆرسی CBT|دورة CBT|CBT course')],
+   [page('anxiety-course'),t('کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course')],
    [page('sleep-course'),t('کۆرسی خەو|دورة النوم|Sleep course')],
    [page('depression-course'),t('کۆرسی خەمۆکی|دورة الاكتئاب|Depression course')],
    [page('ocd-course'),t('کۆرسی وەسواس|دورة الوسواس|OCD course')],
@@ -193,6 +194,8 @@ function installSearch(page){
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
  add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');
+ add(1,page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','worry anxiety course gad overthinking what if stress uncertainty نیگەرانی بیرکردنەوەی زۆر دڵەڕاوکێ قلق توتر تفكير زائد')
+ add(1,page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','worry journal prediction overthinking diary نیگەرانی پێشبینی دەفتەر قلق دفتر توقع')
  add(1,page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','sleep course insomnia cbt-i cannot sleep wake at night tired ramadan fajr night shift بێخەوی خەوم نایەت شەو ڕەمەزان أرق لا أنام نوم رمضان')
  add(1,page('sleep-diary'),'ڕۆژانەی خەو|يوميات النوم|Sleep diary','sleep diary log tracker hours خەو تۆمار کاتژمێر سجل النوم ساعات')
  add(1,page('depression-course'),'کۆرسی خەمۆکی|دورة الاكتئاب|Depression course','depression course sad low mood no energy tired hopeless behavioural activation خەمۆکی دڵتەنگ خەم وزە بێهیوا كآبة اكتئاب حزن تعب')
