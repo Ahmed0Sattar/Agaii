@@ -2,7 +2,7 @@
 // Agaii Automated Daily Psychology & Psychiatry Research Wire Fetcher
 // Zero external dependencies (Node 20+ native fetch).
 // Fetches freshly published peer-reviewed psychiatry & psychology research from Europe PMC
-// and public mental health science RSS feeds (NIMH / ScienceDaily Mind & Brain),
+// and the NIMH news feed. Press-release sites are left out: their headlines often promise cures.
 // classifies by specialty & evidence tier, and merges into news-feed.json.
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -21,6 +21,10 @@ const CATEGORY_RULES = [
   { cat: 'youth', tool: 'study.html', re: /\b(adolescen|youth|teen|child|parent|school|student|family|social media|screen time|postnatal|perinatal)\b/i },
   { cat: 'brain', tool: 'lab.html', re: /\b(neuro|brain|fmri|dopamine|serotonin|memory|attention|adhd|autism|cognition|dementia|plasticity|prefrontal|amygdala)\b/i }
 ];
+
+// Not shown automatically: corrections, and subjects that need careful words and a phone number beside them
+const SKIP = /^(correction|corrigendum|erratum|retraction|expression of concern|reply|editorial|comment|authors?['’] reply|in memoriam|obituary|issue information|table of contents)|[-–—:]\s*(authors?['’] )?reply$|\b(suicid\w*|self-?harm\w*|self-?injur\w*|overdos\w*|euthanasia|assisted dying|paraquat|pesticide\w*|poison\w*|lethal\w*|hanging|firearm\w*|abortion\w*|homicid\w*|rape|sexual (abuse|assault|violence)|anorexi\w*|bulimi\w*)\b/i;
+const MAX_AGE_DAYS = 60;
 
 function classify(text) {
   for (const r of CATEGORY_RULES) {
@@ -58,19 +62,19 @@ function cleanText(s = '') {
 
 async function fetchEuropePMC() {
   const journals = [
-    '"Lancet Psychiatry"',
-    '"JAMA Psychiatry"',
-    '"World Psychiatry"',
-    '"Nat Ment Health"',
-    '"Am J Psychiatry"',
-    '"Psychol Med"',
-    '"Sleep"',
-    '"Clin Psychol Rev"',
-    '"Behav Res Ther"'
+    'JOURNAL:"Lancet Psychiatry"',
+    'JOURNAL:"JAMA Psychiatry"',
+    'JOURNAL:"World Psychiatry"',
+    'JOURNAL:"Nat Ment Health"',
+    'JOURNAL:"Am J Psychiatry"',
+    'JOURNAL:"Psychol Med"',
+    'JOURNAL:"Sleep"',
+    'JOURNAL:"Clin Psychol Rev"',
+    'JOURNAL:"Behav Res Ther"'
   ].join(' OR ');
 
-  const q = `(${journals}) AND (OPEN_ACCESS:Y OR ABSTRACT:Y)`;
-  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&resultType=lite&sort_date=y&pageSize=24&format=json`;
+  const q = `(${journals}) AND SRC:MED`;
+  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&resultType=lite&sort=${encodeURIComponent('P_PDATE_D desc')}&pageSize=60&format=json`;
   const res = await fetch(url, {
     headers: { 'User-Agent': 'AgaiiDailyNewsBot/1.0 (+https://ahmed0sattar.github.io/Agaii/)' },
     signal: AbortSignal.timeout(15000)
@@ -161,13 +165,12 @@ async function main() {
 
   const results = await Promise.allSettled([
     fetchEuropePMC(),
-    fetchRss('https://www.sciencedaily.com/rss/mind_brain.xml', 'ScienceDaily · Mind & Brain', 4),
     fetchRss('https://www.nimh.nih.gov/site-info/index-rss.xml', 'NIMH · NIH Mental Health', 2)
   ]);
 
   const fresh = [];
   const activeSources = [];
-  const labels = ['Europe PMC (Top Psychiatry Journals)', 'ScienceDaily Mind & Brain', 'NIMH (NIH)'];
+  const labels = ['Europe PMC (Top Psychiatry Journals)', 'NIMH (NIH)'];
   results.forEach((r, idx) => {
     if (r.status === 'fulfilled' && Array.isArray(r.value) && r.value.length) {
       fresh.push(...r.value);
@@ -176,6 +179,10 @@ async function main() {
       console.warn(`[warn] ${labels[idx]} skipped: ${r.reason?.message || r.reason}`);
     }
   });
+
+  const today = new Date().toISOString().slice(0, 10), oldest = new Date(Date.now() - MAX_AGE_DAYS * 864e5).toISOString().slice(0, 10);
+  const wanted = it => !SKIP.test(it.title.en) && !SKIP.test(it.summary.en) && it.date >= oldest && it.date <= today && /^https:\/\//.test(it.url);
+  fresh.splice(0, fresh.length, ...fresh.filter(wanted));
 
   if (!fresh.length) {
     console.log('No new remote items fetched; preserving existing news-feed.json.');
@@ -195,11 +202,13 @@ async function main() {
   }
 
   // Sort newest first, keeping up to 36 items
-  merged.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  // Agaii's own stories in three languages stay first; at most 14 journal headlines follow, strongest evidence first
+  const own = merged.filter(it => !it.live);
+  const live = merged.filter(it => it.live).sort((a, b) => a.tier - b.tier || b.date.localeCompare(a.date)).slice(0, 14);
   const payload = {
     updatedAt: new Date().toISOString(),
     sources: activeSources,
-    items: merged.slice(0, 36)
+    items: [...own, ...live]
   };
 
   await writeFile(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');

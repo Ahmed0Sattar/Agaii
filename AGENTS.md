@@ -13,3 +13,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 9. Facts and numbers need a real source. If you can’t check a percentage, leave it out. Say “can help”, not “proven” or “instantly”.
 10. Any place that asks for worries or feelings shows the emergency numbers next to it.
 11. After changing `remind.js`, `sw.js` or `push-worker/`, run `node tests/push.mjs`. Never put a key or token in a file.
+12. `news-feed.json` updates itself every day. Keep the `SKIP` list, use journals and official bodies only (no press-release sites), and never give an old story a new date.

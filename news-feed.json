@@ -1,47 +1,12 @@
 {
-  "updatedAt": "2026-12-28T17:50:06.934Z",
+  "updatedAt": "2026-12-28T18:11:42.595Z",
   "sources": [
-    "Europe PMC (Top Psychiatry Journals)",
-    "ScienceDaily Mind & Brain"
+    "Europe PMC (Top Psychiatry Journals)"
   ],
   "items": [
     {
-      "id": "rss-02612261221234333htm",
-      "date": "2026-12-28",
-      "cat": "therapy",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
-      "tool": "course.html",
-      "title": {
-        "en": "How just 20 minutes of meditation could help you make fewer mistakes"
-      },
-      "summary": {
-        "en": "Just 20 minutes of meditation can strengthen brain activity associated with recognizing mistakes. The discovery suggests that regular mindfulness practice could potentially improve attention and reduce everyday errors."
-      },
-      "live": true
-    },
-    {
-      "id": "rss-02612261220024143htm",
-      "date": "2026-12-27",
-      "cat": "therapy",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261220024143.htm",
-      "tool": "course.html",
-      "title": {
-        "en": "Autism’s many genetic causes may share a surprising biological connection"
-      },
-      "summary": {
-        "en": "Scientists have discovered that different autism-linked genetic mutations disrupt many of the same processes during early brain development in mice. Surprisingly, many of these disruptions appear to be temporary developmental delays, potent…"
-      },
-      "live": true
-    },
-    {
       "id": "wire-cbti-firstline",
-      "date": "2026-12-27",
+      "date": "",
       "cat": "sleep",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -51,7 +16,7 @@
       "title": {
         "ckb": "CBT-I هێشتا لە حەبی خەو کاریگەرترە بۆ چارەسەری درێژخایەنی بێخەوی",
         "ar": "العلاج المعرفي السلوكي للأرق (CBT-I) يتفوّق على الحبوب المنوّمة على المدى الطويل",
-        "en": "Cognitive Behavioral Therapy for Insomnia (CBT-I) Outperforms Sleep Pills Long-Term"
+        "en": "CBT for Insomnia Is Recommended Before Sleeping Pills for Long-Term Insomnia"
       },
       "summary": {
         "ckb": "پێداچوونەوە گەورەکان دەریانخستووە کە ڕێکخستنی کاتی هەستان و کەمکردنەوەی مانەوە بە بێداری لە جێگادا ئەنجامێکی جێگیرتر و بێ وابەستەیی لە دەرمانی خەو دەدات.",
@@ -61,7 +26,7 @@
     },
     {
       "id": "wire-exercise-mood",
-      "date": "2026-12-26",
+      "date": "",
       "cat": "psychiatry",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -80,79 +45,8 @@
       }
     },
     {
-      "id": "wire-sigh-stress",
-      "date": "2026-12-25",
-      "cat": "anxiety",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "Cell Reports Medicine · Stanford",
-      "url": "https://www.nimh.nih.gov/health/topics/anxiety-disorders",
-      "tool": "night.html",
-      "title": {
-        "ckb": "پێنج خولەک «هەناسەدانەوەی درێژتر لە هەناسەکێشان» خێراترین ڕێگایە بۆ هێورکردنەوەی سیستەمی دەمار",
-        "ar": "خمس دقائق من إطالة الزفير يومياً تخفض التوتر الفسيولوجي أسرع من التأمل الصامت",
-        "en": "5 Minutes of Cyclic Sighing (Extended Exhale) Lowers Daily Physiological Stress"
-      },
-      "summary": {
-        "ckb": "تاقیکردنەوەی کۆنترۆڵکراو نیشانی دا هەناسەکێشانی دووهێندە لەگەڵ هەناسەدانەوەی هێواش لێدانی دڵ هێور دەکاتەوە و میزاجی ڕۆژانە باشتر دەکات.",
-        "ar": "أظهرت تجربة عشوائية أن الشهيق المزدوج متبوعاً بزفير بطيء يفعّل العصب الحائر ويخفض معدل التنفس والقلق اليومي بسرعة.",
-        "en": "Randomized trials found that double-inhale, slow-exhale breathing activates parasympathetic calming and improves mood more quickly than passive rest."
-      }
-    },
-    {
-      "id": "rss-02612261223070758htm",
-      "date": "2026-12-24",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
-      "tool": "daily.html",
-      "title": {
-        "en": "Just 5 minutes with AI changed nearly 1 in 3 people’s minds"
-      },
-      "summary": {
-        "en": "A five-minute conversation with an AI chatbot convinced nearly one in three participants to abandon a false belief. Surprisingly, the chatbot was most persuasive when people thought they were speaking with a human expert."
-      },
-      "live": true
-    },
-    {
-      "id": "rss-02612261222065115htm",
-      "date": "2026-12-24",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
-      "tool": "daily.html",
-      "title": {
-        "en": "Scientists discover a surprisingly human trait in baboons"
-      },
-      "summary": {
-        "en": "Two baboons repeatedly gave up easy food rewards in favor of more challenging tasks. The surprising discovery suggests that some monkeys may find learning inherently rewarding, revealing a potentially deeper form of animal curiosity."
-      },
-      "live": true
-    },
-    {
-      "id": "rss-02612261218221310htm",
-      "date": "2026-12-24",
-      "cat": "brain",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
-      "tool": "lab.html",
-      "title": {
-        "en": "Stanford scientists discover a surprising way to reverse memory loss through the gut"
-      },
-      "summary": {
-        "en": "Researchers have discovered that aging gut bacteria can disrupt a critical communication pathway between the gut and brain, driving memory decline in mice. Restoring this connection remarkably reversed memory loss, suggesting a potential ne…"
-      },
-      "live": true
-    },
-    {
       "id": "wire-digital-cbt",
-      "date": "2026-12-24",
+      "date": "",
       "cat": "therapy",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -172,7 +66,7 @@
     },
     {
       "id": "wire-adolescent-screens",
-      "date": "2026-12-23",
+      "date": "",
       "cat": "youth",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -191,42 +85,8 @@
       }
     },
     {
-      "id": "rss-02612261221061308htm",
-      "date": "2026-12-22",
-      "cat": "brain",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261221061308.htm",
-      "tool": "lab.html",
-      "title": {
-        "en": "Stanford scientists discover a surprising seafood that may reverse signs of aging"
-      },
-      "summary": {
-        "en": "Naturally occurring compounds found in sea squirts improved memory, reduced brain inflammation, and stimulated youthful hair growth in aged mice. The findings suggest that plasmalogens could potentially help reverse age-related cognitive de…"
-      },
-      "live": true
-    },
-    {
-      "id": "rss-02612261218221256htm",
-      "date": "2026-12-22",
-      "cat": "anxiety",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261218221256.htm",
-      "tool": "thought.html",
-      "title": {
-        "en": "Eating less sugar early in life may protect your mental health for decades"
-      },
-      "summary": {
-        "en": "A historical experiment involving British sugar rationing suggests that limiting sugar during pregnancy and early childhood may offer lasting protection against anxiety and depression. People exposed to sugar restrictions throughout their f…"
-      },
-      "live": true
-    },
-    {
       "id": "wire-ssri-tapering",
-      "date": "2026-12-22",
+      "date": "",
       "cat": "psychiatry",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -236,51 +96,17 @@
       "title": {
         "ckb": "وەستاندنی لەناکاوی دەرمانی دژەخەمۆکی هەڵەیە — کەمکردنەوەی هێواش لەژێر چاودێریی پزیشکدا سەلامەتترە",
         "ar": "التوقف المفاجئ عن مضادات الاكتئاب يسبب أعراض انسحاب — الخفض التدريجي مع الطبيب أكثر أماناً",
-        "en": "Gradual Hyperbolic Tapering With a Psychiatrist Prevents Antidepressant Withdrawal"
+        "en": "Coming Off an Antidepressant: Slowly, With Your Doctor, Is Safer Than Stopping Suddenly"
       },
       "summary": {
         "ckb": "ڕێنماییەکانی NICE ئاماژە بەوە دەکەن نیشانەکانی وەستاندنی خێرا زۆرجار بە هەڵە بە گەڕانەوەی خەمۆکی دەزانرێن؛ هەمیشە بەرنامەی کەمکردنەوە لەگەڵ پزیشک دابنێ.",
         "ar": "توضح إرشادات NICE أن أعراض التوقف السريع قد تُشتبه بانتكاسة اكتئاب؛ لذا يُنصح دائماً بخطة خفض تدريجي بإشراف الطبيب النفسي.",
-        "en": "Updated NICE guidance stresses that abrupt discontinuation mimics relapse; staged dose reductions supervised by a clinician sharply lower withdrawal."
+        "en": "NICE advises reducing the dose in steps. Symptoms after a sudden stop can be mistaken for the illness coming back."
       }
     },
     {
-      "id": "rss-02612261221073127htm",
-      "date": "2026-12-21",
-      "cat": "brain",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261221073127.htm",
-      "tool": "lab.html",
-      "title": {
-        "en": "Boosting one protein helps the brain clear its own Alzheimer’s plaques"
-      },
-      "summary": {
-        "en": "Scientists have unlocked a natural brain cleanup mechanism that removes existing Alzheimer’s-related plaques and preserves cognitive function in mice. The discovery could pave the way for therapies that harness the remarkable abilities of t…"
-      },
-      "live": true
-    },
-    {
-      "id": "rss-02612261220024145htm",
-      "date": "2026-12-21",
-      "cat": "sleep",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261220024145.htm",
-      "tool": "night.html",
-      "title": {
-        "en": "These 3 common sleep habits may be quietly aging your brain"
-      },
-      "summary": {
-        "en": "Scientists have linked three common sleep habits to brain damage associated with aging and an increased risk of dementia. Getting too little sleep, frequently napping during the day, and struggling to sleep may be important warning signs fo…"
-      },
-      "live": true
-    },
-    {
       "id": "wire-ocd-erp",
-      "date": "2026-12-21",
+      "date": "",
       "cat": "anxiety",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -299,85 +125,8 @@
       }
     },
     {
-      "id": "rss-02612261216062030htm",
-      "date": "2026-12-20",
-      "cat": "brain",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "ScienceDaily · Mind & Brain",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261216062030.htm",
-      "tool": "lab.html",
-      "title": {
-        "en": "Scientists may have found a way to stop Parkinson’s in its tracks"
-      },
-      "summary": {
-        "en": "Scientists have identified a protein released by the brain’s immune cells that helps Parkinson’s disease spread from neuron to neuron. Blocking this protein with antibodies prevented the spread of damage in laboratory experiments, opening a…"
-      },
-      "live": true
-    },
-    {
-      "id": "wire-social-loneliness",
-      "date": "2026-12-20",
-      "cat": "brain",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "WHO Commission on Social Connection",
-      "url": "https://www.who.int/groups/commission-on-social-connection",
-      "tool": "question.html",
-      "title": {
-        "ckb": "کۆمیسیۆنی WHO: پەیوەندیی گەرمی ڕۆژانە مەترسی خەمۆکی و نەخۆشییەکانی دڵ بە ڕێژەیەکی بەرچاو کەم دەکاتەوە",
-        "ar": "لجنة منظمة الصحة العالمية: حوار دافئ واحد يومياً يحمي صحة الدماغ والقلب من آثار الوحدة",
-        "en": "WHO Social Connection Report: Even One Warm Daily Conversation Protects Brain & Mood"
-      },
-      "summary": {
-        "ckb": "تەنهایی درێژخایەن فشاری هەوکردن لە جەستەدا زیاد دەکات؛ بەڵام یەک گفتوگۆی ڕاستگۆیانەی ١٠ خولەکی لەگەڵ هاوڕێ یان خێزان کاریگەرییەکی پارێزەری ڕاستەقینەی هەیە.",
-        "ar": "تزيد الوحدة المزمنة من هرمونات التوتر؛ لكن محادثة صادقة واحدة لمدة ١٠ دقائق مع قريب أو صديق تمنح حماية عصبية ونفسية ملموسة.",
-        "en": "Chronic isolation elevates stress biomarkers, whereas one genuine 10-minute check-in with family or a friend measurably buffers anxiety and low mood."
-      }
-    },
-    {
-      "id": "wire-memory-sleep",
-      "date": "2026-12-19",
-      "cat": "brain",
-      "tier": 3,
-      "studyType": "Clinical / Cohort Study",
-      "source": "Nature Neuroscience · Sleep",
-      "url": "https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies",
-      "tool": "palace.html",
-      "title": {
-        "ckb": "چۆن خەوی قووڵ زانیارییەکانی خوێندن دەگوازێتەوە بۆ بیرەوەریی درێژخایەن",
-        "ar": "كيف ينقل النوم العميق معلومات الدراسة إلى الذاكرة طويلة المدى ويهدّئ المشاعر",
-        "en": "How Deep Slow-Wave Sleep Consolidates Study Memory and Resets Emotional Reactivity"
-      },
-      "summary": {
-        "ckb": "وێنەگرتنی مێشک نیشانی دەدات شەونخوونی پێش تاقیکردنەوە توانای بیرکەوتنەوە بە ڕێژەی ٤٠٪ دادەبەزێنێت بە بەراورد بە ٧-٨ کاتژمێر خەو.",
-        "ar": "تكشف أبحاث الدماغ أن السهر ليلة الامتحان يخفض قدرة الحفظ والاسترجاع بنسبة كبيرة مقارنة بالنوم المنتظم لـ ٧-٨ ساعات.",
-        "en": "Neuroimaging studies confirm all-nighters sharply impair memory consolidation compared with spaced study followed by 7–8 hours of sleep."
-      }
-    },
-    {
-      "id": "wire-panic-interoceptive",
-      "date": "2026-12-18",
-      "cat": "anxiety",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "Behaviour Research and Therapy",
-      "url": "https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms",
-      "tool": "panic-course.html",
-      "title": {
-        "ckb": "تێگەیشتن لە نیشانە جەستەییەکان (دڵەکوتە و سەرسووڕان) هێرشی پانیک بە خێرایی کەم دەکاتەوە",
-        "ar": "فهم الأعراض الجسدية (خفقان القلب والدوخة) يخفض تكرار نوبات الهلع بسرعة",
-        "en": "Psychoeducation & Interoceptive Exposure Cut Panic Attack Frequency Within Weeks"
-      },
-      "summary": {
-        "ckb": "کاتێک کەسەکە دەزانێت دڵەکوتە و هەناسەبڕکێ کاردانەوەی ئەدرینالینە نەک جەڵتەی دڵ، ترس لە ترسەکە دەشکێت و هێرشەکان کەم دەبنەوە.",
-        "ar": "عندما يفهم المصاب أن الخفقان وضيق النفس هما استجابة أدرينالين مؤقتة وليس نوبة قلبية، تنكسر حلقة الخوف من الهلع سريعاً.",
-        "en": "Learning that racing heart and dizziness are harmless adrenaline surges—not heart failure—breaks the fear-of-fear cycle driving panic disorder."
-      }
-    },
-    {
       "id": "wire-adhd-executive",
-      "date": "2026-12-17",
+      "date": "",
       "cat": "brain",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
@@ -397,7 +146,7 @@
     },
     {
       "id": "wire-compassion-criticism",
-      "date": "2026-12-16",
+      "date": "",
       "cat": "therapy",
       "tier": 2,
       "studyType": "Randomized Controlled Trial",
@@ -416,240 +165,240 @@
       }
     },
     {
-      "id": "epmc-42476158",
-      "date": "2026-07-20",
+      "id": "epmc-43205022",
+      "date": "2026-12-17",
+      "cat": "youth",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102830",
+      "tool": "study.html",
+      "title": {
+        "en": "Mechanisms of change in school-based programs to prevent internalising symptoms in children and adolescents: A systematic review and meta-analysis of eight mediator domains"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Coote T et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43202430",
+      "date": "2026-12-17",
       "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106758",
+      "tool": "daily.html",
+      "title": {
+        "en": "The association between ethnoracial discrimination and paranoia: A systematic review and meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Leahy E et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43202413",
+      "date": "2026-12-17",
+      "cat": "brain",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106953",
+      "tool": "lab.html",
+      "title": {
+        "en": "Cortico-subcortical functional connectivity alterations, age-related differences, and molecular correlates in attention-deficit/hyperactivity disorder"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Li H et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43197822",
+      "date": "2026-12-16",
+      "cat": "sleep",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag325",
+      "tool": "night.html",
+      "title": {
+        "en": "Placebo-Arm Responses in Dual Orexin Receptor Antagonist Trials for Insomnia: A Systematic Review and Time-Course Model-Based Meta-Analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Sleep (Iftikhar IH et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43182231",
+      "date": "2026-12-14",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106795",
+      "tool": "daily.html",
+      "title": {
+        "en": "Substance use and long-term outcomes of schizophrenia spectrum disorders: A systematic review and meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Li Y et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43192113",
+      "date": "2026-12-10",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102832",
+      "tool": "daily.html",
+      "title": {
+        "en": "Convergent validity of the Reading the Mind in the Eyes test: a meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Hudson CC et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43233659",
+      "date": "2026-12-09",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102834",
+      "tool": "daily.html",
+      "title": {
+        "en": "User engagement with digital parenting interventions: A systematic review and meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Li L et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43222975",
+      "date": "2026-12-07",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102833",
+      "tool": "daily.html",
+      "title": {
+        "en": "The effects of matching patient preferences in mental health care: Umbrella review and second-order meta-analyses"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Lenz L et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43205021",
+      "date": "2026-12-06",
+      "cat": "anxiety",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102831",
+      "tool": "thought.html",
+      "title": {
+        "en": "Systematic review and meta-analysis of the relationship between repetitive negative thinking (worry and rumination) and positive symptoms of psychosis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Cartner S et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43197459",
+      "date": "2026-12-16",
+      "cat": "psychiatry",
+      "tier": 2,
+      "studyType": "Randomized Controlled Trial",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4247",
+      "tool": "daily.html",
+      "title": {
+        "en": "Inflammatory and Anhedonic Response to Immune Challenge in Major Depression: A Randomized Clinical Trial"
+      },
+      "summary": {
+        "en": "Randomized Controlled Trial published in JAMA Psychiatry (Figueroa-Hall LK et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43008764",
+      "date": "2026-11-10",
+      "cat": "psychiatry",
+      "tier": 2,
+      "studyType": "Randomized Controlled Trial",
       "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00224-5",
+      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00330-5",
       "tool": "daily.html",
       "title": {
-        "en": "Correction to Lancet Psychiatry 2023; 10: 209-19"
+        "en": "Dialogical therapy plus treatment as usual versus treatment as usual in adults with distressing and persistent auditory hallucinations in the UK (Talking with Voices-II): a randomised controlled trial"
       },
       "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
+        "en": "Randomized Controlled Trial published in Lancet Psychiatry (Longden E et al.). Tap to read the original peer-reviewed record."
       },
       "live": true
     },
     {
-      "id": "epmc-PMC12437719",
-      "date": "2025-08-26",
-      "cat": "psychiatry",
+      "id": "epmc-43242576",
+      "date": "2026-12-26",
+      "cat": "sleep",
       "tier": 3,
       "studyType": "Peer-Reviewed Research",
-      "source": "Eur Psychiatry",
-      "url": "https://europepmc.org/article/PMC/PMC12437719",
-      "tool": "daily.html",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag326",
+      "tool": "night.html",
       "title": {
-        "en": "The Lancet Psychiatry Commission on Transforming Mental Health Implementation Research"
+        "en": "Polysomnography and Self-Reported Sleep Among People Experiencing Homelessness: A Community-Based Participatory Approach"
       },
       "summary": {
-        "en": "Peer-Reviewed Research published in Eur Psychiatry (Marsh J. et al.). Tap to read the original peer-reviewed record."
+        "en": "Peer-Reviewed Research published in Sleep (TaghiBeyglou B et al.). Tap to read the original peer-reviewed record."
       },
       "live": true
     },
     {
-      "id": "epmc-PMC12438746",
-      "date": "2025-08-26",
-      "cat": "psychiatry",
+      "id": "epmc-43237583",
+      "date": "2026-12-24",
+      "cat": "sleep",
       "tier": 3,
       "studyType": "Peer-Reviewed Research",
-      "source": "Eur Psychiatry",
-      "url": "https://europepmc.org/article/PMC/PMC12438746",
-      "tool": "daily.html",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag327",
+      "tool": "night.html",
       "title": {
-        "en": "Psychiatry in times of crisis -quo vadis? Mental health and war: the role of Lancet Psychiatry Commission on Mental Health in Ukraine"
+        "en": "Beyond the Hype? A Standardised Real-World Evaluation of Consumer Sleep Trackers (CST) in Extracting Sleep"
       },
       "summary": {
-        "en": "Peer-Reviewed Research published in Eur Psychiatry (Pinchuk I. et al.). Tap to read the original peer-reviewed record."
+        "en": "Peer-Reviewed Research published in Sleep (Topalidis PI et al.). Tap to read the original peer-reviewed record."
       },
       "live": true
     },
     {
-      "id": "epmc-39577452",
-      "date": "2024-11-19",
+      "id": "epmc-43231462",
+      "date": "2026-12-23",
       "cat": "psychiatry",
       "tier": 3,
       "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(24)00398-5",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4312",
       "tool": "daily.html",
       "title": {
-        "en": "Correction to Lancet Psychiatry 2024; 11: 1012-21"
+        "en": "Access to Psychiatrists and Psychologists in Affordable Care Act Marketplace Plans"
       },
       "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-38245027",
-      "date": "2024-02-01",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(24)00005-1",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2024; 11: 47-55"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-37307845",
-      "date": "2023-06-09",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(23)00198-0",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2023; 10: 490-98"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-35366393",
-      "date": "2022-03-30",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(22)00113-4",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2022; 9: 307-20"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-35183283",
-      "date": "2022-03-01",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(22)00038-4",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2022; 9: 190-91"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-35219447",
-      "date": "2022-02-24",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(22)00065-7",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2020; 7: 1032-45"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-35148833",
-      "date": "2022-02-08",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(22)00045-1",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2021; 8: 373-86"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-34871577",
-      "date": "2021-12-03",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(21)00477-6",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2021; 8: 871-82"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-34543616",
-      "date": "2021-09-17",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(21)00388-6",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2021; 8: 892-900"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-34509187",
-      "date": "2021-09-09",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(21)00382-5",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2020; 7: 851-64"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-34461047",
-      "date": "2021-08-27",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(21)00358-8",
-      "tool": "daily.html",
-      "title": {
-        "en": "Correction to Lancet Psychiatry 2021; 8: 579-88"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Lancet Psychiatry. Tap to read the original peer-reviewed record."
+        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Haeder SF et al.). Tap to read the original peer-reviewed record."
       },
       "live": true
     }

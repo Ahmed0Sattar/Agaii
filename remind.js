@@ -59,7 +59,7 @@ const store=async s=>{
 };
 
 // Capture standard PWA install prompt globally as early as possible
-let deferredInstall=null;
+let deferredInstall=window.agaiiInstallEvent||null;
 const isStandalone=()=>window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.addEventListener('beforeinstallprompt',e=>{
@@ -560,40 +560,97 @@ window.agaiiRemindCenter={
 
 /* Invitation for every visitor: one small bar, one tap. The phone itself then asks for permission. */
 (()=>{
-const KEY='agaii.invite.v1',QUIET=/\/(now|help|chat|visit|founder|creator)(\.html)?$/;
-const memory=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
-const remember=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
-const needsInstall=isIOS()&&!isStandalone();
-const usable=()=>needsInstall||('Notification' in window&&Notification.permission==='default'&&'PushManager' in window&&'serviceWorker' in navigator);
+const KEY='agaii.invite.v1',INSTALL='agaii.install.v1',QUIET=/\/(now|help|chat|visit|founder|creator)(\.html)?$/;
+const memory=(k=KEY)=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}};
+const remember=(o,k=KEY)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch{}};
+const rested=k=>{const m=memory(k);return !((m.no||0)>=3||(m.no&&dayNum()-m.day<7))};
+const refuse=k=>remember({no:(memory(k).no||0)+1,day:dayNum()},k);
+// Instagram, Facebook, TikTok and Snapchat open links in their own window, which can't add to the home screen
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|Snapchat|musical_ly|TikTok|BytedanceWebview/i.test(navigator.userAgent);
+const phone=isIOS()||/android/i.test(navigator.userAgent);
+const usable=()=>!inApp&&('Notification' in window&&Notification.permission==='default'&&'PushManager' in window&&'serviceWorker' in navigator);
 const busy=()=>document.hidden||document.querySelector('dialog[open],#game.big')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
 
 async function offer(){
-  if(QUIET.test(location.pathname)||!usable())return;
-  const m=memory();
-  if((m.no||0)>=3||(m.no&&dayNum()-m.day<7))return;
-  if(await load()||!await getPush())return;
+  if(QUIET.test(location.pathname))return;
+  // Home screen first, because reminders on iPhone need it. One bar per page.
+  if(!isStandalone()&&rested(INSTALL)&&(deferredInstall||isIOS()||(inApp&&phone)))return calmly(showInstall);
+  if(!usable()||!rested(KEY)||await load()||!await getPush())return;
+  calmly(show);
+}
+function calmly(fn){
+  if(!busy())return fn();
   let tries=0;
-  const wait=setInterval(()=>{if(!busy()){clearInterval(wait);show()}else if(++tries>40)clearInterval(wait)},3000);
+  const wait=setInterval(()=>{if(!busy()){clearInterval(wait);fn()}else if(++tries>40)clearInterval(wait)},3000);
+}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(tag==='button')e.type='button';return e};
+const SHARE='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2"/></svg>',
+ PLUS='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8m-4-4h8"/></svg>',
+ DOTS='<b aria-hidden="true">•••</b>',CHECK='<b aria-hidden="true">✓</b>';
+
+function showInstall(){
+  if(document.querySelector('.remInvite'))return;
+  const lang=LANGS[langIdx()],t=s=>tr(s,lang);
+  const bar=document.createElement('section');bar.className='remInvite';bar.setAttribute('aria-labelledby','remInviteT');
+  const top=el('div','','remInviteTop'),icon=new Image(46,46);icon.src='icon192.png';icon.alt='';
+  const words=document.createElement('div'),h=el('strong',t('ئاگایی بخەرە سەر شاشەی مۆبایلەکەت|أضف ئاگایی إلى شاشة هاتفك|Add Agaii to your home screen'));h.id='remInviteT';
+  words.append(h,el('p',t('وەک ئەپ دەکرێتەوە. بەخۆڕایی، بەبێ App Store.|يفتح كتطبيق. مجاناً وبدون متجر التطبيقات.|Opens like an app. Free, no app store needed.')));
+  top.append(icon,words);
+  const row=el('div','','remInviteRow'),yes=el('button',t('زیادی بکە|أضفه|Add it'),'yes'),no=el('button',t('ئێستا نا|ليس الآن|Not now'));
+  no.onclick=()=>{refuse(INSTALL);bar.remove()};
+  const guide=(steps,done)=>{
+    const ol=el('ol','','remGuide');
+    steps.forEach(([pic,text])=>{const li=document.createElement('li'),i=el('span','','remPic');i.innerHTML=pic;li.append(i,el('span',t(text)));ol.append(li)});
+    words.querySelector('p').remove();row.replaceChildren(...done);row.before(ol);
+  };
+  const finish=el('button',t('تەواو|تم|Done'),'yes');finish.onclick=()=>{remember({no:3,day:dayNum()},INSTALL);bar.remove()};
+  yes.onclick=async()=>{
+    if(inApp){
+      const copy=el('button',t('کۆپیکردنی بەستەر|انسخ الرابط|Copy the link'),'yes');
+      copy.onclick=async()=>{try{await navigator.clipboard.writeText(new URL('./',location.href).href);copy.textContent=t('✓ کۆپی کرا|✓ تم النسخ|✓ Copied')}catch{copy.textContent='ahmed0sattar.github.io/Agaii'}};
+      guide(isIOS()
+        ?[[DOTS,'دوگمەی سێ خاڵ دابگرە.|اضغط زر النقاط الثلاث.|Tap the three dots.'],[SHARE,'لە Safari بیکەرەوە، یان بەستەرەکە کۆپی بکە و لەوێ دایبنێ.|افتحه في Safari، أو انسخ الرابط والصقه هناك.|Open it in Safari, or copy the link and paste it there.'],[PLUS,'لەوێ دووبارە «زیادی بکە» دابگرە.|اضغط «أضفه» هناك مرة أخرى.|Tap “Add it” again there.']]
+        :[[DOTS,'دوگمەی سێ خاڵ دابگرە.|اضغط زر النقاط الثلاث.|Tap the three dots.'],[SHARE,'لە Chrome بیکەرەوە، یان بەستەرەکە کۆپی بکە و لەوێ دایبنێ.|افتحه في Chrome، أو انسخ الرابط والصقه هناك.|Open it in Chrome, or copy the link and paste it there.'],[PLUS,'لەوێ دووبارە «زیادی بکە» دابگرە.|اضغط «أضفه» هناك مرة أخرى.|Tap “Add it” again there.']],[copy,no]);
+      no.textContent=t('داخستن|إغلاق|Close');
+      return;
+    }
+    if(isIOS()){
+      guide([
+        [SHARE,'دوگمەی Share دابگرە. ئەگەر نایبینیت، سەرەتا ••• دابگرە.|اضغط زر المشاركة (Share). إن لم تجده فاضغط ••• أولاً.|Tap Share. If you don’t see it, tap ••• first.'],
+        [PLUS,'«Add to Home Screen» هەڵبژێرە. ئەگەر نایبینیت، «View More» دابگرە یان بڕۆ خوارەوە.|اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen). إن لم تجده فاضغط «عرض المزيد» (View More) أو انزل للأسفل.|Choose “Add to Home Screen”. If you don’t see it, tap “View More” or scroll down.'],
+        [CHECK,'«Open as Web App» با کراوە بێت، دواتر «Add» دابگرە.|اترك «Open as Web App» مفعّلاً ثم اضغط «إضافة» (Add).|Leave “Open as Web App” on, then tap “Add”.']
+      ],[finish,no]);
+      return;
+    }
+    const e=deferredInstall;if(!e){bar.remove();openCenter({lang});return}
+    deferredInstall=null;window.agaiiInstallEvent=null;
+    try{
+      e.prompt();
+      if((await e.userChoice)?.outcome==='accepted'){remember({no:3,day:dayNum()},INSTALL);
+        h.textContent=t('✓ ئاگایی زیاد دەکرێت|✓ تجري إضافة ئاگایی|✓ Agaii is being added');h.setAttribute('role','status');
+        words.querySelector('p').textContent=t('چەند چرکەیەکی تر لە شاشەی مۆبایلەکەت یان لیستی ئەپەکاندا دەیبینیت.|ستجده خلال ثوانٍ على شاشة هاتفك أو في قائمة التطبيقات.|In a few seconds you’ll find it on your home screen or in your app list.');
+        row.remove();setTimeout(()=>{bar.remove();offer().catch(()=>{})},6000);return}
+    }catch{}
+    refuse(INSTALL);bar.remove();
+  };
+  row.append(yes,no);bar.append(top,row);document.body.append(bar);
 }
 function show(){
+  if(document.querySelector('.remInvite'))return;
   const lang=LANGS[langIdx()],t=s=>tr(s,lang);
   const bar=document.createElement('section');
   bar.className='remInvite';bar.setAttribute('aria-labelledby','remInviteT');
-  const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(tag==='button')e.type='button';return e};
   const h=el('strong',t('🔔 ڕۆژانە یەک بیرهێنانەوەی هێمن؟|🔔 تذكير هادئ واحد كل يوم؟|🔔 One gentle reminder a day?'));h.id='remInviteT';
-  const p=el('p',needsInstall
-    ?t('لە iPhone سەرەتا ئاگایی بخەرە سەر شاشەی سەرەکی، دواتر لەوێوە بیکەرەوە و چالاکی بکە.|على iPhone أضف ئاگایی إلى الشاشة الرئيسية أولاً، ثم افتحه منها وفعّل التذكير.|On iPhone, first add Agaii to your home screen, then open it from there and turn this on.')
-    :t('نزیکەی کاتژمێر ٩ی شەو. نووسینەکە سادەیە و هیچ شتێکی تایبەتت دەرناخات. تەنها ناونیشانی ئاگادارکردنەوەی مۆبایلەکەت و کاتەکە هەڵدەگیرێن. هەرکات بتەوێت دەیکوژێنیتەوە.|نحو الساعة ٩ مساءً. نص بسيط لا يكشف شيئاً خاصاً. نحفظ فقط عنوان إشعارات هاتفك والوقت، ويمكنك إيقافه متى شئت.|Around 9 pm. The words are neutral and show nothing private. We keep only your phone’s notification address and the time. Turn it off whenever you like.'));
+  const p=el('p',t('نزیکەی کاتژمێر ٩ی شەو. نووسینەکە سادەیە و هیچ شتێکی تایبەتت دەرناخات. تەنها ناونیشانی ئاگادارکردنەوەی مۆبایلەکەت و کاتەکە هەڵدەگیرێن. هەرکات بتەوێت دەیکوژێنیتەوە.|نحو الساعة ٩ مساءً. نص بسيط لا يكشف شيئاً خاصاً. نحفظ فقط عنوان إشعارات هاتفك والوقت، ويمكنك إيقافه متى شئت.|Around 9 pm. The words are neutral and show nothing private. We keep only your phone’s notification address and the time. Turn it off whenever you like.'));
   const row=el('div','','remInviteRow');
-  const yes=el('button',needsInstall?t('چۆن؟|كيف؟|Show me how'):t('بەڵێ، چالاکی بکە|نعم، فعّله|Yes, turn it on'),'yes'),no=el('button',t('ئێستا نا|ليس الآن|Not now'));
+  const yes=el('button',t('بەڵێ، چالاکی بکە|نعم، فعّله|Yes, turn it on'),'yes'),no=el('button',t('ئێستا نا|ليس الآن|Not now'));
   const st=el('p','','remInviteSt');st.setAttribute('role','status');
-  no.onclick=()=>{const m=memory();remember({no:(m.no||0)+1,day:dayNum()});bar.remove()};
+  no.onclick=()=>{refuse(KEY);bar.remove()};
   yes.onclick=async()=>{
-    if(needsInstall){remember({no:1,day:dayNum()});bar.remove();openCenter({lang});return}
     yes.disabled=true;
     let perm='denied';try{perm=await Notification.requestPermission()}catch{}
     if(perm!=='granted'){
-      yes.disabled=false;remember({no:(memory().no||0)+1,day:dayNum()});
+      yes.disabled=false;refuse(KEY);
       announce(st,t('مۆبایلەکە ڕێگەی نەدا. دەتوانیت دواتر لە «هەموو ئامرازەکان» چالاکی بکەیت.|لم يسمح الهاتف بذلك. يمكنك تفعيله لاحقاً من «كل الأدوات».|Your phone didn’t allow it. You can turn it on later from “All tools”.'));
       no.textContent=t('داخستن|إغلاق|Close');return;
     }
@@ -614,5 +671,7 @@ function show(){
   row.append(yes,no);bar.append(h,p,row,st);document.body.append(bar);
 }
 setTimeout(()=>offer().catch(()=>{}),5000);
+// Chrome sometimes says a little later that the site can be added
+document.addEventListener('agaii:installable',()=>setTimeout(()=>{if(!document.querySelector('.remInvite'))offer().catch(()=>{})},5000),{once:true});
 })();
 })();
