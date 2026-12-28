@@ -171,6 +171,67 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
    if(index>=2)panel.append(make('small','notice40',t('تەنها بۆ فێربوونە. زانیاریی نەخۆش مەنووسە. بۆ بڕیاری پزیشکی بەکاری مەهێنە.|للتعليم فقط. لا تدخل بيانات المرضى ولا تعتمد عليه لاتخاذ قرارات سريرية.|For education only. Do not enter patient information or use these tools for clinical decisions.')));
   }
   selectSpace(0);
+  // One fictional case, four perspectives. No answers or role choices are stored.
+  const perspectives=[
+   ['چۆن قسە دەست پێ بکەم؟|شلون أبدأ الكلام؟|How could I start a conversation?',
+    'لەوەوە دەست پێ بکە کە چی گۆڕاوە. بۆ داواکردنی یارمەتی پێویست ناکات ناوێک لە هەستەکەت بنێیت.|ابدأ باللي تغيّر بحياتك. ما تحتاج تسمّي حالتك حتى تطلب مساعدة.|Start with what changed. You can ask for help without knowing what to call it.',
+    'سارا چی دەتوانێت بە هاوڕێیەک بڵێت؟|شنو ممكن سارة تگول لصديقتها؟|What could Sara say to a friend?',
+    '«ماوەیەکە چێژ لە شتەکان وەرناگرم. دەتوانیت ئەمڕۆ گوێم لێ بگریت و یارمەتیم بدەیت کاتێک لە پزیشک وەربگرم؟»|«صارلي فترة ما أستمتع بالأشياء. ممكن تسمعيني اليوم وتساعديني أحجز موعد ويا طبيب؟»|“I haven’t been enjoying things lately. Could you listen for a few minutes today and help me book a doctor’s appointment?”'],
+   ['ماوە و کاریگەری|المدة والتأثير|Duration and impact',
+    'لە ئەڵقەی خەمۆکیدا، دڵتەنگی یان لەدەستدانی حەز زۆربەی ڕۆژ، نزیکەی هەموو ڕۆژێک، بۆ لانیکەم دوو هەفتە بەردەوامە. تەنها ماوە بەس نییە بۆ دەستنیشانکردن.|في نوبة الاكتئاب يستمر انخفاض المزاج أو فقدان الاهتمام معظم اليوم، كل يوم تقريباً، لأسبوعين على الأقل. المدة وحدها لا تكفي للتشخيص.|In a depressive episode, low mood or loss of interest lasts much of the day on nearly every day for at least two weeks. Duration alone cannot establish a diagnosis.',
+    'چی دەزانین و چی نەزانراوە؟|ماذا نعرف وما الذي ينقصنا؟|What do we know and what is missing?',
+    'سێ هەفتە و نەچوون بۆ وانە گرنگن. بپرسە لە ڕۆژێکدا چەند کات ئەم هەستەی هەیە، خەو و سەرنجی چۆنن و ئایا بیری خۆکوشتنی هەیە.|ثلاثة أسابيع والغياب عن المحاضرات مهمان. اسأل عن مدة الشعور خلال اليوم والنوم والتركيز وأفكار الانتحار.|Three weeks and missed classes matter. Ask how much of each day is affected, about sleep and concentration, and directly about suicidal thoughts.'],
+   ['گریمانەیەک بەیەکەوە تاقی بکەنەوە|اختبار فرضية معاً|Test a shared hypothesis',
+    'دوورکەوتنەوە لە هاوڕێکان لەوانەیە بۆ ماوەیەکی کورت فشار کەم بکاتەوە، بەڵام دەرفەتی پەیوەندی کەم بکات. لە سارا بپرسە ئایا ئەمە لەگەڵ ئەزموونەکەی دەگونجێت.|قد يقلل الانسحاب الضغط مؤقتاً لكنه قد يحدّ من فرص التواصل. اسأل سارة إن كان ذلك يصف تجربتها.|Withdrawing might ease pressure briefly while reducing opportunities for connection. Ask Sara whether that fits her experience.',
+    'چۆن بە هەنگاوێکی بچووک تاقی بکەینەوە؟|كيف نختبر الفكرة بخطوة صغيرة؟|What small experiment could test this?',
+    'ئەگەر سارا بیەوێت، پەیوەندییەکی پێنج خولەکی لەگەڵ هاوڕێیەک دابنێن. پێشبینییەکەی بەوە بەراورد بکەن کە دوای پەیوەندییەکە هەستی پێکرد.|إذا رغبت سارة، اتفقا على مكالمة لخمس دقائق مع صديقة. قارنا توقّعها بما شعرت به بعدها.|If Sara wants to, plan a five-minute call with a friend. Compare her prediction with how connected she felt afterwards.'],
+   ['پێش دەستنیشانکردن|قبل التشخيص|Before making a diagnosis',
+    'ڕاستەوخۆ لە بیرو نیازی خۆکوشتن بپرسە. ئەڵقەکانی پێشوو، کاریگەری لەسەر ژیان، دۆخی جەستەیی، دەرمان و بەکارهێنانی ماددەکان هەڵبسەنگێنە.|اسأل مباشرة عن أفكار الانتحار والنية. راجع النوبات السابقة والأداء اليومي والصحة الجسدية والأدوية وتعاطي المواد.|Ask directly about suicidal thoughts and intent. Review prior episodes, daily functioning, physical health, medicines and substance use.',
+    'کام مێژوو ڕەنگە دەستنیشانکردن بگۆڕێت؟|ما التاريخ الذي قد يغيّر التشخيص التفريقي؟|Which history could change the differential?',
+    'لە ماوەکانی پێشووی بەرزبوونەوەی نائاساییی مەزاج و زیادبوونی چالاکی بپرسە. ئەمە هۆکارێکە بۆ هەڵسەنگاندنی نەخۆشیی دوو جەمسەری، بە تەنها بەڵگەی دەستنیشانکردن نییە.|استكشف فترات سابقة من ارتفاع المزاج غير المعتاد وزيادة النشاط. تستدعي تقييماً للاضطراب ثنائي القطب ولا تؤكد التشخيص وحدها.|Explore earlier periods of unusually elevated mood and increased activity. These warrant assessment for bipolar disorder and do not establish it on their own.']
+  ];
+  const topic41=t('خەمۆکی|الاكتئاب|Depression');
+  const feature=make('button','case41 wrap');
+  feature.type='button';
+  feature.setAttribute('aria-haspopup','dialog');
+  feature.append(make('b','',topic41),make('span','',t('یەک چیرۆک، چوار دید|قصة واحدة، أربع وجهات نظر|One story, four perspectives')),make('i','',arrow));
+  choices.after(feature);
+  const dialog=make('dialog','reader41');
+  dialog.setAttribute('aria-labelledby','title41');
+  const top=make('div','top41'), title=make('h2','',topic41),close=make('button','',t('داخستن|إغلاق|Close')+' ×');
+  title.id='title41';
+  close.onclick=()=>dialog.close();
+  top.append(title,close);
+  const story=make('p','story41',t('نموونەی خەیاڵی · سارا ٢٢ ساڵە. سێ هەفتەیە نزیکەی هەموو ڕۆژێک دڵتەنگە. چیتر چێژ لە وێنەکێشان وەرناگرێت، کەمتر هاوڕێکانی دەبینێت و چەند وانەیەکی لەدەست داوە.|مثال خيالي · سارة عمرها ٢٢ سنة. منذ ثلاثة أسابيع تشعر بالحزن كل يوم تقريباً. لم تعد تستمتع بالرسم، وقلّت لقاءاتها بصديقاتها وغابت عن عدة محاضرات.|Fictional case · Sara, 22, has felt low nearly every day for three weeks. She no longer enjoys drawing, sees friends less often and has missed several classes.'));
+  const views=make('div','views41'),body=make('div','body41');
+  views.setAttribute('role','group');
+  views.setAttribute('aria-label',t('دیدێک هەڵبژێرە|اختر منظوراً|Choose a perspective'));
+  body.setAttribute('aria-live','polite');
+  const tabs=modes.map(([label],j)=>{
+   const button=make('button','',t(label));
+   button.onclick=()=>render41(j);
+   views.append(button);
+   return button;
+  });
+  function render41(j){
+   tabs.forEach((button,k)=>button.setAttribute('aria-pressed',String(j===k)));
+   const [heading,explanation,prompt,answer]=perspectives[j].map(t);
+   const recall=make('details','practice40');
+   recall.append(make('summary','',prompt),make('p','',answer));
+   body.replaceChildren(make('h3','',heading),make('p','',explanation),recall);
+  }
+  const safety=make('a','safe41',t('ئەگەر مەترسیی دەستبەجێ هەیە، ئێستا پەیوەندی بە فریاکەوتن بکە. ژمارەکان|عند وجود خطر فوري اتصل بالطوارئ الآن. أرقام المساعدة|In immediate danger, contact emergency services now. See help numbers'));
+  safety.href='#'+helpId;
+  safety.onclick=()=>dialog.close();
+  const refs=make('div','refs41');
+  for(const [label,url] of [['WHO','https://www.who.int/news-room/fact-sheets/detail/depression'],['NICE NG222','https://www.nice.org.uk/guidance/ng222/chapter/Recommendations']]){
+   const link=make('a','',label+' ↗');
+   link.href=url;link.target='_blank';link.rel='noopener noreferrer';refs.append(link);
+  }
+  dialog.append(top,story,views,body,safety,make('small','',t('تەنها بۆ فێربوونە. پشکنینی کلینیکیی سەربەخۆ نەکراوە.|للتعليم فقط. لم يخضع لمراجعة سريرية مستقلة.|Education only. No independent clinical review.')),refs);
+  document.body.append(dialog);
+  feature.onclick=()=>{render41(Number(root.dataset.space));dialog.showModal();dialog.scrollTop=0};
+
 
   chat.after(start);
   const actions=make('div','launchers');
