@@ -45,7 +45,7 @@ small{display:block;color:var(--muted);margin-bottom:32px}
 <main>
 <noscript><a href="./#help">یارمەتی</a> · <a href="ar.html#support">المساعدة</a> · <a href="en.html#support">Get help</a></noscript>
 <h1></h1><p id="intro"></p>
-<aside><strong></strong><br><a id="call" href="tel:122"></a> · <a id="urgent"></a></aside>
+<aside><strong></strong><br><a id="call" href="tel:122"></a> · <a id="call911" href="tel:911"></a> · <a id="urgent"></a></aside>
 <div id="paths"></div>
 <footer></footer>
 <small></small>
@@ -65,7 +65,8 @@ find('h1').textContent=title;
 find('#intro').textContent=t('ئەوە هەڵبژێرە کە لە دۆخەکەت نزیکە. ئەمە ڕێنماییە، نەک دەستنیشانکردنی نەخۆشی. هەڵبژاردنەکانت پاشەکەوت ناکرێن.|اختار الأقرب لوضعك. هذا دليل مو تشخيص. ما نخزّن اختياراتك.|Choose what feels closest. This guide offers options, not a diagnosis. Your choices aren’t saved.');
 find('aside strong').textContent=t('ئەگەر ناتوانیت خۆت یان کەسێکی تر بە سەلامەتی بهێڵیتەوە، ئێستا پەیوەندی بە فریاکەوتن بکە یان بڕۆ بۆ نزیکترین بەشی فریاکەوتن.|إذا ما تگدر تحافظ على سلامتك أو سلامة شخص ثاني، اتصل بالطوارئ هسّه أو روح لأقرب قسم طوارئ.|If you can’t keep yourself or someone else safe, call local emergency services or go to the nearest emergency department now.');
 find('#urgent').href=home+(i?'#support':'#help');
-find('#call').textContent=t('پەیوەندی بە ١٢٢ بکە|اتصل بـ١٢٢|Call 122');
+find('#call').textContent=t('١٢٢ (کوردستان)|١٢٢ (كوردستان)|122 (Kurdistan)');
+find('#call911').textContent=t('٩١١ (شوێنەکانی تری عێراق)|٩١١ (باقي العراق)|911 (rest of Iraq)');
 find('#urgent').textContent=t('ژمارەکانی فریاکەوتن|أرقام الطوارئ|Emergency contacts');
 const directory=[home+'#doctors','پسپۆڕێک بدۆزەرەوە|دَوّر على مختص|Find a specialist'];
 const visit=['visit.html?lang='+lang,'خۆت بۆ سەردانەکە ئامادە بکە|حضّر نفسك للموعد|Prepare for a visit'];

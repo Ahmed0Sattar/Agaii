@@ -58,7 +58,7 @@ function saver(p){
 }
 function urgent(at,text=X.alert){
  const d=add(at,'div','','box care alert');add(d,'b',t(text));const p=add(d,'p');
- add(p,'a','☎ '+num(122)).href='tel:122';add(p,'a',t('یارمەتیی زیاتر|مساعدة أكثر|More help')).href=['./#help','ar.html#support','en.html#support'][i]
+ add(p,'a','☎ '+num(122)+t(' (کوردستان)| (كوردستان)| (Kurdistan)')).href='tel:122';add(p,'a','☎ '+num(911)+t(' (شوێنەکانی تری عێراق)| (باقي العراق)| (rest of Iraq)')).href='tel:911';add(p,'a',t('یارمەتیی زیاتر|مساعدة أكثر|More help')).href=['./#help','ar.html#support','en.html#support'][i]
 }
 function hub(){
  const h=add(stage,'h1',t(X.name||'کۆرسی CBT|دورة CBT|CBT course'));h.tabIndex=-1;h.id='heading';

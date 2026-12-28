@@ -73,7 +73,7 @@ S ڕۆژی یەکەم شیلان ١٤ نیگەرانی نووسی. کاتژمێ�
 M لە کاتی نیگەرانیدا بەدوای وەڵامدا بگەڕێیت لە ئینتەرنێت. کاتەکە بۆ سەیرکردنە، نەک بۆ گەڕان.|البحث عن أجوبة في الإنترنت أثناء وقت القلق. الوقت للنظر لا للبحث.|Searching online for answers during worry time. It’s for looking, not for researching.
 D کاتەکەت دیاری بکە و زەنگێکی ڕۆژانە لە مۆبایلەکەت دابنێ. بۆ ٧ ڕۆژ تاقی بکەرەوە.|حدّد وقتك وضع منبّهاً يومياً في هاتفك. جرّبه ٧ أيام.|Set your time and a daily alarm on your phone. Try it for 7 days.
 F worrylist
-C بیری مردن یان زیانگەیاندن بە خۆت دوا مەخە. ئێستا بە کەسێک بڵێ، بەتەنها مەمێنەوە، و پەیوەندی بە ١٢٢ بکە.|لا تؤجّل أفكار الموت أو إيذاء النفس. أخبر شخصاً الآن، ولا تبقَ وحدك، واتصل بـ١٢٢.|Never postpone thoughts of dying or harming yourself. Tell someone now, don’t stay alone, and call 122.
+C بیری مردن یان زیانگەیاندن بە خۆت دوا مەخە. ئێستا بە کەسێک بڵێ، بەتەنها مەمێنەوە، و پەیوەندی بە ١٢٢ بکە (دەرەوەی کوردستان: ٩١١).|لا تؤجّل أفكار الموت أو إيذاء النفس. أخبر شخصاً الآن، ولا تبقَ وحدك، واتصل بـ١٢٢ (خارج كوردستان: ٩١١).|Never postpone thoughts of dying or harming yourself. Tell someone now, don’t stay alone, and call 122 (911 outside Kurdistan).
 Q نیگەرانییەک لە کاتی کاردا دێت. چی دەکەیت؟|يأتيك قلق أثناء العمل. ماذا تفعل؟|A worry comes while you’re working. What do you do?
 + بە سێ وشە دەینووسم و دەگەڕێمەوە|أكتبه بثلاث كلمات وأعود|Note it in three words and go back
 - شەڕی لەگەڵ دەکەم تا بڕوات|أحاربه حتى يذهب|Fight it until it goes
@@ -182,7 +182,7 @@ S دوای سێ مانگ شیلان هێشتا بیر دەکاتەوە «ئەی 
 M وازهێنان لە ڕاهێنانەکان لە یەکەم هەفتەی باشدا. کاتی نیگەرانی لانیکەم مانگێک بهێڵەرەوە.|ترك التمارين في أول أسبوع جيد. أبقِ وقت القلق شهراً على الأقل.|Dropping the exercises in the first good week. Keep worry time for at least a month.
 D پلانەکەت بنووسە و وێنەیەکی بگرە.|اكتب خطتك وصوّرها.|Write your plan and take a photo of it.
 F wplan
-C پزیشک یان دەروونناس ببینە ئەگەر دوای نزیکەی ٦ هەفتە هیچ نەگۆڕا، ناتوانیت کار یان خوێندنت بکەیت، ئەلکهول یان حەب بەکاردەهێنیت بۆ ئارامبوونەوە، یان زۆر دڵتەنگیت. ئەگەر بیری کۆتاییهێنان بە ژیانت هەیە، ئێستا پەیوەندی بە ١٢٢ بکە.|راجع طبيباً أو مختصاً نفسياً إن لم يتغيّر شيء بعد نحو ٦ أسابيع، أو عجزت عن العمل أو الدراسة، أو تستعمل الكحول أو الحبوب لتهدأ، أو كنت حزيناً جداً. وإن فكرت في إنهاء حياتك فاتصل بـ١٢٢ الآن.|See a doctor or psychologist if nothing has changed after about 6 weeks, you can’t work or study, you use alcohol or pills to calm down, or you feel very low. If you’re thinking of ending your life, call 122 now.
+C پزیشک یان دەروونناس ببینە ئەگەر دوای نزیکەی ٦ هەفتە هیچ نەگۆڕا، ناتوانیت کار یان خوێندنت بکەیت، ئەلکهول یان حەب بەکاردەهێنیت بۆ ئارامبوونەوە، یان زۆر دڵتەنگیت. ئەگەر بیری کۆتاییهێنان بە ژیانت هەیە، ئێستا پەیوەندی بە ١٢٢ بکە (دەرەوەی کوردستان: ٩١١).|راجع طبيباً أو مختصاً نفسياً إن لم يتغيّر شيء بعد نحو ٦ أسابيع، أو عجزت عن العمل أو الدراسة، أو تستعمل الكحول أو الحبوب لتهدأ، أو كنت حزيناً جداً. وإن فكرت في إنهاء حياتك فاتصل بـ١٢٢ (خارج كوردستان: ٩١١) الآن.|See a doctor or psychologist if nothing has changed after about 6 weeks, you can’t work or study, you use alcohol or pills to calm down, or you feel very low. If you’re thinking of ending your life, call 122 (911 outside Kurdistan) now.
 Q یەکەم هەنگاو کاتێک نیگەرانی دێت؟|ما أول خطوة حين يأتي القلق؟|What is the first step when worry comes?
 + ناوی لێ دەنێم: «ئەمە نیگەرانییە»|أسمّيه: «هذا قلق»|Name it: “This is worry”
 - دەستبەجێ لە گووگڵ دەگەڕێم|أبحث في غوغل فوراً|Search Google at once
