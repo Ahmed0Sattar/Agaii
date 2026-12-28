@@ -49,6 +49,7 @@ function directory(){
  const sections=[
   ['یارمەتی و چاودێری|الدعم والرعاية|Help and care',[
    [home+(i?'#support':'#help'),t('ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now')],
+   [page('chat'),t('چاتی ئاگایی|دردشة ئاگایی|Agaii Chat')],
    [page('help'),t('یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help')],
    tools.doctors,
    [page('now'),t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?')],
@@ -205,6 +206,7 @@ function installSearch(page){
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
+ add(1,page('chat'),'چاتی ئاگایی|دردشة ئاگایی|Agaii Chat','chatbot chat bot assistant چات دردشة بوت');
  add(1,page('help'),'یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help','therapy therapist psychiatrist referral معالج نفسي علاج نفسي دەروونناس چارەسەر');
  add(1,'#notifications','🔔 ئاگادارکردنەوە و بیرهێنانەوەی ڕۆژانە|🔔 الإشعارات والتذكير اليومي|🔔 Daily Notifications & Reminders','notification notifications remind reminder alarm calendar install app pwa ئاگادارکردنەوە بیرهێنانەوە زەنگ دامەزراندن إشعار إشعارات تذكير منبه تثبيت التطبيق')
  add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Agaii Chat</title>
+<link rel="stylesheet" href="chat.css">
+<script defer src="chat.js"></script>
+</head>
+<body>
+<header>
+<a id="home" href="./"><img src="logo.webp" width="34" height="34" alt="">Agaii</a>
+<nav><a href="?lang=ckb" lang="ckb">کوردی</a><a href="?lang=ar" lang="ar">عربي</a><a href="?lang=en" lang="en">EN</a></nav>
+</header>
+<main>
+<div class="bar"><h1>Agaii Chat</h1><button id="clear" type="button"></button></div>
+<p id="privacy"></p>
+<a id="urgent" href="./#help"></a>
+<noscript><a href="./#help">یارمەتی</a> · <a href="ar.html#support">المساعدة</a> · <a href="en.html#support">Get help</a></noscript>
+<section role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></section>
+<div id="choices"></div>
+<div class="compose">
+<input type="text" dir="auto" maxlength="240" autocomplete="off" spellcheck="false" autocorrect="off" enterkeyhint="send">
+<button id="send" disabled></button>
+</div>
+</main>
+</body>
+</html>
