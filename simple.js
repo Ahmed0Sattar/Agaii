@@ -29,6 +29,7 @@ const media=['media.html','ar-media.html','en-media.html'][i],page=p=>p+'.html?l
 const play=make('section','play32v');play.id='playroom';play.setAttribute('aria-labelledby','playTitle');
 const groups=[
  ['یاری|ألعاب|Games',[
+  [page('focuslab'),'تاقیگەی مێشک|مختبر العقل|Mind Lab','٣ یاریی نوێ|٣ ألعاب جديدة|3 advanced psychology games'],
   [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','٥ چیرۆک، ٢٠ کۆتایی|٥ قصص، ٢٠ نهاية|Life simulator · 5 stories, 20 endings'],
   [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە|لغز يومي|A daily puzzle'],
   [media+'#games','یارییە کورتەکان|ألعاب قصيرة|Short games','جووتەکان، شوێنەکان، ڕەنگەکان|أزواج وأنماط وألوان|Pairs, patterns, colours'],

@@ -75,7 +75,7 @@ function directory(){
    [page('why'),t('بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?')],
    [page('discover'),t('خۆت بناسە|اكتشف نفسك|Discover yourself')]]],
   ['یاری و بیرەوەری|الألعاب والذاكرة|Games and memory',[
-   tools.games,tools.lab,[page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
+   tools.games,tools.lab,[page('focuslab'),t('تاقیگەی مێشک|مختبر العقل|Mind Lab')],[page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
    [page('gym'),t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')],
    [page('palace'),t('کۆشکی بیرەوەری|قصر الذاكرة|Memory palace')],
    [tools.media[0]+'#games',t('یارییە کورتەکان|ألعاب قصيرة|Short games')]]],
@@ -217,6 +217,7 @@ function installSearch(page){
  stories:'تۆ چی دەکەیت؟|ماذا تفعل؟|What would you do?'
  }))add(3,media+'#'+id,label,id==='ink'?'color stroop':id)
  for(const [id,label,extra] of [
+ ['focuslab','تاقیگەی مێشک|مختبر العقل|Mind Lab','advanced psychological games flanker rotation switch یاری ألعاب تركيز'],
  ['life','ئەگەر تۆ بوویتایە؟|محاكاة الحياة|Life simulator','life simulator scenarios stories چیرۆک محاكاة قصص'],
  ['gym','ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','memory focus attention technique'],
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
