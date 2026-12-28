@@ -5,6 +5,166 @@
   ],
   "items": [
     {
+      "id": "wire-cbti-firstline",
+      "date": "",
+      "cat": "sleep",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "JAMA Psychiatry · Sleep Medicine Reviews",
+      "url": "https://www.nimh.nih.gov/health/topics/sleep-disorders",
+      "tool": "sleep-course.html",
+      "title": {
+        "ckb": "CBT-I هێشتا لە حەبی خەو کاریگەرترە بۆ چارەسەری درێژخایەنی بێخەوی",
+        "ar": "العلاج المعرفي السلوكي للأرق (CBT-I) يتفوّق على الحبوب المنوّمة على المدى الطويل",
+        "en": "CBT for Insomnia Is Recommended Before Sleeping Pills for Long-Term Insomnia"
+      },
+      "summary": {
+        "ckb": "پێداچوونەوە گەورەکان دەریانخستووە کە ڕێکخستنی کاتی هەستان و کەمکردنەوەی مانەوە بە بێداری لە جێگادا ئەنجامێکی جێگیرتر و بێ وابەستەیی لە دەرمانی خەو دەدات.",
+        "ar": "تؤكد المراجعات الكبرى أن تثبيت وقت الاستيقاظ وإعادة ربط السرير بالنوم يمنحان تحسّناً دائماً دون آثار جانبية أو اعتماد دوائي.",
+        "en": "Major clinical guidelines confirm that consistent wake times and stimulus control deliver more durable sleep recovery than sedatives without dependence."
+      }
+    },
+    {
+      "id": "wire-exercise-mood",
+      "date": "",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "BMJ · World Psychiatry",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
+      "tool": "depression-course.html",
+      "title": {
+        "ckb": "پیاسەکردنی خێرا و جووڵەی ڕێکخراو نیشانەکانی خەمۆکی سووک تا مامناوەند بە ڕێژەیەکی بەرچاو کەم دەکەنەوە",
+        "ar": "المشي السريع والنشاط المنتظم يخفّضان أعراض الاكتئاب الخفيف والمتوسط بفاعلية عالية",
+        "en": "Structured Walking & Movement Significantly Reduce Mild-to-Moderate Depression Symptoms"
+      },
+      "summary": {
+        "ckb": "مێتا-ئەنالیسیزی سەدان تاقیکردنەوە دەریخستووە تەنانەت ٢٠ خولەک پیاسەی خێرا وەک هاوکاری چارەسەری دەروونی یان دەرمان سوودێکی گەورەی هەیە.",
+        "ar": "أظهرت تحليلات مئات التجارب أن ٢٠ دقيقة من المشي المنتظم تدعم العلاج النفسي أو الدوائي بفاعلية ملموسة، خاصة عند ممارستها مع شخص آخر.",
+        "en": "Network meta-analyses across hundreds of trials show brisk walking and structured movement meaningfully lower depressive symptoms alongside therapy or medication."
+      }
+    },
+    {
+      "id": "wire-digital-cbt",
+      "date": "",
+      "cat": "therapy",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "The Lancet Psychiatry · WHO",
+      "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/innovative-tools",
+      "tool": "course.html",
+      "title": {
+        "ckb": "بەرنامە خودڕێنماییەکانی CBT بە زمانی دایک بۆشایی دەستڕاگەیشتن بە چارەسەری دەروونی پڕ دەکەنەوە",
+        "ar": "برامج CBT الذاتية بلغة الأم تُحدث فرقاً سريرياً حقيقياً في تقليل القلق والاكتئاب",
+        "en": "Self-Guided CBT Programmes in Native Languages Deliver Clinically Meaningful Relief"
+      },
+      "summary": {
+        "ckb": "ڕاپۆرتەکانی WHO جەخت دەکەنەوە کاتێک ئامرازەکانی CBT بە زمانی دایک و بەبێ تێچوو بەردەست بن، ملیۆنان کەس پێش قووڵبوونەوەی کێشەکەیان سوودیان لێ دەبینن.",
+        "ar": "تؤكد أبحاث منظمة الصحة العالمية أن إتاحة أدوات CBT بلغة المستخدم مجاناً تخفف الأعراض وتقلل الحاجز النفسي أمام طلب المساعدة المختصة.",
+        "en": "WHO evaluations show accessible, self-guided CBT modules in local languages measurably reduce anxiety and depression and bridge care gaps."
+      }
+    },
+    {
+      "id": "wire-adolescent-screens",
+      "date": "",
+      "cat": "youth",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "APA Health Advisory · Nature Mental Health",
+      "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use",
+      "tool": "cards.html",
+      "title": {
+        "ckb": "کێشەکە تەنها «ژمارەی کاتژمێری مۆبایل» نییە — بەڵکو سکرۆڵی درەنگی شەو و بەراوردکارییە",
+        "ar": "المشكلة ليست في عدد ساعات الشاشة فقط — بل في التصفح الليلي والمقارنة الاجتماعية",
+        "en": "Screen Impact on Youth Depends More on Late-Night Sleep Displacement Than Total Minutes"
+      },
+      "summary": {
+        "ckb": "ڕێنماییەکانی APA دەریانخستووە لابردنی مۆبایل لە ژووری خەو و دانانی کۆتاییەکی ڕوون بۆ سکرۆڵ زۆر کاریگەرترە لە قەدەغەکردنی تەواوەتی.",
+        "ar": "تشير توصيات الجمعية الأمريكية لعلم النفس إلى أن إخراج الهاتف من غرفة النوم ووضع حد نهائي للتصفح أكثر فاعلية بكثير من المنع الكلي.",
+        "en": "APA advisories highlight that protecting bedroom sleep hygiene and replacing endless feeds with finite routines matters more than blanket bans."
+      }
+    },
+    {
+      "id": "wire-ssri-tapering",
+      "date": "",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "NICE Clinical Guideline · The Lancet Psychiatry",
+      "url": "https://www.nice.org.uk/guidance/ng222",
+      "tool": "ckb-antidepressants.html",
+      "title": {
+        "ckb": "وەستاندنی لەناکاوی دەرمانی دژەخەمۆکی هەڵەیە — کەمکردنەوەی هێواش لەژێر چاودێریی پزیشکدا سەلامەتترە",
+        "ar": "التوقف المفاجئ عن مضادات الاكتئاب يسبب أعراض انسحاب — الخفض التدريجي مع الطبيب أكثر أماناً",
+        "en": "Coming Off an Antidepressant: Slowly, With Your Doctor, Is Safer Than Stopping Suddenly"
+      },
+      "summary": {
+        "ckb": "ڕێنماییەکانی NICE ئاماژە بەوە دەکەن نیشانەکانی وەستاندنی خێرا زۆرجار بە هەڵە بە گەڕانەوەی خەمۆکی دەزانرێن؛ هەمیشە بەرنامەی کەمکردنەوە لەگەڵ پزیشک دابنێ.",
+        "ar": "توضح إرشادات NICE أن أعراض التوقف السريع قد تُشتبه بانتكاسة اكتئاب؛ لذا يُنصح دائماً بخطة خفض تدريجي بإشراف الطبيب النفسي.",
+        "en": "NICE advises reducing the dose in steps. Symptoms after a sudden stop can be mistaken for the illness coming back."
+      }
+    },
+    {
+      "id": "wire-ocd-erp",
+      "date": "",
+      "cat": "anxiety",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "American Journal of Psychiatry · IOCDF",
+      "url": "https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd",
+      "tool": "ocd-course.html",
+      "title": {
+        "ckb": "بۆچی دڵنیاکردنەوەی بەردەوام وەسواس بەهێزتر دەکات و چۆن ERP بازنەکە دەشکێنێت",
+        "ar": "لماذا يزيد التطمين المتكرر حدّة الوسواس القهري، وكيف يكسر التعرض ومنع الاستجابة الحلقة",
+        "en": "Why Repeated Reassurance Fuels OCD — And How Exposure & Response Prevention Breaks the Loop"
+      },
+      "summary": {
+        "ckb": "لێکۆڵینەوە کلینیکییەکان نیشانی دەدەن هەر جارێک کرداری پشکنین یان پرسیاری دڵنیایی ئەنجام دەدرێت، مێشک فێر دەبێت بیرە بێزارکەرەکە بە مەترسی بزانێت.",
+        "ar": "تبيّن الدراسات السريرية أن كل فحص متكرر أو طلب تطمين يعلّم الدماغ أن الفكرة الوسواسية خطر حقيقي؛ بينما التوقف التدريجي عن الطقس يعيد برمجة الاستجابة.",
+        "en": "Clinical reviews confirm that every checking or reassurance ritual reinforces threat circuits, while gradual response prevention retrains tolerance of uncertainty."
+      }
+    },
+    {
+      "id": "wire-adhd-executive",
+      "date": "",
+      "cat": "brain",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "World Psychiatry · Lancet",
+      "url": "https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd",
+      "tool": "arena.html#daily",
+      "title": {
+        "ckb": "ڕێگای کاریگەر بۆ ADHD لە گەورەساڵاندا: دابەشکردنی کار بە هەنگاوی ١٠ خولەکی و ژینگەی بێ سەرقاڵی",
+        "ar": "أنجع استراتيجيات ADHD للبالغين: تقسيم المهام إلى خطوات من ١٠ دقائق وتقليل المشتتات البيئية",
+        "en": "Adult ADHD Management: Combining Clinical Care With 10-Minute Micro-Starts & Visual Cues"
+      },
+      "summary": {
+        "ckb": "لێکۆڵینەوە نوێیەکان جەخت دەکەنەوە ADHD کێشەی «تەمبەڵی» نییە بەڵکو ڕێکخستنی دۆپامین و فەرمانە جێبەجێکارەکانە؛ ستراتیژی ڕوون و چارەسەری پزیشکی پێکەوە باشترین ئەنجام دەدەن.",
+        "ar": "تؤكد الأبحاث الحديثة أن ADHD ليس كسلاً بل اختلافاً في الوظائف التنفيذية؛ والجمع بين الرعاية الطبية والخطوات القصيرة المنظمة يحقق أفضل نتائج.",
+        "en": "Updated clinical consensus emphasizes that adult ADHD reflects executive regulation—not laziness—and responds best to clinical care plus externalized micro-routines."
+      }
+    },
+    {
+      "id": "wire-compassion-criticism",
+      "date": "",
+      "cat": "therapy",
+      "tier": 2,
+      "studyType": "Randomized Controlled Trial",
+      "source": "Clinical Psychology Review",
+      "url": "https://www.apa.org/monitor/2023/06/compassion-mental-health",
+      "tool": "thought.html",
+      "title": {
+        "ckb": "هاوسۆزی لەگەڵ خۆت تەمبەڵت ناکات — بە پێچەوانەوە هاندەری گۆڕانکاری و کەمکردنەوەی خۆسەرزەنشتکردنە",
+        "ar": "التعاطف مع الذات لا يضعف الطموح — بل يقلل جلد الذات ويزيد المثابرة بعد الأخطاء",
+        "en": "Self-Compassion Boosts Resilience After Mistakes Without Reducing Motivation"
+      },
+      "summary": {
+        "ckb": "تاقیکردنەوەکان دەریانخستووە ئەو کەسانەی لە کاتی هەڵەدا وەک هاوڕێیەک قسە لەگەڵ خۆیان دەکەن، خێراتر هەڵدەستنەوە و کەمتر تووشی دڵەڕاوکێ دەبن.",
+        "ar": "تُظهر التجارب أن الأشخاص الذين يخاطبون أنفسهم بلطف عند الخطأ يتعافون أسرع ويواصلون التعلم بقلق أقل مقارنة بمن يمارسون النقد القاسي.",
+        "en": "Controlled trials show talking to yourself like a supportive friend after a setback reduces cortisol and increases follow-through compared with harsh self-criticism."
+      }
+    },
+    {
       "id": "epmc-43242576",
       "date": "2026-12-26",
       "cat": "sleep",

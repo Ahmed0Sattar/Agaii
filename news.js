@@ -499,7 +499,7 @@ function renderWire(){
     return;
   }
 
-  items.slice(0,18).forEach(it=>{
+  items.slice(0,24).forEach(it=>{
     const tier=TIER_META[it.tier||3]||TIER_META[3];
     const isSaved=savedIds.has(it.id);
     const el=document.createElement('article');
@@ -623,7 +623,7 @@ async function syncLiveEuropePMC(){
   try{
     const q='(JOURNAL:"Lancet Psychiatry" OR JOURNAL:"JAMA Psychiatry" OR JOURNAL:"World Psychiatry" OR JOURNAL:"Nat Ment Health" OR JOURNAL:"Am J Psychiatry" OR JOURNAL:"Sleep") AND SRC:MED';
     // Same rule as scripts/fetch-news.mjs
-    const SKIP=/^(correction|corrigendum|erratum|retraction|expression of concern|reply|authors?['’] reply|in memoriam|obituary|issue information|table of contents)|\b(suicid\w*|self-?harm\w*|self-?injur\w*|overdos\w*|euthanasia|assisted dying|homicid\w*|rape|sexual (abuse|assault|violence)|anorexi\w*|bulimi\w*)\b/i;
+    const SKIP=/^(correction|corrigendum|erratum|retraction|expression of concern|reply|editorial|comment|authors?['’] reply|in memoriam|obituary|issue information|table of contents)|[-–—:]\s*(authors?['’] )?reply$|\b(suicid\w*|self-?harm\w*|self-?injur\w*|overdos\w*|euthanasia|assisted dying|paraquat|pesticide\w*|poison\w*|lethal\w*|hanging|firearm\w*|abortion\w*|homicid\w*|rape|sexual (abuse|assault|violence)|anorexi\w*|bulimi\w*)\b/i;
     const url='https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(q)+'&resultType=lite&sort=P_PDATE_D%20desc&pageSize=40&format=json';
     const res=await fetch(url,{signal:AbortSignal.timeout(9000)});
     if(!res.ok)throw new Error('HTTP '+res.status);

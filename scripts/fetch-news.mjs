@@ -23,7 +23,7 @@ const CATEGORY_RULES = [
 ];
 
 // Not shown automatically: corrections, and subjects that need careful words and a phone number beside them
-const SKIP = /^(correction|corrigendum|erratum|retraction|expression of concern|reply|authors?['’] reply|in memoriam|obituary|issue information|table of contents)|\b(suicid\w*|self-?harm\w*|self-?injur\w*|overdos\w*|euthanasia|assisted dying|homicid\w*|rape|sexual (abuse|assault|violence)|anorexi\w*|bulimi\w*)\b/i;
+const SKIP = /^(correction|corrigendum|erratum|retraction|expression of concern|reply|editorial|comment|authors?['’] reply|in memoriam|obituary|issue information|table of contents)|[-–—:]\s*(authors?['’] )?reply$|\b(suicid\w*|self-?harm\w*|self-?injur\w*|overdos\w*|euthanasia|assisted dying|paraquat|pesticide\w*|poison\w*|lethal\w*|hanging|firearm\w*|abortion\w*|homicid\w*|rape|sexual (abuse|assault|violence)|anorexi\w*|bulimi\w*)\b/i;
 const MAX_AGE_DAYS = 60;
 
 function classify(text) {
@@ -202,11 +202,13 @@ async function main() {
   }
 
   // Sort newest first, keeping up to 36 items
-  merged.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  // Agaii's own stories in three languages stay first; at most 14 journal headlines follow, strongest evidence first
+  const own = merged.filter(it => !it.live);
+  const live = merged.filter(it => it.live).sort((a, b) => a.tier - b.tier || b.date.localeCompare(a.date)).slice(0, 14);
   const payload = {
     updatedAt: new Date().toISOString(),
     sources: activeSources,
-    items: merged.slice(0, 36)
+    items: [...own, ...live]
   };
 
   await writeFile(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
