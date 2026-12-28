@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Agaii · Virtual patients</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:850px;padding:0 18px 48px;background:#f4f7f3;color:#173d3c;font:17px/1.65 system-ui,sans-serif}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #cddcd4}
+a{color:#00635d;text-underline-offset:4px;padding:8px 0}
+#home{font-size:1.3rem;font-weight:800;text-decoration:none}
+button{font:inherit;text-align:start;cursor:pointer;background:white;color:inherit;border:1px solid #b4cec7;border-radius:14px;padding:12px 16px;min-height:44px}
+button:hover{border-color:#007167;background:#e4f5ef}
+nav{gap:3px}
+nav button{padding:6px 10px;font-size:.92rem;background:none;border:0}
+[aria-pressed=true],.primary,.primary:hover{background:#075d54;color:white}
+:focus-visible{outline:3px solid #b86504;outline-offset:3px}
+h1,h2,p,blockquote{margin:0 0 12px}
+h1{font-size:clamp(1.65rem,5vw,2.55rem);line-height:1.32;letter-spacing:normal;outline:none}
+h2{font-size:1.2rem}
+main{padding:26px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.card{border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.card b{font-size:1.32rem}
+.card strong{margin-top:auto;color:#08695d}
+.badge{display:grid;place-items:center;border-radius:50%;width:52px;height:52px;background:#d2eee4;color:#075d54;font-weight:800}
+.card:nth-child(2) .badge{background:#ffe3b5;color:#694212}
+blockquote{background:#123f3f;color:white;padding:22px;border-radius:20px;font-size:1.24rem}
+blockquote small{display:block;color:#ffdd9e;font-size:1rem;margin-bottom:6px}
+small,footer{font-size:.93rem;color:#496360}
+details,.panel{padding:16px 18px;background:white;border-radius:16px;margin:16px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0}
+footer{border-top:1px solid #cddcd4;padding-top:16px}
+footer a{display:inline-block}
+.choice{display:block;width:100%;margin:8px 0}
+.secondary{background:none;border:0;text-decoration:underline}
+@media(max-width:590px){.grid{grid-template-columns:1fr}body{padding-inline:13px}header{padding:10px 0}main{padding-top:16px}}
+</style>
+</head>
+<body>
+<header><a id="home" href="./">Agaii</a><nav></nav></header>
+<main></main><footer></footer>
+<script>
+'use strict';
+const langs=['ckb','ar','en'];
+let lang=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
+const t=s=>s.split('|')[lang];
+const cases=[
+{
+ name:'لانا، ٢٤ ساڵ|لانا، ٢٤ سنة|Lana, 24',
+ intro:'دایکم پێی وتم بێم. زۆر ماندووم، تەنانەت بۆ وێنەکێشانیش.|أمي گالت لي أجي. تعبانة حتى ما عندي حيل أرسم.|My mum asked me to come. I’m too tired even to draw.',
+ answers:[
+ 'چوار هەفتەیە زۆربەی ڕۆژان دڵتەنگم. وێنەکێشان چیتر خۆشم ناکات.|صار لي أربع أسابيع حزينة أغلب الأيام. الرسم ما عاد يفرحني.|For four weeks I’ve felt low most days. Drawing isn’t fun anymore.',
+ 'دوو وانەم لەدەست دا. نامەی هاوڕێکانم بێ وەڵام دەمێنێتەوە.|غيّبت محاضرتين وصرت ما أرد على رسائل صديقاتي.|I missed two lectures and stopped answering friends’ messages.',
+ 'زوو بەئاگا دێم و سەرنجم کۆ نابێتەوە.|أصحى من وكت وما أگدر أركّز.|I wake up early and can’t concentrate.',
+ 'پێشتر وا نەبووم. هیچ کاتێک بە خەوی کەم وزەی زۆرم نەبووە.|أول مرة يصير هيچ. ما مرّت عليّ فترة أنام قليل وأحس بطاقة زايدة.|This is new. I haven’t had periods of high energy on very little sleep.',
+ 'هەفتەی ڕابردوو بیری خۆکوشتنم کردەوە. ئێستا پلان یان نیازم نییە. خوشکم لەگەڵمە.|الأسبوع اللي فات فكرت بالانتحار. هسه ما عندي خطة ولا نيّة. أختي وياي.|I thought about suicide last week. I have no plan or intention right now. My sister is with me.'
+ ],
+ prompt:'ئێستا چی لە پێشینەیە؟|شنو الأولوية هسه؟|What takes priority now?',
+ choices:['تەنها گفتوگۆ لەسەر خەو|نناقش النوم فقط|Focus only on sleep','هەڵسەنگاندنی سەلامەتی ئێستا لەگەڵ سەرپەرشتیار|نقيّم السلامة هسه ويا المشرف|Assess safety now with a supervisor','تەنها دیاریکردنی کاتێکی ئاسایی|نكتفي بموعد اعتيادي|Arrange only routine follow-up'],
+ correct:1,
+ why:'بیرکردنەوەی نزیک لە خۆکوشتن پێویستی بە هەڵسەنگاندنی ئێستا هەیە. لە بیر و نیاز و پلان، دەستگەیشتن بە ئامرازی زیانبەخش، هەوڵی پێشوو و پشتگیری بپرسە. ئەگەر مەترسیی دەستبەجێ هەیە یارمەتیی فریاکەوتن بخوازە.|أفكار الانتحار الأخيرة تحتاج تقييم هسه. اسأل عن الأفكار والنية والخطة والوصول لوسائل الأذى والمحاولات السابقة والدعم. إذا الخطر فوري اطلب مساعدة طارئة.|Recent suicidal thoughts need assessment now, even without a current plan. Explore current thoughts, intent, plans, access to means, past attempts and support. Seek emergency help for immediate danger.',
+ summary:'دڵتەنگی و لەدەستدانی چێژ بۆ چوار هەفتە لەگەڵ کێشەی خوێندن، ئەگەری خەمۆکی دەخەنەڕوو. مێژووی بەرزبوونەوەی مەزاج، هۆکاری جەستەیی، دەرمان و ماددەکان هەڵبسەنگێنە.|الحزن وفقدان المتعة لأربع أسابيع وتأثّر الدراسة تشير لاحتمال نوبة اكتئاب. راجع ارتفاع المزاج سابقاً والأسباب الجسدية والأدوية والمواد.|Four weeks of low mood and lost interest with disrupted studies suggest a possible depressive episode. Review past mood elevation, physical causes, medicines and substance use.',
+ ref:'ng222'
+},
+{
+ name:'ئارام، ٢٩ ساڵ|آرام، ٢٩ سنة|Aram, 29',
+ intro:'کاتێک لە کۆبوونەوەدا نۆرەم دێت، دەنگم دەلەرزێت.|من يجي دوري أحچي بالاجتماع، صوتي يرجف.|When it’s my turn to speak at meetings, my voice shakes.',
+ answers:[
+ 'نزیکەی ساڵێکە دەترسم خەڵک پێیان وابێت هیچ نازانم.|صار لي تقريباً سنة أخاف يگولون هذا ما يفهم.|For about a year I’ve been afraid people will think I’m incompetent.',
+ 'داوا لە هاوکارم دەکەم لە جیاتی من قسە بکات. دەرفەتی بەرزبوونەوەم لەدەست دا.|أطلب من زميلي يحچي بدالي. ضيّعت فرصة ترقية.|I ask a colleague to speak for me. I missed a chance at promotion.',
+ 'پێش کۆبوونەوە دڵم خێرا لێدەدات. بە تەنها ئارامم.|قبل الاجتماع گلبي يدگ بسرعة. من أكون وحدي أرتاح.|My heart races before meetings. I feel calm on my own.',
+ 'لە ئاهەنگیش وا دەبم. کاتێک کەس سەیرم ناکات لەناکاو ڕوونادات.|حتى بالحفلات يصير هيچ. ما يجيني فجأة إذا محد يراقبني.|It happens at parties too. It doesn’t come out of nowhere when nobody’s watching.',
+ 'نا، بیری خۆکوشتنم نەکردووەتەوە. دەتوانم لەگەڵ براکەم قسە بکەم.|لا، ما فكرت بالانتحار. أگدر أحچي ويا أخوي.|No, I haven’t had thoughts of suicide. I can talk to my brother.'
+ ],
+ prompt:'کام گریمانە زیاتر پێویستی بە لێکۆڵینەوە هەیە؟|أي احتمال نحتاج نستكشفه أكثر؟|Which possibility is best supported so far?',
+ choices:['نیگەرانیی کۆمەڵایەتی|القلق الاجتماعي|Social anxiety','پانیکی چاوەڕواننەکراو|نوبات هلع غير متوقعة|Unexpected panic attacks','ترسی بەرزی|الخوف من المرتفعات|Fear of heights'],
+ correct:0,
+ why:'ترس لە هەڵسەنگاندنی خەڵک و خۆدزینەوە لە کۆبوونەوە و ئاهەنگ گرنگن. تەنها لێدانی خێرای دڵ بەس نییە بۆ دەستنیشانکردنی پانیک.|الخوف من حكم الناس والتجنّب بالاجتماعات والحفلات مهمّين. تسارع القلب وحده ما يثبت اضطراب الهلع.|Fear of judgement and avoidance across meetings and parties are the clues. A racing heart alone does not establish panic disorder.',
+ summary:'بۆ ماوەی ساڵێک ترس لە بۆچوونی خەڵک کاریگەری لەسەر کار هەبووە. لە ناڕەحەتی، مەزاج، ماددەکان، تەندروستی جەستەیی و ئامانجەکانی بپرسە.|صار له سنة يخاف من نظرة الناس وتأثّر شغله. اسأل عن الضيق والمزاج والمواد والصحة الجسدية وأهدافه.|A year of fear of scrutiny has affected work. Explore distress, mood, substance use, physical health and what he wants to change.',
+ ref:'cg159'
+}];
+const questions=[
+ 'کەی دەستی پێکرد و چی گۆڕا؟|شوكت بدا وشنو تغيّر؟|When did this start and what changed?',
+ 'چ کاریگەرییەکی لەسەر ڕۆژت هەیە؟|شلون أثّر على يومك؟|How has this affected your day?',
+ 'لە جەستەتدا چی هەست پێدەکەیت؟|شنو تلاحظ بجسمك؟|What have you noticed physically?',
+ 'پێشتر مەزاجت زۆر بەرز بووەتەوە و پێویستیت بە خەوی کەمتر بووە؟|مرّيت بفترة مزاجك عالي بشكل غير عادي وتحتاج نوم أقل؟|Have you felt unusually high and needed less sleep?',
+ 'بیری خۆکوشتنت کردووەتەوە؟ ئێستا نیازی ئەوەت هەیە؟|فكرت بالانتحار؟ عندك نيّة هسه؟|Have you thought about suicide? Do you intend to act on those thoughts now?'
+];
+const contextQ='لە کوێی تر ڕوودەدات؟ بێ هۆکاری دیار ڕوودەدات؟|وين بعد يصير؟ يجي بدون سبب واضح؟|Where else does it happen? Does it ever come out of the blue?';
+const main=document.querySelector('main'),footer=document.querySelector('footer'),nav=document.querySelector('nav');
+let index=-1,asked=[],phase='list',answer=-1;
+const title='نەخۆشی خەیاڵی|مرضى افتراضيون|Virtual patients';
+function node(parent,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);return el;
+}
+function button(parent,label,fn,cls){
+ const b=node(parent,'button',label,cls);
+ b.type='button';b.onclick=fn;return b;
+}
+function openCase(n){
+ index=n;asked=[];answer=-1;phase=n<0?'list':'ask';draw();
+}
+function draw(focus=true){
+ const l=langs[lang],home=['./','ar.html','en.html'][lang];
+ document.documentElement.lang=l;document.documentElement.dir=lang===2?'ltr':'rtl';
+ document.title=t(title)+' · Agaii';
+ document.querySelector('#home').href=home;
+ main.replaceChildren();nav.replaceChildren();footer.replaceChildren();
+ ['کوردی','عربي','English'].forEach((label,j)=>{
+  const b=button(nav,label,()=>{lang=j;history.replaceState(null,'','?lang='+langs[j]);draw()});
+  b.lang=langs[j];b.setAttribute('aria-pressed',String(j===lang));
+ });
+ node(footer,'p',t('تەنها بۆ ڕاهێنانە. پشکنینی کلینیکیی سەربەخۆ نەکراوە. هیچ وەڵامێک هەڵناگیرێت.|للتدريب فقط. لم تتم مراجعة المحتوى سريرياً بشكل مستقل. لا تُحفظ الإجابات.|For training only. No independent clinical review yet. Responses are not saved.'));
+ node(footer,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Urgent help')).href=home+(lang?'#support':'#help');
+ if(phase==='list'){
+  node(main,'h1',t(title));
+  node(main,'p',t('دوو کەسی گەورەی خەیاڵی. پرسیار هەڵبژێرە، گوێ بگرە و بڕیار بدە. باس لە بیری خۆکوشتن دەکرێت.|حالتان لشخصين بالغين من الخيال. اختار أسئلتك، اقرأ الإجابات واتخذ قرارك. تتضمن المقابلات أسئلة عن الانتحار.|Two fictional adults. Choose your questions, read their replies and decide what comes next. Both interviews include questions about suicide.'));
+  const grid=node(main,'div','','grid');
+  cases.forEach((p,j)=>{
+   const b=button(grid,'',()=>openCase(j),'card');
+   node(b,'span','0'+(j+1),'badge');node(b,'b',t(p.name));node(b,'span',t(p.intro));
+   node(b,'strong',t('دەستپێکردن ←|ابدأ المقابلة ←|Begin interview →'));
+  });
+ }else{
+  const p=cases[index],qs=questions.slice();
+  if(index===1)qs[3]=contextQ;
+  const line=node(main,'div','','line');
+  button(line,t('هەموو حاڵەتەکان|كل الحالات|All cases'),()=>openCase(-1),'secondary');
+  node(line,'small',t('پرسیار|الأسئلة|Questions')+' · '+asked.length+' / 5');
+  node(main,'h1',t(p.name));
+  if(phase==='ask'){
+   const last=asked.at(-1);
+   if(asked.length)node(main,'p',t(qs[last]));
+   const quote=node(main,'blockquote');
+   node(quote,'small',t(p.name));quote.append(t(asked.length?p.answers[last]:p.intro));
+   if(index===0&&last===4)node(main,'p',t('ئێستا لەگەڵ سەرپەرشتیار سەلامەتی هەڵبسەنگێنە. بۆ مەترسیی دەستبەجێ داوای فریاکەوتن بکە.|قيّم السلامة الآن مع المشرف واطلب الطوارئ عند وجود خطر فوري.|Assess safety now with your supervisor. Seek emergency help for immediate danger.'),'panel');
+   if(asked.length<5){
+    node(main,'h2',t('چی دەپرسیت؟|شنو تسأل؟|What would you ask?'));
+    const grid=node(main,'div','','grid');
+    qs.forEach((q,j)=>{if(!asked.includes(j)){
+     const b=button(grid,t(q),()=>{asked.push(j);draw()},'ask');b.dataset.id=j;
+    }});
+   }
+   if(asked.includes(4)&&(index===0||asked.includes(1))){
+    button(main,t('بڕیار بدە|اتخذ قرارك|Make a decision'),()=>{phase='decide';draw()},'primary');
+   }else node(main,'small',t('پێش بڕیار لە سەلامەتی بپرسە. لە ئارام لە کاریگەری لەسەر ژیانی ڕۆژانەشی بپرسە.|اسأل عن السلامة قبل القرار. ويا آرام اسأل أيضاً عن التأثير على يومه.|Ask about safety before deciding. For Aram, also ask about daily life.'));
+  }else if(phase==='decide'){
+   node(main,'h2',t(p.prompt));
+   p.choices.forEach((label,j)=>button(main,t(label),()=>{answer=j;phase='review';draw()},'choice'));
+   button(main,t('بگەڕێوە بۆ چاوپێکەوتن|ارجع للمقابلة|Back to interview'),()=>{phase='ask';draw()},'secondary');
+  }else{
+   node(main,'small',t('هەڵبژاردنت|اختيارك|Your choice')+' · '+t(p.choices[answer]));
+   node(main,'h2',t(answer===p.correct?'بەڵگەکان پشتگیری دەکەن|الأدلة تدعم اختيارك|Supported by the clues':'دووبارە بیر بکەرەوە|راجع اختيارك|Reconsider your choice'));
+   const panel=node(main,'div','','panel');
+   node(panel,'b',t(p.choices[p.correct]));node(panel,'p',t(p.why));
+   node(panel,'h2',t('پوختەی حاڵەت|ملخص الحالة|Case summary'));node(panel,'p',t(p.summary));
+   node(panel,'a','NICE '+p.ref.toUpperCase()+' ↗').href='https://www.nice.org.uk/guidance/'+p.ref+'/chapter/Recommendations';
+   if(asked.length<5){
+    node(main,'h2',t('ئەمانەش بپرسە|اسأل أيضاً|Questions you missed'));
+    qs.forEach((q,j)=>{if(!asked.includes(j)){
+     const d=node(main,'details','','missed');node(d,'summary',t(q));node(d,'p',t(p.answers[j]));
+    }});
+   }
+   const line=node(main,'div','','line');
+   button(line,t('دووبارە|أعد المقابلة|Retry'),()=>openCase(index),'secondary');
+   button(line,t('حاڵەتی تر|الحالة الثانية|Other case'),()=>openCase(1-index),'primary');
+  }
+  if(asked.length){
+   const d=node(main,'details','','notes');node(d,'summary',t('تۆماری گفتوگۆ|سجل المقابلة|Interview notes'));
+   d.open=phase==='decide';
+   asked.forEach(j=>{node(d,'b',t(qs[j]));node(d,'p',t(p.answers[j]))});
+  }
+ }
+ if(focus){const h=main.querySelector('h1');h.tabIndex=-1;h.focus();scrollTo(0,0)}
+}
+draw(false);
+</script>
+</body></html>
