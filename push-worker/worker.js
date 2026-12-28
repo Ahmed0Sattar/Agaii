@@ -22,7 +22,7 @@ export function goodEndpoint(value) {
 }
 
 // Page counts: only totals per day are kept ("this page was opened 12 times"). Nothing about who opened it.
-const LANGS = ['ckb', 'ar', 'en'], FROM = ['search', 'social', 'other', 'direct'];
+const LANGS = ['ckb', 'ar', 'en'], FROM = ['card', 'search', 'social', 'other', 'direct'];
 const KEEP_DAYS = 400, MAX_KEYS = 600;
 const iraqDay = now => Math.floor((now + 3 * 36e5) / 864e5);
 

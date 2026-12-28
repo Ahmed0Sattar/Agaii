@@ -9,7 +9,7 @@ const m=file.match(/^(ckb|ar|en)(?:-(.+))?$/),lang=m?m[1]:new URLSearchParams(lo
 let from;
 try{
  const host=document.referrer?new URL(document.referrer).hostname:'';
- if(host!==location.hostname)from=!host?'direct':/(^|\.)(google|bing|duckduckgo|yahoo|yandex|ecosia)\./.test(host)?'search':/(^|\.)(instagram|facebook|fb|tiktok|t|twitter|x|youtube|telegram|whatsapp|snapchat|linkedin)\.(com|co|me|org)$/.test(host)?'social':'other';
+ if(host!==location.hostname)from=new URLSearchParams(location.search).get('from')==='card'?'card':!host?'direct':/(^|\.)(google|bing|duckduckgo|yahoo|yandex|ecosia)\./.test(host)?'search':/(^|\.)(instagram|facebook|fb|tiktok|t|twitter|x|youtube|telegram|whatsapp|snapchat|linkedin)\.(com|co|me|org)$/.test(host)?'social':'other';
 }catch{}
 fetch('push-config.json').then(r=>r.json()).then(c=>c.endpoint&&fetch(c.endpoint+'/count',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'origin',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:m?m[2]||'index':file,l:['ckb','ar','en'].includes(lang)?lang:'ckb',f:from})})).catch(()=>{});
 })();
