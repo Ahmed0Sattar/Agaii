@@ -169,3 +169,7 @@ h1,h2,h3{text-wrap:balance}
 @media print{
   .nw-top,.nw-mast-actions,.nw-audio-bar,.nw-controls,.nw-act-right{display:none!important}
 }
+
+.nw-care{margin:22px 0;padding:16px 18px;border-radius:16px;border:1px solid #d98b7b;background:#fff1ee;color:#5c1f16;line-height:1.75}
+.nw-care a{color:#9b2415;font-weight:700}
+@media(prefers-color-scheme:dark){.nw-care{background:#3a1d18;color:#ffd9d1}.nw-care a{color:#ffb4a5}}
