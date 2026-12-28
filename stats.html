@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="same-origin">
+<title>ژمارەی سەردانەکان · Agaii visits</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="topic.css">
+<style>
+main{max-width:760px;margin:auto;padding:18px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.big div{background:var(--wash,#e8f4f0);border-radius:16px;padding:14px;text-align:center}
+.big b{display:block;font-size:1.7rem;line-height:1.3}
+.big small{display:block;line-height:1.5}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick button{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid #9cc4ba;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.pick [aria-pressed=true]{background:#075d54;color:#fff}
+.row{position:relative;display:flex;justify-content:space-between;gap:12px;padding:9px 12px;margin:5px 0;border-radius:10px;overflow:hidden;background:rgba(7,93,84,.06)}
+.row i{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(38,154,128,.24)}
+.row>*:not(i){position:relative}
+</style></head><body>
+<main><nav class="pick" id="langs" dir="ltr"></nav><h1 id="h"></h1><p id="note"></p><div class="pick" id="span"></div><div id="out" aria-live="polite"></div></main>
+<script>
+'use strict';
+const L=['ckb','ar','en'],$=id=>document.getElementById(id);let i=Math.max(0,L.indexOf(new URLSearchParams(location.search).get('lang'))),days=7,data=null,bad=false;
+const t=s=>s.split('|')[i],n=x=>i===2?x.toLocaleString('en'):String(x).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+const el=(p,tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;p.append(e);return e};
+const from={search:'گەڕان (Google و هی تر)|البحث (Google وغيره)|Search (Google and others)',social:'سۆشیال میدیا|وسائل التواصل|Social media',direct:'ڕاستەوخۆ یان لە ئەپەکەوە|مباشرة أو من التطبيق|Directly or from the app',other:'ماڵپەڕی تر|مواقع أخرى|Other websites'};
+const names={ckb:'کوردی|الكردية|Kurdish',ar:'عەرەبی|العربية|Arabic',en:'ئینگلیزی|الإنجليزية|English'};
+function draw(){
+ document.documentElement.lang=L[i];document.documentElement.dir=i===2?'ltr':'rtl';
+ $('langs').replaceChildren();['کوردی','العربية','English'].forEach((x,j)=>{const b=el($('langs'),'button',x);b.setAttribute('aria-pressed',i===j);b.onclick=()=>{i=j;draw()}});
+ $('h').textContent=t('ژمارەی سەردانەکان|عدد الزيارات|Visits');
+ $('note').textContent=t('تەنها کۆی گشتی. کەس ناناسرێتەوە، بۆیە ناتوانرێت بزانرێت چەند کەسی جیاواز بوون. ئەم پەڕەیە بۆ هەرکەسێک کە بەستەرەکەی هەبێت کراوەیە.|مجاميع فقط. لا يمكن معرفة أي شخص، ولذلك لا نعرف عدد الأشخاص المختلفين. هذه الصفحة مفتوحة لكل من لديه الرابط.|Totals only. Nobody can be identified, so we can’t tell how many different people came. This page is open to anyone who has the link.');
+ $('span').replaceChildren();for(const d of[1,7,30]){const b=el($('span'),'button',d===1?t('ئەمڕۆ|اليوم|Today'):t('ڕۆژی دوایی|يوماً الأخيرة|days').replace(/^/,i===2?'Last '+d+' ':n(d)+' '));b.setAttribute('aria-pressed',d===days);b.onclick=()=>{days=d;draw()}}
+ const o=$('out');o.replaceChildren();
+ if(!data){el(o,'p',bad?t('ژمارەکان بەردەست نین. دواتر هەوڵ بدەرەوە.|الأرقام غير متاحة. حاول لاحقاً.|The numbers aren’t available. Try again later.'):'…');return}
+ const sum={p:{},l:{},f:{}};for(const [d,k,c] of data.rows)if(d>data.today-days){const g=sum[k[0]],x=k.slice(2);if(g)g[x]=(g[x]||0)+c}
+ const total=g=>Object.values(g).reduce((a,b)=>a+b,0),big=el(o,'div',null,'big');
+ for(const [v,s] of[[total(sum.f),'سەردان|زيارة|visits'],[total(sum.p),'پەڕەی کراوە|صفحة مفتوحة|pages opened'],[Object.keys(sum.p).length,'پەڕەی جیاواز|صفحة مختلفة|different pages']]){const b=el(big,'div');el(b,'b',n(v));el(b,'small',t(s))}
+ if(!total(sum.p)){el(o,'p',t('هێشتا هیچ نییە.|لا شيء بعد.|Nothing yet.'));return}
+ const list=(head,g,label,max=99)=>{el(o,'h2',t(head));const a=Object.entries(g).sort((x,y)=>y[1]-x[1]).slice(0,max),top=a[0]?.[1]||1;for(const [k,c] of a){const r=el(o,'div',null,'row');el(r,'i').style.width=c/top*100+'%';label(r,k);el(r,'b',n(c))}};
+ list('پەڕە زۆر کراوەکان|الصفحات الأكثر فتحاً|Most opened pages',sum.p,(r,k)=>el(r,'bdi',k==='index'?t('سەرەکی|الرئيسية|Home'):k),40);
+ list('لە کوێوە هاتوون؟|من أين أتوا؟|Where they came from',sum.f,(r,k)=>el(r,'span',t(from[k]||k+'|'+k+'|'+k)));
+ list('زمان|اللغة|Language',sum.l,(r,k)=>el(r,'span',t(names[k]||k+'|'+k+'|'+k)));
+}
+draw();
+fetch('push-config.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>fetch(c.endpoint+'/totals')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;draw()}).catch(()=>{bad=true;draw()});
+</script></body></html>

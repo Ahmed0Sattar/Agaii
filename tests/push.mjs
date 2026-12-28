@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
-import worker, { goodEndpoint } from '../push-worker/worker.js';
+import { DatabaseSync } from 'node:sqlite';
+import worker, { goodEndpoint, Counter } from '../push-worker/worker.js';
 
 for (const bad of ['http://fcm.googleapis.com/x', 'https://evil.com/fcm.googleapis.com', 'https://fcm.googleapis.com.evil.com/x', 'https://fcm.googleapis.com:8080/x', 'https://a@fcm.googleapis.com/x', 'https://127.0.0.1/', '', null, 'https://fcm.googleapis.com/' + 'x'.repeat(900)]) assert.equal(goodEndpoint(bad), false, String(bad).slice(0, 60));
 for (const ok of ['https://fcm.googleapis.com/fcm/send/a', 'https://web.push.apple.com/Qabc', 'https://updates.push.services.mozilla.com/wpush/v2/a', 'https://wns2-par02p.notify.windows.com/w/?token=a']) assert.ok(goodEndpoint(ok), ok);
@@ -42,8 +43,20 @@ assert.equal(sent[0].o.body, undefined, 'no content is sent');
 
 await call('/subscribe', { endpoint: E(0), slots: [360, 1439] }); await call('/unsubscribe', { endpoint: E(1) }); await day();
 assert.equal(sent.filter(s => s.url === E(0)).length, 2); assert.equal(sent.filter(s => s.url === E(1)).length, 0); assert.equal(sent.length, 200);
-reply = 410; await day(); assert.equal(db.size, 0, 'people who left are deleted');
+reply = 410; await day(); if (db.size) console.log('left', [...db.entries()]); assert.equal(db.size, 0, 'people who left are deleted');
 globalThis.fetch = real;
+
+// Page counts
+const lite = new DatabaseSync(':memory:');
+const counter = new Counter({ storage: { sql: { exec: (q, ...v) => { const s = lite.prepare(q); return /^SELECT/.test(q) ? s.all(...v) : (s.run(...v), []); } } } });
+env.COUNTER = { idFromName: x => x, get: () => ({ fetch: (u, o) => counter.fetch(new Request(u, o)) }) };
+for (const bad of [{ p: '../x', l: 'en' }, { p: 'gad', l: 'fr' }, { l: 'en' }, null]) assert.equal((await call('/count', bad)).status, 400);
+assert.equal((await call('/count', { p: 'gad', l: 'en' }, 'https://evil.com')).status, 403);
+for (let n = 0; n < 3; n++) assert.equal((await call('/count', { p: 'gad', l: 'ckb', f: n ? undefined : 'social', name: 'secret' })).status, 204);
+const totals = await (await worker.fetch(new Request('https://w.dev/totals', { headers: { Origin: 'https://ahmed0sattar.github.io' } }), env)).json();
+assert.deepEqual(totals.rows.map(r => r.slice(1)).sort(), [['f:social', 1], ['l:ckb', 3], ['p:gad', 3]]);
+for (let n = 0; n < 700; n++) await call('/count', { p: 'junk-' + n, l: 'en' });
+assert.ok(lite.prepare('SELECT count(*) c FROM c').get().c <= 600, 'junk names cannot fill the store');
 
 // Setup script against a pretend Cloudflare
 const cfg = new URL('../push-config.json', import.meta.url), saved = await readFile(cfg, 'utf8');
@@ -54,8 +67,9 @@ const srv = createServer((q, r) => { let b = ''; q.setEncoding('latin1'); q.on('
   if (q.url === '/accounts') return out(200, [{ id: 'A' }]);
   if (q.url.includes('namespaces?')) return out(200, secretsSet ? [{ title: 'agaii-push', id: 'K' }] : []);
   if (q.url.endsWith('namespaces')) return out(200, { id: 'K' });
+  if (q.url.endsWith('/workers/scripts')) return out(200, secretsSet ? [{ id: 'agaii-push', migration_tag: 'v1' }] : []);
   if (q.url.endsWith('/secrets')) return secretsSet ? out(200, [{ name: 'VAPID_PUBLIC_KEY' }, { name: 'VAPID_PRIVATE_JWK' }]) : out(404);
-  if (q.method === 'PUT' && q.url.endsWith('/agaii-push')) { assert.equal(b.includes('VAPID_PRIVATE_JWK","text'), !secretsSet); assert.equal(b.includes('keep_bindings'), secretsSet); assert.ok(b.includes('"namespace_id":"K"')); secretsSet = true; return out(200, {}); }
+  if (q.method === 'PUT' && q.url.endsWith('/agaii-push')) { assert.equal(b.includes('VAPID_PRIVATE_JWK","text'), !secretsSet); assert.equal(b.includes('keep_bindings'), secretsSet); assert.ok(b.includes('"namespace_id":"K"')); assert.equal(b.includes('new_sqlite_classes'), !secretsSet); secretsSet = true; return out(200, {}); }
   if (q.method === 'GET' && q.url.endsWith('/workers/subdomain')) return log.filter(x => x === 'GET ' + q.url).length > 1 ? out(200, { subdomain: 'sub' }) : out(404);
   if (q.url.endsWith('/schedules') && !log.some(x => x === 'PUT /accounts/A/workers/subdomain')) return out(403);
   if (q.method === 'PUT' && q.url.endsWith('/workers/subdomain')) return out(200, { subdomain: 'sub' });
