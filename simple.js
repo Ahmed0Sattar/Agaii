@@ -31,28 +31,59 @@ const groups=[
  ['یاری|ألعاب|Games',[
   [page('focuslab'),'تاقیگەی مێشک|مختبر العقل|Mind Lab','٣ یاریی نوێ|٣ ألعاب جديدة|3 advanced psychology games'],
   [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','٥ چیرۆک، ٢٠ کۆتایی|٥ قصص، ٢٠ نهاية|Life simulator · 5 stories, 20 endings'],
-  [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','١١ یاری|١١ لعبة|11 games'],
-  [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','١٠٠ وێستگە بە 3D|١٠٠ محطة ثلاثية الأبعاد|100 stations in 3D'],
   [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە|لغز يومي|A daily puzzle'],
   [media+'#games','یارییە کورتەکان|ألعاب قصيرة|Short games','جووتەکان، شوێنەکان، ڕەنگەکان|أزواج وأنماط وألوان|Pairs, patterns, colours'],
+  [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','١١ یاری|١١ لعبة|11 games'],
+  [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','١٠٠ وێستگە بە 3D|١٠٠ محطة ثلاثية الأبعاد|100 stations in 3D']]],
+ ['گفتوگۆ|الحوار|Conversations',[
   [page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','بۆ هاوسەر، خێزان و هاوڕێ|للزوجين والعائلة والأصدقاء|For couples, family and friends'],
-  [page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','بۆ دوو کەس|لشخصين|For two people']]],
- ['فێربوون|تعلّم|Learn',[
-  [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],
-  [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps'],
-  [page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','پەڕەی کوردی و ئینگلیزیی پزیشکی|ورقة بلغتك وبالإنجليزية الطبية|Kurdish ↔ Clinical English sheet'],
-  [page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','ڕۆژانە یەک هەنگاو|خطوة كل يوم|One step a day'],
-  [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
-  [page('study'),'خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams','پلان بۆ قوتابیان|خطة للطلبة|A plan for students'],
-  [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms'],
+  [page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','بۆ دوو کەس|لشخصين|For two people'],
   [page('say'),'چی بڵێم؟|ماذا أقول؟|What should I say?','وشە بۆ گفتوگۆی قورس|كلمات للحوارات الصعبة|Words for hard conversations']]],
+ ['کۆرس و خوێندن|الدورات والدراسة|Courses and study',[
+  [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
+  [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],
+  [page('ocd-course'),'کۆرسی وەسواس|دورة الوسواس|OCD course','٩ وانە و پەڕەی کارکردن|٩ دروس وأوراق عمل|9 lessons and worksheets'],
+  [page('panic-course'),'کۆرسی پانیک|دورة الهلع|Panic course','٨ وانە و پەڕەی کارکردن|٨ دروس وأوراق عمل|8 lessons and worksheets'],
+  [page('study'),'خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams','پلان بۆ قوتابیان|خطة للطلبة|A plan for students'],
+  [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms']]],
+ ['ڕاهێنان|تمارين|Practice',[
+  [page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','ڕۆژانە یەک هەنگاو|خطوة كل يوم|One step a day'],
+  [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps']]],
  ['گوێگرتن|استمع|Listen',[
   [media+'#podcast','پۆدکاست|بودكاست سوراني|Sorani podcasts','بە کوردیی سۆرانی|بالكردية السورانية|In Sorani Kurdish'],
-  [media+'#relax','دەنگی ئارام|أصوات هادئة|Calm sounds','باران و زریان|مطر وريح|Rain and wind']]]
+  [media+'#relax','دەنگی ئارام|أصوات هادئة|Calm sounds','باران و زریان|مطر وريح|Rain and wind']]],
 ];
 play.innerHTML='<h2 id="playTitle">'+t('یاری و فێربوون|ألعاب وتعلّم|Games and learning')+'</h2>'+groups.map(([g,items])=>'<h3>'+t(g)+'</h3><div class="list32">'+
  items.map(([u,a,b])=>'<a href="'+u+'"><b>'+t(a)+'</b><small>'+t(b)+'</small><i aria-hidden="true">'+arrow+'</i></a>').join('')+'</div>').join('');
+// Keep the full list accessible by default and let people narrow it on mobile.
+const filters=make('div','playFilters');
+filters.setAttribute('role','group');
+filters.setAttribute('aria-labelledby','playTitle');
+const headings=play.querySelectorAll('h3');
+const labels=[t('هەموو|الكل|All'),...groups.map(([name])=>t(name))];
+labels.forEach((name,n)=>{
+ const b=make('button','',name);b.type='button';b.setAttribute('aria-pressed',String(n===0));
+ b.onclick=()=>{
+  for(const item of filters.children)item.setAttribute('aria-pressed',String(item===b));
+  headings.forEach((h,j)=>{h.hidden=h.nextElementSibling.hidden=!!n&&n!==j+1});
+ };
+ filters.append(b);
+});
+play.querySelector('h2').after(filters);
 wrap.append(play);
+// Keep support actions together and avoid a second directory link below them.
+if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
+const feel=q('.feel32');
+if(feel){
+ for(const heading of [...feel.querySelectorAll('h2')]){
+  const links=heading.nextElementSibling;
+  if(!links)continue;
+  const details=make('details','pathsMenu'),summary=make('summary');
+  summary.textContent=heading.textContent;
+  if(heading.id)summary.id=heading.id;
+  heading.replaceWith(details);details.append(summary,links);
+ }
+}
 
 /* Which blocks belong together */
 const together={[helpId]:['now32',helpId],checkin:['checkin','today'],care:['care','basics']};
