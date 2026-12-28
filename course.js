@@ -19,6 +19,8 @@ const sources={
  aasm:['AASM: brief behavioural treatment for insomnia','https://aasm.org/wp-content/uploads/2025/11/ProviderFS_BBTI_updated-2025_final.pdf'],
  caffeine:['Drake 2013','https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807'],
  ng215:['NICE NG215','https://nice.org.uk/guidance/ng215/resources/patient-decision-aid-pdf-13072600333'],
+ worry:['LaFreniere & Newman 2020','https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480'],
+ dugas:['Dugas 2022','https://pubmed.ncbi.nlm.nih.gov/36229113/'],
  sleep:['European Insomnia Guideline 2023','https://doi.org/10.1111/jsr.14035'],
  rcpsych:['Royal College of Psychiatrists','https://www.rcpsych.ac.uk/mental-health/treatments-and-wellbeing/cognitive-behavioural-therapy-(cbt)'],
  who:['WHO','https://www.who.int/en/news-room/fact-sheets/detail/Depression'],
@@ -29,7 +31,7 @@ const sources={
  ucl:['UCL CBT competences','https://www.ucl.ac.uk/pals/sites/pals/files/cbt_competences_map.pdf'],
  ctsr:['CTS-R manual','https://sheffield.ac.uk/media/37021/download']
 };
-const tools={'sleep-course.html':'کۆرسی تەواوی خەو: ١٠ وانە|دورة النوم الكاملة: ١٠ دروس|Full sleep course: 10 lessons','sleep-diary.html':'ڕۆژانەی خەو بکەرەوە|افتح يوميات النوم|Open the sleep diary','depression-course.html':'کۆرسی تەواوی خەمۆکی: ٩ وانە|دورة الاكتئاب الكاملة: ٩ دروس|Full depression course: 9 lessons','ocd-course.html':'کۆرسی تەواوی وەسواس: ٩ وانە|دورة الوسواس الكاملة: ٩ دروس|Full OCD course: 9 lessons','panic-course.html':'کۆرسی تەواوی پانیک: ٨ وانە|دورة الهلع الكاملة: ٨ دروس|Full panic course: 8 lessons','thought.html':'بیرێکی خۆت تاقی بکەرەوە|افحص فكرة لديك|Test one of your own thoughts','now.html':'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','visit.html':'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Prepare for an appointment','program.html':'بەرنامەی ڕۆژانە|البرنامج اليومي|The daily programme'};
+const tools={'anxiety-course.html':'کۆرسی تەواوی نیگەرانی: ١٠ وانە|دورة القلق الكاملة: ١٠ دروس|Full worry course: 10 lessons','worry-journal.html':'دەفتەری نیگەرانی بکەرەوە|افتح دفتر القلق|Open the worry journal','sleep-course.html':'کۆرسی تەواوی خەو: ١٠ وانە|دورة النوم الكاملة: ١٠ دروس|Full sleep course: 10 lessons','sleep-diary.html':'ڕۆژانەی خەو بکەرەوە|افتح يوميات النوم|Open the sleep diary','depression-course.html':'کۆرسی تەواوی خەمۆکی: ٩ وانە|دورة الاكتئاب الكاملة: ٩ دروس|Full depression course: 9 lessons','ocd-course.html':'کۆرسی تەواوی وەسواس: ٩ وانە|دورة الوسواس الكاملة: ٩ دروس|Full OCD course: 9 lessons','panic-course.html':'کۆرسی تەواوی پانیک: ٨ وانە|دورة الهلع الكاملة: ٨ دروس|Full panic course: 8 lessons','thought.html':'بیرێکی خۆت تاقی بکەرەوە|افحص فكرة لديك|Test one of your own thoughts','now.html':'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?','visit.html':'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Prepare for an appointment','program.html':'بەرنامەی ڕۆژانە|البرنامج اليومي|The daily programme'};
 const lessons=(X.data||window.cbtCourse).flatMap((src,part)=>src.split('\n\n').map(block=>{
  const [head,...rest]=block.split('\n'),[id,icon,read,source]=head.slice(2).split('|'),l={id,icon,read,source,part,text:[],wrong:[],rows:[]};
  for(const line of rest){const v=line.slice(2);if(line[0]==='P')l.text.push(v);else if(line[0]==='-')l.wrong.push(v);else if(line[0]==='B')l.rows.push(v);else l[line[0]]=v}

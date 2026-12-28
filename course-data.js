@@ -131,7 +131,7 @@ Q «ئەی ئەگەر ڕۆژێک شتێکی خراپ ڕوو بدات؟» چی ل
 - تا دڵنیا دەبم بیری لێ دەکەمەوە|أفكر فيه حتى أتأكد|Think it through until I’m certain
 - سەد جار لە خێزانم دەپرسم|أسأل عائلتي مئة مرة|Ask my family a hundred times
 W دڵنیایی تەواو لەبارەی داهاتوو نییە. گەڕان بەدوایدا نیگەرانییەکە درێژتر دەکات.|لا يقين تاماً بشأن المستقبل، والبحث عنه يطيل القلق.|There is no full certainty about the future, and chasing it keeps the worry alive.
-L program.html#anxiety
+L anxiety-course.html
 
 # panic|💓|panic|cg113
 T پانیک: ترس لە ترس|الهلع: الخوف من الخوف|Panic: fear of fear
