@@ -10,34 +10,34 @@
   "theme_color": "#006f79",
   "categories": ["health", "lifestyle", "education"],
   "icons": [
-    {"src": "icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "app-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
     {
       "name": "٥ کارتی ئەمڕۆ · 5 Daily Cards",
       "short_name": "5 Cards",
       "url": "./cards.html?lang=ckb",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+      "icons": [{"src": "app-192.png", "sizes": "192x192"}]
     },
     {
       "name": "تەحەدای 3D · Daily 3D Arena",
       "short_name": "3D Daily",
       "url": "./arena.html?lang=ckb#daily",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+      "icons": [{"src": "app-192.png", "sizes": "192x192"}]
     },
     {
       "name": "پەناگەی شەو · Night Sanctuary",
       "short_name": "Night",
       "url": "./night.html?lang=ckb",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+      "icons": [{"src": "app-192.png", "sizes": "192x192"}]
     },
     {
       "name": "ئەمڕۆ · Today (5 min)",
       "short_name": "Today",
       "url": "./daily.html?lang=ckb",
-      "icons": [{"src": "icon192.png", "sizes": "192x192"}]
+      "icons": [{"src": "app-192.png", "sizes": "192x192"}]
     }
   ]
 }

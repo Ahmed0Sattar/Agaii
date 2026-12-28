@@ -132,7 +132,7 @@ async function syncAppBadge(){
 
 async function fireBrowserNotification({title,body,lang,url}){
   const dir=lang==='en'?'ltr':'rtl';
-  const opts={body,lang,dir,icon:'icon192.png',badge:'icon192.png',tag:'agaii-daily',data:url};
+  const opts={body,lang,dir,icon:'app-192.png',badge:'app-badge.png',tag:'agaii-daily',data:url};
   if('serviceWorker' in navigator){
     try{
       const reg=await navigator.serviceWorker.getRegistration();
@@ -592,7 +592,7 @@ function showInstall(){
   if(document.querySelector('.remInvite'))return;
   const lang=LANGS[langIdx()],t=s=>tr(s,lang);
   const bar=document.createElement('section');bar.className='remInvite';bar.setAttribute('aria-labelledby','remInviteT');
-  const top=el('div','','remInviteTop'),icon=new Image(46,46);icon.src='icon192.png';icon.alt='';
+  const top=el('div','','remInviteTop'),icon=new Image(46,46);icon.src='app-192.png';icon.alt='';
   const words=document.createElement('div'),h=el('strong',t('ئاگایی بخەرە سەر شاشەی مۆبایلەکەت|أضف ئاگایی إلى شاشة هاتفك|Add Agaii to your home screen'));h.id='remInviteT';
   words.append(h,el('p',t('وەک ئەپ دەکرێتەوە. بەخۆڕایی، بەبێ App Store.|يفتح كتطبيق. مجاناً وبدون متجر التطبيقات.|Opens like an app. Free, no app store needed.')));
   top.append(icon,words);

@@ -161,7 +161,7 @@ function award(){
  const label=item('label',t('ناو بۆ بڕوانامە (ئارەزوومەندانە، پاشەکەوت ناکرێت)|الاسم للشهادة (اختياري ولا يُحفظ)|Name for certificate (optional, never saved)'));
  const input=add(label,'input','');input.maxLength=60;input.autocomplete='off';input.dir='auto';input.value=name;
  const cert=item('div','');cert.id='award';
- const img=add(cert,'img','');img.src='logo.webp';img.width=66;img.alt='Agaii';
+ const img=add(cert,'img','');img.src='bloom.svg';img.width=66;img.alt='Agaii';
  add(cert,'h2',t('بڕوانامەی تەواوکردن|شهادة إتمام|Certificate of completion'));
  const recipient=add(cert,'strong',name);recipient.dir='auto';input.oninput=()=>recipient.textContent=name=input.value;
  add(cert,'p',t('تەواوکردنی حەوت وانە و حەوت تاقیکردنەوەی کورت|إتمام سبعة دروس وسبعة تمارين|Completed seven lessons and seven knowledge checks'));
