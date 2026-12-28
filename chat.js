@@ -19,7 +19,7 @@ call.href='tel:122';call.className='call';call.textContent=t('لە مەترسی�
 q('#urgent').before(call);
 q('#clear').textContent=t('سڕینەوە|مسح|Clear');
 send.textContent=t('بنێرە|إرسال|Send');
-input.placeholder=t('یەک وشە بنووسە، وەک: خەو|اكتب كلمة وحدة، مثل: نوم|Type one word, like: sleep');
+input.placeholder=t('بابەتێک بنووسە|اكتب موضوع|Try “exam stress”');
 input.setAttribute('aria-label',input.placeholder);
 const page=id=>id+'.html?lang='+lang;
 const menu=['sleep','worry','support','games'];
@@ -64,6 +64,58 @@ const violence=[
  /لێم.{0,3}(دە|ئە)?(دەدات|دەدا|ئەدات|ئەدا|دەدەن|ئەدەن)|لێ(ی|یان) ?دا(م|وم)|لێم ?دا|لێدان|هەڕەش|توندوتیژ|دەستدرێژ|لاقە|ئەتک|گێچەڵ|قوفڵ|زیندان|دەستم ?لێ ?دە|دەمدەن بە|بەندم|ناهێڵ(ێت|ن) بچم|بەزۆر|بە زۆر.{0,10}شوو|ئیبتیزاز/,
  /يضرب|ضربن|ضربون|تضرب|يهدد|تهدد|هددن|هددون|عنف|اغتصب|تحرش|يتحرش|ابتز|يبتز|غصب|يحبس|حابس|حبسن|يقفل علي|زواج.{0,6}(اجبار|غصب)|يلاحقن|يجبر|جبرون|يلمسن|اخاف من (زوج|اب|اخ|رجل|اهل)/
 ];
+// Session state holds only topic IDs. No exercise needs a written answer.
+let context='',available=[];
+const tracks={
+ exam:['تاقیکردنەوە|الامتحانات|Exams','کام بەش زیاتر نیگەرانت دەکات؟|شنو أصعب شي بالامتحان؟|What feels hardest about the exam?','پلانی خوێندن|تنظيم الدراسة|Planning study','تاقیکردنەوە|امتحان|exam','a:stress'],
+ relationship:['پەیوەندی|العلاقات|Relationships','قسەکردن لەگەڵ کەسێک سەختە یان بیرکردنەوە لە وەڵامەکەی؟|الأصعب تبدي الحچي لو تفكر بردّهم؟|Is it harder to start a conversation or to stop guessing their reaction?','دەستپێکردنی گفتوگۆ|أبدي الحچي|Starting a conversation','پەیوەندی|علاق|relationship'],
+ future:['کار و داهاتوو|الشغل والمستقبل|Work and future','هەنگاوی داهاتوو نادیارە یان لە ئەنجامەکە دەترسیت؟|مو واضح شتسوي بعدين لو خايف من النتيجة؟|Is the next step unclear, or are you worried about the outcome?','هەنگاوی داهاتوو|الخطوة الجاية|Next step','داهاتوو|مستقبل|future'],
+ health:['تەندروستی|الصحة|Health','دەتەوێت بۆ سەردانی پزیشک ئامادە بیت یان کەمێک بوەستیت؟|تحب تحضّر للموعد لو تاخذ استراحة؟|Would you like to prepare for a medical visit or take a moment to pause?','پرسیار بۆ پزیشک|سؤال للطبيب|Plan a question','تەندروستی|صحة|health','a:health-anxiety'],
+ unsure:['نازانم|ما أدري|Not sure','پێویست ناکات هۆکارەکە بزانیت. ڕاهێنانێکی کورت هەڵبژێرە.|مو لازم تعرف السبب. اختار تمرين قصير.|You don’t need to name the cause. Pick a short exercise.']
+};
+const plans={
+ exam:'تەنها یەک بابەت هەڵبژێرە. بۆ نموونە، یەک پرسیار بەبێ سەیرکردنی تێبینییەکان وەڵام بدەوە.|اختار موضوع واحد. جرّب تجاوب سؤال من ذاكرتك قبل ما تفتح الملزمة.|Choose one topic. Try answering one practice question from memory before opening your notes.',
+ relationship:'ئەگەر سەلامەتە، ڕستەیەک لە دڵتدا تاقی بکەرەوە. «کاتت هەیە گوێم لێ بگریت؟»|إذا الوضع آمن، جرّب ببالك جملة مثل «عندك وكت تسمعني؟»|If it feels safe, rehearse one opening line. “Do you have a moment to listen?”',
+ future:'یەک کار هەڵبژێرە کە لە دەستت دێت، وەک نووسینی یەک دێڕ لە سیڤییەکەت.|اختار شغلة بإيدك، مثل كتابة سطر واحد بسيرتك الذاتية.|Pick one thing you control, like updating a single line of your CV.',
+ health:'پرسیارێک بۆ پزیشک لە دڵتدا ئامادە بکە. «چ گۆڕانکارییەک پێویستی بە پشکنین هەیە؟»|حضّر ببالك سؤال للطبيب. «شنو التغييرات اللي تحتاج فحص؟»|Think of one question for a clinician. “Which changes should I get checked?”'
+};
+const practices={
+ breathe:['هەناسە|تنفّس|Breathing',
+ 'شانەکانت شل بکە. بە هێواشی هەناسە هەڵمژە، بەبێ زۆرکردن.|رخّي أكتافك. خذ نفس بلطف، بدون ما تجبر نفسك.|Relax your shoulders. Breathe in gently without forcing it.',
+ 'بە ئاسانی هەناسە بدەرەوە. بە ئاڕەزووی خۆت دووبارە بکەوە. ئەگەر بێزار بوویت بوەستە.|طلّع النفس براحتك. كرّر إذا تحب وتوقّف إذا تضايقت.|Let the breath out comfortably. Repeat at your own pace. Stop if uncomfortable.'],
+ ground:['گەڕانەوە بۆ ئێستا|لاحظ حولك|Grounding',
+ 'سێ شت لە دەوروبەرت ببینە. لە دڵتدا ناویان بڵێ.|شوف ثلاث شغلات حولك وسمّيها ببالك.|Look around and silently name three things you can see.',
+ 'دوو شت کە هەستیان پێ دەکەیت و یەک دەنگ تێبینی بکە. هەر بەشێک نەگونجا تێیپەڕێنە.|لاحظ شيّين تحس بيهم وصوت واحد. تجاوز أي خطوة ما تناسبك.|Notice two things you can feel and one sound. Skip any sense that doesn’t work for you.'],
+ reframe:['بیرۆکەی نیگەرانکەر|فكرة تقلقني|A worrying thought',
+ 'لە دڵتدا بپرسە، چی بە دڵنیایی دەزانم و چی تەنها پێشبینییە؟|اسأل نفسك، شنو اللي أعرفه وشنو مجرد توقّع؟|Ask yourself silently, “What do I know, and what am I predicting?”',
+ 'ڕستەیەکی هاوسەنگتر تاقی بکەرەوە. «ئەنجامەکە نازانم، بەڵام دەتوانم یەک هەنگاو بنێم.»|جرّب فكرة أعدل. «ما أعرف النتيجة، بس أگدر أخطو خطوة وحدة.»|Try a more balanced version. “I don’t know the outcome yet. I can still take one step.”'],
+ plan:['پلان|خطة|Make a plan',null,
+ 'کات و شوێنێک بۆ ئەو هەنگاوە دیاری بکە. ئەگەر زۆر گەورەیە، بچووکتری بکەوە.|حدّد وكت ومكان للخطوة. إذا صعبة، صغّرها أكثر.|Choose when and where you’ll try that step. If it still feels too big, make it smaller.'],
+ wind:['ئامادەی خەو|تهيئة للنوم|Wind down',
+ 'یەک کاری سبەی بخەرە بیرت و کاتێکی بۆ دیاری بکە. پێویست ناکات لێرە بینووسیت.|اختار شغلة لباجر وحدّد إلها وكت. ما تحتاج تكتبها هنا.|Pick one thing that can wait until tomorrow. Decide when to revisit it without typing it here.',
+ 'ڕووناکی کەم بکەرەوە و مۆبایلەکەت دابنێ. کارێکی ئارام وەک خوێندنەوە هەڵبژێرە.|خفّف الإضاءة وخلّي الموبايل بعيد. اختار شي هادئ مثل القراءة.|Dim the lights and put the phone aside when ready. Choose something quiet, like reading.']
+};
+topics.worry=[topics.worry[0],'چی نیگەرانت دەکات؟ تەنها بابەتێک هەڵبژێرە.|شنو اللي مقلقك؟ اختار موضوع، بدون تفاصيل شخصية.|What’s on your mind? A topic is enough. No personal details needed.',null,null,[...Object.keys(tracks),'calm','more']];
+topics.sleep[4]=['wind','breathe','support','more'];
+topics.calm[4]=['breathe','ground','reframe','course','more'];
+menu.splice(2,0,'calm');
+for(const [id,[label,prompt,action]] of Object.entries(tracks)){
+ topics[id]=[label,prompt,null,null,id==='unsure'?['ground','breathe','support','more']:[id+'Plan',id==='health'?'visit':'reframe','ground','more']];
+ if(action)topics[id+'Plan']=[action,plans[id],null,null,['plan2','back','more']];
+}
+for(const [id,[label,first,second]] of Object.entries(practices)){
+ if(first)topics[id]=[label,first,null,null,[id+'2','back','more']];
+ topics[id+'2']=['دواتر|التالي|Next',second,null,null,['done','back','more']];
+}
+topics.done=['تەواو|تم|Done','ئێستا چیت پێ باشە؟|شنو تفضّل هسّه؟|What would you like to do now?',null,null,['back','calm','support','more']];
+topics.back=['گەڕانەوە|رجوع|Back'];
+function resolveTopic(key){
+ if(key==='back')key=context||'calm';
+ if(Object.hasOwn(tracks,key)||['sleep','calm'].includes(key))context=key;
+ else if(!Object.hasOwn(practices,key)&&!key.endsWith('Plan')&&!Object.keys(practices).some(id=>key===id+'2')&&key!=='done')context='';
+ return key;
+}
+
 const patterns=[
  ['safety',danger],['violence',violence],
  ...articles.map(([id,p])=>['a:'+id,p]),
@@ -82,7 +134,26 @@ const patterns=[
 const rules=patterns.map(([id,list])=>[id,[list].flat().map(p=>new RegExp(fold(p.source)))]);
 function classify(value){
  const text=fold(value.normalize('NFKC').toLowerCase()).replace(/['’‘`´]/g,'').replace(/[.,!?؟،؛…]+/g,' ').replace(/\s+/g,' ').trim();
- return rules.find(([,list])=>list.some(p=>p.test(text)))?.[0]||'unknown';
+ const matched=rules.find(([,list])=>list.some(p=>p.test(text)))?.[0];
+ if(matched==='safety'||matched==='violence')return matched;
+ const exact=available.find(id=>fold(t(topics[id][0]).toLowerCase())===text);
+ if(exact)return exact;
+ if(matched==='a:stress'&&/\bexams?\b|امتحان|تاقیکردن/.test(text))return 'exam';
+ if(/^(anxious|anxity|anxeity|anxiety|متوتر|خایف|دلهراوکی)$/.test(text))return 'worry';
+ if(/^(next|continue|کمل|بهردهوام)$/.test(text)){
+  const next=available.find(id=>id.endsWith('2'));
+  if(next)return next;
+ }
+ if(matched&&(matched.startsWith('a:')||['doctor','visit','grief','low'].includes(matched)))return matched;
+ if(/relationship|partner|علاق|پهیوهندی/.test(text))return 'relationship';
+ if(/future|career|\bwork\b|مستقبل|شغل|داهاتوو/.test(text))return 'future';
+ if(/\bhealth\b|صحه|تهندروستی/.test(text))return 'health';
+ if(/not sure|dont know|ما ادری|نازانم/.test(text))return 'unsure';
+ if(/grounding|لاحظ حولک/.test(text))return 'ground';
+ if(/breathing|تنفس|ههناسه/.test(text))return 'breathe';
+ if(/reframe|negative thought/.test(text))return 'reframe';
+ if(available.includes('more')&&text==='topics')return 'more';
+ return matched||'unknown';
 }
 function bubble(value,mine=false,url,label,alert=false){
  const el=document.createElement('div');
@@ -102,12 +173,24 @@ function bubble(value,mine=false,url,label,alert=false){
  log.scrollTop=log.scrollHeight;
 }
 function reply(key){
+ key=resolveTopic(key);
  const [,answer,url,label,items=menu]=topics[key];
- bubble(t(answer),false,url,label,key==='safety'||key==='violence');
+ available=items;
+ const source=tracks[key]?.[4];
+ const examples={
+  exam:'«دڵنیام دەکەوم.»|«أكيد أرسب.»|“I’m sure I’ll fail.”',
+  relationship:'«دڵنیام لێم تووڕەیە.»|«أكيد زعلان منّي.»|“They must be angry with me.”',
+  future:'«هەرگیز کار نادۆزمەوە.»|«مستحيل ألگى شغل.»|“I’ll never find work.”'
+ };
+ const example=key==='reframe'&&examples[context]?t('نموونە|مثال|Example')+' · '+t(examples[context])+'\n':'';
+
+ const related=source?topics[source]:null;
+ bubble(example+t(answer),false,related?.[2]||url,related?.[3]||label,key==='safety'||key==='violence');
  choices.replaceChildren();
  for(const id of key==='safety'?items:['safety',...items.filter(x=>x!=='safety')]){
   const button=document.createElement('button');
   button.textContent=t(topics[id][0]);
+  button.dataset.topic=id;
   button.onclick=()=>{
    bubble(button.textContent,true);
    reply(id);
@@ -121,6 +204,7 @@ function reply(key){
  log.scrollTop=Math.min(log.scrollHeight,last.offsetTop-log.offsetTop-4);
 }
 function clear(){
+ context='';available=[];
  log.replaceChildren();
  choices.replaceChildren();
  input.value='';
