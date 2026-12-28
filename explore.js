@@ -27,7 +27,7 @@ const sheet=make('dialog','toolSheet');sheet.setAttribute('aria-labelledby','too
 const trigger=(isHome&&q('.toolArea .toolOpen'))||make('button','toolOpen');trigger.onclick=()=>open(false);
 const bar=make('div','toolRow'),grid=make('div','toolGrid'),area=q('.toolArea')||make('div','toolArea wrap'),edit=make('button','toolEdit');
 edit.onclick=()=>open(true);
-const original=q('.quick')||q('.welcome .hubLinks');
+
 if(isHome){
  bar.append(make('h2','shortTitle'),edit);area.append(trigger,bar,grid);
 }else{
@@ -43,9 +43,69 @@ function doneToday(d=new Date()){
   return Array.isArray(days)&&days.includes(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)
  }catch{return false}
 }
-function dailyCard(){
- const a=make('a','daily29'),done=doneToday();a.href='daily.html?lang='+lang;
- a.innerHTML='<b>'+t('ئەمڕۆ، ٥ خولەک بۆ خۆت|٥ دقائق لنفسك اليوم|Today, 5 minutes for you')+'</b><small>'+(done?t('✓ ئەمڕۆ تەواوت کردووە|✓ أكملتها اليوم|✓ Done for today'):t('هەستێک، هەنگاوێک، چیرۆکێک و پرسیارێک|مزاج وخطوة وقصة وسؤال|A mood, a step, a story and a question'))+'</small><strong aria-hidden="true">'+(i===2?'→':'←')+'</strong>';return a
+// Each destination has one place in the directory. Anchors keep distinct activities.
+function directory(){
+ const page=id=>id+'.html?lang='+lang;
+ const sections=[
+  ['یارمەتی و چاودێری|الدعم والرعاية|Help and care',[
+   [home+(i?'#support':'#help'),t('ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now')],
+   tools.doctors,
+   [page('now'),t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?')],
+   [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
+  ['ڕۆژی من|يومي|My day',[
+   [page('daily'),t('ئەمڕۆ|اليوم|Today')],
+   [page('daily')+'#myday',t('پلانی ڕۆژ و عادەتەکان|خطة اليوم والعادات|Planner and habits')],
+   [page('worry-journal'),t('دەفتەری نیگەرانی|دفتر القلق|Worry journal')],
+   [page('sleep-diary'),t('ڕۆژانەی خەو|يوميات النوم|Sleep diary')],
+   [page('weekly'),t('هەفتەکەم|أسبوعي|Weekly insights')],tools.wellness,
+   [page('program'),t('بەرنامەی کورت|برامج قصيرة|Short programmes')],
+   [page('thought'),t('تاقیکردنەوەی بیرێک|مراجعة فكرة مقلقة|3-minute thought check')]]],
+  ['بابەت و کۆرس|المواضيع والدورات|Topics and courses',[
+   tools.topics,tools.academy,tools.paths,
+   [page('course'),t('کۆرسی CBT|دورة CBT|CBT course')],
+   [page('anxiety-course'),t('کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course')],
+   [page('sleep-course'),t('کۆرسی خەو|دورة النوم|Sleep course')],
+   [page('depression-course'),t('کۆرسی خەمۆکی|دورة الاكتئاب|Depression course')],
+   [page('ocd-course'),t('کۆرسی وەسواس|دورة الوسواس|OCD course')],
+   [page('panic-course'),t('کۆرسی پانیک|دورة الهلع|Panic course')],
+   [page('dictionary'),t('فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary')],
+   [page('study'),t('خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams')]]],
+  ['پەیوەندی و گفتوگۆ|العلاقات والحوار|Relationships and conversations',[
+   tools.conversations,[page('say'),t('چی بڵێم؟|ماذا أقول؟|What should I say?')],
+   [page('question'),t('پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day')],
+   [page('together'),t('چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?')],
+   [page('bonds'),t('پێش هاوسەرگیری|قبل الزواج|Before marriage')],
+   [page('why'),t('بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?')],
+   [page('discover'),t('خۆت بناسە|اكتشف نفسك|Discover yourself')]]],
+  ['یاری و بیرەوەری|الألعاب والذاكرة|Games and memory',[
+   tools.games,[page('palace'),t('کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|Memory palace · 3D')],
+   [page('focuslab'),t('تاقیگەی مێشک|مختبر العقل|Mind Lab')],
+   [page('detective'),t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective')],
+   [page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
+   [page('arcade'),t('یاریگەی مێشک|ساحة العقل|Mind Arcade')],
+   [page('gym'),t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')],
+   tools.lab]],
+  ['دەنگ و چیرۆک|الصوت والقصص|Audio and stories',[
+   tools.podcast,tools.relax,tools.media,[page('creator'),t('دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator')]]]
+ ];
+ if(isHome&&!i){
+  for(const a of document.querySelectorAll('.quick a[href^="#"]')){
+   if(a.hash!=='#doctors')sections[2][1].push([a.hash,a.textContent.trim()]);
+  }
+ }
+ const catalog=make('div','catalog'),seen=new Set();
+ for(const [heading,items] of sections){
+  const group=make('details','shelf'),links=make('div','shelfLinks');
+  group.append(make('summary','',t(heading)),links);
+  for(const [href,label] of items){
+   if(seen.has(href))continue;
+   seen.add(href);
+   const a=make('a','',label);a.href=href;a.onclick=()=>sheet.close();links.append(a);
+  }
+  if(!catalog.children.length)group.open=true;
+  catalog.append(group);
+ }
+ return catalog;
 }
 const topicNames={
  "depression": "خەمۆکی|الاكتئاب|Depression",
@@ -118,6 +178,10 @@ function installSearch(page){
  const groups=['هەموو|الكل|All','ئامراز|أدوات|Tools','بابەت|مواضيع|Topics','یاری|ألعاب|Games','دەنگ|صوت|Audio'];
  const rows=[],media=tools.media[0];
  function add(group,url,names,extra='',body=''){
+  const prior=rows.find(row=>row.url===url);
+  if(prior){
+   prior.key+=' '+fold(names+' '+extra);prior.body+=' '+fold(body);return;
+  }
   rows.push({group,url,title:t(names),names:names.split('|').map(fold),
    key:fold(names+' '+extra+' '+groups[group]),body:fold(body)})
  }
@@ -138,7 +202,16 @@ function installSearch(page){
   add(id==='games'?3:['podcast','relax','media'].includes(id)?4:1,tools[id][0],label,aliases[id]||id)
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
+ add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');
+ add(1,page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','worry anxiety course gad overthinking what if stress uncertainty نیگەرانی بیرکردنەوەی زۆر دڵەڕاوکێ قلق توتر تفكير زائد')
+ add(1,page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','worry journal prediction overthinking diary نیگەرانی پێشبینی دەفتەر قلق دفتر توقع')
+ add(1,page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','sleep course insomnia cbt-i cannot sleep wake at night tired ramadan fajr night shift بێخەوی خەوم نایەت شەو ڕەمەزان أرق لا أنام نوم رمضان')
+ add(1,page('sleep-diary'),'ڕۆژانەی خەو|يوميات النوم|Sleep diary','sleep diary log tracker hours خەو تۆمار کاتژمێر سجل النوم ساعات')
+ add(1,page('depression-course'),'کۆرسی خەمۆکی|دورة الاكتئاب|Depression course','depression course sad low mood no energy tired hopeless behavioural activation خەمۆکی دڵتەنگ خەم وزە بێهیوا كآبة اكتئاب حزن تعب')
+ add(1,page('ocd-course'),'کۆرسی وەسواس|دورة الوسواس|OCD course','ocd course obsessive compulsive washing checking intrusive thoughts scrupulosity wudu وەسواس شوشتن پشکنین دەستنوێژ نوێژ وسواس قهري وضوء غسل صلاة erp')
+ add(1,page('panic-course'),'کۆرسی پانیک|دورة الهلع|Panic course','panic attack course fear heart racing palpitations dying هێرشی پانیک ترس دڵەکوتە دەمرم نوبة هلع خفقان خوف دورة')
  add(1,page('course'),'کۆرسی CBT|دورة CBT|CBT course','cbt course therapy lessons cognitive behavioural چارەسەری هزری ڕەفتاری کۆرس وانە دورة علاج معرفي سلوكي دروس exposure socratic formulation')
+ add(3,page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','detective mystery clues psychology evidence یاری بەڵگە أدلة تحقيق');
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
@@ -154,6 +227,7 @@ function installSearch(page){
  ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
  for(const [id,label,extra] of [
+ ['focuslab','تاقیگەی مێشک|مختبر العقل|Mind Lab','advanced psychological games flanker rotation switch یاری ألعاب تركيز'],
  ['life','ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','life simulator scenarios stories چیرۆک محاكاة قصص'],
  ['gym','ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','memory focus attention technique 8 drills'],
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
@@ -245,11 +319,15 @@ function dashboard(page){
  // Someone in a programme sees their next step first. The name stays off the home page for privacy.
  const strip=q('.prog34 small'),usual=strip?.textContent;
  function programme(){
-  if(!strip)return;let text=usual;
+  if(!strip)return;
+  const card=q('.prog34');
+  card.href=page('program');strip.textContent=usual;
+  card.classList.remove('resume');
+  let text=usual;
   try{if(localStorage.getItem('agaii.vault.pin.v1'))return;const all=JSON.parse(localStorage.getItem('agaii.steps.v1')),len={sleep:7,anxiety:10,anger:7,study:14};
    const now=Object.keys(len).filter(k=>Number.isInteger(all?.[k]?.done)&&all[k].done<len[k]).sort((a,b)=>(all[b].last||0)-(all[a].last||0))[0];
-   if(now){const n=String(all[now].done+1);text=t('بەردەوام بە: هەنگاوی |أكمل: الخطوة |Continue: step ')+(i===2?n:n.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]));q('.prog34').href=page('program')+'#'+now}
-   else q('.prog34').href=page('program')
+   if(now){card.classList.add('resume');const n=String(all[now].done+1);text=t('بەردەوام بە: هەنگاوی |أكمل: الخطوة |Continue: step ')+(i===2?n:n.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]));q('.prog34').href=page('program')+'#'+now}
+
   }catch{}strip.textContent=text
  }
  programme();window.addEventListener('pageshow',programme);
@@ -288,49 +366,8 @@ function update(){
 function open(editing){
  sheet.replaceChildren();const head=make('div','toolRow'),title=make('h2','',editing?t('چوار ئامراز هەڵبژێرە|اختر أربع أدوات|Choose four shortcuts'):trigger.textContent),close=make('button','close14','×');
  title.id='toolTitle';close.setAttribute('aria-label',t('داخستن|إغلاق|Close'));close.onclick=()=>sheet.close();head.append(title,close);sheet.append(head);
- const media=['media.html','ar-media.html','en-media.html'][i],page=p=>p+'.html?lang='+lang;
- const item=(ic,href,label)=>{const a=make('a','toolTile');a.href=href;a.dataset.tool=ic;a.innerHTML='<span>'+icon(ic)+'</span>';a.append(make('b','',t(label)));a.onclick=()=>sheet.close();return a};
- const addSection=(heading,items)=>{const h=make('h3','sheetSec',t(heading)),g=make('div','toolGrid');items.forEach(([ic,href,label])=>g.append(item(ic,href,label)));sheet.append(h,g)};
  if(!editing){
- sheet.append(dailyCard());
- addSection('ڕۆژانە و چاودێری|اليومي والرعاية|Daily & Care',[
-  ['paths',page('now'),'ئێستا چی بکەم؟|ماذا أفعل الآن؟|What should I do now?'],
-  ['wellness',page('daily')+'#myday','ڕۆژی من|يومي|My Day'],
-  ['wellness',page('wellness'),'کات بۆ خۆم|وقت لنفسي|My wellness'],
-  ['paths',page('weekly'),'هەفتەکەم|أسبوعي|My weekly insights'],
-  ['paths',page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-Minute CBT Thought Check'],
-  ['doctors',page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep'],
-  ['doctors',home+'#doctors','پسپۆڕانی کوردستان|مختصو كوردستان|Kurdistan directory'],
-  ['topics',home+'#topics','بابەتەکان|المواضيع|Topics']
- ]);
- addSection('یارییە ٣ ڕەهەندییەکان و تاقیگە|ألعاب ثلاثية الأبعاد والمختبر|3D Games & Lab',[
-  ['games',page('arena'),'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena'],
-  ['games',page('palace'),'کۆشکی بیرەوەری · ١٠٠ وێستگەی 3D|قصر الذاكرة · ١٠٠ محطة 3D|Memory Palace · 100 3D stations'],
-  ['games',page('life'),'ئەگەر تۆ بوویتایە؟ · ٥ چیرۆک|لو كنت مكاني؟ · ٥ قصص|Life simulator · 5 stories'],
-  ['games',page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade'],
-  ['games',page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory & focus gym'],
-  ['lab',page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab']
- ]);
- addSection('پۆدکاست و دەنگ|البودكاست والصوت|Podcasts & Audio',[
-  ['podcast',media+'#podcast','ستۆدیۆی پۆدکاست · ١٠ ئەڵقە|استوديو البودكاست · ١٠ حلقات|Podcast Studio · 10 episodes'],
-  ['relax',media+'#relax','تێکەڵکەری دەنگی ئارام|مازج الأصوات الهادئة|Calm Sound Mixer'],
-  ['media',page('creator'),'ستۆدیۆی کارتی ستۆری|استوديو بطاقات الستوري|Story Card Creator']
- ]);
- addSection('کۆرس و پەیوەندی|الدورات والعلاقات|Courses & Relationships',[
-  ['academy',page('course'),'کۆرسی CBT · ٢٤ وانە|دورة CBT · ٢٤ درساً|CBT course · 24 lessons'],
-  ['wellness',page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes'],
-  ['academy',page('academy'),'ئەکادیمیا|الأكاديمية|Academy'],
-  ['paths',page('paths'),'ڕێگای فێربوون|مسارات التعلّم|Learning paths'],
-  ['academy',page('study'),'ناوەندی خوێندکاران و تاقیکردنەوە|مركز الطلبة والامتحانات|Student Survival Centre'],
-  ['topics',page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary'],
-  ['games',page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day'],
-  ['conversations',page('say'),'چی بڵێم؟|ماذا أقول؟|What should I say?'],
-  ['conversations',page('conversations'),'ڕاهێنانی گفتوگۆ|تدريب الحوار|Conversation practice'],
-  ['wellness',page('bonds'),'١٠٠ پرسیار پێش هاوسەرگیری|١٠٠ سؤال قبل الزواج|100 questions before marriage'],
-  ['games',page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?'],
-  ['wellness',page('discover'),'خۆت بناسە|اكتشف نفسك|Discover Yourself'],
-  ['topics',page('why'),'بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?']
- ]);
+ sheet.append(directory());
  const about=make('a','toolBack',t('دەربارەی ئاگایی|عن ئاگایی|About Agaii'));about.href=lang+'-about.html';
  const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='12px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
  sheet.append(vaultBtn,about);
@@ -347,7 +384,7 @@ function open(editing){
  apply.onclick=()=>{pins=draft;update();try{if(keep.checked){localStorage.removeItem('agaii.shortcuts.off');localStorage.setItem(key,JSON.stringify(pins))}else{localStorage.removeItem(key);localStorage.setItem('agaii.shortcuts.off','1')}}catch{sheet.append(make('p','',t('پاشەکەوت نەکرا|تعذّر الحفظ|Browser storage unavailable')));return}sheet.close()};
  bottom.append(count,reset,apply);sheet.append(label,bottom);sync()
  }
- sheet.showModal()
+ sheet.showModal();sheet.scrollTop=0
 }
 update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
 for(const href of ['vault.css','sos.css']){if(!document.querySelector('link[href="'+href+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}}

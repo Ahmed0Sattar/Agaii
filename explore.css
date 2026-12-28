@@ -29,7 +29,6 @@ body>.toolRow{width:min(94%,1000px);margin:4px auto 14px;border-bottom:1px solid
 .toolSheet .toolTile{font-size:15px;gap:8px;padding:10px}
 .toolSheet .toolTile span{width:36px;height:36px;border-radius:12px}
 .toolSheet .toolRow{margin-top:0;gap:6px}
-.sheetSec{margin:16px 0 8px;padding-bottom:4px;font-size:.95rem;font-weight:700;color:var(--tone);border-bottom:1px solid var(--line)}
 .keep14,.extra14{margin-block:12px}
 .keep14 input{width:20px;height:20px;accent-color:var(--tone);padding:0}
 html:has(.toolSheet[open]){overflow:hidden}
@@ -167,3 +166,20 @@ body .search31{width:min(640px,94vw);max-width:94vw;height:min(660px,85vh);heigh
 .search31 :focus-visible,.find31:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
 @media(max-width:480px){.filters31{gap:5px}.filters31 button{padding-inline:9px;font-size:.84rem}}
 @media(max-height:470px){.search31[open]{gap:5px}.filters31{flex-wrap:nowrap;overflow:auto;flex-shrink:0}}
+
+
+/* A compact directory shared by home, topic and activity pages. */
+.toolSheet .catalog{display:grid;gap:10px;margin:8px 0 16px}
+.toolSheet .shelf{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:0;padding:0}
+.toolSheet .shelf summary{font-weight:700;line-height:1.6;cursor:pointer;color:var(--tone);padding:14px 16px;min-height:48px}
+.toolSheet .shelf[open] summary{background:var(--mist);border-radius:15px 15px 0 0}
+.toolSheet .shelfLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.toolSheet .shelfLinks a{display:flex;align-items:center;color:var(--ink);min-height:48px;text-decoration:none;padding:12px 16px;font-size:1rem;line-height:1.55;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.toolSheet .shelfLinks a:nth-child(even){border-inline-start:1px solid var(--line)}
+.toolSheet .shelfLinks a:hover{text-decoration:underline;color:var(--tone)}
+.toolSheet .catalog :is(summary,a):focus-visible{outline:3px solid var(--tone);outline-offset:-3px}
+.toolSheet>.toolBack,.toolSheet>.vlt-trigger{display:flex;width:100%;justify-content:center;margin:6px 0;white-space:normal}
+@media(max-width:520px){
+ .toolSheet .shelfLinks{grid-template-columns:minmax(0,1fr)}
+ .toolSheet .shelfLinks a:nth-child(even){border-inline-start:0}
+}

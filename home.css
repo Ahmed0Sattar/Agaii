@@ -95,3 +95,17 @@ main>.utility{display:grid;grid-template-columns:1fr auto auto;gap:22px;padding-
  @media(hover:hover){.pick:hover,#gameList a:hover,#faces button:hover,.quick a:hover,#briefs article:hover{transform:translateY(-2px);box-shadow:0 10px 23px #15264816}}
 }
 @media(max-width:440px){main>.utility{width:96%;gap:3px}.locales{gap:8px;flex-wrap:nowrap}.locales a{white-space:nowrap}#openHub{font-size:0;padding:0;gap:0}#openHub svg{display:block}.customize{gap:0}}
+
+.personal.wrap{padding-top:0;margin-block:22px}
+.practice30{background:var(--wash);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:start}
+.minutes30{display:flex;gap:6px;grid-column:2;grid-row:1;flex-wrap:wrap}
+.minutes30 button,.next30{min-height:44px;padding:7px 15px;font-size:.96rem;font-weight:700;color:var(--primary);border-radius:24px}
+.minutes30 button{background:var(--white);border:1px solid var(--line)}
+.minutes30 [aria-pressed=true]{background:var(--button);color:white;border-color:var(--button)}
+.practice30 .next30{justify-self:start;border:1px solid var(--primary);grid-column:1}
+.reason30{color:var(--primary);font-size:.97rem}
+.steps30{margin:8px 0 0;padding-inline-start:1.4em;font-size:1.13rem;line-height:1.75}
+.steps30 li+li{margin-top:6px}
+.steps30:has(li:only-child){list-style:none;padding:0}
+.practice30 button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media(max-width:760px){.practice30{grid-template-columns:1fr}.minutes30{grid-column:1}.minutes30 button{padding-inline:12px}}
