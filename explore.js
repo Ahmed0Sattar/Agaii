@@ -1,3 +1,5 @@
+// Keep Chrome's install offer for remind.js, which loads later
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.agaiiInstallEvent=e});
 (()=>{
 const root=document.documentElement,isHome=!!document.querySelector('.intro'),q=s=>document.querySelector(s),langs=['ckb','ar','en'];
 let lang,i,tools,home;
