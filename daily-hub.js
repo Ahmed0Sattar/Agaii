@@ -237,9 +237,10 @@ function render(){
   });
   sec.append(grid);
 
-  // 1-Tap Daily Highlights Strip (5 Daily Cards · Daily 3D Seed · Night Sanctuary)
+  // 1-Tap Daily Highlights Strip (Daily Psych News · 5 Daily Cards · Daily 3D Seed · Night Sanctuary)
   const quick=document.createElement('div');quick.className='dhQuick';
   [
+    {href:page('news'),text:'📰 '+t('هەواڵی ڕۆژانەی دەروونناسی|أخبار الطب النفسي اليومية|Daily Psych & Psychiatry News'),cls:''},
     {href:page('cards'),text:'✨ '+t('٥ کارتی ئەمڕۆ (ستۆری)|٥ بطاقات لليوم (ستوري)|5 Daily Cards (Story PNG)'),cls:''},
     {href:page('arena')+'#daily',text:'📅 '+t('تەحەدای 3Dی ئەمڕۆ لەگەڵ هاوڕێ|تحدّي 3D اليومي مع صديق|Daily 3D Friend Challenge'),cls:''},
     {href:page('night'),text:'🌙 '+t('پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary'),cls:'nightPill'}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#006f79">
+<title>هەواڵی ڕۆژانەی دەروونناسی و دەروونپزیشکی · Agaii</title>
+<meta name="description" content="هەواڵ و توێژینەوەی ڕۆژانەی دەروونناسی و دەروونپزیشکی بە کوردی، عەرەبی و ئینگلیزی — بە کورتەی ٦٠ چرکەیی، پێوەری بەڵگەی زانستی، گوێگرتنی دەنگی و ستۆریی PNG.">
+<link rel="icon" href="favicon.svg">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="news.css">
+</head>
+<body>
+<header class="nw-top">
+  <a class="nw-brand" id="nwHome" href="./">
+    <span class="nw-dot" aria-hidden="true"></span>
+    <b id="nwBrandText">ئاگایی · Agaii</b>
+  </a>
+  <nav class="nw-langs" aria-label="Language">
+    <button type="button" data-lang="ckb" aria-pressed="true">کوردی</button>
+    <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </nav>
+</header>
+
+<main class="nw-main">
+  <!-- Editorial Masthead -->
+  <section class="nw-masthead" aria-labelledby="nwTitle">
+    <div class="nw-mast-copy">
+      <div class="nw-meta-row">
+        <span class="nw-live-pill" id="nwEditionPill">📰 ژمارەی ئەمڕۆ</span>
+        <span class="nw-date" id="nwDate"></span>
+      </div>
+      <h1 id="nwTitle">هەواڵی ڕۆژانەی دەروونناسی و دەروونپزیشکی</h1>
+      <p id="nwSub"></p>
+    </div>
+    <div class="nw-mast-actions">
+      <button type="button" class="nw-btn primary" id="nwAudioBtn">🎧 گوێ لە کورتەی ئەمڕۆ بگرە</button>
+      <button type="button" class="nw-btn" id="nwRemindBtn">🔔 بیرهێنانەوەی بەیانیان</button>
+    </div>
+  </section>
+
+  <!-- Built-in Audio News Briefing Bar -->
+  <section class="nw-audio-bar" id="nwAudioBar" hidden aria-label="Audio News Briefing">
+    <div class="nw-audio-info">
+      <span class="nw-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <b id="nwAudioTitle"></b>
+        <small id="nwAudioMeta"></small>
+      </div>
+    </div>
+    <div class="nw-audio-ctrls">
+      <button type="button" class="nw-chip" id="nwAudioPlay"></button>
+      <button type="button" class="nw-chip" id="nwAudioNext"></button>
+      <button type="button" class="nw-chip" id="nwAudioRate">1×</button>
+      <button type="button" class="nw-chip" id="nwAudioStop">✕</button>
+    </div>
+  </section>
+
+  <!-- Featured Lead Story of the Day -->
+  <section id="nwLeadWrap" aria-labelledby="nwLeadHeading"></section>
+
+  <!-- Filter, Search & Evidence Strength Bar -->
+  <section class="nw-controls" aria-label="Filter and search news">
+    <div class="nw-search-row">
+      <label class="sr-only" for="nwSearch" id="nwSearchLbl"></label>
+      <input type="search" id="nwSearch" autocomplete="off">
+      <button type="button" class="nw-toggle" id="nwStrongOnly" aria-pressed="false"></button>
+    </div>
+    <div class="nw-cats" id="nwCats" role="group" aria-label="Specialties"></div>
+    <div class="nw-save-row">
+      <label class="nw-keep">
+        <input type="checkbox" id="nwKeep">
+        <span id="nwKeepText"></span>
+      </label>
+      <span class="nw-status" id="nwStatus" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- Trilingual Everyday Briefings Grid -->
+  <section class="nw-section" aria-labelledby="nwDeskTitle">
+    <div class="nw-sec-head">
+      <h2 id="nwDeskTitle"></h2>
+      <span class="nw-count" id="nwDeskCount"></span>
+    </div>
+    <div class="nw-grid" id="nwGrid"></div>
+  </section>
+
+  <!-- Live Peer-Reviewed Psychiatry & Psychology Research Wire -->
+  <section class="nw-section nw-wire-sec" aria-labelledby="nwWireTitle">
+    <div class="nw-sec-head">
+      <div>
+        <h2 id="nwWireTitle"></h2>
+        <p class="nw-wire-sub" id="nwWireSub"></p>
+      </div>
+      <button type="button" class="nw-btn" id="nwSyncBtn"></button>
+    </div>
+    <div class="nw-wire-meta" id="nwWireMeta" role="status" aria-live="polite"></div>
+    <div class="nw-wire-list" id="nwWireList"></div>
+  </section>
+
+  <!-- Evidence Pyramid Decoder (Native <details> for searchable accessibility) -->
+  <section class="nw-section" aria-labelledby="nwDecoderTitle">
+    <details class="nw-decoder" id="nwDecoder">
+      <summary id="nwDecoderTitle"></summary>
+      <div class="nw-decoder-body" id="nwDecoderBody"></div>
+    </details>
+  </section>
+
+  <footer class="nw-foot">
+    <p id="nwDisclaimer"></p>
+  </footer>
+</main>
+
+<script src="news-data.js"></script>
+<script src="news.js"></script>
+<script src="explore.js" defer></script>
+<script src="remind.js" defer></script>
+<script src="sos.js" defer></script>
+<script src="vault.js" defer></script>
+</body>
+</html>

@@ -45,3 +45,15 @@ dialog.remindModal::backdrop{background:#071f3ec2;overflow:hidden;overscroll-beh
 @media(prefers-reduced-motion:reduce){
   dialog.remindModal,dialog.remindModal::backdrop{transition:none!important;animation:none!important}
 }
+
+/* Invitation bar */
+.remInvite{position:fixed;inset-inline:12px;bottom:calc(var(--dockGap,12px) + env(safe-area-inset-bottom));z-index:70;max-width:520px;margin-inline:auto;padding:16px 18px;border-radius:20px;border:1px solid var(--line,#cfe3e3);background:var(--paper,var(--white,#fff));color:var(--ink,#10243f);box-shadow:0 12px 40px #061c3445;font-family:Agaii,Arial,sans-serif}
+.remInvite strong{display:block;font-size:1.06rem;line-height:1.5}
+.remInvite p{margin:6px 0 12px;font-size:.93rem;line-height:1.65}
+.remInvite .remInviteSt{margin:10px 0 0;font-weight:700}
+.remInvite .remInviteSt:empty{display:none}
+.remInviteRow{display:flex;gap:10px}
+.remInviteRow button{flex:1;min-height:46px;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#cfe3e3);background:transparent;color:inherit;font:700 .96rem/1.4 Agaii,Arial,sans-serif;cursor:pointer}
+.remInviteRow .yes{background:var(--button,#006c71);border-color:transparent;color:#fff}
+.remInviteRow button:focus-visible{outline:3px solid var(--primary,#006c71);outline-offset:2px}
+@media(max-width:760px){body:has(.dock){--dockGap:146px}}
