@@ -1,169 +1,620 @@
 {
-  "updatedAt": "2026-12-28T17:50:06.934Z",
+  "updatedAt": "2026-12-28T18:10:42.877Z",
   "sources": [
-    "Europe PMC (Top Psychiatry Journals)",
-    "NIMH (NIH)"
+    "Europe PMC (Top Psychiatry Journals)"
   ],
   "items": [
     {
-      "id": "wire-cbti-firstline",
-      "date": "",
+      "id": "epmc-43242576",
+      "date": "2026-12-26",
       "cat": "sleep",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "JAMA Psychiatry · Sleep Medicine Reviews",
-      "url": "https://www.nimh.nih.gov/health/topics/sleep-disorders",
-      "tool": "sleep-course.html",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag326",
+      "tool": "night.html",
       "title": {
-        "ckb": "CBT-I هێشتا لە حەبی خەو کاریگەرترە بۆ چارەسەری درێژخایەنی بێخەوی",
-        "ar": "العلاج المعرفي السلوكي للأرق (CBT-I) يتفوّق على الحبوب المنوّمة على المدى الطويل",
-        "en": "CBT for Insomnia Is Recommended Before Sleeping Pills for Long-Term Insomnia"
+        "en": "Polysomnography and Self-Reported Sleep Among People Experiencing Homelessness: A Community-Based Participatory Approach"
       },
       "summary": {
-        "ckb": "پێداچوونەوە گەورەکان دەریانخستووە کە ڕێکخستنی کاتی هەستان و کەمکردنەوەی مانەوە بە بێداری لە جێگادا ئەنجامێکی جێگیرتر و بێ وابەستەیی لە دەرمانی خەو دەدات.",
-        "ar": "تؤكد المراجعات الكبرى أن تثبيت وقت الاستيقاظ وإعادة ربط السرير بالنوم يمنحان تحسّناً دائماً دون آثار جانبية أو اعتماد دوائي.",
-        "en": "Major clinical guidelines confirm that consistent wake times and stimulus control deliver more durable sleep recovery than sedatives without dependence."
-      }
+        "en": "Peer-Reviewed Research published in Sleep (TaghiBeyglou B et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
     },
     {
-      "id": "wire-exercise-mood",
-      "date": "",
+      "id": "epmc-43237583",
+      "date": "2026-12-24",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag327",
+      "tool": "night.html",
+      "title": {
+        "en": "Beyond the Hype? A Standardised Real-World Evaluation of Consumer Sleep Trackers (CST) in Extracting Sleep"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Topalidis PI et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43231473",
+      "date": "2026-12-23",
       "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "BMJ · World Psychiatry",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
-      "tool": "depression-course.html",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4327",
+      "tool": "daily.html",
       "title": {
-        "ckb": "پیاسەکردنی خێرا و جووڵەی ڕێکخراو نیشانەکانی خەمۆکی سووک تا مامناوەند بە ڕێژەیەکی بەرچاو کەم دەکەنەوە",
-        "ar": "المشي السريع والنشاط المنتظم يخفّضان أعراض الاكتئاب الخفيف والمتوسط بفاعلية عالية",
-        "en": "Structured Walking & Movement Significantly Reduce Mild-to-Moderate Depression Symptoms"
+        "en": "Missed Opportunity in Abortion and Mental Health Study"
       },
       "summary": {
-        "ckb": "مێتا-ئەنالیسیزی سەدان تاقیکردنەوە دەریخستووە تەنانەت ٢٠ خولەک پیاسەی خێرا وەک هاوکاری چارەسەری دەروونی یان دەرمان سوودێکی گەورەی هەیە.",
-        "ar": "أظهرت تحليلات مئات التجارب أن ٢٠ دقيقة من المشي المنتظم تدعم العلاج النفسي أو الدوائي بفاعلية ملموسة، خاصة عند ممارستها مع شخص آخر.",
-        "en": "Network meta-analyses across hundreds of trials show brisk walking and structured movement meaningfully lower depressive symptoms alongside therapy or medication."
-      }
+        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Reardon DC. et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
     },
     {
-      "id": "wire-digital-cbt",
-      "date": "",
-      "cat": "therapy",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "The Lancet Psychiatry · WHO",
-      "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/innovative-tools",
-      "tool": "course.html",
+      "id": "epmc-43231466",
+      "date": "2026-12-23",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4324",
+      "tool": "daily.html",
       "title": {
-        "ckb": "بەرنامە خودڕێنماییەکانی CBT بە زمانی دایک بۆشایی دەستڕاگەیشتن بە چارەسەری دەروونی پڕ دەکەنەوە",
-        "ar": "برامج CBT الذاتية بلغة الأم تُحدث فرقاً سريرياً حقيقياً في تقليل القلق والاكتئاب",
-        "en": "Self-Guided CBT Programmes in Native Languages Deliver Clinically Meaningful Relief"
+        "en": "Missed Opportunity in Abortion and Mental Health Study-Reply"
       },
       "summary": {
-        "ckb": "ڕاپۆرتەکانی WHO جەخت دەکەنەوە کاتێک ئامرازەکانی CBT بە زمانی دایک و بەبێ تێچوو بەردەست بن، ملیۆنان کەس پێش قووڵبوونەوەی کێشەکەیان سوودیان لێ دەبینن.",
-        "ar": "تؤكد أبحاث منظمة الصحة العالمية أن إتاحة أدوات CBT بلغة المستخدم مجاناً تخفف الأعراض وتقلل الحاجز النفسي أمام طلب المساعدة المختصة.",
-        "en": "WHO evaluations show accessible, self-guided CBT modules in local languages measurably reduce anxiety and depression and bridge care gaps."
-      }
+        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Steinberg JR et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
     },
     {
-      "id": "wire-adolescent-screens",
-      "date": "",
+      "id": "epmc-43231462",
+      "date": "2026-12-23",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4312",
+      "tool": "daily.html",
+      "title": {
+        "en": "Access to Psychiatrists and Psychologists in Affordable Care Act Marketplace Plans"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Haeder SF et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43226231",
+      "date": "2026-12-22",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag333",
+      "tool": "night.html",
+      "title": {
+        "en": "Extending the perspective from event-related to sleep-related assessments of heart rate changes"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Pinna GD et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43226045",
+      "date": "2026-12-22",
+      "cat": "brain",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106862",
+      "tool": "lab.html",
+      "title": {
+        "en": "Crystallized cognition as an outcome-moderator following early-life adversity in severe mental illness"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (Ringin E et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43226036",
+      "date": "2026-12-22",
+      "cat": "youth",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs003329172610676x",
+      "tool": "study.html",
+      "title": {
+        "en": "Inflammation, telomere shortening, and striatal microstructure as bridges between left-behind experience and psychological distress in Chinese youth"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (Li X et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43221918",
+      "date": "2026-12-21",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag332",
+      "tool": "night.html",
+      "title": {
+        "en": "When Vision Fades and Rhythms Weaken: The Aging Eye and Circadian Health"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Krishnan V. et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43221924",
+      "date": "2026-12-21",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag324",
+      "tool": "night.html",
+      "title": {
+        "en": "NREM sleep depth and cyclic alternating pattern-defined instability in comorbid insomnia and obstructive sleep apnea"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Jia Y et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43219825",
+      "date": "2026-12-21",
+      "cat": "brain",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726107004",
+      "tool": "lab.html",
+      "title": {
+        "en": "Attention-deficit/hyperactivity disorder symptom assessment: excessive symptom report, symptom inconsistency, and informant discrepancy"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (Dong H et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43217687",
+      "date": "2026-12-19",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag331",
+      "tool": "night.html",
+      "title": {
+        "en": "Heterogeneous aging: sleep trajectories and their association with brain health"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Manrique-Espinoza B et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43241709",
+      "date": "2026-12-18",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Behav Res Ther",
+      "url": "https://doi.org/10.1016%2Fj.brat.2026.105211",
+      "tool": "daily.html",
+      "title": {
+        "en": "Can't touch this: Distress, disgust, and anticipated avoidance of objects associated with physical and moral contaminants"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Behav Res Ther (Ouellet-Courtois C et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43211647",
+      "date": "2026-12-18",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Lancet Psychiatry",
+      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00309-3",
+      "tool": "daily.html",
+      "title": {
+        "en": "CSF diagnostics in psychiatry: international consensus-based recommendations for clinical practice"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Lancet Psychiatry (Hansen N et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43208887",
+      "date": "2026-12-18",
+      "cat": "brain",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106965",
+      "tool": "lab.html",
+      "title": {
+        "en": "Brain dynamic functional connectivity is associated with the genetic load for schizophrenia and working memory performance"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (Cattarinussi G et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43208900",
+      "date": "2026-12-18",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Clinical / Cohort Study",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106977",
+      "tool": "visit.html",
+      "title": {
+        "en": "Psychotropic and somatic medication use in adults with childhood ADHD, their siblings, and controls: A prospective long-term longitudinal study"
+      },
+      "summary": {
+        "en": "Clinical / Cohort Study published in Psychol Med (van der Plas N et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43205022",
+      "date": "2026-12-17",
       "cat": "youth",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
-      "source": "APA Health Advisory · Nature Mental Health",
-      "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use",
-      "tool": "cards.html",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102830",
+      "tool": "study.html",
       "title": {
-        "ckb": "کێشەکە تەنها «ژمارەی کاتژمێری مۆبایل» نییە — بەڵکو سکرۆڵی درەنگی شەو و بەراوردکارییە",
-        "ar": "المشكلة ليست في عدد ساعات الشاشة فقط — بل في التصفح الليلي والمقارنة الاجتماعية",
-        "en": "Screen Impact on Youth Depends More on Late-Night Sleep Displacement Than Total Minutes"
+        "en": "Mechanisms of change in school-based programs to prevent internalising symptoms in children and adolescents: A systematic review and meta-analysis of eight mediator domains"
       },
       "summary": {
-        "ckb": "ڕێنماییەکانی APA دەریانخستووە لابردنی مۆبایل لە ژووری خەو و دانانی کۆتاییەکی ڕوون بۆ سکرۆڵ زۆر کاریگەرترە لە قەدەغەکردنی تەواوەتی.",
-        "ar": "تشير توصيات الجمعية الأمريكية لعلم النفس إلى أن إخراج الهاتف من غرفة النوم ووضع حد نهائي للتصفح أكثر فاعلية بكثير من المنع الكلي.",
-        "en": "APA advisories highlight that protecting bedroom sleep hygiene and replacing endless feeds with finite routines matters more than blanket bans."
-      }
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Coote T et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
     },
     {
-      "id": "wire-ssri-tapering",
-      "date": "",
+      "id": "epmc-43202430",
+      "date": "2026-12-17",
       "cat": "psychiatry",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
-      "source": "NICE Clinical Guideline · The Lancet Psychiatry",
-      "url": "https://www.nice.org.uk/guidance/ng222",
-      "tool": "ckb-antidepressants.html",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106758",
+      "tool": "daily.html",
       "title": {
-        "ckb": "وەستاندنی لەناکاوی دەرمانی دژەخەمۆکی هەڵەیە — کەمکردنەوەی هێواش لەژێر چاودێریی پزیشکدا سەلامەتترە",
-        "ar": "التوقف المفاجئ عن مضادات الاكتئاب يسبب أعراض انسحاب — الخفض التدريجي مع الطبيب أكثر أماناً",
-        "en": "Coming Off an Antidepressant: Slowly, With Your Doctor, Is Safer Than Stopping Suddenly"
+        "en": "The association between ethnoracial discrimination and paranoia: A systematic review and meta-analysis"
       },
       "summary": {
-        "ckb": "ڕێنماییەکانی NICE ئاماژە بەوە دەکەن نیشانەکانی وەستاندنی خێرا زۆرجار بە هەڵە بە گەڕانەوەی خەمۆکی دەزانرێن؛ هەمیشە بەرنامەی کەمکردنەوە لەگەڵ پزیشک دابنێ.",
-        "ar": "توضح إرشادات NICE أن أعراض التوقف السريع قد تُشتبه بانتكاسة اكتئاب؛ لذا يُنصح دائماً بخطة خفض تدريجي بإشراف الطبيب النفسي.",
-        "en": "NICE advises reducing the dose in steps. Symptoms after a sudden stop can be mistaken for the illness coming back."
-      }
-    },
-    {
-      "id": "wire-ocd-erp",
-      "date": "",
-      "cat": "anxiety",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "American Journal of Psychiatry · IOCDF",
-      "url": "https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd",
-      "tool": "ocd-course.html",
-      "title": {
-        "ckb": "بۆچی دڵنیاکردنەوەی بەردەوام وەسواس بەهێزتر دەکات و چۆن ERP بازنەکە دەشکێنێت",
-        "ar": "لماذا يزيد التطمين المتكرر حدّة الوسواس القهري، وكيف يكسر التعرض ومنع الاستجابة الحلقة",
-        "en": "Why Repeated Reassurance Fuels OCD — And How Exposure & Response Prevention Breaks the Loop"
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Leahy E et al.). Tap to read the original peer-reviewed record."
       },
-      "summary": {
-        "ckb": "لێکۆڵینەوە کلینیکییەکان نیشانی دەدەن هەر جارێک کرداری پشکنین یان پرسیاری دڵنیایی ئەنجام دەدرێت، مێشک فێر دەبێت بیرە بێزارکەرەکە بە مەترسی بزانێت.",
-        "ar": "تبيّن الدراسات السريرية أن كل فحص متكرر أو طلب تطمين يعلّم الدماغ أن الفكرة الوسواسية خطر حقيقي؛ بينما التوقف التدريجي عن الطقس يعيد برمجة الاستجابة.",
-        "en": "Clinical reviews confirm that every checking or reassurance ritual reinforces threat circuits, while gradual response prevention retrains tolerance of uncertainty."
-      }
+      "live": true
     },
     {
-      "id": "wire-adhd-executive",
-      "date": "",
+      "id": "epmc-43202413",
+      "date": "2026-12-17",
       "cat": "brain",
       "tier": 1,
       "studyType": "Meta-Analysis / Guideline",
-      "source": "World Psychiatry · Lancet",
-      "url": "https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd",
-      "tool": "arena.html#daily",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106953",
+      "tool": "lab.html",
       "title": {
-        "ckb": "ڕێگای کاریگەر بۆ ADHD لە گەورەساڵاندا: دابەشکردنی کار بە هەنگاوی ١٠ خولەکی و ژینگەی بێ سەرقاڵی",
-        "ar": "أنجع استراتيجيات ADHD للبالغين: تقسيم المهام إلى خطوات من ١٠ دقائق وتقليل المشتتات البيئية",
-        "en": "Adult ADHD Management: Combining Clinical Care With 10-Minute Micro-Starts & Visual Cues"
+        "en": "Cortico-subcortical functional connectivity alterations, age-related differences, and molecular correlates in attention-deficit/hyperactivity disorder"
       },
       "summary": {
-        "ckb": "لێکۆڵینەوە نوێیەکان جەخت دەکەنەوە ADHD کێشەی «تەمبەڵی» نییە بەڵکو ڕێکخستنی دۆپامین و فەرمانە جێبەجێکارەکانە؛ ستراتیژی ڕوون و چارەسەری پزیشکی پێکەوە باشترین ئەنجام دەدەن.",
-        "ar": "تؤكد الأبحاث الحديثة أن ADHD ليس كسلاً بل اختلافاً في الوظائف التنفيذية؛ والجمع بين الرعاية الطبية والخطوات القصيرة المنظمة يحقق أفضل نتائج.",
-        "en": "Updated clinical consensus emphasizes that adult ADHD reflects executive regulation—not laziness—and responds best to clinical care plus externalized micro-routines."
-      }
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Li H et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
     },
     {
-      "id": "wire-compassion-criticism",
-      "date": "",
-      "cat": "therapy",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "Clinical Psychology Review",
-      "url": "https://www.apa.org/monitor/2023/06/compassion-mental-health",
-      "tool": "thought.html",
+      "id": "epmc-43198571",
+      "date": "2026-12-16",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Lancet Psychiatry",
+      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00374-3",
+      "tool": "daily.html",
       "title": {
-        "ckb": "هاوسۆزی لەگەڵ خۆت تەمبەڵت ناکات — بە پێچەوانەوە هاندەری گۆڕانکاری و کەمکردنەوەی خۆسەرزەنشتکردنە",
-        "ar": "التعاطف مع الذات لا يضعف الطموح — بل يقلل جلد الذات ويزيد المثابرة بعد الأخطاء",
-        "en": "Self-Compassion Boosts Resilience After Mistakes Without Reducing Motivation"
+        "en": "India's paraquat ban: enforce, then assess impact"
       },
       "summary": {
-        "ckb": "تاقیکردنەوەکان دەریانخستووە ئەو کەسانەی لە کاتی هەڵەدا وەک هاوڕێیەک قسە لەگەڵ خۆیان دەکەن، خێراتر هەڵدەستنەوە و کەمتر تووشی دڵەڕاوکێ دەبن.",
-        "ar": "تُظهر التجارب أن الأشخاص الذين يخاطبون أنفسهم بلطف عند الخطأ يتعافون أسرع ويواصلون التعلم بقلق أقل مقارنة بمن يمارسون النقد القاسي.",
-        "en": "Controlled trials show talking to yourself like a supportive friend after a setback reduces cortisol and increases follow-through compared with harsh self-criticism."
-      }
+        "en": "Peer-Reviewed Research published in Lancet Psychiatry (Singh PS. et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43197822",
+      "date": "2026-12-16",
+      "cat": "sleep",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag325",
+      "tool": "night.html",
+      "title": {
+        "en": "Placebo-Arm Responses in Dual Orexin Receptor Antagonist Trials for Insomnia: A Systematic Review and Time-Course Model-Based Meta-Analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Sleep (Iftikhar IH et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43197459",
+      "date": "2026-12-16",
+      "cat": "psychiatry",
+      "tier": 2,
+      "studyType": "Randomized Controlled Trial",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4247",
+      "tool": "daily.html",
+      "title": {
+        "en": "Inflammatory and Anhedonic Response to Immune Challenge in Major Depression: A Randomized Clinical Trial"
+      },
+      "summary": {
+        "en": "Randomized Controlled Trial published in JAMA Psychiatry (Figueroa-Hall LK et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43197453",
+      "date": "2026-12-16",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4213",
+      "tool": "daily.html",
+      "title": {
+        "en": "Early Adoption of the Medicare Behavioral Health Intensive Outpatient Program Benefit"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Ma Y et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43197419",
+      "date": "2026-12-16",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "JAMA Psychiatry",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4207",
+      "tool": "daily.html",
+      "title": {
+        "en": "An Energetic View of Mental Health"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Wu W et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43192533",
+      "date": "2026-12-15",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag323",
+      "tool": "night.html",
+      "title": {
+        "en": "Absence on a single night is not absence of disease: rethinking nocturnal SOREMPs in narcolepsy type 1"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Kawana F et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43192529",
+      "date": "2026-12-15",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Clinical / Cohort Study",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag322",
+      "tool": "night.html",
+      "title": {
+        "en": "Sleep-wake timing is central to adolescent sleep health: longitudinal cohort network analyses supporting adding circadian metrics to multidimensional sleep health"
+      },
+      "summary": {
+        "en": "Clinical / Cohort Study published in Sleep (Wong W et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43182231",
+      "date": "2026-12-14",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106795",
+      "tool": "daily.html",
+      "title": {
+        "en": "Substance use and long-term outcomes of schizophrenia spectrum disorders: A systematic review and meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Li Y et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43182228",
+      "date": "2026-12-14",
+      "cat": "brain",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs003329172610662x",
+      "tool": "lab.html",
+      "title": {
+        "en": "Disentangling domain-specific associations between negative symptoms, cognition, and real-world functioning in clinical high risk for psychosis: findings from the AMP® SCZ program"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (Kiakos D et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43182225",
+      "date": "2026-12-14",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106898",
+      "tool": "daily.html",
+      "title": {
+        "en": "Association between white matter structure and synaptic density in patients with schizophrenia spectrum disorder, healthy siblings, and controls"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (de Jager JE et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43182224",
+      "date": "2026-12-14",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Clinical / Cohort Study",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726105054",
+      "tool": "daily.html",
+      "title": {
+        "en": "Fertility and reproductive outcomes among women with psychiatric disorders: A population-based cohort study in Taiwan"
+      },
+      "summary": {
+        "en": "Clinical / Cohort Study published in Psychol Med (Liu YC et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43192320",
+      "date": "2026-12-12",
+      "cat": "psychiatry",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Behav Res Ther",
+      "url": "https://doi.org/10.1016%2Fj.brat.2026.105209",
+      "tool": "daily.html",
+      "title": {
+        "en": "Beyond the original cue: Perceptual and conceptual generalization of learned food cue reactivity"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Behav Res Ther (Houben K et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43170706",
+      "date": "2026-12-11",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag321",
+      "tool": "night.html",
+      "title": {
+        "en": "NREM-related parasympathetic and REM-related sympathetic activations intensify towards end of sleep in healthy individuals"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Rissanen M et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43170702",
+      "date": "2026-12-11",
+      "cat": "sleep",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Sleep",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag314",
+      "tool": "night.html",
+      "title": {
+        "en": "Editorial re: Hanif, et al.: Rethinking CPAP Adherence with Artificial Intelligence"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Sleep (Holmes JH et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43170294",
+      "date": "2026-12-11",
+      "cat": "youth",
+      "tier": 3,
+      "studyType": "Peer-Reviewed Research",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106102",
+      "tool": "study.html",
+      "title": {
+        "en": "The role of psychological flexibility, perinatal health literacy, postpartum self-care, and perceived social support in the mental health of women who experienced perinatal loss: A cross-lagged panel network analysis"
+      },
+      "summary": {
+        "en": "Peer-Reviewed Research published in Psychol Med (Li SN et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43192113",
+      "date": "2026-12-10",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102832",
+      "tool": "daily.html",
+      "title": {
+        "en": "Convergent validity of the Reading the Mind in the Eyes test: a meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Hudson CC et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43233659",
+      "date": "2026-12-09",
+      "cat": "psychiatry",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Clin Psychol Rev",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102834",
+      "tool": "daily.html",
+      "title": {
+        "en": "User engagement with digital parenting interventions: A systematic review and meta-analysis"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Li L et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
     }
   ]
 }
