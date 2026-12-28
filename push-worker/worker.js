@@ -1,146 +1,95 @@
-// Agaii Free Lock-Screen Web Push Worker (Cloudflare Workers — $0/month free tier)
-// Zero npm dependencies: uses native Web Crypto ES256 VAPID (RFC 8292) with privacy-first payloadless push.
-// Your server stores ONLY anonymous push endpoints + preferred hour & timezone offset (zero names, zero health data).
-// When the Worker pings a device, Agaii's local Service Worker (sw.js) renders the localized neutral reminder on-device.
+// Agaii daily reminder sender (Cloudflare Workers, free plan).
+// Stores only: the phone's push address and the chosen time(s). No names, no text, no health data.
+// Messages carry no content: sw.js on the phone picks a neutral sentence by itself.
+//
+// Storage (KV), one empty value per key so sending needs no extra reads:
+//   b:<bucket>:<id>  metadata {e: endpoint}   bucket = 2-minute step of the UTC day (0..719)
+//   r:<id>           metadata {b: [buckets]}  so a change or an opt-out removes the old times
+// The free plan allows 50 outside requests per run, so people who chose the same time
+// are spread over SPREAD runs (30 minutes) and one run sends at most MAX messages.
 
-const ALLOWED_ORIGINS = new Set([
-  'https://ahmed0sattar.github.io',
-  'http://localhost:8000',
-  'http://127.0.0.1:8000'
-]);
+const SITE = 'https://ahmed0sattar.github.io';
+const SPREAD = 15, MAX = 45, STEPS = 720;
+const HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^([a-z0-9-]+\.)+push\.apple\.com$/, /^([a-z0-9-]+\.)+notify\.windows\.com$/];
 
-function corsHeaders(req) {
-  const origin = req.headers.get('Origin') || '';
-  const allow = ALLOWED_ORIGINS.has(origin) ? origin : 'https://ahmed0sattar.github.io';
-  return {
-    'Access-Control-Allow-Origin': allow,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Vary': 'Origin'
-  };
+export function goodEndpoint(value) {
+  if (typeof value !== 'string' || value.length > 900) return false;
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && !u.port && !u.username && !u.password && HOSTS.some(h => h.test(u.hostname));
+  } catch { return false; }
 }
 
-function b64url(bytes) {
-  const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  let bin = '';
-  for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
+const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const enc = s => new TextEncoder().encode(s);
+const pad = n => String(n).padStart(3, '0');
+const hash = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc(s)));
+const bucketsFor = (slots, h) => [...new Set(slots.map(m => (Math.floor(m / 2) + h[0] % SPREAD) % STEPS))];
 
-function b64urlToBytes(str) {
-  const pad = '='.repeat((4 - (str.length % 4)) % 4);
-  const bin = atob((str + pad).replace(/-/g, '+').replace(/_/g, '/'));
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-
-async function importVapidPrivateKey(jwkJson) {
-  const jwk = typeof jwkJson === 'string' ? JSON.parse(jwkJson) : jwkJson;
-  return crypto.subtle.importKey(
-    'jwk',
-    jwk,
-    { name: 'ECDSA', namedCurve: 'P-256' },
-    false,
-    ['sign']
-  );
-}
-
-async function signVapidJwt(audience, subject, privKey) {
-  const header = b64url(new TextEncoder().encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
-  const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
-  const payload = b64url(new TextEncoder().encode(JSON.stringify({ aud: audience, exp, sub: subject })));
-  const unsigned = `${header}.${payload}`;
-  const sig = await crypto.subtle.sign(
-    { name: 'ECDSA', hash: 'SHA-256' },
-    privKey,
-    new TextEncoder().encode(unsigned)
-  );
-  return `${unsigned}.${b64url(sig)}`;
-}
-
-async function sendTicklePush(endpoint, env, privKey) {
-  const aud = new URL(endpoint).origin;
-  const jwt = await signVapidJwt(aud, env.VAPID_SUBJECT || 'mailto:agaii@example.com', privKey);
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Authorization': `vapid t=${jwt}, k=${env.VAPID_PUBLIC_KEY}`,
-      'TTL': '3600',
-      'Urgency': 'normal',
-      'Content-Length': '0'
-    }
-  });
-  return res.status;
-}
-
-async function keyFor(endpoint) {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));
-  return 'sub:' + b64url(digest);
+async function forget(env, id, buckets) {
+  await Promise.all([...buckets.map(b => env.SUBS.delete(`b:${pad(b)}:${id}`)), env.SUBS.delete('r:' + id)]);
 }
 
 export default {
   async fetch(req, env) {
-    const headers = corsHeaders(req);
+    const headers = { 'Access-Control-Allow-Origin': SITE, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Content-Type': 'application/json', 'Vary': 'Origin' };
+    const say = (status, body) => new Response(JSON.stringify(body), { status, headers });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
-    if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers });
+    if (req.headers.get('Origin') !== SITE) return say(403, { ok: false });
+    if (req.method !== 'POST') return say(405, { ok: false });
+    if (Number(req.headers.get('Content-Length') || 0) > 4000) return say(413, { ok: false });
 
-    const url = new URL(req.url);
     let body;
-    try { body = await req.json(); } catch { return new Response('Invalid JSON', { status: 400, headers }); }
+    try { body = await req.json(); } catch { return say(400, { ok: false }); }
+    if (!goodEndpoint(body?.endpoint)) return say(400, { ok: false });
 
-    const endpoint = body?.subscription?.endpoint || body?.endpoint;
-    if (typeof endpoint !== 'string' || !endpoint.startsWith('https://')) {
-      return new Response('Invalid push endpoint', { status: 400, headers });
+    const h = await hash(body.endpoint), id = b64url(h);
+    const old = (await env.SUBS.getWithMetadata('r:' + id)).metadata?.b || [];
+    const path = new URL(req.url).pathname;
+
+    if (path === '/unsubscribe') {
+      await forget(env, id, old);
+      return say(200, { ok: true });
     }
-    const id = await keyFor(endpoint);
+    if (path !== '/subscribe') return say(404, { ok: false });
 
-    if (url.pathname === '/subscribe') {
-      const hours = Array.isArray(body.hours)
-        ? [...new Set(body.hours.map(Number).filter(h => Number.isInteger(h) && h >= 0 && h <= 23))].slice(0, 4)
-        : [21];
-      const tzOffsetMin = Number.isFinite(Number(body.tzOffsetMin)) ? Math.max(-840, Math.min(840, Number(body.tzOffsetMin))) : -180;
-      await env.SUBS.put(id, JSON.stringify({ endpoint, hours, tzOffsetMin, updatedAt: Date.now() }));
-      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
-    }
-
-    if (url.pathname === '/unsubscribe') {
-      await env.SUBS.delete(id);
-      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
-    }
-
-    if (url.pathname === '/test') {
-      const privKey = await importVapidPrivateKey(env.VAPID_PRIVATE_JWK);
-      const status = await sendTicklePush(endpoint, env, privKey);
-      return new Response(JSON.stringify({ ok: status >= 200 && status < 300, status }), {
-        status: 200,
-        headers: { ...headers, 'Content-Type': 'application/json' }
-      });
-    }
-
-    return new Response('Not Found', { status: 404, headers });
+    const slots = Array.isArray(body.slots) ? body.slots.filter(m => Number.isInteger(m) && m >= 0 && m < 1440).slice(0, 4) : [];
+    if (!slots.length) return say(400, { ok: false });
+    const next = bucketsFor(slots, h);
+    if (next.length === old.length && next.every(b => old.includes(b))) return say(200, { ok: true });
+    await Promise.all(next.filter(b => !old.includes(b)).map(b => env.SUBS.put(`b:${pad(b)}:${id}`, '', { metadata: { e: body.endpoint } })));
+    await env.SUBS.put('r:' + id, '', { metadata: { b: next } });
+    await Promise.all(old.filter(b => !next.includes(b)).map(b => env.SUBS.delete(`b:${pad(b)}:${id}`)));
+    return say(200, { ok: true });
   },
 
-  // Runs every hour via wrangler.toml [triggers] crons = ["0 * * * *"]
-  async scheduled(_event, env) {
-    if (!env.VAPID_PRIVATE_JWK || !env.VAPID_PUBLIC_KEY) return;
-    const privKey = await importVapidPrivateKey(env.VAPID_PRIVATE_JWK);
-    const nowUtcMin = new Date().getUTCHours() * 60 + new Date().getUTCMinutes();
-    let cursor;
-    do {
-      const page = await env.SUBS.list({ prefix: 'sub:', cursor });
-      cursor = page.list_complete ? undefined : page.cursor;
-      for (const k of page.keys) {
-        const raw = await env.SUBS.get(k.name);
-        if (!raw) continue;
-        let rec;
-        try { rec = JSON.parse(raw); } catch { continue; }
-        // JS getTimezoneOffset() returns UTC - local (e.g. -180 for UTC+3 Iraq)
-        const localHour = Math.floor((((nowUtcMin - (rec.tzOffsetMin || 0)) % 1440) + 1440) % 1440 / 60);
-        if (!Array.isArray(rec.hours) || !rec.hours.includes(localHour)) continue;
-        const status = await sendTicklePush(rec.endpoint, env, privKey).catch(() => 0);
-        if (status === 404 || status === 410) await env.SUBS.delete(k.name);
-      }
-    } while (cursor);
+  // Every 2 minutes (see deploy.mjs)
+  async scheduled(event, env) {
+    const now = new Date(event.scheduledTime);
+    const bucket = Math.floor((now.getUTCHours() * 60 + now.getUTCMinutes()) / 2);
+    const prefix = `b:${pad(bucket)}:`;
+    const page = await env.SUBS.list({ prefix, limit: MAX });
+    if (!page.keys.length) return;
+    if (!page.list_complete) console.warn('More people than one run can reach at', prefix);
+
+    const key = await crypto.subtle.importKey('jwk', JSON.parse(env.VAPID_PRIVATE_JWK), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const tokens = {};
+    const token = aud => tokens[aud] ??= (async () => {
+      const head = b64url(enc(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+      const claims = b64url(enc(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: SITE + '/Agaii/' })));
+      const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc(head + '.' + claims));
+      return head + '.' + claims + '.' + b64url(sig);
+    })();
+
+    await Promise.all(page.keys.map(async k => {
+      const endpoint = k.metadata?.e, id = k.name.slice(prefix.length);
+      if (!goodEndpoint(endpoint)) return env.SUBS.delete(k.name);
+      try {
+        const res = await fetch(endpoint, { method: 'POST', redirect: 'manual', headers: { Authorization: `vapid t=${await token(new URL(endpoint).origin)}, k=${env.VAPID_PUBLIC_KEY}`, TTL: '7200', Urgency: 'normal' } });
+        await res.body?.cancel();
+        // The person removed the app or blocked notifications: forget them completely
+        if (res.status === 404 || res.status === 410) await forget(env, id, (await env.SUBS.getWithMetadata('r:' + id)).metadata?.b || [bucket]);
+      } catch { /* try again tomorrow */ }
+    }));
   }
 };

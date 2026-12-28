@@ -1,42 +1,18 @@
-# Agaii Free Lock-Screen Web Push Worker ($0/month)
+# Daily notifications
 
-Enables true background lock-screen Push Notifications on **iPhone (installed PWA)** and **Android** even when the browser is closed — with **zero personal data** stored on any server.
+Sends one empty "wake up" message at the time each person chose. The phone shows a neutral sentence by itself.
 
-## How Privacy Works
-- The Worker stores only an anonymous browser push endpoint, chosen hour(s), and timezone offset.
-- No names, emails, notes, or health text ever leave the user's device.
-- Each hour, the Worker sends a **payloadless Web Push** ping; Agaii’s local Service Worker (`sw.js`) wakes up on the phone and shows a neutral, localized Kurdish/Arabic/English reminder.
+**What is stored:** the phone's push address and the chosen time. No names, no text, no health data. Turning reminders off deletes it.
 
-## 4-Step Free Deployment (Cloudflare Free Tier)
+## Turn it on
+1. Cloudflare (free account): My Profile > API Tokens > Create Token > "Edit Cloudflare Workers" template, limited to one account.
+2. GitHub repo: Settings > Secrets and variables > Actions > New repository secret, named `CLOUDFLARE_API_TOKEN`.
+3. GitHub repo: Actions > "Turn on notifications" > Run workflow.
 
-1. **Generate VAPID keys (Node 22+):**
-   ```bash
-   node -e "
-   const { webcrypto: c } = require('crypto');
-   (async () => {
-     const kp = await c.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
-     const pub = Buffer.from(await c.subtle.exportKey('raw', kp.publicKey)).toString('base64url');
-     const priv = JSON.stringify(await c.subtle.exportKey('jwk', kp.privateKey));
-     console.log('VAPID_PUBLIC_KEY=' + pub);
-     console.log('VAPID_PRIVATE_JWK=' + priv);
-   })();
-   "
-   ```
+This fills in `push-config.json`, and the site then invites every visitor. While that file is empty, no invitation is shown.
+Never paste the token in a chat, an issue or a file.
 
-2. **Create a free KV namespace & paste its ID into `wrangler.toml`:**
-   ```bash
-   cd push-worker
-   npx wrangler login
-   npx wrangler kv namespace create SUBS
-   ```
+## Limits on the free plan
+About 500 people for each chosen time, and roughly 500 new sign-ups a day. A reminder arrives within 30 minutes of the chosen time.
 
-3. **Save your VAPID secrets and deploy:**
-   ```bash
-   npx wrangler secret put VAPID_PUBLIC_KEY
-   npx wrangler secret put VAPID_PRIVATE_JWK
-   npx wrangler secret put VAPID_SUBJECT   # e.g. mailto:your-email@example.com
-   npx wrangler deploy
-   ```
-
-4. **Connect Agaii (`remind.js`):**
-   Copy your deployed `https://agaii-push.<your-subdomain>.workers.dev` URL and `VAPID_PUBLIC_KEY` into `PUSH_CONFIG` near the top of `remind.js`, then push to GitHub Pages.
+Test: `node tests/push.mjs`
