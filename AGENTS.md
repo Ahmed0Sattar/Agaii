@@ -10,3 +10,5 @@ People may open this site on the worst day of their life. Safety comes before ne
 6. Every change goes in Kurdish Sorani, Arabic and English together.
 7. When a file changes, raise the number in `cacheName` in `sw.js`, and add new pages to its list.
 8. Nothing a visitor writes is sent anywhere. Saving on their device is opt-in.
+9. Facts and numbers need a real source. If you can’t check a percentage, leave it out. Say “can help”, not “proven” or “instantly”.
+10. Any place that asks for worries or feelings shows the emergency numbers next to it.
