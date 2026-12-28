@@ -1,0 +1,17 @@
+.steps{display:flex;gap:6px;margin:0 0 14px}
+.steps i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.steps i.on{background:#08817a}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;text-align:start;font-weight:normal;font-size:18px;line-height:1.6;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:16px}
+.opts button:hover{border-color:var(--teal)}
+.opts button span{font-size:25px;line-height:1;flex:none}
+.opts button.none{background:#006c71;color:#fff;border-color:#006c71;font-weight:bold;justify-content:center}
+.opts button.red{border-color:#d98a3d}
+.backq{background:none;border:0;color:var(--teal);min-height:46px;padding:4px 2px;text-decoration:underline;font-weight:normal}
+.calls{display:grid;gap:10px;margin:14px 0}
+.calls a{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 20px;border-radius:16px;background:#a5341f;color:#fff;text-decoration:none;font-weight:bold}
+.calls a b{font-size:26px}
+.also{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.also a{display:flex;align-items:center;min-height:54px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;line-height:1.5}
+.also a:hover{border-color:var(--teal)}
+#stage h2{font-size:20px;margin:22px 0 8px}

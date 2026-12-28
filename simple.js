@@ -41,6 +41,7 @@ const groups=[
   [page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','بۆ دوو کەس|لشخصين|For two people'],
   [page('say'),'چی بڵێم؟|ماذا أقول؟|What should I say?','وشە بۆ گفتوگۆی قورس|كلمات للحوارات الصعبة|Words for hard conversations']]],
  ['کۆرس و خوێندن|الدورات والدراسة|Courses and study',[
+  [page('start'),'کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?','ڕێنیشاندەری یەک خولەک|دليل الدقيقة|A one-minute guide'],
   [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
   [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],
   [page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','بۆ مێشکێک کە دەڵێت «ئەی ئەگەر؟»|لعقل يقول «ماذا لو؟»|For a “What if?” mind'],
@@ -79,6 +80,8 @@ play.querySelector('h2').after(filters);
 wrap.append(play);
 // Keep support actions together and avoid a second directory link below them.
 if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
+{const start=make('a','start39','<span aria-hidden="true">🧭</span><b>'+t('لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?')+'</b><small>'+t('یەک خولەک، یەک هەنگاوی گونجاو بۆ تۆ|دقيقة واحدة وخطوة تناسبك|One minute, one step that fits you')+'</small><i aria-hidden="true">'+arrow+'</i>');
+ start.href=page('start');q('.four32')?.append(start);}
 const feel=q('.feel32');
 if(feel){
  for(const heading of [...feel.querySelectorAll('h2')]){

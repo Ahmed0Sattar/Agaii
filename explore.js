@@ -61,6 +61,7 @@ function directory(){
    [page('thought'),t('تاقیکردنەوەی بیرێک|مراجعة فكرة مقلقة|3-minute thought check')]]],
   ['بابەت و کۆرس|المواضيع والدورات|Topics and courses',[
    tools.topics,tools.academy,tools.paths,
+   [page('start'),t('کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?')],
    [page('course'),t('کۆرسی CBT|دورة CBT|CBT course')],
    [page('anxiety-course'),t('کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course')],
    [page('sleep-course'),t('کۆرسی خەو|دورة النوم|Sleep course')],
@@ -194,6 +195,7 @@ function installSearch(page){
  }
  add(1,i?'#support':'#help','یارمەتی|الدعم|Get help','emergency urgent help مساعدة طوارئ فریاکەوتن suicide suicidal kill myself i want to die self harm hurt myself خۆکوشتن خۆم بکوژم دەمەوێت بمرم نامەوێت بژیم ئازاری خۆم دەدەم انتحار أريد أن أموت أقتل نفسي أؤذي نفسي لا أريد العيش')
  add(1,page('creator'),'دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator','creator studio');
+ add(1,page('start'),'لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?','start here which course guide where do i begin help me choose کام کۆرس لە کوێوە دەستپێک ڕێنیشاندەر من أين أبدأ أي دورة دليل')
  add(1,page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','worry anxiety course gad overthinking what if stress uncertainty نیگەرانی بیرکردنەوەی زۆر دڵەڕاوکێ قلق توتر تفكير زائد')
  add(1,page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','worry journal prediction overthinking diary نیگەرانی پێشبینی دەفتەر قلق دفتر توقع')
  add(1,page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','sleep course insomnia cbt-i cannot sleep wake at night tired ramadan fajr night shift بێخەوی خەوم نایەت شەو ڕەمەزان أرق لا أنام نوم رمضان')
