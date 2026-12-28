@@ -110,6 +110,68 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
   row.append(heading);
   if(q('.toolOpen'))row.append(tools);
   choices.before(row);
+  // Choose a perspective, without storing a role or personal information.
+  const modes=[
+   ['ژیانی ڕۆژانە|الحياة اليومية|Everyday life','M12 21C-7 9 5 0 12 8C19 0 31 9 12 21Z'],
+   ['قوتابیان|الطلبة|Students','M2 9L12 4 22 9 12 14Z M6 12V17Q12 21 18 17V12M22 9V15',
+    'وانەیەک بخوێنەوە، پاشان بەبێ سەیرکردن باسی بکە.|اقرأ درساً ثم اشرحه من ذاكرتك.|Read a lesson, then explain it from memory.',
+    ['academy','dictionary','lab','study'],
+    'چۆن تێگەیشتنت تاقی دەکەیتەوە؟|كيف تختبر فهمك؟|Can you teach it back?',
+    'کتێبەکە دابخە. چەمکەکە بە یەک ڕستە پێناسە بکە و نموونەیەک بهێنەوە. پاشان بەراوردی بکە.|أغلق الدرس. عرّف المفهوم بجملة وأعطِ مثالاً ثم قارن إجابتك بالدرس.|Close the lesson. Define the idea in one sentence, give a new example, then check both against the lesson.'],
+   ['دەروونناسان|الأخصائيون النفسيون|Psychologists','M3 4H17V14H9L5 18V14H3Z M20 8H22V19H19V22L15 19H11V17M7 9H13',
+    'بۆ فێرکاری و ڕاهێنان، تەنها نموونەی خەیاڵی بەکاربهێنە.|للتعليم والتدريب، استخدم أمثلة خيالية فقط.|Practise explaining an idea using a fictional example.',
+    ['course','thought','say','worry-journal'],
+    'ڕاهێنان لە جیاکردنەوەی ڕووداو و لێکدانەوە|تمرين لفصل الحدث عن تفسيره|Separate an event from its interpretation',
+    '«هاوڕێکەم وەڵامی نەدامەوە.» چی دەزانیت؟ چی گریمانە دەکەیت؟ دوو ئەگەری دیکە باس بکە.|«صديقي لم يردّ». ماذا تعرف؟ ماذا تفترض؟ اذكر تفسيرين آخرين.|“My friend hasn’t replied.” What do you know? What are you assuming? Offer two other explanations.'],
+   ['پزیشکانی دەروونی|الأطباء النفسيون|Psychiatrists','M4 3V8A6 6 0 0 0 16 8V3M4 3H6M16 3H14M10 14V16A5 5 0 0 0 20 16V13M20 13A2 2 0 1 0 20 9A2 2 0 1 0 20 13',
+    'لێکۆڵینەوەکان بخوێنەوە و سەرچاوە سەرەکییەکان بپشکنە.|راجع الأبحاث وتحقق من المصادر الأصلية.|Review research and check the original sources.',
+    ['news','dictionary','sleep-course','visit'],
+    'پێش گفتوگۆ لەسەر توێژینەوەیەک|قبل مناقشة دراسة|Journal club checklist',
+    'کێ بەشداری کرد؟ چی بەراورد کرا؟ چ ئەنجامێک پێورا؟ چی سنووری بەکارهێنانی ئەنجامەکان دیاری دەکات؟|من شارك؟ ما المقارنة؟ ما النتيجة المقاسة؟ ما حدود تطبيق النتائج؟|Who took part? What was compared? Which outcome was measured? What limits how the results apply elsewhere?']
+  ];
+  const picker=make('div','modes40 wrap');
+  picker.setAttribute('role','group');
+  picker.setAttribute('aria-label',t('ڕێگایەک هەڵبژێرە|اختر مسارك|Choose your space'));
+  const panel=make('section','space40 wrap');
+  panel.id='space40';
+  panel.hidden=true;
+  const catalog=new Map(groups.flatMap(([,items])=>items.map(item=>[item[0],item])));
+  const buttons=modes.map(([label,path],index)=>{
+   const btn=make('button','', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+t(label));
+   btn.type='button';
+   btn.setAttribute('aria-controls',index?panel.id:'everyday40');
+   btn.onclick=()=>selectSpace(index);
+   picker.append(btn);
+   return btn;
+  });
+  choices.id='everyday40';
+  row.after(picker,panel);
+  function selectSpace(index){
+   buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(index===j)));
+   root.dataset.space=String(index);
+   panel.replaceChildren();
+   panel.hidden=!index;
+   if(!index)return;
+   const [label,,intro,links,question,answer]=modes[index];
+   const title=make('h3','',t(label));
+   title.id='spaceHeading40';
+   panel.setAttribute('aria-labelledby',title.id);
+   const list=make('div','resources40');
+   for(const key of links){
+    const item=catalog.get(page(key));
+    if(!item)continue;
+    const [url,name,detail]=item;
+    const link=make('a','','<b>'+t(name)+'</b><small>'+t(detail)+'</small><i aria-hidden="true">'+arrow+'</i>');
+    link.href=url;
+    list.append(link);
+   }
+   const practice=make('details','practice40');
+   practice.append(make('summary','',t(question)),make('p','',t(answer)));
+   panel.append(title,make('p','',t(intro)),list,practice);
+   if(index>=2)panel.append(make('small','notice40',t('تەنها بۆ فێربوونە. زانیاریی نەخۆش مەنووسە. بۆ بڕیاری پزیشکی بەکاری مەهێنە.|للتعليم فقط. لا تدخل بيانات المرضى ولا تعتمد عليه لاتخاذ قرارات سريرية.|For education only. Do not enter patient information or use these tools for clinical decisions.')));
+  }
+  selectSpace(0);
+
   chat.after(start);
   const actions=make('div','launchers');
   chat.before(actions);
