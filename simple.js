@@ -220,7 +220,7 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
    recall.append(make('summary','',prompt),make('p','',answer));
    body.replaceChildren(make('h3','',heading),make('p','',explanation),recall);
   }
-  const safety=make('a','safe41',t('ئەگەر مەترسیی دەستبەجێ هەیە، ئێستا پەیوەندی بە فریاکەوتن بکە. ژمارەکان|عند وجود خطر فوري اتصل بالطوارئ الآن. أرقام المساعدة|In immediate danger, contact emergency services now. See help numbers'));
+  const safety=make('a','safe41',t('ئەگەر مەترسیی دەستبەجێ هەیە، ئێستا پەیوەندی بکە: ١٢٢ لە کوردستان، ٩١١ لە شوێنەکانی تری عێراق.|عند وجود خطر فوري اتصل الآن: ١٢٢ في كوردستان، ٩١١ في باقي العراق.|In immediate danger, call now: 122 in Kurdistan, 911 in the rest of Iraq.'));
   safety.href='#'+helpId;
   safety.onclick=()=>dialog.close();
   const refs=make('div','refs41');
