@@ -41,6 +41,7 @@ const groups=[
   [media+'#podcast','ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio','١٠ ئەڵقە و ڕاهێنانی دەنگی|١٠ حلقات وجلسات صوتية|10 episodes & guided sessions'],
   [media+'#relax','تێکەڵکەری دەنگی ئارام|مازج الأصوات الهادئة|Calm Sound Mixer','٤ چینی دەنگ بەبێ ئینتەرنێت|٤ طبقات صوتية بلا إنترنت|4 offline ambient layers']]],
  ['کۆرس و خوێندن|الدورات والدراسة|Courses & Study',[
+  [page('start'),'کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?','ڕێنیشاندەری یەک خولەک|دليل الدقيقة|A one-minute guide'],
   [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],
   [page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','بۆ مێشکێک کە دەڵێت «ئەی ئەگەر؟»|لعقل يقول «ماذا لو؟»|For a “What if?” mind'],
   [page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','١٠ وانە بۆ شەوێکی ئارامتر|١٠ دروس لليلة أهدأ|10 lessons for calmer nights'],
@@ -87,6 +88,8 @@ play.querySelector('h2').after(filters);
 wrap.append(play);
 // Keep support actions together and avoid a second directory link below them.
 if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
+{const start=make('a','start39','<span aria-hidden="true">🧭</span><b>'+t('لە کوێوە دەست پێ بکەم؟|من أين أبدأ؟|Where do I start?')+'</b><small>'+t('یەک خولەک، یەک هەنگاوی گونجاو بۆ تۆ|دقيقة واحدة وخطوة تناسبك|One minute, one step that fits you')+'</small><i aria-hidden="true">'+arrow+'</i>');
+ start.href=page('start');q('.four32')?.append(start);}
 const feel=q('.feel32');
 if(feel){
  for(const heading of [...feel.querySelectorAll('h2')]){
