@@ -36,3 +36,4 @@ input::placeholder{color:var(--muted)}
 #choices{max-height:30dvh;overflow-y:auto;padding-inline:3px}
 #choices button[data-topic$="2"],#choices button[data-topic="done"]{background:var(--teal);color:var(--panel)}
 @media(max-height:620px){#choices{flex-wrap:wrap;max-height:110px}body{min-height:620px}}
+.callRow{display:flex;gap:8px;margin:8px 0 2px}.callRow .call{flex:1;margin:0;text-align:center;padding:4px 8px;font-size:.92rem;line-height:1.35}

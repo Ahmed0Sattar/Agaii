@@ -303,7 +303,7 @@ function renderForm(){
   $('visUrgent').innerHTML=
     '<b>'+t('ئەگەر مەترسیی دەستبەجێ هەیە:|في حال وجود خطر فوري:|If there is immediate danger:')+'</b> '+
     t(
-      'ئەگەر ئێستا بیر لە زیانگەیاندن بە خۆت دەکەیتەوە یان ئازاری توندی سنگ و هەناسەتەنگیت هەیە، چاوەڕێی نۆرەی کلینیک مەکە — پەیوەندی بە <a href="tel:122" dir="ltr">122</a> بکە یان بچۆ نزیکترین فریاکەوتن.|إذا كانت لديك أفكار فورية لإيذاء النفس أو ألم صدر حاد، لا تنتظر موعد العيادة — اتصل بـ <a href="tel:122" dir="ltr">122</a> أو توجّه لأقرب طوارئ.|If you feel unsafe right now or have new chest pain/severe breathlessness, do not wait for an appointment — call <a href="tel:122" dir="ltr">122</a> or go to emergency care.'
+      'ئەگەر ئێستا بیر لە زیانگەیاندن بە خۆت دەکەیتەوە یان ئازاری توندی سنگ و هەناسەتەنگیت هەیە، چاوەڕێی نۆرەی کلینیک مەکە — پەیوەندی بە <a href="tel:122" dir="ltr">122</a> (دەرەوەی کوردستان <a href="tel:911" dir="ltr">911</a>) بکە یان بچۆ نزیکترین فریاکەوتن.|إذا كانت لديك أفكار فورية لإيذاء النفس أو ألم صدر حاد، لا تنتظر موعد العيادة — اتصل بـ <a href="tel:122" dir="ltr">122</a> (خارج كوردستان <a href="tel:911" dir="ltr">911</a>) أو توجّه لأقرب طوارئ.|If you feel unsafe right now or have new chest pain/severe breathlessness, do not wait for an appointment — call <a href="tel:122" dir="ltr">122</a> (<a href="tel:911" dir="ltr">911</a> outside Kurdistan) or go to emergency care.'
     );
 
   $('lblReason').textContent=t('١. بە وشەی خۆت: چی وای لێکردیت بیر لە سەردانی پزیشک بکەیتەوە؟|١. بكلماتك: ما أكثر ما يدفعك لزيارة الطبيب الآن؟|1. In your own words: What brings you in today?');

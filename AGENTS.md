@@ -1,0 +1,12 @@
+# Rules for any person or AI tool that edits Agaii
+
+People may open this site on the worst day of their life. Safety comes before new features.
+
+1. **Before changing `chat.js`, and again before publishing, run** `node tests/chat-safety.mjs`. If it fails, don't publish. Add phrases to `tests/chat-phrases.json`; never remove any.
+2. In the chat, danger and violence are checked before everything else. The emergency buttons stay visible at the top and first in every reply. When the chat doesn't understand, it shows emergency help. It never gives a diagnosis or medicine advice.
+3. **Emergency numbers:** Kurdistan Region 122 (ambulance), 104 (police), 119 (family violence). The rest of Iraq: 911. Always show both 122 and 911. Don't change a number without an official source.
+4. Every health article keeps its red "get help right away" box and its sources. No doses, no self-harm methods, and no weights, calories or diet tips on the eating disorder pages.
+5. Keep the label that says no doctor has reviewed the text until a real doctor has.
+6. Every change goes in Kurdish Sorani, Arabic and English together.
+7. When a file changes, raise the number in `cacheName` in `sw.js`, and add new pages to its list.
+8. Nothing a visitor writes is sent anywhere. Saving on their device is opt-in.

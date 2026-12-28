@@ -11,3 +11,5 @@ article>ul li::marker{color:var(--teal)}
 .plan33 b{display:block;font-size:1.1em}
 .plan33 small{color:#defffa}
 .plan33:hover b{text-decoration:underline}
+.urgent .region{margin-top:12px;padding-top:10px;border-top:1px solid #f0b8ad}
+.urgent .region a{display:inline;min-height:0;margin:0;padding:0;background:none;color:#9b2c1f;font-weight:700;text-decoration:underline}

@@ -31,7 +31,7 @@ main .calm32 .intro-grid,.compact main .calm32 .welcome{padding-block:26px}
 .now32,.play32v{padding-block:8px 26px}
 .now32 h2,.play32v h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.5;margin:0}
 .now32 p{color:var(--ink);margin:8px 0 16px;line-height:1.8}
-.calls32{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calls32{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .calls32 a{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;padding:14px 6px;border-radius:18px;background:#9b2c1f;color:#fff;text-decoration:none;line-height:1.5}
 .calls32 b{font-size:1.7rem;line-height:1.3}
 .calls32 span{font-size:.9rem}
