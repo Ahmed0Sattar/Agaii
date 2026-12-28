@@ -124,7 +124,7 @@ html.simple main .intro.calm32 h1:lang(en){font:500 clamp(2.8rem,4.4vw,4rem)/1.0
 }
 
 /* Audience switcher and learning spaces */
-.simple:not([data-view=home]) :is(.modes40,.space40),
+.simple:not([data-view=home]) :is(.modes40,.space40,.case41),
 .simple[data-space]:not([data-space="0"]) :is(.four32,.dailyHub,.personal,.feel32,.strips34),
 .simple .space40[hidden]{display:none!important}
 .simple .modes40,.simple .resources40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}

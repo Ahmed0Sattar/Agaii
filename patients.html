@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="same-origin">
 <title>Agaii · Virtual patients</title>
 <style>
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ footer a{display:inline-block}
 .secondary{background:none;border:0;text-decoration:underline}
 @media(max-width:590px){.grid{grid-template-columns:1fr}body{padding-inline:13px}header{padding:10px 0}main{padding-top:16px}}
 </style>
-</head>
+<script defer src="count.js"></script></head>
 <body>
 <header><a id="home" href="./">Agaii</a><nav></nav></header>
 <main></main><footer></footer>
@@ -120,6 +120,7 @@ function draw(focus=true){
  });
  node(footer,'p',t('تەنها بۆ ڕاهێنانە. پشکنینی کلینیکیی سەربەخۆ نەکراوە. هیچ وەڵامێک هەڵناگیرێت.|للتدريب فقط. لم تتم مراجعة المحتوى سريرياً بشكل مستقل. لا تُحفظ الإجابات.|For training only. No independent clinical review yet. Responses are not saved.'));
  node(footer,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Urgent help')).href=home+(lang?'#support':'#help');
+ node(footer,'p',t('ئەگەر خۆت بیر لە مردن یان زیانگەیاندن بە خۆت دەکەیتەوە، ئێستا پەیوەندی بکە: ١٢٢ لە کوردستان، ٩١١ لە شوێنەکانی تری عێراق.|إذا كنت أنت تفكر في الموت أو إيذاء نفسك فاتصل الآن: ١٢٢ في كوردستان، ٩١١ في باقي العراق.|If you yourself are thinking about death or self-harm, call now: 122 in Kurdistan, 911 in the rest of Iraq.'));
  if(phase==='list'){
   node(main,'h1',t(title));
   node(main,'p',t('دوو کەسی گەورەی خەیاڵی. پرسیار هەڵبژێرە، گوێ بگرە و بڕیار بدە. باس لە بیری خۆکوشتن دەکرێت.|حالتان لشخصين بالغين من الخيال. اختار أسئلتك، اقرأ الإجابات واتخذ قرارك. تتضمن المقابلات أسئلة عن الانتحار.|Two fictional adults. Choose your questions, read their replies and decide what comes next. Both interviews include questions about suicide.'));

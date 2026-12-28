@@ -146,9 +146,10 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
   });
   choices.id='everyday40';
   row.after(picker,panel);
+  let space=0;
   function selectSpace(index){
    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(index===j)));
-   root.dataset.space=String(index);
+   space=index;
    panel.replaceChildren();
    panel.hidden=!index;
    if(!index)return;
@@ -170,7 +171,8 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
    panel.append(title,make('p','',t(intro)),list,practice);
    if(index>=2)panel.append(make('small','notice40',t('تەنها بۆ فێربوونە. زانیاریی نەخۆش مەنووسە. بۆ بڕیاری پزیشکی بەکاری مەهێنە.|للتعليم فقط. لا تدخل بيانات المرضى ولا تعتمد عليه لاتخاذ قرارات سريرية.|For education only. Do not enter patient information or use these tools for clinical decisions.')));
   }
-  selectSpace(0);
+  buttons[0].hidden=true;
+  selectSpace(1);
   // One fictional case, four perspectives. No answers or role choices are stored.
   const perspectives=[
    ['چۆن قسە دەست پێ بکەم؟|شلون أبدأ الكلام؟|How could I start a conversation?',
@@ -234,7 +236,7 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
   }
   dialog.append(top,story,views,body,safety,make('small','',t('تەنها بۆ فێربوونە. پشکنینی کلینیکیی سەربەخۆ نەکراوە.|للتعليم فقط. لم يخضع لمراجعة سريرية مستقلة.|Education only. No independent clinical review.')),refs);
   document.body.append(dialog);
-  feature.onclick=()=>{render41(Number(root.dataset.space));dialog.showModal();dialog.scrollTop=0};
+  feature.onclick=()=>{render41(space);dialog.showModal();dialog.scrollTop=0};
 
 
   chat.after(start);
@@ -257,6 +259,22 @@ if(feel){
   if(heading.id)summary.id=heading.id;
   heading.replaceWith(details);details.append(summary,links);
  }
+}
+
+/* A calmer home page: the first choices stay open, everything else waits in two folds */
+{
+ const home=feel||q('.four32'),fold=(id,icon,name,hint,items)=>{
+  items=items.filter(Boolean);if(!items.length)return null;
+  const box=make('details','fold44 wrap');box.id=id;
+  box.append(make('summary','','<span aria-hidden="true">'+icon+'</span><b>'+t(name)+'</b><small>'+t(hint)+'</small>'),...items);
+  return box;
+ };
+ const day=fold('myday44','🌿','ڕۆژەکەم|يومي|My day','پێنج خولەک بۆ خۆت، یاری، پۆدکاست و بیرهێنانەوە|خمس دقائق لنفسك ولعبة وبودكاست وتذكير|Five minutes for you, a game, a podcast and reminders',[q('.dailyHub'),q('.personal')]);
+ const work=fold('work44','🎓','بۆ قوتابی و پسپۆڕان|للطلبة والمختصين|For students and professionals','وانە، نموونەی خەیاڵی و هەواڵی توێژینەوە|دروس وحالات خيالية وأخبار الأبحاث|Lessons, fictional cases and research news',[q('.modes40'),q('#space40'),...document.querySelectorAll('.case41')]);
+ if(home&&q('.four32')!==home)q('.four32').after(home);
+ home?.after(...[day,work].filter(Boolean));
+ // People who chose to track their day want it open
+ try{if(day&&JSON.parse(localStorage.getItem('agaii.hub.v1')||'null'))day.open=true}catch{}
 }
 
 /* Which blocks belong together */

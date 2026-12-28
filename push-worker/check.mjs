@@ -17,6 +17,8 @@ for (let n = 1; ; n++) {
 const results = [
   ['other sites are refused', await ask('/subscribe', { endpoint: pretend, slots: [1080] }, 'https://example.com'), '403'],
   ['a phone can join', await ask('/subscribe', { endpoint: pretend, slots: [1080] }), '200'],
+  ['an unnamed page is refused', await ask('/count', {}), '400'],
+  ['totals can be read', await fetch(endpoint + '/totals', { headers: { Origin } }).then(async r => r.status + ' ' + (await r.text()).slice(0, 60)), '200'],
   ['a phone can leave', await ask('/unsubscribe', { endpoint: pretend }), '200']
 ];
 for (const [what, got, want] of results) console.log(got.startsWith(want) ? '✓' : '✗', what, '→', got);
