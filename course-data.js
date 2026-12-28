@@ -155,6 +155,7 @@ P ڕەفتاری خۆپاراستن، وەک خۆدوورخستنەوە لە چ�
 P چارەسەری تایبەت بە ترسی کۆمەڵایەتی لەسەر ئەمانە کار دەکات: سەرنج بۆ دەرەوە، تاقیکردنەوەی بێ خۆپاراستن، و واز لە «پشکنینی دوای ڕووداو». NICE بۆ یەکێک لە شێوازەکانی تا ١٤ دانیشتنی ٩٠ خولەکی باس دەکات.|العلاج المتخصص يعمل على: توجيه الانتباه للخارج، والتجربة دون سلوكيات أمان، وترك «محاكمة ما بعد الموقف». يذكر NICE لأحد النماذج حتى ١٤ جلسة مدة كل منها ٩٠ دقيقة.|Specialist CBT works on outward attention, trying situations without safety behaviours, and dropping the “post-mortem”. For one model NICE describes up to 14 sessions of 90 minutes.
 E دانا لە میوانیدا تەنها سەیری دەستی خۆی دەکرد. ئەمجارە بڕیاری دا سێ شت دەربارەی کەسی بەرامبەر بزانێت. گفتوگۆکە ئاسانتر ڕۆیشت.|كان دانا في الضيافة يراقب يديه فقط. هذه المرة قرر أن يعرف ثلاثة أشياء عن الشخص أمامه. سار الحديث أسهل.|At gatherings Dana watched only his own hands. This time he decided to learn three things about the other person. The talk went more easily.
 D لە گفتوگۆی داهاتوودا سەرنجت لەسەر دەنگ و وشەی کەسەکە بێت. دواتر بنووسە: چیم بینی کە پێشتر نەمدەبینی؟|في الحديث القادم ركّز على صوت الشخص وكلماته. ثم اكتب: ماذا لاحظت هذه المرة؟|In your next conversation, focus on the person’s voice and words. Then write: what did I notice that I usually miss?
+L social-course.html
 Q لە گفتوگۆدا سەرنجت لەسەر چی دابنێیت؟|على ماذا تركّز أثناء الحديث؟|Where should your attention go in a conversation?
 + لەسەر قسەی کەسی بەرامبەر|على كلام الشخص الآخر|On what the other person says
 - لەسەر لەرزینی دەستم|على ارتجاف يدي|On my shaking hands
