@@ -617,7 +617,7 @@ function showInstall(){
     if(isIOS()){
       guide([
         [SHARE,'دوگمەی Share دابگرە. ئەگەر نایبینیت، سەرەتا ••• دابگرە.|اضغط زر المشاركة (Share). إن لم تجده فاضغط ••• أولاً.|Tap Share. If you don’t see it, tap ••• first.'],
-        [PLUS,'بڕۆ خوارەوە و «Add to Home Screen» هەڵبژێرە.|انزل واختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).|Scroll down and choose “Add to Home Screen”.'],
+        [PLUS,'«Add to Home Screen» هەڵبژێرە. ئەگەر نایبینیت، «View More» دابگرە یان بڕۆ خوارەوە.|اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen). إن لم تجده فاضغط «عرض المزيد» (View More) أو انزل للأسفل.|Choose “Add to Home Screen”. If you don’t see it, tap “View More” or scroll down.'],
         [CHECK,'«Open as Web App» با کراوە بێت، دواتر «Add» دابگرە.|اترك «Open as Web App» مفعّلاً ثم اضغط «إضافة» (Add).|Leave “Open as Web App” on, then tap “Add”.']
       ],[finish,no]);
       return;
@@ -626,7 +626,10 @@ function showInstall(){
     deferredInstall=null;window.agaiiInstallEvent=null;
     try{
       e.prompt();
-      if((await e.userChoice)?.outcome==='accepted'){remember({no:3,day:dayNum()},INSTALL);bar.remove();setTimeout(()=>offer().catch(()=>{}),4000);return}
+      if((await e.userChoice)?.outcome==='accepted'){remember({no:3,day:dayNum()},INSTALL);
+        h.textContent=t('✓ ئاگایی زیاد دەکرێت|✓ تجري إضافة ئاگایی|✓ Agaii is being added');h.setAttribute('role','status');
+        words.querySelector('p').textContent=t('چەند چرکەیەکی تر لە شاشەی مۆبایلەکەت یان لیستی ئەپەکاندا دەیبینیت.|ستجده خلال ثوانٍ على شاشة هاتفك أو في قائمة التطبيقات.|In a few seconds you’ll find it on your home screen or in your app list.');
+        row.remove();setTimeout(()=>{bar.remove();offer().catch(()=>{})},6000);return}
     }catch{}
     refuse(INSTALL);bar.remove();
   };
