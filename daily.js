@@ -12,7 +12,7 @@ try{
 }catch{}
 function persist(){
  if(!save)return true;
- try{localStorage.setItem(key,JSON.stringify({days}));$('error').textContent='';return true}catch{problem();return false}
+ try{localStorage.removeItem('agaii.daily.off');localStorage.setItem(key,JSON.stringify({days}));$('error').textContent='';return true}catch{problem();return false}
 }
 // Evening questions from My Day, now the prompt for the journal line
 const evening=[
@@ -85,10 +85,10 @@ box=>{
  add(label,'span',t('ڕۆژەکانم لەم وێبگەڕەدا بژمێرە|احسب أيامي في هذا المتصفح|Count my days in this browser'));
  check.onchange=()=>{
  if(check.checked){save=true;if(!persist())save=false}
- else try{localStorage.removeItem(key);save=false;days=[day];$('error').textContent=''}catch{problem()}
+ else try{localStorage.removeItem(key);localStorage.setItem('agaii.daily.off','1');save=false;days=[day];$('error').textContent=''}catch{problem()}
  draw();box.querySelector('.keep input').focus({preventScroll:true})
  };
- add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم مۆبایلەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
+ add(box,'small',t('تەنها بەرواری ڕۆژەکان لەم ئامێرەدا دەمێنێتەوە. هیچ شتێک نانێردرێت.|تبقى تواريخ الأيام فقط على هذا الجهاز. لا يُرسل شيء.|Only the dates stay on this device. Nothing is sent.'));
  const note=add(box,'section','','note');
  const h=add(note,'label',t(at(evening,day+ask)));h.htmlFor='line';
  add(note,'button',t('پرسیارێکی تر|سؤال آخر|Another question'),'plain',()=>{ask++;h.textContent=t(at(evening,day+ask))});
@@ -107,7 +107,10 @@ box=>{
  }catch{status.textContent=t('پاشەکەوت نەکرا.|لم يتم الحفظ.|Could not save.')}
  };
  const tomorrow=add(box,'div','','tomorrow');add(tomorrow,'small',t('چیرۆکی سبەی|قصة الغد|Tomorrow’s story'));add(tomorrow,'b',t(at(stories,day+1)[1]));
+ window.agaiiRemind?.(add(box,'div'),{lang:langs[i],days:30});
  const links=add(box,'div','','more');
+ add(links,'a',t('پرسیارێک بۆ خێزان یان هاوڕێ|سؤال للعائلة أو صديق|A question for family or a friend')).href=page('question');
+ add(links,'a',t('بەرنامەی کورت|برامج قصيرة|Short programmes')).href=page('program');
  for(const [p,s] of [['#myday','پلانی ڕۆژەکەم|خطة يومي|Plan my day'],['today','ڕاهێنانی زیاتر|تمارين أكثر|More practice'],['weekly','هەفتەکەم|أسبوعي|My week']])add(links,'a',t(s)).href=p[0]==='#'?p:page(p);
  if(navigator.share)add(links,'button',t('بۆ هاوڕێیەک بینێرە|أرسلها لصديق|Send to a friend'),'plain',()=>navigator.share({title:t('ئەمڕۆ · ئاگایی|اليوم · Agaii|Today · Agaii'),url:new URL(page('daily'),location.href).href}).catch(()=>{}));
  add(links,'button',t('دووبارە بیبینە|شاهدها مجدداً|Go through it again'),'plain',()=>{answer=null;mood=null;turn=0;noted=false;draft='';go(0)})

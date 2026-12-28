@@ -1,0 +1,27 @@
+@font-face{font-family:Ag;src:url(Regular.woff)}@font-face{font-family:Ag;font-weight:700;src:url(Bold.woff)}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#143f45;font:17px/1.65 Ag,system-ui,sans-serif}
+header,main{width:min(730px,93%);margin:auto}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;padding:14px 0}a{color:inherit;font-weight:bold;text-decoration:none;padding:9px}#home{font-size:1.22rem}
+button,select{cursor:pointer;min-height:46px;font:inherit;color:inherit;border:1px solid #c3dbd4;border-radius:15px;background:white;padding:9px 15px;max-width:100%}
+button:hover,select:hover{background:#edf8ef;border-color:#26756c}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d37a2e;outline-offset:3px}
+.banner{background:#19575b;position:relative;isolation:isolate;color:white;overflow:hidden;border-radius:24px;min-height:150px;display:flex;align-items:center}
+.banner svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15464b 4%,#15464bc9 40%,transparent 72%);z-index:-1}
+[dir=rtl] .banner svg,[dir=rtl] .banner:before{transform:scaleX(-1)}
+.banner div{padding:22px;width:64%}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4.8vw,36px);line-height:1.36}small{color:#ffda9c;letter-spacing:.15em}
+section{background:white;margin:14px auto;border:1px solid #dce7e1;border-radius:23px;padding:clamp(16px,4vw,30px);display:grid;gap:15px}
+.row{justify-content:space-between}.row select{flex:1;min-width:0;font-weight:bold}
+h2{font-size:1.26rem;outline:none}.scene,.reply{padding:17px;border-radius:17px;background:#f1f6f4}
+.reply{border-inline-start:5px solid #3c8b82}.mine{color:#38625e;font-size:.95rem}
+.choice{display:flex;align-items:center;gap:14px;text-align:start;padding:15px;font-weight:bold}
+.choice b{flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#e0f3eb;color:#196158}
+.choice+.choice b{background:#fff0d9;color:#85521b}
+.primary{background:#14695f;color:white}.primary:hover{background:#0e4d4b}
+.think{background:#fff2d9;padding:18px;border-radius:16px}
+summary{cursor:pointer;font-weight:bold}details p{margin-top:10px;border-top:1px solid #dce7e1;padding-top:8px}
+footer{text-align:center;padding-bottom:32px;overflow-wrap:anywhere}footer button{background:transparent}
+@media(max-width:500px){.banner svg{width:130%;inset-inline-start:-15%}.banner div{padding:15px}.row select{flex-basis:100%}section{gap:12px}.choice{padding:12px}nav{gap:4px}}

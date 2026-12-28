@@ -1,0 +1,45 @@
+/* Agaii Poli 12 Exam & Parents Survival Suite */
+.p12-wrap{
+  margin:18px 0 22px;padding:20px 22px;border-radius:22px;
+  background:linear-gradient(135deg,var(--hero,#e6f7fc),var(--wash,#f1f8fa));
+  border:1px solid var(--line,#d9e6eb);
+}
+.p12-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
+}
+.p12-head h2{margin:0;font-size:1.25rem;color:var(--ink,#102e48)}
+.p12-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;
+  background:var(--button,#006f79);color:#fff;font-size:.9rem;font-weight:700;
+}
+.p12-sub{margin:0 0 14px;color:var(--text,#405d70);font-size:.94rem;line-height:1.75}
+.p12-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.p12-bar label{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--ink,#102e48)}
+.p12-bar input[type="date"]{
+  min-height:40px;padding:4px 10px;border-radius:10px;
+  border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);color:var(--ink,#102e48);
+}
+.p12-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:7px 15px;border-radius:12px;font-size:.9rem;font-weight:700;
+  border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);color:var(--ink,#102e48);
+  cursor:pointer;text-decoration:none;
+}
+.p12-btn:hover{border-color:var(--primary,#006f79)}
+.p12-btn.go{background:var(--button,#006f79);color:#fff;border-color:transparent}
+.p12-btn.wa{background:#14864b;color:#fff;border-color:transparent}
+.p12-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.p12-tab{
+  min-height:44px;padding:8px 12px;border-radius:13px;font-weight:700;font-size:.92rem;
+  border:1px solid var(--line,#d9e6eb);background:var(--white,#fff);color:var(--ink,#102e48);cursor:pointer;
+}
+.p12-tab[aria-selected="true"]{background:var(--button,#006f79);color:#fff;border-color:transparent}
+.p12-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+@media(max-width:640px){.p12-list{grid-template-columns:1fr}}
+.p12-item{
+  background:var(--white,#fff);border:1px solid var(--line,#d9e6eb);
+  border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.75;color:var(--text,#405d70);
+}
+.p12-item b{display:block;color:var(--ink,#102e48);margin-bottom:3px;font-size:.96rem}
+.p12-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.p12-status{font-size:.88rem;font-weight:700;color:var(--primary,#006f79)}

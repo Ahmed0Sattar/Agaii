@@ -167,15 +167,6 @@ function program(){
  if(done.size)btn('actions',t('دەستپێکردنەوە|إعادة البدء|Restart'),()=>{if(confirm(t('پێشکەوتنی ئەم بەرنامەیە بسڕیتەوە؟|مسح تقدّم هذا البرنامج؟|Reset this plan?'))){done.clear();step=0;write()}})
 }
 function reminder(){
- const neutral=t('کاتێک بۆ خۆم|وقت لنفسي|Time for myself');
- screen.innerHTML='<section class="card"><h2>'+neutral+'</h2><p>'+t('فایلەکە بۆ ڕۆژژمێرەکەت زیاد بکە. بیرهێنانەوەی ڕۆژانە بۆ ٣٠ ڕۆژە، بەبێ تێبینی و هەست. کەسانی تری ڕۆژژمێری هاوبەش دەیبینن. ئاگادارکردنەوە و سڕینەوە لە ڕۆژژمێرەکەتە.|أضف الملف إلى تقويمك لتذكير يومي لمدة ٣٠ يوماً بلا ملاحظات أو بيانات مزاج. قد يظهر لمستخدمي التقويم المشترك. تحكّم بالتنبيهات والحذف من التقويم.|Import the file into your calendar for 30 daily reminders. The title is shown above. No journal data is included. Shared calendar users may see the event. Manage alerts or delete the series in your calendar app.')+'</p><label>'+t('کاتی ناوخۆیی|الوقت المحلّي|Local time')+'<input type="time" id="time" value="20:00"></label><a id="reminder" download="personal-time.ics">'+t('داگرتنی فایل|تنزيل ملف التقويم|Download calendar file')+'</a></section>';
- function build(){
- if(url)URL.revokeObjectURL(url);$('reminder').hidden=!$('time').value;if(!$('time').value)return;
- const [h,m]=$('time').value.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);
- const pad=x=>String(x).padStart(2,'0'),stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(h)+pad(m)+'00';
- const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Personal//Calendar//EN','BEGIN:VEVENT','UID:'+Date.now()+'@personal.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+stamp,'DURATION:PT10M','RRULE:FREQ=DAILY;COUNT=30','SUMMARY:'+neutral,'CLASS:PRIVATE','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+neutral,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
- url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));$('reminder').href=url
- }
- $('time').oninput=build;build()
+ screen.innerHTML='<section class="card" id="remindBox"></section>';window.agaiiRemind($('remindBox'),{lang:root.lang,days:30})
 }
 })();

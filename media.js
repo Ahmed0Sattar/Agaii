@@ -1,11 +1,12 @@
 (()=>{
 const root=document.documentElement,n=['ckb','ar','en'].indexOf(root.lang),t=s=>s.split('|')[n],$=id=>document.getElementById(id),studio=$('studio'),home=['./','ar.html','en.html'][n];
 try{const v=localStorage.getItem('agaii-theme');root.dataset.palette=v;root.classList.toggle('dark',v==='midnight'||v==='dark')}catch{}
-$('heading').textContent=t('دەنگ و چیرۆک|صوت وقصص|Listen & explore');$('notice').textContent=t('چیرۆک، ڕاهێنان و یاری بۆ فێربوون. ئەنجامەکان پاشەکەوت ناکرێن.|قصص وتمارين وألعاب للتعلّم. لا تُحفظ النتائج.|Stories, exercises and games for learning. Results are not saved.');
+$('heading').textContent=t('دەنگ و چیرۆک|صوت وقصص|Listen & explore');$('notice').textContent=t('پۆدکاست، چیرۆک و ڕاهێنان بە سۆرانی. شوێنی گوێگرتنەکەت تەنها لەم ئامێرەدا دەمێنێتەوە.|بودكاست وقصص وتمارين. موضع الاستماع يبقى على جهازك فقط.|Podcasts, stories and exercises. Your listening position stays on this device only.');
 $('return').href=$('back').href=home;$('return').textContent=t('گەڕانەوە بۆ ئاگایی|العودة إلى الدليل|Back to Agaii');
 const simLink=document.getElementById('simLink')||document.createElement('a');simLink.id='simLink';simLink.className='source';simLink.style.cssText='display:inline-flex;margin-inline-end:16px;min-height:44px;align-items:center';simLink.href='conversations.html?lang='+root.lang;simLink.textContent=['ڕاهێنانی گفتوگۆ','تدريب على الحوار','Conversation practice'][['ckb','ar','en'].indexOf(root.lang)];$('notice').after(simLink);
 const keys=['storiesAudio','explain','relax','senses','quiz','games','podcast'],labels=['چیرۆک|قصص|Stories','ڕوونکردنەوە|شروحات|Animations','پشوودان|استرخاء|Relax','هەستەکان|الحواس|Grounding','ڕاست یان هەڵە|صح أم خطأ|Quiz','یاری|ألعاب|Games','پۆدکاست|بودكاست|Podcasts'];
 $('tabs').innerHTML=keys.map((k,j)=>'<a href="#'+k+'">'+t(labels[j])+'</a>').join('');
+if(!n)$('tabs').prepend($('tabs').lastElementChild);
 const btn=(id,label,fn,cls='')=>{const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;$(id).append(b);return b};
 const next=t('دواتر|التالي|Next'),again=t('سەرلەنوێ|إعادة|Restart'),pause=t('ڕاگرتن|إيقاف مؤقت|Pause'),play=t('دەستپێکردن|ابدأ|Start'),more=t('زیاتر بخوێنەوە|اقرأ المزيد|Read more');
 let timer,context,gain,utter,player,halt=()=>{};
@@ -47,16 +48,17 @@ function stories(j=0){
  stop();layout();scene(j);
  const names=['نامەیەکی بێ وەڵام|رسالة بلا رد|An unanswered message','گوێ بگرم یان یارمەتیت بدەم؟|أستمع أم أساعد؟|Listen or help?','یەکەم هەنگاوی خوێندن|أول خطوة للدراسة|Starting to study'];
  const ep=episodes[j],script=[ep[3],arabic[j],ep[2]][n];
- $('under').innerHTML='<audio controls preload="none" dir="ltr" src="listen'+j+'.mp3"></audio><small>'+t('دەنگی دەستکرد بە ئینگلیزی|صوت اصطناعي بالإنجليزية|English synthetic narration')+'</small><div id="local" class="row"></div>';
+ const english='<audio controls preload="none" dir="ltr" src="listen'+j+'.mp3"></audio><small>'+t('دەنگی دەستکرد بە ئینگلیزی|صوت اصطناعي بالإنجليزية|English synthetic narration')+'</small>';
+ $('under').innerHTML='<div id="local" class="row"></div>'+(n===2?english:'<details class="recall17"><summary>'+t('گوێگرتن بە ئینگلیزی|الاستماع بالإنجليزية|Listen')+'</summary>'+english+'</details>');
  player=$('under').querySelector('audio');
  $('side').innerHTML='<div class="stack" id="tracks"></div><div id="captions">'+script+'</div><a class="source" href="'+home+'#'+ep[1]+'">'+more+'</a>';
  names.forEach((name,k)=>{const b=btn('tracks',t(name),()=>stories(k));b.setAttribute('aria-pressed',k===j);b.insertAdjacentHTML('afterbegin','<span>0'+(k+1)+'</span>')});
  if(n===2)return;
- const label=t('گوێگرتن بە سۆرانی|استمع بالعربية|Listen'),none=t('دەنگی سۆرانی لەم ئامێرەدا بەردەست نییە.|الصوت العربي غير متاح على هذا الجهاز.|Voice unavailable');
+ const label=t('گوێگرتن بە سۆرانی|استمع بالعربية|Listen');
  function voices(){
   if(utter)return;
   $('local').replaceChildren();const v=speech?.getVoices().find(x=>x.localService&&x.lang.toLowerCase().split(/[-_]/)[0]===root.lang);
-  if(!v){$('local').textContent=none;return}
+  if(!v)return;
   const b=btn('local',label,()=>{if(utter){utter=null;speech.cancel();b.textContent=label;return}
    player.pause();const u=new SpeechSynthesisUtterance(script);u.voice=v;u.lang=v.lang;utter=u;
    u.onend=()=>{if(utter===u){utter=null;b.textContent=label}};u.onerror=()=>{if(utter===u){utter=null;b.textContent=none}};
@@ -80,49 +82,112 @@ function explain(j=0){
  const auto=btn('actions',play,()=>{if(timer)return quiet();if(k===2)k=0;draw();auto.textContent=pause;timer=setInterval(()=>{k++;draw();if(k===2)quiet()},6500)},'go');
  const forward=btn('actions',next,()=>{quiet();k=(k+1)%3;draw()});quiet();draw()
 }
-function sound(type,volume){
- if(context){context.close();context=null;gain=null}
- if(!type)return;
- const c=context=new (window.AudioContext||window.webkitAudioContext)();c.resume();
- gain=c.createGain();gain.gain.value=0;gain.gain.linearRampToValueAtTime(volume/100,c.currentTime+.35);gain.connect(c.destination);
- const rate=c.sampleRate,buffer=c.createBuffer(2,rate*12,rate);
- for(let ch=0;ch<2;ch++){
- const data=buffer.getChannelData(ch);let low=0,slow=0;
- for(let a=0;a<data.length;a++){
- const x=Math.random()*2-1,s=a/rate;
- low+=.16*(x-low);slow+=.02*(x-slow);
- data[a]=type===1?.25*x+.35*low:type===2?(low+1.2*slow)*(.57+.3*Math.sin(s*Math.PI/3)+.1*Math.cos(s*Math.PI/1.5)):slow*1.4
+let mixerNodes=null;
+function stopMixer(){
+ if(mixerNodes){try{mixerNodes.ctx.close()}catch{}mixerNodes=null}
+}
+function ensureMixer(levels){
+ if(!mixerNodes){
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  const ctx=new Ctx();ctx.resume();
+  const master=ctx.createGain();master.gain.value=.85;master.connect(ctx.destination);
+  const rate=ctx.sampleRate,len=rate*10;
+  const makeBuf=kind=>{
+   const buf=ctx.createBuffer(2,len,rate);
+   for(let ch=0;ch<2;ch++){
+    const d=buf.getChannelData(ch);let low=0,slow=0,brown=0;
+    for(let a=0;a<len;a++){
+     const x=Math.random()*2-1,s=a/rate;
+     low+=.16*(x-low);slow+=.02*(x-slow);
+     brown=(brown+.02*x)/1.02;
+     if(kind===0)d[a]=.22*x+.34*low; // Rain
+     else if(kind===1)d[a]=(low+1.2*slow)*(.57+.3*Math.sin(s*Math.PI/3)+.1*Math.cos(s*Math.PI/1.5)); // Ocean
+     else if(kind===2)d[a]=slow*1.35; // Forest
+     else d[a]=Math.max(-1,Math.min(1,brown*3.4)); // Brown Noise (Focus/ADHD)
+    }
+    if(kind===0||kind===2){
+     for(let a=0;a<(kind===0?220:6);a++){
+      const at=Math.floor(Math.random()*rate*9.6),f=kind===0?700+Math.random()*1600:1800+Math.random()*700,dur=kind===0?.02:.25;
+      for(let j=0;j<rate*dur&&at+j<len;j++){
+       const x=j/rate;d[at+j]+=.06*Math.sin(2*Math.PI*(f*x+340*x*x))*Math.sin(Math.PI*x/dur)**2;
+      }
+     }
+    }
+   }
+   return buf;
+  };
+  const gains=[0,1,2,3].map(kind=>{
+   const g=ctx.createGain();g.gain.value=0;g.connect(master);
+   const src=ctx.createBufferSource();src.buffer=makeBuf(kind);src.loop=true;src.connect(g);src.start();
+   return g;
+  });
+  mixerNodes={ctx,master,gains};
  }
- if(type!==2)for(let a=0;a<(type===1?280:6);a++){
- const at=Math.floor(Math.random()*rate*11.6),f=type===1?700+Math.random()*1700:1800+Math.random()*800,duration=type===1?.02:.27;
- for(let j=0;j<rate*duration;j++){
- const x=j/rate;data[at+j]+=.065*Math.sin(2*Math.PI*(f*x+380*x*x))*Math.sin(Math.PI*x/duration)**2
- }
- }
- }
- const src=c.createBufferSource();src.buffer=buffer;src.loop=true;src.connect(gain);src.start()
+ mixerNodes.gains.forEach((g,k)=>g.gain.setTargetAtTime((levels[k]||0)/100,mixerNodes.ctx.currentTime,.08));
 }
 function relax(){
- layout();scene(6);let duration=60,remaining=60,type=0,running=false,deadline;
- const cues=['دانیشە و شوێنی پێکانت هەست پێ بکە.|اجلس براحة ولاحظ موضع قدميك.|Settle comfortably and notice where your feet rest.','بە ئاسایی هەناسە بدە، بەبێ فشار.|تنفّس بطبيعتك دون إجبار.|Let your breath move naturally, without forcing it.','ئەگەر ئاسوودەیت شانەکانت شل بکە.|أرخِ كتفيك إن كان ذلك مريحاً.|Let your shoulders soften if that feels comfortable.','گوێ لە دەنگێکی نزیک بگرە.|لاحظ صوتاً قريباً.|Notice one sound nearby.','سەرنج بدە ڕەنگێک لە دەوروبەرت.|لاحظ لوناً حولك.|Find one color around you.','بە هێواشی سەرنجت بگەڕێنەوە بۆ ژوورەکە.|أعد انتباهك برفق إلى الغرفة.|Gently bring your attention back to the room.'];
- $('side').innerHTML='<h2>'+t('پشوویەکی کورت|استراحة قصيرة|A short pause')+'</h2><small>'+t('بە دەنگی دەستکرد. ئەگەر نارەحەت بوویت بوەستە.|أصوات محاكاة. توقّف إن شعرت بانزعاج.|Simulated soundscapes. Stop if uncomfortable.')+'</small><div class="row" id="lengths"></div><div class="row" id="sounds"></div><label>'+t('بەرزی دەنگ|مستوى الصوت|Volume')+'<input type="range" id="vol" min="0" max="80" value="22"></label><div class="row" id="actions"></div><small id="warn"></small>';
+ layout();scene(6);
+ let duration=180,remaining=180,running=false,deadline;
+ let levels=[35,0,0,20]; // Rain + Brown Noise default
+ const layers=[
+  'باران|مطر|Rain',
+  'شەپۆلی دەریا|أمواج البحر|Ocean waves',
+  'دارستان|غابة|Forest',
+  'دەنگی قاوەیی (سەرنج)|ضوضاء بنية (تركيز)|Brown noise (Focus)'
+ ];
+ const presets=[
+  ['خەو|نوم|Sleep',[45,25,0,20]],
+  ['خوێندن و سەرنج|دراسة وتركيز|Study & Focus',[15,0,0,55]],
+  ['ئارامیی قووڵ|هدوء عميق|Deep Calm',[25,35,30,10]],
+  ['بێدەنگ|صمت|Silence',[0,0,0,0]]
+ ];
+ const cues=['دانیشە و شوێنی پێکانت هەست پێ بکە.|اجلس براحة ولاحظ موضع قدميك.|Settle comfortably and notice where your feet rest.','بە ئاسایی هەناسە بدە، بەبێ فشار.|تنفّس بطبيعتك دون إجبار.|Let your breath move naturally, without forcing it.','ئەگەر ئاسوودەیت شانەکانت شل بکە.|أرخِ كتفيك إن كان ذلك مريحاً.|Let your shoulders soften if that feels comfortable.','گوێ لە دەنگە ئارامەکان بگرە.|استمع للأصوات الهادئة.|Notice the calm layers of sound.','سەرنج بدە ڕەنگێک لە دەوروبەرت.|لاحظ لوناً حولك.|Find one color around you.','بە هێواشی سەرنجت بگەڕێنەوە بۆ ژوورەکە.|أعد انتباهك برفق إلى الغرفة.|Gently bring your attention back to the room.'];
+ $('side').innerHTML=
+  '<h2>'+t('تێکەڵکەری دەنگی ئارام|مازج الأصوات الهادئة|Ambient Sound Mixer')+'</h2>'+
+  '<small>'+t('دەنگەکان تێکەڵ بکە بۆ خەو، خوێندن یان ئارامبوونەوە. ١٠٠٪ بێ ئینتەرنێت کار دەکات.|امزج الأصوات للنوم أو الدراسة أو الهدوء. يعمل ١٠٠٪ دون إنترنت.|Blend calm offline soundscapes for sleep, studying, or relaxation.')+'</small>'+
+  '<div class="mix-presets" id="presets"></div>'+
+  '<div class="mix-grid" id="mixGrid"></div>'+
+  '<div class="row" id="lengths"></div>'+
+  '<div class="row" id="actions"></div>'+
+  '<small id="warn"></small>';
  $('under').innerHTML='<div class="read"><b dir="ltr" class="big" id="clock"></b><p role="status" id="cueText"></p></div>';
- function tune(){try{sound(running?type:0,$('vol').value)}catch{$('warn').textContent=t('دەنگ بەردەست نییە|الصوت غير متاح|Audio unavailable')}}
- function draw(){
- $('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
- const cue=remaining?t(cues[Math.floor((duration-remaining)/10)%6]):t('تەواو بوو|انتهت الجلسة|Session complete');
- if($('cueText').textContent!==cue)$('cueText').textContent=cue;
- toggle.textContent=running?pause:remaining===duration?play:remaining?t('بەردەوامبوون|متابعة|Resume'):again;
- [...$('lengths').children].forEach((b,j)=>b.setAttribute('aria-pressed',duration===[60,180,300][j]));
- [...$('sounds').children].forEach((b,j)=>b.setAttribute('aria-pressed',type===j))
+
+ function syncAudio(){
+  const active=running&&levels.some(v=>v>0);
+  if(!active){stopMixer();return}
+  try{ensureMixer(levels);$('warn').textContent=''}
+  catch{$('warn').textContent=t('دەنگ بەردەست نییە|الصوت غير متاح|Audio unavailable')}
  }
- function freeze(){running=false;clearInterval(timer);tune();draw()}
- for(const min of [1,3,5])btn('lengths',min+' '+t('خولەک|د|min'),()=>{duration=remaining=min*60;freeze()});
- ['بێدەنگ|صمت|Silent','باران|مطر|Rain','شەپۆل|أمواج|Ocean','دارستان|غابة|Forest'].forEach((v,j)=>btn('sounds',t(v),()=>{type=j;tune();draw()}));
- $('vol').oninput=()=>{if(gain)gain.gain.setTargetAtTime($('vol').value/100,context.currentTime,.04)};
- const toggle=btn('actions',play,()=>{if(running)return freeze();if(!remaining)remaining=duration;deadline=performance.now()+remaining*1000;running=true;tune();draw();timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));if(!remaining)freeze();else draw()},200)},'go');
- btn('actions',again,()=>{remaining=duration;freeze()});draw();
- const blur=()=>{if(document.hidden&&running)freeze()};document.addEventListener('visibilitychange',blur);halt=()=>document.removeEventListener('visibilitychange',blur)
+ function drawSliders(){
+  const grid=$('mixGrid');grid.replaceChildren();
+  layers.forEach((lbl,k)=>{
+   const row=document.createElement('div');row.className='mix-row';
+   const name=document.createElement('b');name.textContent=t(lbl);
+   const inp=document.createElement('input');inp.type='range';inp.min='0';inp.max='80';inp.value=String(levels[k]);
+   const val=document.createElement('span');val.textContent=levels[k]+'%';
+   inp.oninput=()=>{levels[k]=Number(inp.value);val.textContent=levels[k]+'%';if(running)syncAudio()};
+   row.append(name,inp,val);grid.append(row);
+  });
+ }
+ function draw(){
+  $('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+  const cue=remaining?t(cues[Math.floor((duration-remaining)/10)%6]):t('تەواو بوو|انتهت الجلسة|Session complete');
+  if($('cueText').textContent!==cue)$('cueText').textContent=cue;
+  toggle.textContent=running?pause:remaining===duration?play:remaining?t('بەردەوامبوون|متابعة|Resume'):again;
+  [...$('lengths').children].forEach((b,j)=>b.setAttribute('aria-pressed',duration===[60,180,300,900,1500][j]));
+ }
+ function freeze(){running=false;clearInterval(timer);syncAudio();draw()}
+ presets.forEach(([lbl,vals])=>btn('presets',t(lbl),()=>{levels=vals.slice();drawSliders();if(running)syncAudio()}));
+ for(const min of [1,3,5,15,25])btn('lengths',min+' '+t('خولەک|د|min'),()=>{duration=remaining=min*60;freeze()});
+ const toggle=btn('actions',play,()=>{
+  if(running)return freeze();
+  if(!remaining)remaining=duration;
+  deadline=performance.now()+remaining*1000;running=true;syncAudio();draw();
+  timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));if(!remaining)freeze();else draw()},200);
+ },'go');
+ btn('actions',again,()=>{remaining=duration;freeze()});
+ drawSliders();draw();
+ halt=()=>{stopMixer()}
 }
 function exercise(quiz){
  layout();let j=0,score=0;
@@ -150,32 +215,125 @@ function exercise(quiz){
  })
  }draw()
 }
-const pods=[[5,"پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes","هاوڕێیەکت پێت دەڵێت، ئەمشەو دەتوانیت یارمەتیم بدەیت؟ هێشتا بیرت لە کارەکانی خۆت نەکردووەتەوە، کە دەڵێیت بەڵێ. جارێکی تر، کەمێک کات بە خۆت بدە. بڵێ، با سەیری بەرنامەکەم بکەم، تا کاتژمێر شەش وەڵامت دەدەمەوە. ئەگەر ئەمشەو نەتتوانی، دەتوانیت بڵێیت، ئەمشەو کاتم نییە، بەڵام سبەی نیو کاتژمێرم هەیە. ئەگەر سبەیش کاتت نییە، پێویست ناکات بەڵێن بدەیت.","يسألك صديق إن كنت تستطيع مساعدته الليلة. تقول نعم قبل أن تتذكر التزاماتك. في المرة القادمة، امنح نفسك وقتاً. قل له «دعني أراجع جدولي وأرد عليك بحلول السادسة». إذا لم تستطع الليلة، يمكنك أن تقول «لست متفرغاً الليلة، لكن لدي نصف ساعة غداً». وإن لم يكن لديك وقت غداً أيضاً، فلا داعي لأن تعده بذلك.","A friend asks for help tonight. You say yes before you’ve thought about your own plans. Next time, give yourself a moment. Try “Let me check my schedule. I’ll get back to you by six.” If tonight won’t work, you could say “I can’t tonight, but I have half an hour tomorrow.” If tomorrow is full too, you can leave out that offer.","چۆن کات بۆ بیرکردنەوە داوا دەکەیت؟|كيف تطلب مهلة للتفكير؟|How could you ask for time to think?","با بەرنامەکەم ببینم، تا شەش وەڵامت دەدەمەوە.|دعني أراجع جدولي وأرد عليك بحلول السادسة.|Let me check my schedule. I’ll get back to you by six."],[1,"سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?","ئەمڕۆ کێ کارێکی بچووکی بۆ کردی؟ ڕەنگە هاوڕێیەکت لە وانەدا شوێنێکی بۆ گرتبیت. دەتوانیت تەنها بڵێیت سوپاس. بەڵام ئەم جارە دوو شت زیاد بکە. چی کرد؟ چ سوودێکی بۆ تۆ هەبوو؟ بۆ نموونە، سوپاس کە شوێنت بۆ گرتم. کاتێک درەنگ گەیشتم، زوو دانیشتم و توانیم گوێ لە وانەکە بگرم. ئێستا نۆرەی تۆیە. دەتەوێت سوپاسی کێ بکەیت؟","من قدّم لك خدمة صغيرة اليوم؟ ربما حجز لك صديق مقعداً في المحاضرة. يمكنك أن تكتفي بكلمة شكراً. جرّب هذه المرة إضافة شيئين. ماذا فعل؟ وكيف أفادك؟ مثلاً «شكراً لأنك حجزت لي مقعداً. وصلت متأخراً واستطعت أن أجلس فوراً وأتابع المحاضرة». الآن دورك. من تريد أن تشكر؟","Who did something small for you today? Maybe a friend saved you a seat in class. You could simply say thanks. This time, add two details. What did they do? How did it help? “Thanks for saving me a seat. I arrived late and could sit down straight away and follow the lecture.” Your turn. Who would you like to thank?","کام دوو وردەکاری زیاد دەکەیت؟|ما التفصيلان اللذان تضيفهما؟|Which two details can you add?","چی کرد و چۆن یارمەتیت دا.|ماذا فعل وكيف ساعدك.|What they did and how it helped you."],[2,"تەنها یەک دێڕ|سطر واحد فقط|Just one line","دەتهەوێت ڕاپۆرتێک بنووسیت، بەڵام هەر سەیری پەڕە سپییەکە دەکەیت. با کارەکە بچووک بکەینەوە. ئەگەر هاوڕێیەکت بپرسێت، ڕاپۆرتەکەت لەسەر چییە، چی پێ دەڵێیت؟ هەمان وەڵام بنووسە. بۆ نموونە، دەمەوێت بزانم قوتابیان لە کاتی پشوودا چی دەکەن. ئێستا یەک دێڕت هەیە. دەتوانیت دواتر بیگۆڕیت. ئەگەر ئامادەیت، پرسیارێکی تر لە ژێری بنووسە.","تريد كتابة تقرير وتظل تحدّق في الصفحة البيضاء. لنصغّر المهمة. لو سألك صديق عن موضوع تقريرك، ماذا ستقول؟ اكتب إجابتك كما هي. مثلاً «أريد أن أعرف ماذا يفعل الطلاب في الاستراحة». أصبح لديك سطر يمكنك تعديله لاحقاً. إن كنت مستعداً، اكتب تحته سؤالاً آخر.","You want to write a report, but you keep staring at a blank page. Let’s make the task smaller. If a friend asked what your report was about, what would you say? Write that answer down. “I want to know what students do during breaks.” Now you have one line. You can edit it later. If you’re ready, add another question underneath.","بۆ یەکەم دێڕ چی دەنووسیت؟|ماذا تكتب في السطر الأول؟|What could go on the first line?","وەڵامەکەت بۆ هاوڕێکەت، بە وشەی خۆت.|إجابتك لصديقك بكلماتك أنت.|Your answer to your friend, in your own words."]];
+const pods=[
+ [5,"پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes","هاوڕێیەکت پێت دەڵێت، ئەمشەو دەتوانیت یارمەتیم بدەیت؟ هێشتا بیرت لە کارەکانی خۆت نەکردووەتەوە، کە دەڵێیت بەڵێ. جارێکی تر، کەمێک کات بە خۆت بدە. بڵێ، با سەیری بەرنامەکەم بکەم، تا کاتژمێر شەش وەڵامت دەدەمەوە. ئەگەر ئەمشەو نەتتوانی، دەتوانیت بڵێیت، ئەمشەو کاتم نییە، بەڵام سبەی نیو کاتژمێرم هەیە. ئەگەر سبەیش کاتت نییە، پێویست ناکات بەڵێن بدەیت.","يسألك صديق إن كنت تستطيع مساعدته الليلة. تقول نعم قبل أن تتذكر التزاماتك. في المرة القادمة، امنح نفسك وقتاً. قل له «دعني أراجع جدولي وأرد عليك بحلول السادسة». إذا لم تستطع الليلة، يمكنك أن تقول «لست متفرغاً الليلة، لكن لدي نصف ساعة غداً». وإن لم يكن لديك وقت غداً أيضاً، فلا داعي لأن تعده بذلك.","A friend asks for help tonight. You say yes before you’ve thought about your own plans. Next time, give yourself a moment. Try “Let me check my schedule. I’ll get back to you by six.” If tonight won’t work, you could say “I can’t tonight, but I have half an hour tomorrow.” If tomorrow is full too, you can leave out that offer.","چۆن کات بۆ بیرکردنەوە داوا دەکەیت؟|كيف تطلب مهلة للتفكير؟|How could you ask for time to think?","با بەرنامەکەم ببینم، تا شەش وەڵامت دەدەمەوە.|دعني أراجع جدولي وأرد عليك بحلول السادسة.|Let me check my schedule. I’ll get back to you by six.","sorani0.mp3"],
+ [1,"سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?","ئەمڕۆ کێ کارێکی بچووکی بۆ کردی؟ ڕەنگە هاوڕێیەکت لە وانەدا شوێنێکی بۆ گرتبیت. دەتوانیت تەنها بڵێیت سوپاس. بەڵام ئەم جارە دوو شت زیاد بکە. چی کرد؟ چ سوودێکی بۆ تۆ هەبوو؟ بۆ نموونە، سوپاس کە شوێنت بۆ گرتم. کاتێک درەنگ گەیشتم، زوو دانیشتم و توانیم گوێ لە وانەکە بگرم. ئێستا نۆرەی تۆیە. دەتەوێت سوپاسی کێ بکەیت؟","من قدّم لك خدمة صغيرة اليوم؟ ربما حجز لك صديق مقعداً في المحاضرة. يمكنك أن تكتفي بكلمة شكراً. جرّب هذه المرة إضافة شيئين. ماذا فعل؟ وكيف أفادك؟ مثلاً «شكراً لأنك حجزت لي مقعداً. وصلت متأخراً واستطعت أن أجلس فوراً وأتابع المحاضرة». الآن دورك. من تريد أن تشكر؟","Who did something small for you today? Maybe a friend saved you a seat in class. You could simply say thanks. This time, add two details. What did they do? How did it help? “Thanks for saving me a seat. I arrived late and could sit down straight away and follow the lecture.” Your turn. Who would you like to thank?","کام دوو وردەکاری زیاد دەکەیت؟|ما التفصيلان اللذان تضيفهما؟|Which two details can you add?","چی کرد و چۆن یارمەتیت دا.|ماذا فعل وكيف ساعدك.|What they did and how it helped you.","sorani1.mp3"],
+ [2,"تەنها یەک دێڕ|سطر واحد فقط|Just one line","دەتەوێت ڕاپۆرتێک بنووسیت، بەڵام هەر سەیری پەڕە سپییەکە دەکەیت. با کارەکە بچووک بکەینەوە. ئەگەر هاوڕێیەکت بپرسێت، ڕاپۆرتەکەت لەسەر چییە، چی پێ دەڵێیت؟ هەمان وەڵام بنووسە. بۆ نموونە، دەمەوێت بزانم قوتابیان لە کاتی پشوودا چی دەکەن. ئێستا یەک دێڕت هەیە. دەتوانیت دواتر بیگۆڕیت. ئەگەر ئامادەیت، پرسیارێکی تر لە ژێری بنووسە.","تريد كتابة تقرير وتظل تحدّق في الصفحة البيضاء. لنصغّر المهمة. لو سألك صديق عن موضوع تقريرك، ماذا ستقول؟ اكتب إجابتك كما هي. مثلاً «أريد أن أعرف ماذا يفعل الطلاب في الاستراحة». أصبح لديك سطر يمكنك تعديله لاحقاً. إن كنت مستعداً، اكتب تحته سؤالاً آخر.","You want to write a report, but you keep staring at a blank page. Let’s make the task smaller. If a friend asked what your report was about, what would you say? Write that answer down. “I want to know what students do during breaks.” Now you have one line. You can edit it later. If you’re ready, add another question underneath.","بۆ یەکەم دێڕ چی دەنووسیت؟|ماذا تكتب في السطر الأول؟|What could go on the first line?","ئەو وەڵامەی بە هاوڕێیەکەتی دەدەیت، بە وشەی خۆت.|إجابتك لصديقك بكلماتك أنت.|Your answer to your friend, in your own words.","sorani2.mp3"],
+ [6,"بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM","کاتژمێر دووی شەوە و مێشکت لەسەر شتێکی کۆن یان خەمی سبەی ناوەستێت. مێشک لە تاریکیدا هەوڵ دەدات کێشەکان چارەسەر بکات، بەڵام ماندووە و هەموو شتێک گەورەتر دەبینێت. کاغەزێک یان تێبینیی مۆبایل بکەرەوە و بە سێ وشە خەمەکە بنووسە. بە خۆت بڵێ: ئەمەم تۆمار کرد؛ بەیانی کاتژمێر ١٠ بۆ ١٥ خولەک بیری لێ دەکەمەوە. ئێستا کاتی چارەسەر نییە، کاتی پشوودانە.","الساعة الثانية فجراً وعقلك لا يتوقف عن إعادة الماضي أو القلق بشأن الغد. الدماغ المتعب يضخّم المشكلات ليلاً. افتح ورقة أو ملاحظة قصيرة واكتب ما يقلقك في ثلاث كلمات فقط، ثم قل لنفسك: «سجّلت هذا الأمر؛ سأفكر فيه غداً العاشرة لمدة ١٥ دقيقة». الآن وقت الراحة لا الحلول.","It is 2 AM and your mind keeps replaying old scenes or worrying about tomorrow. A tired brain magnifies problems in the dark. Jot the worry down in three words on paper and tell yourself: “It’s safely written down; I will give it 15 minutes tomorrow at 10 AM.” Night is for rest, not solving.","کەی باشترین کاتە بۆ بیرکردنەوە لە خەمەکان؟|متى يكون أفضل وقت لمراجعة ما يقلقك؟|When is the best time to review a worry?","لە ڕۆژدا و لە کاتێکی دیاریکراودا (وەک ١٥ خولەک بەیانی)، نەک لەسەر جێگای خەو.|نهاراً في وقت محدد (مثل ١٥ دقيقة صباحاً)، لا على السرير.|During the daytime in a scheduled 15-minute window, not in bed.",null],
+ [3,"ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment","لە کۆمەڵگاکەماندا زۆرجار بڕیارەکانمان بە پرسیاری «خەڵک چی دەڵێن؟» گرێ دەدەین. بەڵام لە دەروونناسیدا دیاردەیەک هەیە بە ناوی کاریگەریی تیشکی سەرنج (Spotlight Effect): ئێمە وا دەزانین چاوی هەمووان لەسەر هەڵە بچووکەکانمانە، لە کاتێکدا زۆربەی خەڵک سەرقاڵی خەم و ژیانی خۆیانن. پێش ئەوەی بەهۆی ترسی حوکمی خەڵک لە هەنگاوێکی باش پاشگەز ببیتەوە، بپرسە: دوای ساڵێک، بۆچوونی کێ بەڕاستی گرنگە؟","في مجتمعنا نربط قراراتنا أحياناً بسؤال «ماذا سيقول الناس؟». لكن علم النفس يوضح «تأثير الأضواء»: نظن أن الجميع يراقبون تفاصيلنا الصغيرة، بينما أغلب الناس منشغلون بحياتهم وهمومهم. قبل أن تتراجع عن خطوة نافعة بسبب الخوف من الحكم، اسأل نفسك: بعد سنة، رأي من يهمني فعلاً؟","It is easy to let “What will people say?” run our choices. Psychology calls this the Spotlight Effect: we feel everyone is watching our small flaws, when most people are busy with their own worries. Before holding back from a healthy choice, ask yourself: a year from now, whose opinion truly matters?","کاریگەریی تیشکی سەرنج (Spotlight Effect) چییە؟|ما هو تأثير الأضواء؟|What is the Spotlight Effect?","ئەو هەستەی کە وا دەزانین خەڵک زۆر زیاتر لە ڕاستی سەرنجی هەڵە و ڕەفتارەکانمان دەدەن.|شعورنا بأن الناس يلاحظون أخطاءنا وتفاصيلنا أكثر بكثير مما يحدث في الواقع.|Overestimating how much other people notice or focus on our small mistakes.",null],
+ [6,"ئامادەکاریی ٥ خولەک بۆ خەوی ئارام|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down","چاوەکانت بە نەرمی دابخە یان سەیری شوێنێکی تاریک بکە. شەویلگەت شل بکە — زۆرجار بێ ئەوەی بزانین ددانەکانمان توند دەکەین. ئێستا شانەکانت بەرەو خوارەوە شل بکە. هەناسەیەک بە لووت بکێشە بۆ ٤ چرکە و بە هێواشی بۆ ٦ چرکە بیدەرەوە. لەگەڵ هەر هەناسەدەرکردنێکدا، قورسایی ڕۆژەکەت بسپێرە بە جێگاکە. ئەمڕۆت تەواو بوو؛ هیچ کارێکت نەماوە بۆ ئەمشەو.","أغمض عينيك برفق. أرخِ فكّك ولسانك — غالباً ما نشدّ أسناننا دون أن نشعر. أنزل كتفيك للأسفل. خذ شهيقاً هادئاً لأربع ثوانٍ وزفيراً بطيئاً لست ثوانٍ. مع كل زفير، اترك ثقل اليوم للسرير. لقد انتهى يومك؛ لا توجد مهمة مطلوبة منك الليلة.","Softly close your eyes. Unclench your jaw — we often hold tension there without realizing. Drop your shoulders away from your ears. Inhale gently for 4 seconds, exhale slowly for 6 seconds. With each exhale, let the weight of the day sink into the mattress. Today is done; nothing else is required of you tonight.","زۆرجار لە کوێی جەستەماندا گرژی دەمێنێتەوە بەبێ ئەوەی بزانین؟|أين تلاحظ التوتر في جسدك قبل النوم؟|Where do we often hold hidden tension at night?","لە شەویلگە و شانەکاندا — شلکردنەوەیان پەیامی ئارامی بۆ مێشک دەنێرێت.|في الفك والكتفين — إرخاؤهما يرسل إشارة أمان للدماغ.|In the jaw and shoulders — softening them signals safety to the nervous system.",null]
+];
 
+const POD_KEY='agaii.podcast.v1';
+function loadPod(){try{const d=JSON.parse(localStorage.getItem(POD_KEY)||'{}');return {done:Array.isArray(d.done)?d.done:[],pos:d.pos&&typeof d.pos==='object'?d.pos:{},days:Array.isArray(d.days)?d.days:[]}}catch{return {done:[],pos:{},days:[]}}}
+function savePod(st){
+ const td=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000);
+ if(!st.days.includes(td))st.days.push(td);
+ st.days=st.days.filter(x=>x>td-90);
+ try{localStorage.setItem(POD_KEY,JSON.stringify(st))}catch{}
+}
+
+let podSleepTimer=null,podRainOn=false;
 function podcast(j=0){
- stop();layout();
- const [art,title,ckb,ar,en,question,answer]=pods[j];
+ stop();clearTimeout(podSleepTimer);podRainOn=false;stopMixer();layout();
+ const st=loadPod();
+ const [art,title,ckb,ar,en,question,answer,mp3]=pods[j];
  scene(art);
  $('under').innerHTML='<div id="listen17"></div><div class="stack" id="list17"></div>';
- $('side').innerHTML='<small>Agaii · 0'+(j+1)+' / 03</small><h2 id="ep17" tabindex="-1">'+t(title)+'</h2><p class="script17">'+[ckb,ar,en][n]+'</p>'+
- (n?'<details class="recall17"><summary lang="ckb" dir="rtl">دەقی سۆرانی</summary><p class="script17" lang="ckb" dir="rtl">'+ckb+'</p></details>':'')+
- '<aside class="recall17"><b>'+t(question)+'</b><details><summary>'+t('وەڵام ببینە|اعرض الإجابة|Reveal answer')+'</summary><p>'+t(answer)+'</p></details></aside>';
- pods.forEach((row,m)=>{
- const b=btn('list17','0'+(m+1)+' · '+t(row[1]),()=>{if(m!==j){podcast(m);$("ep17").focus({preventScroll:true});studio.scrollIntoView({block:'start'})}});
- b.setAttribute('aria-pressed',String(m===j))
- });
- const box=$('listen17');
+ $('side').innerHTML=
+  '<small>Agaii · 0'+(j+1)+' / 0'+pods.length+'</small>'+
+  '<h2 id="ep17" tabindex="-1">'+t(title)+'</h2>'+
+  '<p class="script17">'+[ckb,ar,en][n]+'</p>'+
+  (n?'<details class="recall17"><summary lang="ckb" dir="rtl">دەقی سۆرانی</summary><p class="script17" lang="ckb" dir="rtl">'+ckb+'</p></details>':'')+
+  '<aside class="recall17"><b>'+t(question)+'</b><details><summary>'+t('وەڵام ببینە|اعرض الإجابة|Reveal answer')+'</summary><p>'+t(answer)+'</p></details></aside>';
 
- box.innerHTML='<audio controls preload="metadata" dir="ltr" src="sorani'+j+'.mp3"></audio><small>'+t('دەنگی دەستکرد بە سۆرانی|صوت اصطناعي بالسورانية|AI narration in Sorani')+'</small>';
- player=box.firstChild;player.setAttribute('aria-label',t(title));
- player.onerror=()=>{box.lastChild.textContent=t('دەنگ بەردەست نییە. دەقەکە بخوێنەوە.|تعذر تشغيل الصوت. يمكنك قراءة النص.|Audio unavailable. You can still read the script.')};
+ pods.forEach((row,m)=>{
+  const doneBadge=st.done.includes(m)?' ✓':'';
+  const b=btn('list17',(row[7]?'🎧 ':'📖 ')+t(row[1])+doneBadge,()=>{if(m!==j){podcast(m);$("ep17").focus({preventScroll:true});studio.scrollIntoView({block:'start'})}});
+  b.setAttribute('aria-pressed',String(m===j));
+ });
+
+ const box=$('listen17');
+ const bar=document.createElement('div');bar.className='pod-bar';
+ const statusLine=document.createElement('small');statusLine.setAttribute('role','status');
+
+ if(mp3){
+  box.innerHTML='<audio controls preload="metadata" dir="ltr" src="'+mp3+'"></audio><small>'+t('دەنگی سۆرانی · پێشکەوتن بە خۆکاری پاشەکەوت دەبێت|صوت بالسورانية · يُحفظ موضع الاستماع تلقائياً|Sorani narration · playback position auto-saves')+'</small>';
+  player=box.firstChild;player.setAttribute('aria-label',t(title));
+  if(Number.isFinite(st.pos[j])&&st.pos[j]>2){
+   player.addEventListener('loadedmetadata',()=>{if(st.pos[j]<player.duration-2)player.currentTime=st.pos[j]},{once:true});
+  }
+  player.addEventListener('timeupdate',()=>{
+   if(player.currentTime>1){const cur=loadPod();cur.pos[j]=Math.floor(player.currentTime);savePod(cur)}
+  });
+  player.addEventListener('ended',()=>{
+   const cur=loadPod();if(!cur.done.includes(j))cur.done.push(j);cur.pos[j]=0;savePod(cur);
+   statusLine.textContent=t('✓ گوێت لەم ئەڵقەیە گرت.|✓ أكملت هذه الحلقة.|✓ Episode completed.');
+   if(j+1<pods.length){const more=document.createElement('button');more.type='button';more.className='pod-pill';more.textContent=t('ئەڵقەی دواتر: |الحلقة التالية: |Next episode: ')+t(pods[j+1][1]);more.onclick=()=>{podcast(j+1);$('ep17').focus({preventScroll:true});studio.scrollIntoView({block:'start'})};statusLine.append(' ',more)}
+  });
+  player.onerror=()=>{box.querySelector('small').textContent=t('دەنگ بەردەست نییە. دەقەکە بخوێنەوە.|تعذر تشغيل الصوت. يمكنك قراءة النص.|Audio unavailable. You can still read the script.')};
+
+  const skipBack=document.createElement('button');skipBack.type='button';skipBack.className='pod-pill';skipBack.textContent='-15s';
+  skipBack.onclick=()=>{player.currentTime=Math.max(0,player.currentTime-15)};
+  const skipFwd=document.createElement('button');skipFwd.type='button';skipFwd.className='pod-pill';skipFwd.textContent='+15s';
+  skipFwd.onclick=()=>{player.currentTime=Math.min(player.duration||player.currentTime+15,player.currentTime+15)};
+
+  const speeds=[0.8,1,1.25,1.5];let spIdx=1;
+  const speedBtn=document.createElement('button');speedBtn.type='button';speedBtn.className='pod-pill';speedBtn.textContent='1×';
+  speedBtn.onclick=()=>{spIdx=(spIdx+1)%speeds.length;player.playbackRate=speeds[spIdx];speedBtn.textContent=speeds[spIdx]+'×'};
+
+  const sleepOpts=[0,5,10,20];let slIdx=0;
+  const sleepBtn=document.createElement('button');sleepBtn.type='button';sleepBtn.className='pod-pill';
+  const syncSleep=()=>sleepBtn.textContent=sleepOpts[slIdx]?('🌙 '+sleepOpts[slIdx]+t(' خولەک| د|m')):t('🌙 تایمەری خەو|🌙 مؤقّت نوم|🌙 Sleep timer');
+  syncSleep();
+  sleepBtn.onclick=()=>{
+   clearTimeout(podSleepTimer);slIdx=(slIdx+1)%sleepOpts.length;syncSleep();
+   if(sleepOpts[slIdx]){
+    podSleepTimer=setTimeout(()=>{player?.pause();stopMixer();podRainOn=false;rainBtn.setAttribute('aria-pressed','false');statusLine.textContent=t('تایمەری خەو دەنگەکەی وەستاند. شەوشاد.|أوقف مؤقّت النوم الصوت. تصبح على خير.|Sleep timer paused playback. Rest well.')},sleepOpts[slIdx]*60000);
+   }
+  };
+  bar.append(skipBack,skipFwd,speedBtn,sleepBtn);
+ }else{
+  box.innerHTML='<small>'+t('ئەم ئەڵقەیە بۆ خوێندنەوەیە. هێشتا دەنگی بۆ تۆمار نەکراوە.|هذه الحلقة للقراءة. لا يوجد تسجيل صوتي لها بعد.|This episode is for reading. It has no recording yet.')+'</small>';
+  const markBtn=document.createElement('button');markBtn.type='button';markBtn.className='pod-pill';
+  markBtn.setAttribute('aria-pressed',String(st.done.includes(j)));
+  markBtn.textContent=st.done.includes(j)?t('✓ تەواو کراوە|✓ مكتملة|✓ Completed'):t('تەواوم کرد|أكملتها|Mark complete');
+  markBtn.onclick=()=>{
+   const cur=loadPod();
+   if(!cur.done.includes(j))cur.done.push(j);
+   savePod(cur);markBtn.setAttribute('aria-pressed','true');
+   markBtn.textContent=t('✓ تەواو کراوە|✓ مكتملة|✓ Completed');
+   statusLine.textContent=t('✓ لە ڕۆژژمێری دارستانی ئاگایی تۆمار کرا.|✓ تم التسجيل في تقدمك.|✓ Saved to your Agaii Garden progress.');
+  };
+  bar.append(markBtn);
+ }
+
+ const rainBtn=document.createElement('button');rainBtn.type='button';rainBtn.className='pod-pill';
+ rainBtn.setAttribute('aria-pressed','false');
+ rainBtn.textContent=t('🌧 دەنگی باران لە پاشبنەما|🌧 مطر في الخلفية|🌧 Rain bed');
+ rainBtn.onclick=()=>{
+  podRainOn=!podRainOn;
+  rainBtn.setAttribute('aria-pressed',String(podRainOn));
+  if(podRainOn){try{ensureMixer([22,0,0,10])}catch{podRainOn=false}}
+  else stopMixer();
+ };
+ const rssLink=document.createElement('a');rssLink.className='pod-pill';rssLink.href='podcast.xml';rssLink.target='_blank';rssLink.rel='noopener noreferrer';rssLink.textContent=t('بۆ ئەپی پۆدکاست (RSS)|لتطبيق البودكاست (RSS)|For podcast apps (RSS)');
+ bar.append(rainBtn,rssLink);
+ box.append(bar,statusLine);
+ halt=()=>{clearTimeout(podSleepTimer);stopMixer();podRainOn=false};
 }
 function route(){
- stop();timer=null;const id=location.hash.slice(1),k=Object.hasOwn(gameGuide.items,id)?5:Math.max(0,keys.indexOf(id));
- [...$('tabs').children].forEach((a,j)=>{if(k===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- [...$('langs').children].forEach((a,j)=>{a.hash=k===5?id:keys[k];if(n===j)a.setAttribute('aria-current','page')});
- studio.hidden=k===5;$('games').hidden=k!==5;gameGuide.visit(id);studio.replaceChildren();
- if(k===6)podcast();else if(k!==5)[stories,explain,relax,()=>exercise(false),()=>exercise(true)][k]();
+ stop();stopMixer();timer=null;const id=location.hash.slice(1),episode=Number(/^episode-([1-9]\d*)$/.exec(id)?.[1]),k=episode<=pods.length?6:Object.hasOwn(gameGuide.items,id)?5:keys.includes(id)?keys.indexOf(id):n?0:6;
+ [...$('tabs').children].forEach(a=>{if(keys[k]===a.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ [...$('langs').children].forEach((a,j)=>{a.hash=k===5||episode?id:keys[k];if(n===j)a.setAttribute('aria-current','page')});
+ studio.hidden=k===5;$('games').hidden=k!==5;
+ if(k===5&&!$('games').querySelector('.arc-banner')){
+  const b=document.createElement('div');b.className='arc-banner';
+  b.innerHTML='<div><b>🧩 '+t('نوێ: یاریگەی مێشک (پەیوەندیی ئەمڕۆ + تەڵەی بیرکردنەوە CBT + سترۆپ)|جديد: ساحة العقل (لغز اليوم + فخاخ التفكير CBT + سباق ستروب)|New: Mind Arcade (Daily Connections + CBT Thought Traps + Stroop Sprint)')+'</b></div><a href="arcade.html?lang='+root.lang+'">'+t('کردنەوەی یاریگەی مێشک ←|افتح ساحة العقل ←|Open Mind Arcade →')+'</a>';
+  $('games').prepend(b);
+ }
+ gameGuide.visit(id);studio.replaceChildren();
+ if(k===6)podcast(episode?episode-1:0);else if(k!==5)[stories,explain,relax,()=>exercise(false),()=>exercise(true)][k]();
 }
-window.addEventListener('hashchange',route);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',e=>{if(e.persisted)route()});route()
+window.addEventListener('hashchange',route);window.addEventListener('pagehide',()=>{stop();stopMixer()});window.addEventListener('pageshow',e=>{if(e.persisted)route()});route()
 })();

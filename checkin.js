@@ -135,8 +135,8 @@ function loadWeek(){
 }
 function persistWeek(){
  try{
- if($('rememberWeek').checked)localStorage.setItem(weekKey,JSON.stringify([...done]));
- else localStorage.removeItem(weekKey);
+ if($('rememberWeek').checked){localStorage.removeItem('agaii.week.off');localStorage.setItem(weekKey,JSON.stringify([...done]))}
+ else{localStorage.removeItem(weekKey);localStorage.setItem('agaii.week.off','1')}
  $('weekMsg').textContent='';
  }catch{$('weekMsg').textContent=warn;$('rememberWeek').checked=false}
 }

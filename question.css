@@ -1,0 +1,22 @@
+body{max-width:720px}
+nav button:not([aria-pressed=true]){background:var(--paper);color:var(--teal);border-color:var(--line)}
+nav button[aria-pressed=true]{background:#006c71;color:white}
+h1{margin-bottom:12px}
+#who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#who[hidden]{display:none}
+#who button{min-height:48px;padding:4px 6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font-weight:bold}
+#who button[aria-pressed=true]{background:#006c71;color:white;border-color:#006c71}
+#card{display:grid;align-content:center;gap:10px;min-height:230px;padding:26px 24px;border-radius:26px;color:white;text-align:center}
+#card.couple{background:linear-gradient(140deg,#4a2145,#a04965)}
+#card.family{background:linear-gradient(140deg,#0f3b50,#08756e)}
+#card.friends{background:linear-gradient(140deg,#2b2a63,#5f53b3)}
+#card small{color:#ffe2b8;font-size:16px;font-weight:bold}
+#card h2{margin:0;color:white;font-size:clamp(24px,6.6vw,34px);line-height:1.6;text-wrap:balance}
+#more>label{display:block;font-weight:bold;margin:18px 0 6px}
+#more textarea{width:100%;font:inherit;padding:10px 14px;border-radius:15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);line-height:1.7}
+#more .wa{display:flex;align-items:center;justify-content:center;min-height:56px;margin:12px 0 0;border-radius:17px;background:#0b6b4c;color:white;font-weight:bold;font-size:1.08em;text-decoration:none}
+#more .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#more .row button,#more>button{flex:1 1 auto;min-height:50px;background:var(--paper);color:var(--teal);border:1px solid var(--line);font-weight:bold}
+#more .note{font-size:15px;line-height:1.8;color:var(--muted)}
+#more .say{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--teal);font-weight:bold}
+#more .say:empty{display:none}

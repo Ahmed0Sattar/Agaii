@@ -1,0 +1,13 @@
+.remind33{margin:20px 0;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.remind33 h2,.panel .remind33 h2{margin:0 0 10px;font-size:1.12em;line-height:1.6}
+.time33{display:flex;align-items:center;gap:12px;font-weight:bold}
+.time33 input{font:inherit;min-height:48px;padding:4px 12px;border-radius:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.ways33{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ways33[hidden]{display:none}
+.ways33 a,.bell33 button{flex:1 1 170px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 14px;border-radius:15px;background:#006c71;border:1px solid #006c71;color:white;font-weight:bold;line-height:1.5;text-decoration:none}
+.bell33{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.panel .bell33 button,.bell33 button{background:var(--paper);color:var(--teal);border:1px solid var(--line);font-size:16px}
+.remind33 .soft33{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
+.remind33 .soft33:empty{display:none}
+.time33{white-space:nowrap}.time33 input{flex:1 1 auto;min-width:0;width:auto}
+.ways33 a,.panel .ways33 a{margin:0}

@@ -1,1 +1,71 @@
-# Agaii
+# ئاگایی · Agaii — Kurdish Psychology & Mental Wellbeing Platform
+
+> **تێگەیشتن لە دەروون، هەنگاوێک بۆ ئاگایی**  
+> A free, privacy-first, offline-ready mental health, psychology, and everyday wellbeing platform in **Sorani Kurdish (کوردیی سۆرانی)**, **Arabic (العربية)**, and **English**.
+
+**Live Site:** https://ahmed0sattar.github.io/Agaii/
+
+---
+
+## What Agaii Includes
+
+### Home Page
+- **Four first choices (`simple.js`):** Today, I need help now, Topics, and Games and learning. Every other section opens on its own, and the full page still shows if JavaScript is off.
+- **One search in three languages:** topics, tools, games and podcast episodes.
+
+### Everyday Life
+- **Four guides in three languages:** money worries, job interviews, parenting without shouting or hitting, and family and in-law problems.
+
+### Daily Wellbeing & Personal Tools
+- **Bilingual Doctor Appointment Prep Builder (`visit.html`):** Lets patients select symptoms, duration, daily impact, sleep/medications, and questions in Sorani Kurdish, Arabic, or English, and generates a side-by-side Patient Copy + **Clinical English Summary for the Physician** with Fullscreen Doctor View, Print/PDF, Copy Text, and optional 1-tap 28-day Agaii Journal stats import.
+- **3-Minute Personal CBT Thought Check (`thought.html`):** Interactive 4-step CBT worksheet to write your own anxious thought, rate intensity (`0–100%`), identify cognitive distortions, test evidence (Camera Fact + Compassionate Friend checks), craft a balanced thought, see the Before → After intensity shift, and optionally save to the Agaii Journal.
+- **Short programmes (`program.html`):** 7 nights for sleep, 10 days for worry, 7 days for anger and 14 days for studying. One step a day, no lost streaks, and a before and after question. Progress is saved only if the visitor chooses.
+- **Question of the day (`question.html`):** 63 questions for couples, families and friends, sent through WhatsApp or as a story picture. The link carries only the language, group and question number.
+- **Daily reminder (`remind.js`):** A repeating event for Google Calendar, iPhone or other calendars. On Android, the installed app can also send a neutral notification about once a day.
+- **Floating SOS Calm & Panic Reset (`sos.js`):** 1-tap access from any page to a 4-4-6 interactive breathing orb, offline Web Audio soft rain, 5-4-3-2-1 grounding checklist, 1-tap WhatsApp support message, and Kurdistan/Iraq emergency numbers (`122`, `104`, `119`).
+- **Privacy PIN Lock & 1-Tap Backup Vault (`vault.js`):** Saves progress on the device only when the visitor chooses to, hides private pages behind a 4-digit PIN (notes are not encrypted), and supports 1-tap JSON backup & restore across devices.
+- **Today (`daily.html`):** A five-minute routine with a mood check, one small step, a story and a question. My Day sits below it, with three priorities, a focus timer and habits.
+- **My Daily Practice (`today.html`):** 1-, 3-, or 5-minute daily exercises for Pause, Learn, or Connect.
+- **My Wellness & Weekly Insights (`wellness.html`, `weekly.html`):** Private journal, 7-day challenge, and weekly mood/habit summary.
+
+- **Agaii Oak Tree & 28-Day Heatmap (`garden.js`):** Compassionate, guilt-free progress tree on `daily.html` and `weekly.html` with a 28-day activity heatmap and a **1-Tap Printable/PDF Doctor Visit Summary**.
+
+### Psychology Library & Education
+- **51 Mental Health Topics** in Sorani Kurdish, Arabic, and English — covering depression, anxiety, ADHD, OCD, sleep, trauma, relationships, grief, CBT, medications, and more, linked to primary WHO, NIMH, NHS, and CDC references.
+- **Kurdish Psychology Dictionary (`dictionary.html`):** Searchable 60-term English ↔ Sorani Kurdish ↔ Arabic psychology glossary with category filters, everyday examples, full-guide links, and 1-tap shareable cards.
+- **Agaii Academy (`academy.html`) & Learning Paths (`paths.html`)**
+- **Poli 12 & Student Survival Centre (`study.html`):** Ministerial exam countdown, 3-minute pre-exam panic reset, spaced-repetition flashcards, and a shareable Kurdish **Parents' Guide**.
+- **Kurdistan Mental Health Directory:** Filterable across Erbil, Sulaymaniyah, Duhok, Halabja, and Kirkuk (including verified Hawler Medical University profiles) + a *"What happens at your first appointment?"* anti-stigma guide.
+- **Story Card Creator Studio (`creator.html`) & Podcast RSS (`podcast.xml`):** 1-click 1080×1920 vertical card exporter for Instagram/TikTok/Snapchat Stories and a standard Apple/Spotify RSS feed (`podcast.xml`).
+
+### Interactive Games, Lab & Audio
+- **Memory and focus gym (`gym.html`):** 11 games that teach techniques: story chain, number pegs, chunking, names and faces, vanishing text, read-close-recall, number search, go/stop, n-back, breath counting and single-task timer.
+- **Memory Palace (`palace.html`):** A 3D palace with 10 rooms and 100 stations for remembering words, numbers or your own list. Built on a small WebGL engine (`palace-3d.js`) with no libraries.
+- **Agaii Mind Arcade (`arcade.html`):** Daily Kurdish Mind Connections puzzle (with shareable emoji grid), CBT Thought Trap Detector (2-step reframe game), 30-second Stroop Sprint with Personal Best, and Emotional Nuance Wheel.
+- **Psychology Lab (`lab.html`):** Interactive 3D brain model, optical illusions (Ebbinghaus, Müller-Lyer), framing bias experiment, reaction time, and attention memory.
+- **Classic Mind Games (`games.js`):** Pairs memory, spatial sequence, Stroop focus, self-reflection, and empathy stories.
+- **Upgraded Sorani Podcasts & 4-Layer Ambient Sound Mixer (`media.html`):** 6 episodes with playback speed (`0.8×–1.5×`), ±15s skip, sleep timer, auto-resume, background rain bed, and a 4-layer offline sound mixer (Rain, Ocean, Forest, and Focus/ADHD Brown Noise).
+- **Relationship & Communication Tools:** *What should I say?* (`say.html`), *Conversation practice* (`conversations.html`), *100 Questions Before Marriage* (`bonds.html`), *How well do we know each other?* (`together.html`), *Discover Yourself* (`discover.html` with shareable story cards), and *Why do people behave this way?* (`why.html`).
+
+---
+
+## Tech Stack & Architecture
+- **Zero-dependency Vanilla HTML, CSS, and JavaScript** — loads fast even on slow mobile networks.
+- **Progressive Web App (PWA):** Installable on iOS and Android with full offline caching via [`sw.js`](sw.js).
+- **Privacy-First:** 100% client-side (`localStorage`), zero tracking cookies, optional 4-digit Privacy PIN lock, and local JSON export/import.
+
+---
+
+## Run Locally
+
+```bash
+python3 -m http.server 8000
+# Then open http://localhost:8000
+```
+
+---
+
+## Disclaimer & Attribution
+The content was prepared with AI assistance, and no independent clinical review is documented yet. Agaii is an educational wellbeing guide and does not replace professional medical diagnosis, clinical care, or emergency services. If you are in immediate danger, please contact local emergency services or visit the nearest hospital.
+
+Founded by [@ahmed__starr](https://www.instagram.com/ahmed__starr/).

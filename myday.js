@@ -32,8 +32,8 @@ try{
 }catch{}
 $('keep').checked=keep;
 $('keep').onchange=()=>{
- if($('keep').checked){keep=true;persist()}
- else try{localStorage.removeItem(key);keep=false;window.summary28?.refresh();$('warning').textContent=''}catch{$('keep').checked=true;warn()}
+ if($('keep').checked){keep=true;try{localStorage.removeItem('agaii.day.off')}catch{}persist()}
+ else try{localStorage.removeItem(key);localStorage.setItem('agaii.day.off','1');keep=false;window.summary28?.refresh();$('warning').textContent=''}catch{$('keep').checked=true;warn()}
 };
 function button(box,text,fn,active){
  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;
@@ -77,8 +77,8 @@ function initHabits(){
 }
 function storeHabits(){
  try{
- if(rem)localStorage.setItem(habitKey,JSON.stringify({date:today,marks}));
- else localStorage.removeItem(habitKey);
+ if(rem){localStorage.removeItem('agaii.habits.off');localStorage.setItem(habitKey,JSON.stringify({date:today,marks}))}
+ else{localStorage.removeItem(habitKey);localStorage.setItem('agaii.habits.off','1')}
  window.summary28?.refresh();
  $('habitWarn').textContent=''
  }catch{rem=!rem;$('saveHabits').checked=rem;$('habitWarn').textContent=t('پاشەکەوتکردن سەرکەوتوو نەبوو.|تعذر تحديث الحفظ.|Could not update saved habits.')}
@@ -97,7 +97,7 @@ function drawHabits(){
 function progress(){
  const a=rows(),count=a.filter(v=>v.done).length;
  const p=$('plan').querySelector('progress');p.value=count;p.setAttribute('aria-label',t('تەواوکراو|مكتمل|Completed'));
- $('stamp').textContent=date(tab).toLocaleDateString(['ckb-IQ','ar-IQ','en-GB'][i],{day:'numeric',month:'short'})+' · '+count+' / 3 '+t('تەواوکراو|مكتمل|done')
+ $('stamp').textContent=(i?date(tab).toLocaleDateString(['ckb-IQ','ar-IQ','en-GB'][i],{day:'numeric',month:'short'}):String(date(tab).getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[date(tab).getMonth()])+' · '+count+' / 3 '+t('تەواوکراو|مكتمل|done')
 }
 function draw(note=''){
  $('message').textContent=note;$('days').replaceChildren();$('tasks').replaceChildren();

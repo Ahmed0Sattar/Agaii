@@ -1,0 +1,318 @@
+/* Agaii Floating SOS Calm & Panic Reset */
+.sos-fab{
+  position:fixed;
+  inset-inline-end:18px;
+  bottom:22px;
+  z-index:80;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:46px;
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#0d6c75,#144f63);
+  color:#fff;
+  font:700 .92rem/1.3 Agaii,Tahoma,Arial,sans-serif;
+  box-shadow:0 10px 26px rgba(10,55,68,.28);
+  cursor:pointer;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.sos-fab:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 32px rgba(10,55,68,.36);
+}
+.sos-fab:active{transform:scale(.97)}
+.sos-fab .sos-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#7ef2dd;
+  box-shadow:0 0 0 0 rgba(126,242,221,.7);
+  animation:sosPulse 2.4s infinite;
+}
+@keyframes sosPulse{
+  0%{box-shadow:0 0 0 0 rgba(126,242,221,.65)}
+  70%{box-shadow:0 0 0 10px rgba(126,242,221,0)}
+  100%{box-shadow:0 0 0 0 rgba(126,242,221,0)}
+}
+@media (max-width:760px){
+  .sos-fab{bottom:84px;inset-inline-end:14px;padding:7px 14px;font-size:.87rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .sos-fab .sos-dot{animation:none}
+}
+
+.sos-dialog{
+  width:min(540px,94vw);
+  max-height:90vh;
+  overflow:auto;
+  border:1px solid var(--line,#d9e6eb);
+  border-radius:24px;
+  padding:24px;
+  background:var(--white,#fff);
+  color:var(--ink,#102e48);
+  box-shadow:0 28px 70px rgba(8,28,44,.28);
+  font-family:Agaii,Tahoma,Arial,sans-serif;
+}
+.sos-dialog::backdrop{
+  background:rgba(10,28,42,.62);
+  backdrop-filter:blur(8px);
+}
+.sos-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:8px;
+}
+.sos-head h2{
+  margin:0;
+  font-size:1.35rem;
+  line-height:1.45;
+  color:var(--ink,#102e48);
+}
+.sos-close{
+  width:40px;height:40px;min-width:40px;min-height:40px;
+  border-radius:50%;
+  border:1px solid var(--line,#d9e6eb);
+  background:var(--wash,#f1f8fa);
+  color:var(--ink,#102e48);
+  font-size:1.35rem;
+  display:grid;place-items:center;
+  cursor:pointer;
+}
+.sos-sub{
+  margin:0 0 16px;
+  font-size:.96rem;
+  line-height:1.75;
+  color:var(--text,#405d70);
+}
+.sos-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+.sos-tab{
+  min-height:44px;
+  padding:8px 10px;
+  border-radius:13px;
+  border:1px solid var(--line,#d9e6eb);
+  background:var(--wash,#f1f8fa);
+  color:var(--ink,#102e48);
+  font-size:.9rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.sos-tab[aria-selected="true"]{
+  background:var(--button,#006f79);
+  color:#fff;
+  border-color:transparent;
+}
+
+/* Breathing Orb */
+.sos-breath-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:14px 10px 6px;
+}
+.sos-stage{
+  position:relative;
+  width:190px;
+  height:190px;
+  display:grid;
+  place-items:center;
+  margin:6px 0 16px;
+}
+.sos-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,145,153,.22),rgba(0,111,121,.06) 65%,transparent 72%);
+  transform:scale(.65);
+  transition:transform 4s ease-in-out;
+}
+.sos-orb{
+  width:118px;
+  height:118px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#2aa9a1,#006f79);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 14px 34px rgba(0,111,121,.28);
+  transform:scale(.82);
+  transition:transform 4s ease-in-out;
+}
+.sos-orb b{font-size:1.8rem;line-height:1.1}
+.sos-orb small{font-size:.82rem;opacity:.92}
+.sos-stage.in .sos-orb{transform:scale(1.18);transition-duration:4s}
+.sos-stage.in .sos-ring{transform:scale(1.12);transition-duration:4s}
+.sos-stage.hold .sos-orb{transform:scale(1.18);transition-duration:.4s}
+.sos-stage.hold .sos-ring{transform:scale(1.12);transition-duration:.4s}
+.sos-stage.out .sos-orb{transform:scale(.82);transition-duration:6s}
+.sos-stage.out .sos-ring{transform:scale(.68);transition-duration:6s}
+
+.sos-cue{
+  font-size:1.12rem;
+  font-weight:700;
+  margin:0 0 6px;
+  color:var(--ink,#102e48);
+}
+.sos-cycles{
+  font-size:.88rem;
+  color:var(--text,#405d70);
+  margin:0 0 14px;
+}
+.sos-controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+.sos-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:8px 18px;
+  border-radius:12px;
+  border:1px solid var(--line,#d9e6eb);
+  background:var(--wash,#f1f8fa);
+  color:var(--ink,#102e48);
+  font-size:.93rem;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+}
+.sos-btn:hover{border-color:var(--primary,#006f79)}
+.sos-btn.primary{
+  background:var(--button,#006f79);
+  color:#fff;
+  border-color:transparent;
+}
+.sos-btn.wa{
+  background:#14864b;
+  color:#fff;
+  border-color:transparent;
+}
+
+/* 5-4-3-2-1 Grounding */
+.sos-ground-list{
+  display:grid;
+  gap:10px;
+}
+.sos-step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:start;
+  padding:12px 14px;
+  border-radius:15px;
+  border:1px solid var(--line,#d9e6eb);
+  background:var(--wash,#f1f8fa);
+  color:var(--ink,#102e48);
+  cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.sos-step .sos-num{
+  width:36px;height:36px;flex:none;
+  border-radius:11px;
+  background:var(--white,#fff);
+  border:1px solid var(--line,#d9e6eb);
+  color:var(--primary,#006f79);
+  font-weight:700;
+  display:grid;place-items:center;
+}
+.sos-step.done{
+  border-color:var(--primary,#006f79);
+  background:color-mix(in srgb,var(--primary,#006f79) 12%,var(--white,#fff));
+}
+.sos-step.done .sos-num{
+  background:var(--primary,#006f79);
+  color:#fff;
+  border-color:transparent;
+}
+.sos-step span small{
+  display:block;
+  font-size:.86rem;
+  color:var(--text,#405d70);
+}
+.sos-ground-msg{
+  margin-top:12px;
+  font-size:.94rem;
+  font-weight:700;
+  color:var(--primary,#006f79);
+  min-height:1.4em;
+}
+
+/* Emergency & Support */
+.sos-box{
+  background:var(--wash,#f1f8fa);
+  border:1px solid var(--line,#d9e6eb);
+  border-radius:16px;
+  padding:15px 16px;
+  margin-bottom:12px;
+}
+.sos-box h3{
+  margin:0 0 6px;
+  font-size:1.05rem;
+}
+.sos-box p{
+  margin:0 0 11px;
+  font-size:.92rem;
+  line-height:1.75;
+  color:var(--text,#405d70);
+}
+.sos-nums{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:9px;
+}
+.sos-call{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:11px 10px;
+  border-radius:14px;
+  background:var(--white,#fff);
+  border:1px solid var(--line,#d9e6eb);
+  text-decoration:none;
+  color:var(--ink,#102e48);
+  text-align:center;
+}
+.sos-call:hover{border-color:var(--primary,#006f79)}
+.sos-call strong{font-size:1.35rem;color:#b4232c;direction:ltr}
+:root.dark .sos-call strong{color:#ff9ba3}
+.sos-call small{font-size:.82rem;color:var(--text,#405d70);margin-top:2px}
+.sos-note{
+  font-size:.84rem;
+  color:var(--text,#405d70);
+  margin:10px 0 0;
+  line-height:1.65;
+}
+
+/* In the toolbar of inner pages, which stays at the top while reading */
+body>.toolRow.sos-bar{position:sticky;top:0;z-index:60;background:var(--bg,#eff7f7);flex-wrap:nowrap;gap:6px}
+.toolRow .sos-fab.sos-inline{position:static;min-height:44px;padding:6px 12px;color:#fff;background:linear-gradient(135deg,#0d6c75,#144f63);border-radius:999px;font-size:.87rem;white-space:nowrap;box-shadow:none}
+@media (max-width:480px){body>.toolRow.sos-bar .toolOpen,body>.toolRow.sos-bar .toolBack{font-size:13px;padding-inline:6px;white-space:nowrap}}
+/* Pages without a toolbar: a round button, with room to scroll past it */
+@media (max-width:760px){
+  .sos-fab:not(.sos-inline){width:50px;height:50px;min-height:50px;padding:0;justify-content:center}
+  .sos-fab:not(.sos-inline) .sos-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sos-fab:not(.sos-inline) .sos-dot{width:14px;height:14px}
+  .sos-space{padding-bottom:150px}
+}
+body>.toolRow.sos-bar{box-shadow:0 0 0 100vmax var(--bg,#eff7f7);clip-path:inset(0 -100vmax)}
+.sos-dialog .sos-tab{overflow-wrap:normal;word-break:normal;font-size:.86rem;padding-inline:4px}
+@media (max-width:760px){
+  .sos-fab:not(.sos-inline) .sos-dot{display:none}
+  .sos-fab:not(.sos-inline)::before{content:"SOS";font:700 15px/1 Arial,sans-serif;letter-spacing:.04em}
+}

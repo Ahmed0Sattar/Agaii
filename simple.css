@@ -1,0 +1,118 @@
+/* One part of the home page at a time (see simple.js) */
+.simple :is(#topics,#support,#help,#doctors,#checkin,#today,#games,#tools,#basics,#care,#listen,#questions,.intro-note,.editorial,.now32,.play32v):not(.on32){display:none!important}
+.simple #topics~.soft:not(.on32){display:none}
+.simple:not([data-view=home]) :is(.intro,.four32,.strips34,.feel32,.toolArea,.personal){display:none!important}
+.back32{display:none}
+.simple:not([data-view=home]) .back32{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline:max(4.6vw,calc((100vw - 1180px)/2));color:var(--primary);font-weight:700;text-decoration:none}
+.simple main .section.on32{padding-top:10px;border-top:0}
+
+main .calm32 .intro-grid,.compact main .calm32 .welcome{padding-block:26px}
+.morning.calm32 h1,.compact .morning.calm32 h1{margin-bottom:0}
+
+.four32{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:22px}
+.choice32{display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;align-items:center;padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--white);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);min-height:104px}
+.choice32 span{grid-row:1/3;display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#d9f4ed;color:#086757}
+.choice32 span svg{width:27px;height:27px}
+.choice32 b{font-size:1.24rem;line-height:1.5;align-self:end}
+.choice32 small{color:var(--text);font-size:.95rem;line-height:1.6;grid-column:2;align-self:start}
+.choice32 i{grid-column:3;grid-row:1/3;font-style:normal;color:var(--primary);font-weight:700}
+.today32{background:var(--button);border-color:transparent;color:#fff}
+.today32 small,.today32 i{color:#fff}
+.today32 span{background:#ffffff26;color:#fff}
+.help32 span{background:#ffe4dc;color:#9b2c1f}
+.topics32 span{background:#ffead3;color:#8a4212}
+.play32 span{background:#e9e3ff;color:#5e479e}
+.choice32:hover b{text-decoration:underline}
+
+.simple .toolArea{margin-block:0 26px}
+.toolArea>.toolOpen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--wash);color:var(--primary);font:700 1.02rem/1.5 Agaii,Arial,sans-serif}
+.simple .toolArea .toolOpen svg{display:block}
+
+.now32,.play32v{padding-block:8px 26px}
+.now32 h2,.play32v h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.5;margin:0}
+.now32 p{color:var(--ink);margin:8px 0 16px;line-height:1.8}
+.calls32{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calls32 a{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;padding:14px 6px;border-radius:18px;background:#9b2c1f;color:#fff;text-decoration:none;line-height:1.5}
+.calls32 b{font-size:1.7rem;line-height:1.3}
+.calls32 span{font-size:.9rem}
+.next32{display:grid;gap:10px;margin-top:12px}
+.next32>*{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:17px;border:1px solid var(--line);background:var(--white);color:var(--primary);font:700 1.02rem/1.5 Agaii,Arial,sans-serif;text-decoration:none;padding:8px 14px}
+.next32 button{background:var(--button);color:#fff;border-color:transparent}
+.play32v h3{margin:22px 0 8px;font-size:1.08rem;color:var(--primary)}
+.list32{border:1px solid var(--line);border-radius:20px;background:var(--white);overflow:hidden}
+.list32 a{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:13px 18px;color:var(--ink);text-decoration:none;line-height:1.6}
+.list32 a+a{border-top:1px solid var(--line)}
+.list32 small{color:var(--text);font-size:.92rem;grid-column:1}
+.list32 i{font-style:normal;color:var(--primary);grid-column:2;grid-row:1/3;align-self:center}
+.list32 a:hover{background:var(--wash)}
+:is(.choice32,.back32,.calls32 a,.next32>*,.list32 a):focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.list32 a:focus-visible{outline-offset:-3px}
+@media(min-width:761px){.next32{grid-template-columns:repeat(3,1fr)}.list32{display:grid;grid-template-columns:1fr 1fr}.list32 a{border-top:1px solid var(--line);margin-top:-1px}}
+@media(max-width:760px){
+ main .calm32 .intro-grid,.compact main .calm32 .welcome{padding-block:18px}
+ .four32{grid-template-columns:minmax(0,1fr);gap:10px;margin-block:14px}
+ .choice32{min-height:84px;padding:13px 15px;column-gap:13px}
+ .choice32 span{width:48px;height:48px;border-radius:15px}
+ .choice32 b{font-size:1.1rem}
+ .choice32 small{font-size:.86rem}
+}
+@media print{.back32{display:none!important}}
+.morning .find31{justify-content:flex-start}
+
+/* Hold space for what scripts add, so nothing jumps while loading */
+.simple :is(.finder,.quick,.calm32 .hubLinks){display:none}
+html:not(.simple) :is(.find31,.toolArea,.play32){display:none}
+.calm32 .dateLine{min-height:1.9em}
+.simple body>main:not(:has(>.utility))::before{content:"";display:block;height:58px}
+.simple .calm32 picture{display:contents}
+.today32 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice32{min-width:0}.choice32 :is(b,small){min-width:0}
+
+.feel32{margin-block:4px 20px}
+.feel32 h2{font-size:1.12rem;line-height:1.6;margin:0 0 9px}
+.feel32 div{display:flex;flex-wrap:wrap;gap:8px}
+.feel32 a{display:inline-flex;align-items:center;min-height:44px;padding:5px 15px;border-radius:22px;border:1px solid var(--line);background:var(--wash);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.5;text-decoration:none}
+.feel32 a:hover{border-color:var(--primary);text-decoration:underline}
+.feel32 a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media print{.feel32{display:none}}
+@media(max-width:970px){.simple #menu[hidden]{display:inline-flex!important;visibility:hidden}}
+
+.prog34{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:center;margin:0;padding:13px 16px;border-radius:20px;background:color-mix(in srgb,var(--primary) 10%,var(--white));border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);color:var(--ink);text-decoration:none;line-height:1.55}
+.prog34 span{grid-row:1/3;font-size:29px}
+.prog34 b{font-size:1.08rem}
+.prog34 small{grid-column:2;color:var(--text);font-size:.88rem}
+.prog34 i{grid-column:3;grid-row:1/3;font-style:normal;color:var(--primary);font-weight:700}
+.prog34:hover b{text-decoration:underline}
+.prog34:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.strips34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:0 18px}
+@media(max-width:760px){.strips34{grid-template-columns:minmax(0,1fr)}}
+.feel32 .life35{margin-top:18px}
+
+
+/* Keep the four main routes prominent. Only ongoing programmes need a second card. */
+.simple .strips34:not(:has(.resume)),.simple .strips34 .ask34,
+.simple .toolArea [hidden],.play32v [hidden]{display:none!important}
+.simple .strips34{grid-template-columns:minmax(0,1fr)}
+.simple .four32{margin-bottom:14px}
+.simple .choice32{grid-template-columns:auto minmax(0,1fr) auto;box-shadow:0 3px 12px #163a4508}
+.simple .choice32:hover{border-color:var(--primary)}
+.simple .today32 small{white-space:normal;overflow-wrap:anywhere}
+.simple .feel32:has(.pathsMenu){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:14px}
+.pathsMenu{border:1px solid var(--line);border-radius:17px;background:var(--white)}
+.pathsMenu summary{padding:14px 18px;cursor:pointer;font-weight:700;line-height:1.6;color:var(--primary)}
+.pathsMenu[open] div{padding:0 14px 16px}
+.playFilters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.playFilters button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.45;min-height:44px;cursor:pointer;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:28px;padding:7px 15px}
+.playFilters button[aria-pressed=true]{background:var(--button);color:white;border-color:transparent}
+.playFilters button:focus-visible,.pathsMenu summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.play32v h3{font-size:1.18rem;margin-top:24px}
+.list32 a{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}
+@media(min-width:761px){
+ .next32{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .list32 a:nth-child(even){border-inline-start:1px solid var(--line)}
+}
+@media(max-width:760px){
+ .simple .feel32:has(.pathsMenu){grid-template-columns:minmax(0,1fr);gap:9px}
+ .simple .choice32{column-gap:10px}
+ .playFilters button{padding-inline:12px}
+}

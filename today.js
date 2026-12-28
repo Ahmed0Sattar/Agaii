@@ -30,7 +30,8 @@ const langs=['ckb','ar','en'],key='agaii.today.v1',$=id=>document.getElementById
 function dayNumber(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),day=dayNumber(new Date()),g=0,m=1,offset=0,step=0,days=[],save=false;
 const problem=()=>$('error').textContent=t('پاشەکەوتکردن بەردەست نییە|تعذّر تحديث الحفظ|Could not update browser storage');
-try{let a=JSON.parse(localStorage.getItem(key));if(a&&[0,1,2].includes(a.g)&&[1,3,5].includes(a.m)&&Array.isArray(a.days)){
+try{
+ let a=JSON.parse(localStorage.getItem(key));if(a&&[0,1,2].includes(a.g)&&[1,3,5].includes(a.m)&&Array.isArray(a.days)){
  g=a.g;m=a.m;days=a.days.filter(x=>Number.isInteger(x)&&x>day-7&&x<=day);save=true
 }else{const fav=JSON.parse(localStorage.getItem('agaii.interests.v1'));if(Array.isArray(fav))g=({2:2,3:1})[fav[0]]||0}}catch{}
 function persist(){
@@ -44,7 +45,7 @@ function draw(){
  document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]);draw()}});
  $('home').href=['./','ar.html','en.html'][i];$('well').href=['media.html#relax','academy.html?lang='+lang,'conversations.html?lang='+lang][g];$('well').textContent=t(['پشوودانی دەنگی|استراحة صوتية|Try a soundscape','ئەکادیمیا|الأكاديمية|Open the Academy','ڕاهێنانی گفتوگۆ|تدريب الحوار|Practice a conversation'][g]);
  $('title').textContent=document.title=t('کاتی ئەمڕۆم|وقتي اليوم|My daily practice');
- $('intro').textContent=new Date().toLocaleDateString(lang,{weekday:'long',month:'long',day:'numeric'})+' · '+t('ئامانج و کات هەڵبژێرە|اختر هدفاً ووقتاً|Choose a goal and how long you have');
+ $('intro').textContent=(i?new Date().toLocaleDateString(lang,{weekday:'long',month:'long',day:'numeric'}):'یەکشەممە دووشەممە سێشەممە چوارشەممە پێنجشەممە هەینی شەممە'.split(' ')[new Date().getDay()]+'، '+String(new Date().getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[new Date().getMonth()])+' · '+t('ئامانج و کات هەڵبژێرە|اختر هدفاً ووقتاً|Choose a goal and how long you have');
  for(const id of ['paths','minutes','lesson','summary'])$(id).replaceChildren();
  goals.forEach((label,j)=>{let b=add($('paths'),'button',t(label),()=>{g=j;step=offset=0;persist();draw()});b.prepend(topicArt(['mindfulness','memory','relations'][j]));b.setAttribute('aria-pressed',j===g)});
  for(let j of [1,3,5])add($('minutes'),'button',j+t(' خولەک| د| min'),()=>{m=j;step=0;persist();draw()}).setAttribute('aria-pressed',m===j);
@@ -65,7 +66,7 @@ function draw(){
  }
  if(done)add(stats,'button',t('نیشانەکە لابەرە|تراجع عن الإكمال|Undo today'),()=>{days=days.filter(x=>x!==day);persist();draw()});
  add(stats,'p',t('پاشەکەوتکردن ئامانج، کات و ڕۆژە تەواوکراوەکان بۆ بەکارهێنەرانی ئەم وێبگەڕە پیشان دەدات.|عند الحفظ يمكن لمستخدمي هذا المتصفح رؤية هدفك والمدة وأيام الإنجاز.|Saving makes your goal, duration and completed days visible to others using this browser.'));
- add(stats,'button',save?t('سڕینەوەی پاشەکەوت|حذف النسخة المحفوظة|Remove saved copy'):t('لەم وێبگەڕە پاشەکەوت بکە|حفظ في المتصفح|Save in this browser'),()=>{if(save){try{localStorage.removeItem(key);save=false;$('error').textContent=''}catch{problem()}}else{save=true;persist()}draw()})
+ add(stats,'button',save?t('سڕینەوەی پاشەکەوت|حذف النسخة المحفوظة|Remove saved copy'):t('لەم وێبگەڕە پاشەکەوت بکە|حفظ في المتصفح|Save in this browser'),()=>{if(save){try{localStorage.removeItem(key);localStorage.setItem('agaii.today.off','1');save=false;$('error').textContent=''}catch{problem()}}else{try{localStorage.removeItem('agaii.today.off')}catch{}save=true;persist()}draw()})
 }
 function tick(){const n=dayNumber(new Date());if(day!==n){day=n;days=days.filter(x=>x>day-7&&x<=day);step=offset=0;persist();draw()}}
 draw();setInterval(tick,30000);window.addEventListener('pageshow',tick);document.addEventListener('visibilitychange',tick)
