@@ -42,9 +42,7 @@ const words = {
 };
 document.querySelectorAll('details[data-en]').forEach(el=>words[el.id]=el.dataset.en);
 words.screen+=' K6 Kessler PHQ4 PHQ-4 distress فشاری دەروونی';
-for(const [id,g] of Object.entries(window.gameGuide?.items||{}))words[id]=g.title+' '+g.key;
 const entries = Object.entries(words).map(([id, extra]) => {
-  if(window.gameGuide?.items[id])return {id,title:window.gameGuide.items[id].title,key:normalize(extra),body:''};
   if (['checkin','journal','challenge'].includes(id)) return {id,title:document.querySelector('.wellNav [href="#'+id+'"]').textContent,key:normalize(extra),body:''};
   const el = document.getElementById(id);
   if (!el) {
@@ -114,7 +112,6 @@ document.addEventListener('click', dismissOutside);
 function reveal(id) {
   if(id!=="listen")window.stopEpisode?.();
   if(id!=="questions")window.clearQuestion?.();
-  if(window.gameGuide)id=window.gameGuide.visit(id);
   if(window.agaiiWell) id=window.agaiiWell(id);
   if (['ground','breathe','screen','quiz','tools'].includes(id)) {
     openTool(id==='tools'?'breathe':id);

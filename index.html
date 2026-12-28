@@ -10,8 +10,6 @@
 <script defer src="illustrations.js"></script><link rel="preload" href="Bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="checkin.css">
 <script src="checkin.js" defer></script>
-<link rel="stylesheet" href="games.css">
-<script src="games.js" defer></script>
 <script src="app.js" defer></script>
 <link rel="stylesheet" href="community.css"><script defer src="community.js"></script><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><link rel="stylesheet" href="platform.css"><script defer src="platform.js"></script><link rel="stylesheet" href="home.css"><script defer src="home.js"></script><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="simple.css"><script>(e=>{e.classList.add('simple','ready');if(!location.hash)e.dataset.view='home'})(document.documentElement)</script><script defer src="explore.js"></script><script defer src="simple.js" onerror="document.documentElement.classList.remove('simple')"></script></head><body id="top">
 <a class="skip" href="#main">بڕۆ بۆ ناوەڕۆک</a>
@@ -20,7 +18,7 @@
 <nav id="nav" aria-label="ڕێنیشاندەری سەرەکی">
 <a href="#top" aria-current="location">سەرەکی</a>
 <a href="#checkin">هەستم</a><a href="#topics">بابەتەکان</a>
-<a href="#games">یاری</a><a href="#tools">ڕاهێنان</a><a href="#listen">پۆدکاست</a><a href="#basics">بنەماکان</a>
+<a href="#playroom">یاری</a><a href="#tools">ڕاهێنان</a><a href="media.html#podcast">پۆدکاست</a><a href="#basics">بنەماکان</a>
 <a href="#care">چارەسەر</a>
 <a href="#questions">پرسیارەکان</a>
 </nav>
@@ -42,7 +40,7 @@
 </form>
 <div id="results" hidden></div><div role="status" class="sr"></div>
 </div>
-<div class="quick"><a href="academy.html?lang=ckb" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">ئەکادیمیا</a><a href="media.html" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">دەنگ و چیرۆک</a><a href="wellness.html" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">کاتێک بۆ خۆم</a><a href="lab.html" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">تاقیگەی دەروونناسی</a><a href="#doctors">پزیشکانی هەولێر</a><a href="#depression">خەمۆکی</a><a href="#anxiety">نیگەرانی</a><a href="#care">دەروونچارەسەری</a><a href="#daily">چاودێریی خۆت</a></div>
+<div class="quick"><a href="arena.html?lang=ckb" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">یاریی ٣ ڕەهەندی</a><a href="palace.html?lang=ckb" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">کۆشکی بیرەوەری</a><a href="media.html#podcast" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">ستۆدیۆی پۆدکاست</a><a href="course.html?lang=ckb" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">کۆرسی CBT</a><a href="visit.html?lang=ckb">ئامادەکاری بۆ پزیشک</a><a href="#doctors">پزیشکانی هەولێر</a><a href="#depression">خەمۆکی</a><a href="#anxiety">نیگەرانی</a><a href="#care">دەروونچارەسەری</a></div>
 </div>
 <picture><source media="(max-width:760px)" srcset="guide-360.webp"><img class="hero-art" src="guide-760.webp" width="760" height="507" alt=""></picture>
 </div></section>
@@ -94,11 +92,6 @@
 </section>
 <aside class="today" id="today"><div><b>بیرۆکەی ئەمڕۆ</b><p id="idea"></p><a id="more" href="#daily">زیاتر بخوێنەوە</a> <button id="makeCard" class="soft">کارتی ستۆری</button></div>
 <div class="shortcuts"><a href="#screen">هەڵسەنگاندن</a><a href="#breathe">ڕاهێنان</a><a href="#quiz">ڕاست یان هەڵە؟</a></div></aside>
-<section id="games" class="section" aria-labelledby="gameTitle" hidden>
-<div class="section-heading"><h2 id="gameTitle">یاری و خۆناسین</h2><p>بۆ فێربوون و خۆشییە. زیرەکی ناپێوێت و نەخۆشی دەستنیشان ناکات.</p></div>
-<div class="row" style="margin:18px 0"><a href="lab.html" style="background:var(--button);color:white;border-radius:22px;padding:6px 16px">تاقیگەی دەروونناسی</a></div><div id="gameList"></div>
-<div id="gameRoom" hidden></div>
-</section>
 <section id="topics" class="section">
 <div class="section-heading">
 <h2>بابەتە دەروونییەکان</h2>
@@ -306,11 +299,11 @@
 <section class="section" id="doctors"><h2>پزیشکانی دەروونی لە هەولێر</h2></section>
 <section class="section" id="listen" aria-labelledby="listenTitle">
 <h2 id="listenTitle">پۆدکاستی ئاگایی</h2>
-<p>سێ چیرۆکی کورت بە دەنگی دەستکردی ئینگلیزی، لەگەڵ دەقی سۆرانی. ئەگەر ئامێرەکەت دەنگی سۆرانی هەبێت، دەتوانیت بە سۆرانیش گوێ بگریت.</p>
-<a class="source" href="media.html">چیرۆک، دەنگی سروشت و ڕاهێنان</a><div class="studio"><div id="tracks"></div><div id="player">
+<p>سێ ئەڵقەی کوردیی سۆرانی لێرە، و ستۆدیۆی تەواوی ١٠ ئەڵقەی پۆدکاست و دەنگی ئارام لە بەشی پۆدکاستدا.</p>
+<a class="source" href="media.html#podcast">ستۆدیۆی پۆدکاستی ئاگایی (١٠ ئەڵقە)</a><div class="studio"><div id="tracks"></div><div id="player">
 <div class="sound"><span aria-hidden="true">◖ ıIııIIıIı ◗</span> <b id="episode"></b></div>
-<h3 id="epTitle"></h3><audio id="listenAudio" preload="none" dir="ltr" controls aria-label="گوێگرتن بە ئینگلیزی"></audio>
-<div class="controls"><button class="soft" id="speakKU" hidden>گوێگرتن بە سۆرانی</button><button class="soft" id="toggleText" aria-controls="transcript" aria-expanded="false">دەقی ئەڵقە</button><a class="source" id="epMore">بابەتی پەیوەندیدار</a></div>
+<h3 id="epTitle"></h3><audio id="listenAudio" preload="none" dir="ltr" controls aria-label="گوێگرتن بە کوردیی سۆرانی"></audio>
+<div class="controls"><button class="soft" id="speakKU" hidden>خوێندنەوەی دەق</button><button class="soft" id="toggleText" aria-controls="transcript" aria-expanded="false">دەقی ئەڵقە</button><a class="source" id="epMore">بابەتی پەیوەندیدار</a></div>
 <div id="transcript" hidden><p id="sorani"></p><p lang="en" dir="ltr" id="english"></p></div></div></div>
 </section>
 <section id="questions" class="section questions" aria-labelledby="questions-title"><div>

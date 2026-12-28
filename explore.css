@@ -29,6 +29,7 @@ body>.toolRow{width:min(94%,1000px);margin:4px auto 14px;border-bottom:1px solid
 .toolSheet .toolTile{font-size:15px;gap:8px;padding:10px}
 .toolSheet .toolTile span{width:36px;height:36px;border-radius:12px}
 .toolSheet .toolRow{margin-top:0;gap:6px}
+.sheetSec{margin:16px 0 8px;padding-bottom:4px;font-size:.95rem;font-weight:700;color:var(--tone);border-bottom:1px solid var(--line)}
 .keep14,.extra14{margin-block:12px}
 .keep14 input{width:20px;height:20px;accent-color:var(--tone);padding:0}
 html:has(.toolSheet[open]){overflow:hidden}

@@ -28,26 +28,34 @@ now.querySelector('#calm32').onclick=()=>document.getElementById('agaiiSosBtn')?
 const media=['media.html','ar-media.html','en-media.html'][i],page=p=>p+'.html?lang='+lang;
 const play=make('section','play32v');play.id='playroom';play.setAttribute('aria-labelledby','playTitle');
 const groups=[
- ['یاری|ألعاب|Games',[
-  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','٥ چیرۆک، ٢٠ کۆتایی|٥ قصص، ٢٠ نهاية|Life simulator · 5 stories, 20 endings'],
-  [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','١١ یاری|١١ لعبة|11 games'],
+ ['یارییە ٣ ڕەهەندییەکان و پێشکەوتوو|ألعاب ثلاثية الأبعاد ومتقدمة|3D & Advanced Games',[
+  [page('arena'),'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena','کوبی بیرەوەری، تونێلی سەرنج، متاهە|مكعب الذاكرة ونفق التركيز والمتاهة|Cube Matrix, Focus Tunnel & Labyrinth'],
   [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','١٠٠ وێستگە بە 3D|١٠٠ محطة ثلاثية الأبعاد|100 stations in 3D'],
-  [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە|لغز يومي|A daily puzzle'],
-  [media+'#games','یارییە کورتەکان|ألعاب قصيرة|Short games','جووتەکان، شوێنەکان، ڕەنگەکان|أزواج وأنماط وألوان|Pairs, patterns, colours'],
-  [page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','بۆ هاوسەر، خێزان و هاوڕێ|للزوجين والعائلة والأصدقاء|For couples, family and friends'],
-  [page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','بۆ دوو کەس|لشخصين|For two people']]],
- ['فێربوون|تعلّم|Learn',[
+  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','٥ چیرۆک، ٢٠ کۆتایی|٥ قصص، ٢٠ نهاية|Life simulator · 5 stories, 20 endings'],
+  [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە و سترۆپ|لغز يومي وستروب|Daily puzzle & Stroop sprint'],
+  [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','٨ ڕاهێنانی مێشک|٨ تدريبات للذاكرة والتركيز|8 focused brain drills'],
+  [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، فێڵی بینین و بڕیار|دماغ ثلاثي الأبعاد وخدع بصرية|3D brain, illusions & choice']]],
+ ['پۆدکاست و دەنگی ئارام|البودكاست والصوتيات الهادئة|Podcasts & Calm Audio',[
+  [media+'#podcast','ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio','١٠ ئەڵقە و ڕاهێنانی دەنگی|١٠ حلقات وجلسات صوتية|10 episodes & guided sessions'],
+  [media+'#relax','تێکەڵکەری دەنگی ئارام|مازج الأصوات الهادئة|Calm Sound Mixer','٤ چینی دەنگ بەبێ ئینتەرنێت|٤ طبقات صوتية بلا إنترنت|4 offline ambient layers']]],
+ ['کۆرس و ئامرازە دەروونییەکان|الدورات والأدوات العملية|Courses & Clinical Tools',[
   [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],
   [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps'],
   [page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','پەڕەی کوردی و ئینگلیزیی پزیشکی|ورقة بلغتك وبالإنجليزية الطبية|Kurdish ↔ Clinical English sheet'],
   [page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','ڕۆژانە یەک هەنگاو|خطوة كل يوم|One step a day'],
   [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
   [page('study'),'خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams','پلان بۆ قوتابیان|خطة للطلبة|A plan for students'],
-  [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms'],
-  [page('say'),'چی بڵێم؟|ماذا أقول؟|What should I say?','وشە بۆ گفتوگۆی قورس|كلمات للحوارات الصعبة|Words for hard conversations']]],
- ['گوێگرتن|استمع|Listen',[
-  [media+'#podcast','پۆدکاست|بودكاست سوراني|Sorani podcasts','بە کوردیی سۆرانی|بالكردية السورانية|In Sorani Kurdish'],
-  [media+'#relax','دەنگی ئارام|أصوات هادئة|Calm sounds','باران و زریان|مطر وريح|Rain and wind']]]
+  [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms']]],
+ ['پەیوەندی و خۆناسین|العلاقات واكتشاف الذات|Relationships & Self-Discovery',[
+  [page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','بۆ هاوسەر، خێزان و هاوڕێ|للزوجين والعائلة والأصدقاء|For couples, family and friends'],
+  [page('say'),'چی بڵێم؟|ماذا أقول؟|What should I say?','وشە بۆ گفتوگۆی قورس|كلمات للحوارات الصعبة|Words for hard conversations'],
+  [page('conversations'),'ڕاهێنانی گفتوگۆ|تدريب الحوار|Conversation practice','گفتوگۆی واقعی و ئارام|حوارات عملية هادئة|Guided dialogue practice'],
+  [page('bonds'),'١٠٠ پرسیار پێش هاوسەرگیری|١٠٠ سؤال قبل الزواج|100 questions before marriage','بۆ پەیوەندیی قووڵتر|لعلاقات أعمق وأوضح|For deeper conversations'],
+  [page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','بۆ دوو کەس|لشخصين|For two people'],
+  [page('discover'),'خۆت بناسە|اكتشف نفسك|Discover Yourself','ڕوانگە و خەسڵەتەکانت|استكشف أنماطك|Personal reflection cards'],
+  [page('why'),'بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','تێگەیشتن لە ڕەفتار|فهم السلوك البشري|Understanding everyday behaviour'],
+  [page('wellness'),'کات بۆ خۆم|وقت لنفسي|My wellness','ڕۆژنامەی تایبەت و تەحەدای ٧ ڕۆژە|مذكرات وتحدي ٧ أيام|Private journal & 7-day challenge'],
+  [page('weekly'),'هەفتەکەم|أسبوعي|My weekly insights','کورتەی هەفتە و پێشکەوتن|ملخّص الأسبوع والتقدّم|Weekly summary & heatmap']]]
 ];
 play.innerHTML='<h2 id="playTitle">'+t('یاری و فێربوون|ألعاب وتعلّم|Games and learning')+'</h2>'+groups.map(([g,items])=>'<h3>'+t(g)+'</h3><div class="list32">'+
  items.map(([u,a,b])=>'<a href="'+u+'"><b>'+t(a)+'</b><small>'+t(b)+'</small><i aria-hidden="true">'+arrow+'</i></a>').join('')+'</div>').join('');
@@ -55,12 +63,11 @@ wrap.append(play);
 
 /* Which blocks belong together */
 const together={[helpId]:['now32',helpId],checkin:['checkin','today'],care:['care','basics']};
-const alias={journal:'checkin',challenge:'checkin',today:'checkin',breathe:'tools',ground:'tools',screen:'tools',quiz:'tools',basics:'basics'};
+const alias={journal:'checkin',challenge:'checkin',today:'checkin',breathe:'tools',ground:'tools',screen:'tools',quiz:'tools',basics:'basics',games:'playroom'};
 let view;
 function find(id){
  if(!id||id==='top')return 'home';
  if(alias[id])id=alias[id];
- else if(window.gameGuide&&Object.hasOwn(window.gameGuide.items,id))id='games';
  let el=document.getElementById(id);
  if(!el||!wrap.contains(el))return null;
  while(el.parentElement!==wrap)el=el.parentElement;

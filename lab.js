@@ -7,8 +7,8 @@ const home=['./','ar.html','en.html'][n],room=el('room');
 el('return').href=el('back').href=home;el('return').textContent=t('گەڕانەوە بۆ ئاگایی|العودة إلى الدليل|Back to Agaii');
 el('heading').textContent=document.title=t('تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab');
 el('notice').textContent=t('بۆ فێربوونە. دەستنیشانکردنی نەخۆشی یان پێوانەی زیرەکی نییە. ئەنجامەکان پاشەکەوت ناکرێن.|للتعلّم فقط. لا يشخّص الأمراض ولا يقيس الذكاء. لا تُحفظ النتائج.|For learning only. These activities don’t diagnose conditions or measure intelligence. Results aren’t saved.');
-const ids=['brain','vision','choice','reaction','focus','cases'],names=['مێشک|الدماغ|Brain','هەڵەی بینین|خدع بصرية|Illusions','بڕیاردان|القرارات|Decisions','کاردانەوە|الاستجابة|Reaction','سەرنج|الانتباه|Focus','گفتوگۆ|حوار|Cases'];
-el('tabs').innerHTML=ids.map((id,i)=>'<a href="#'+id+'">'+t(names[i])+'</a>').join('');
+const ids=['brain','vision','choice'],names=['مێشک|الدماغ|Brain','هەڵەی بینین|خدع بصرية|Illusions','بڕیاردان|القرارات|Decisions'];
+el('tabs').innerHTML=ids.map((id,i)=>'<a href="#'+id+'">'+t(names[i])+'</a>').join('')+'<a href="arena.html?lang='+root.lang+'">'+t('یاریگەی 3D|ألعاب 3D|3D Mind Arena')+'</a><a href="palace.html?lang='+root.lang+'">'+t('کۆشکی 3D|قصر الذاكرة|3D Palace')+'</a>';
 const btn=(s,fn,parent,cl='')=>{let b=document.createElement('button');b.textContent=s;b.className=cl;b.onclick=fn;parent.append(b);return b};
 const source=(url,label)=>'<a class="source" target="_blank" rel="noreferrer" href="'+url+'">'+label+' ↗</a>';
 const again=t('دووبارە|إعادة|Try again'),next=t('دواتر|التالي|Next'),start=t('دەست پێ بکە|ابدأ|Start');
@@ -71,76 +71,13 @@ function choice(){
  el('actions').textContent=(i+1)+' / 2'
  }stage(0)
 }
-function reaction(){
- view('خێرایی کاردانەوە|سرعة الاستجابة|Reaction time','دوای دەستپێکردن چاوەڕێی «ئێستا» بکە. سێ جار تاقی بکەرەوە. ئامێرەکەت لە کاتەکە کاریگەرە.|انتظر كلمة «الآن» ثم اضغط. جرّب ثلاث مرات. يؤثّر الجهاز في التوقيت.|Start, then tap when you see “Now”. Try three rounds. Screen and input delays affect the timing.');
- const result=el('feedback'),scores=[];let state=0,when;
- const cue=btn(start,()=>{
- if(state===1){clearTimeout(timer);state=0;cue.textContent=again;result.textContent=t('زۆر زوو بوو|مبكر جداً|Too soon. Try again.');return}
- if(state===2){
- scores.push(Math.round(performance.now()-when));state=0;cue.className='';
- result.textContent=scores.join(' · ')+' ms';
- if(scores.length===3){cue.remove();result.textContent+=' — '+t('ناوەڕاست|الوسيط|Median')+' '+scores.sort((a,b)=>a-b)[1]+' ms';btn(again,reaction,el('follow'));return}
- cue.textContent=next;return
- }
- state=1;cue.textContent=t('چاوەڕێ بکە|انتظر|Wait…');
- timer=setTimeout(()=>{state=2;cue.className='ready';cue.textContent=t('ئێستا|الآن|Now');when=performance.now()},1300+Math.random()*2800)
- },el('demo'));cue.id='cue'
-}
-function focusGame(round=1){
- view('سەرنج و بیرەوەری|الانتباه والذاكرة|Attention and memory','شوێنی خانە نیشانکراوەکان بۆ سێ چرکە لەیاد بگرە، پاشان هەڵیانبژێرە. ڕیز گرنگ نییە.|تذكّر أماكن العلامات لثلاث ثوانٍ ثم حدّدها بأي ترتيب.|Remember the marked squares for three seconds. Then select them in any order.');
- const cells=new Set(),count=round+2,board=uiBoard(),result=el('feedback');
- while(cells.size<count)cells.add(Math.floor(Math.random()*16));
- el('actions').textContent=round+' / 4';
- function uiBoard(){const d=document.createElement('div');d.id='board';el('demo').append(d);return d}
- const play=btn(start,()=>{
- play.remove();let hits=0,miss=0;
- for(let i=0;i<16;i++){
- const b=btn('',()=>{
- b.disabled=true;
- if(cells.has(i)){b.textContent='✓';b.className='lit';hits++}else{b.textContent='×';miss++}
- result.textContent=hits+' / '+count+'    ·    '+t('هەڵە|أخطاء|Misses')+' '+miss;
- if(hits===count){for(const x of board.children)x.disabled=true;btn(round===4?again:next,()=>focusGame(round===4?1:round+1),el('follow'),'go')}
- },board);
- b.setAttribute('aria-label',String(i+1));b.disabled=true;if(cells.has(i)){b.textContent='◆';b.className='lit'}
- }
- timer=setTimeout(()=>{for(const b of board.children){b.textContent='';b.className='';b.disabled=false}result.textContent=t('خانەکان هەڵبژێرە|حدّد المربعات|Select the squares')},3000)
- },el('actions'),'go')
-}
-const stories=[
- ['دوای تاقیکردنەوە|بعد الامتحان|After the exam','هاوڕێکەت دەڵێت «دەرنەچووم، شەرم دەکەم بگەڕێمەوە.» چی دەڵێیت؟|يقول صديقك «رسبت وأشعر بالخجل من العودة». كيف تردّ؟|A friend says, “I failed. I feel ashamed to go back.” What do you say?',
- 'گرنگ نییە، زیاتر بخوێنە.|لا يهم، ادرس أكثر.|It doesn’t matter. Study harder.',
- 'ڕەنگە هەست بکات شەرمەکەی پشتگوێ خراوە. پێش ئامۆژگاری گوێ بگرە.|قد يشعر بأنك تجاهلت إحراجه. جرّب الاستماع قبل تقديم النصيحة.|Your friend might feel their embarrassment was dismissed. Try acknowledging it before offering advice.',
- 'قورسە. حەز دەکەیت باسی بکەیت؟|هذا صعب. هل تحب أن تتحدث عنه؟|That sounds hard. Would you like to talk about it?',
- 'هەستەکەی دەبینیت و بڕیاری قسەکردنی پێ دەسپێریت.|اعترفت بشعوره وتركت له قرار الحديث.|You acknowledged the feeling and gave your friend a choice about talking.','esteem'],
- ['لە کۆبوونەوەدا|في الاجتماع|At a meeting','هاوکارێکت دوای پێشنیارەکەت بێدەنگ بوو. چی دەکەیت؟|صمت زميل بعد اقتراحك. ماذا تفعل؟|A colleague goes quiet after your proposal. What do you do?',
- 'لە تەنهایی دەپرسەم «بۆچوونت چییە؟»|أسأله على انفراد عن رأيه.|Ask privately what they think.',
- 'پرسین ڕێگەی دەدات خۆی ڕوونی بکاتەوە.|السؤال يتيح له شرح وجهة نظره.|A question leaves room for their own explanation.',
- 'وا دادەنێم تووڕەیە و پاشگەز دەبمەوە.|أفترض أنه غاضب وأسحب اقتراحي.|Assume they’re angry and withdraw the idea.',
- 'بێدەنگی ڕووداوەکەیە، تووڕەیی لێکدانەوەیەکە. چ هۆکارێکی تر هەیە؟|الصمت ملاحظة والغضب تفسير. ما الاحتمالات الأخرى؟|Silence is what you observed. Anger is one interpretation. What else could explain it?','reframe'],
- ['سنووری کات|حدود الوقت|Setting boundaries','هاوڕێکەت داوای قسەکردن دەکات. تۆ ماندوویت. چی دەڵێیت؟|يريد صديق الحديث وأنت مرهق. ماذا تقول؟|A friend wants to talk, but you’re exhausted. How do you respond?',
- 'هەموو شەوەکە بەردەستم.|أنا متاح طوال الليل.|I’m available all night.',
- 'دەتەوێت یارمەتی بدەیت، بەڵام چەند کاتت بەڕاستی هەیە؟|تريد المساعدة، لكن كم من الوقت تستطيع تقديمه فعلاً؟|You want to help. How much time can you realistically offer?',
- 'ئێستا دە خولەکم هەیە، سبەی بەردەوام بین؟|لديّ عشر دقائق الآن. هل نكمل غداً؟|I have ten minutes now. Could we continue tomorrow?',
- 'کاتەکەت ڕوون کردەوە و بژاردەیەکت پێشنیار کرد.|وضّحت وقتك وقدّمت بديلاً.|You made your limit clear and offered an alternative.','relations']
-];
-function cases(i=0){
- const s=stories[i];view(s[0],s[1]);el('demo').className='options';
- for(const k of [2,4])btn(t(s[k]),e=>{
- for(const b of el('demo').children)b.setAttribute('aria-pressed',e.currentTarget===b);
- el('feedback').textContent=t(s[k+1]);el('follow').replaceChildren();
- btn(i===2?again:next,()=>cases((i+1)%3),el('follow'),'go');
- el('follow').insertAdjacentHTML('beforeend','<a class="source" href="'+home+'#'+s[6]+'">'+t('بابەتی پەیوەندیدار|موضوع مرتبط|Related reading')+'</a>')
- },el('demo'));
- el('actions').textContent=(i+1)+' / 3 · '+t('هەردوو وەڵامەکە تاقی بکەرەوە|جرّب الردّين|Try both responses')
-}
 function route(){
  clearTimeout(timer);const i=Math.max(0,ids.indexOf(location.hash.slice(1)));
- [...el('tabs').children].forEach((a,k)=>{if(i===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ [...el('tabs').children].forEach((a,k)=>{if(i===k&&k<ids.length)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  [...el('langs').children].forEach((a,k)=>{a.hash=ids[i];if(k===n)a.setAttribute('aria-current','page')});
- room.replaceChildren();[brain,vision,choice,reaction,focusGame,cases][i]();
+ room.replaceChildren();[brain,vision,choice][i]();
 }
 window.onhashchange=route;window.onpagehide=()=>clearTimeout(timer);
 window.addEventListener('pageshow',e=>{if(e.persisted)route()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&['#reaction','#focus'].includes(location.hash))route()});
 route()
 })();

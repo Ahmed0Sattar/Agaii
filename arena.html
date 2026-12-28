@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>یاریگەی ٣ ڕەهەندیی مێشک · Agaii 3D Mind Arena</title>
+<meta name="description" content="سێ یاریی پێشکەوتووی سێ ڕەهەندی (3D WebGL) بۆ بیرەوەری، سەرنج و هاوسەنگی بە کوردیی سۆرانی، عەرەبی و ئینگلیزی. ١٠٠٪ بێ ئینتەرنێت و بێ هیچ ڕیکلامێک.">
+<link rel="canonical" href="https://ahmed0sattar.github.io/Agaii/arena.html">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="topic.css">
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="arena.css">
+<script defer src="arena-3d.js"></script>
+<script defer src="arena.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<header>
+  <a id="home" href="./"><img src="logo.webp" width="36" height="36" alt="">Agaii</a>
+  <nav dir="ltr" aria-label="Language">
+    <button type="button" data-lang="ckb">کوردی</button>
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="en">English</button>
+  </nav>
+</header>
+<main class="arn-main">
+  <section class="arn-hero" aria-labelledby="arnTitle">
+    <div>
+      <span class="arn-eyebrow">WebGL · 3D · OFFLINE</span>
+      <h1 id="arnTitle" tabindex="-1">یاریگەی ٣ ڕەهەندیی مێشک</h1>
+      <p id="arnSub"></p>
+    </div>
+    <div class="arn-best" id="arnBest" aria-live="polite"></div>
+  </section>
+
+  <div class="arn-tabs" id="arnTabs" role="tablist" aria-label="3D games">
+    <button type="button" class="arn-tab" role="tab" id="tab-matrix3d" data-game="matrix3d" aria-selected="true"></button>
+    <button type="button" class="arn-tab" role="tab" id="tab-tunnel3d" data-game="tunnel3d" aria-selected="false"></button>
+    <button type="button" class="arn-tab" role="tab" id="tab-zen3d" data-game="zen3d" aria-selected="false"></button>
+  </div>
+
+  <section class="arn-stage-wrap" id="arnPanel" role="tabpanel" aria-labelledby="tab-matrix3d">
+    <div class="arn-toolbar" role="toolbar" aria-label="Game controls">
+      <div class="arn-bar-group" role="group" aria-label="Session">
+        <button type="button" class="arn-btn primary" id="arnStart"></button>
+        <button type="button" class="arn-btn" id="arnRestart" hidden></button>
+      </div>
+      <div class="arn-bar-group" role="group" aria-label="Display and audio">
+        <button type="button" class="arn-btn" id="arnSound" aria-pressed="true"></button>
+        <button type="button" class="arn-btn" id="arnFull" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <div class="arn-viewport" id="arnViewport">
+      <canvas id="arenaCanvas" width="960" height="540" aria-label="3D interactive game canvas"></canvas>
+      <div class="arn-hud" id="arnHud" aria-live="off">
+        <span class="arn-pill" id="hudLevel"></span>
+        <span class="arn-pill" id="hudScore"></span>
+        <span class="arn-pill" id="hudExtra"></span>
+      </div>
+      <div class="arn-rule" id="arnRule" hidden></div>
+      <div class="arn-overlay" id="arnOverlay">
+        <div class="arn-ov-card">
+          <h2 id="ovTitle"></h2>
+          <p id="ovBody"></p>
+          <div class="arn-ov-stats" id="ovStats" hidden></div>
+          <button type="button" class="arn-btn primary lg" id="ovGo"></button>
+        </div>
+      </div>
+      <p class="arn-nogl" id="arnNoGl" hidden></p>
+    </div>
+
+    <p class="arn-status" id="arnStatus" role="status" aria-live="polite"></p>
+
+    <div class="arn-pad" id="arnPad" role="group" aria-label="Touch and keyboard controls"></div>
+  </section>
+
+  <section class="arn-info">
+    <article class="arn-card">
+      <h2 id="sciTitle"></h2>
+      <p id="sciBody"></p>
+    </article>
+    <article class="arn-card arn-prefs">
+      <div class="arn-keep">
+        <input type="checkbox" id="arenaKeep">
+        <label for="arenaKeep" id="lblKeep"></label>
+      </div>
+      <p class="arn-hint" id="keepHint"></p>
+    </article>
+  </section>
+
+  <nav class="arn-more" aria-label="More 3D & mind tools">
+    <a class="arn-link-card" id="lnkPalace" href="palace.html"><span>🏰</span><div><b></b><small></small></div></a>
+    <a class="arn-link-card" id="lnkBrain" href="lab.html#brain"><span>🧠</span><div><b></b><small></small></div></a>
+    <a class="arn-link-card" id="lnkArcade" href="arcade.html"><span>🧩</span><div><b></b><small></small></div></a>
+    <a class="arn-link-card" id="lnkGym" href="gym.html"><span>🎯</span><div><b></b><small></small></div></a>
+  </nav>
+</main>
+</body>
+</html>

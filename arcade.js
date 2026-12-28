@@ -171,7 +171,8 @@ const tabDefs=[
 ];
 
 function renderStats(){
-  const gym=$('arcGym');gym.href='gym.html?lang='+langs[i];gym.querySelector('b').textContent=t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym');gym.querySelector('small').textContent=t('١١ یاری بۆ فێربوونی تەکنیکەکان|١١ لعبة لتعلّم التقنيات|11 games that teach the techniques');
+  const arn=$('arcArena');if(arn){arn.href='arena.html?lang='+langs[i];arn.querySelector('b').textContent=t('یاریگەی ٣ ڕەهەندیی مێشک (3D)|ألعاب العقل ثلاثية الأبعاد (3D)|3D Mind Games Arena');arn.querySelector('small').textContent=t('کوب، تونێلی سەرنج و تۆپی هاوسەنگی بە WebGL|مكعب الذاكرة ونفق التركيز والمتاهة ثلاثية الأبعاد|3D Cube Matrix, Focus Tunnel & Mind Labyrinth')}
+  const gym=$('arcGym');gym.href='gym.html?lang='+langs[i];gym.querySelector('b').textContent=t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym');gym.querySelector('small').textContent=t('٨ یاریی زانستی بۆ بیرەوەری و سەرنج|٨ ألعاب علمية للذاكرة والتركيز|8 science-backed memory and focus drills');
   const pal=$('arcPalace');pal.href='palace.html?lang='+langs[i];pal.querySelector('b').textContent=t('کۆشکی بیرەوەریی سێ ڕەهەندی|قصر الذاكرة ثلاثي الأبعاد|3D Memory Palace');pal.querySelector('small').textContent=t('١٠ ژوور · ١٠٠ وێستگە · وشە، ژمارە و وانەکانی خۆت|١٠ غرف · ١٠٠ محطة · كلمات وأرقام ودروسك|10 rooms · 100 stations · words, numbers and your lessons');
   const d=todayNum();
   const solvedToday=store.dailySolved.includes(d);
@@ -210,7 +211,7 @@ function renderShell(){
   });
   $('arcFoot').innerHTML=
     '<a class="arc-btn" href="lab.html?lang='+langs[i]+'">'+t('تاقیگەی دەروونناسی (مێشکی 3D)|مختبر علم النفس (دماغ 3D)|Psychology Lab (3D Brain)')+'</a>'+
-    '<a class="arc-btn" href="'+['media.html','ar-media.html','en-media.html'][i]+'#games">'+t('یارییە کلاسیکەکان|الألعاب الكلاسيكية|Classic Memory Games')+'</a>'+
+    '<a class="arc-btn" href="arena.html?lang='+langs[i]+'">'+t('یاریگەی ٣ ڕەهەندی (3D)|ألعاب ثلاثية الأبعاد (3D)|3D Mind Games Arena')+'</a>'+
     '<a class="arc-btn" href="together.html?lang='+langs[i]+'">'+t('یاری دوو کەسی|لعبة ثنائية|2-Player Game')+'</a>';
   renderStats();
   renderActive();

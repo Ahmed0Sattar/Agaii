@@ -1,7 +1,0 @@
-#minutes,#week16{display:flex;gap:6px;margin-bottom:16px}
-#minutes button,#week16 span{flex:1;text-align:center;padding:9px 2px;font-size:16px}
-#minutes button:not([aria-pressed=true]){color:var(--teal);background:var(--paper)}
-#minutes button[aria-pressed=true],#week16 .checked{background:#006c71;color:white}
-#week16 span{border-radius:14px;border:1px solid var(--line);font-size:14px}
-#lesson h2{font-size:1.14rem;line-height:1.75}
-@media(max-width:540px){#paths{grid-template-columns:repeat(3,1fr)}#paths button{display:grid;justify-items:center;justify-content:center;padding:10px 4px;font-size:15px;gap:4px}#paths svg{width:42px}}
