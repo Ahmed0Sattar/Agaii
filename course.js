@@ -68,6 +68,7 @@ function hub(){
  parts.forEach(([name,sub],p)=>{const s=add(stage,'section','','part');add(s,'h2',t(name));add(s,'p',t(sub));const o=add(s,'ol');
   lessons.forEach((l,n)=>{if(l.part!==p)return;const a=link(add(o,'li'),'',l.id);add(a,'span',l.icon).setAttribute('aria-hidden','true');add(a,'b',num(n+1)+'. '+t(l.T));if(done.has(l.id))add(a,'i','✓').setAttribute('aria-label',t('تەواوکراو|مكتمل|Completed'))})});
  if(X.test){const a=link(add(stage,'section','','part'),'','test');add(a,'span','🎓').setAttribute('aria-hidden','true');add(a,'b',t('تاقیکردنەوەی کۆتایی|الاختبار النهائي|Final test')+' · '+num(X.test.length)+t(' پرسیار| أسئلة| questions'))}
+ {const a=add(add(stage,'section','','part'),'a');a.href='start.html?lang='+langs[i];add(a,'span','🧭').setAttribute('aria-hidden','true');add(a,'b',t('دڵنیا نیت ئەم کۆرسە بۆ تۆیە؟|لست متأكداً أن هذه الدورة لك؟|Not sure this course is for you?'))}
  saver(stage);
  add(stage,'p',t(X.review||'ئەم کۆرسە لەسەر ڕێنمایی NHS، NICE، ڕێنمایی ئەوروپیی بێخەوی و چوارچێوەی کارامەیی UCL بنیات نراوە. هێشتا پسپۆڕێکی سەربەخۆ پێداچوونەوەی بۆ نەکردووە.|استندت الدورة إلى إرشادات NHS وNICE والدليل الأوروبي للأرق وإطار كفاءات UCL. لم يراجعها مختص مستقل بعد.|This course draws on NHS and NICE guidance, the European insomnia guideline and the UCL competence framework. An independent specialist has not reviewed it yet.'),'review')
 }

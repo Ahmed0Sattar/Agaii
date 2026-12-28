@@ -99,3 +99,6 @@ html:not([data-palette=midnight]):not([data-palette=dark]) .arn-btn.primary{colo
 @media(prefers-reduced-motion:reduce){
   .arn-pad button:active{transform:none}
 }
+/* The site-wide button colours otherwise override these two states */
+.arn-tabs .arn-tab[aria-selected="true"],.arn-tabs .arn-tab[aria-selected="true"]:hover{background:transparent;color:var(--arn-accent)}
+.arn-stage-wrap .arn-btn[aria-pressed="true"]:not(.primary){color:var(--arn-ink)}
