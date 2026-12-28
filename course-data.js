@@ -117,6 +117,7 @@ Q کەی دەست بە کارە بچووکەکە دەکەیت؟|متى تبدأ 
 - کاتێک حەزم گەڕایەوە|حين تعود رغبتي|When my motivation returns
 - دوای ئەوەی هەموو کێشەکانم چارەسەر بوون|بعد حلّ كل مشكلاتي|After all my problems are solved
 W لە خەمۆکیدا زۆرجار حەز دوای کردار دێت، نەک پێشی.|في الاكتئاب تأتي الرغبة غالباً بعد الفعل لا قبله.|In depression, motivation often comes after action, not before.
+L depression-course.html
 
 # worry|🌀|gad|cg113
 T نیگەرانیی بەردەوام: کاتی بۆ دابنێ|القلق المستمر: خصّص له وقتاً|Constant worry: give it a time
