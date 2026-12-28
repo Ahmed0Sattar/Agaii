@@ -20,7 +20,7 @@ main{max-width:760px;margin:auto;padding:18px}
 const L=['ckb','ar','en'],$=id=>document.getElementById(id);let i=Math.max(0,L.indexOf(new URLSearchParams(location.search).get('lang'))),days=7,data=null,bad=false;
 const t=s=>s.split('|')[i],n=x=>i===2?x.toLocaleString('en'):String(x).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const el=(p,tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;p.append(e);return e};
-const from={search:'گەڕان (Google و هی تر)|البحث (Google وغيره)|Search (Google and others)',social:'سۆشیال میدیا|وسائل التواصل|Social media',direct:'ڕاستەوخۆ یان لە ئەپەکەوە|مباشرة أو من التطبيق|Directly or from the app',other:'ماڵپەڕی تر|مواقع أخرى|Other websites'};
+const from={card:'کارتی QR|بطاقة QR|QR card',search:'گەڕان (Google و هی تر)|البحث (Google وغيره)|Search (Google and others)',social:'سۆشیال میدیا|وسائل التواصل|Social media',direct:'ڕاستەوخۆ یان لە ئەپەکەوە|مباشرة أو من التطبيق|Directly or from the app',other:'ماڵپەڕی تر|مواقع أخرى|Other websites'};
 const names={ckb:'کوردی|الكردية|Kurdish',ar:'عەرەبی|العربية|Arabic',en:'ئینگلیزی|الإنجليزية|English'};
 function draw(){
  document.documentElement.lang=L[i];document.documentElement.dir=i===2?'ltr':'rtl';
