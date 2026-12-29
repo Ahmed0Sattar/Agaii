@@ -110,13 +110,13 @@ window.ArenaGfx=function(canvas,{lock}={}){
   const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
   gl.bindAttribLocation(p,0,'aP');gl.bindAttribLocation(p,1,'aN');gl.linkProgram(p);const u={};for(let k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)-1;k>=0;k--){const a=gl.getActiveUniform(p,k);u[a.name]=gl.getUniformLocation(p,a.name)}return {p,u};
  }
- function up({p,n}){const b=gl.createBuffer(),d=new Float32Array(p.length*2);for(let k=0;k<p.length/3;k++){d.set(p.slice(k*3,k*3+3),k*6);d.set(n.slice(k*3,k*3+3),k*6+3)}gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return {b,n:p.length/3}}
+ function up({p,n}){const raw={p,n},b=gl.createBuffer(),d=new Float32Array(p.length*2);for(let k=0;k<p.length/3;k++){d.set(p.slice(k*3,k*3+3),k*6);d.set(n.slice(k*3,k*3+3),k*6+3)}gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return {b,n:p.length/3,raw}}
  function tex(w,h,linear){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=linear?gl.LINEAR:gl.NEAREST;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
  function target(w,h){const t=tex(w,h,true),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return {t,f,w,h}}
  function init(){
   P={main:program(VS,FS),sky:program(SKYV,SKYF),shadow:program(SHV,SHF),bright:program(QV,BRF),blur:program(QV,BLF),comp:program(QV,CPF)};
   quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const src={box:rbox(1,1,1,.09),sphere:sphere(36,22),ring:torus(6,8,1,.05),ringRound:torus(48,10,1,.05),crystal:crystal(),cyl:lathe([[0,-.5],[.5,-.5],[.5,.5],[0,.5]]),cone:lathe([[0,-.5],[.5,-.5],[0,.5]]),pillar:lathe([[0,-1],[.62,-1],[.56,-.12],[.66,-.08],[.66,0],[0,0]],24),bowl:lathe([[0,-.4],[.35,-.38],[.9,.1],[1,.4],[.92,.4],[.8,.12],[.3,-.2],[0,-.22]]),wing,petal,delta,hills:hills()};
+  const src={cube:rbox(1,1,1,.001),box:rbox(1,1,1,.09),sphere:sphere(36,22),ring:torus(6,8,1,.05),ringRound:torus(48,10,1,.05),crystal:crystal(),cyl:lathe([[0,-.5],[.5,-.5],[.5,.5],[0,.5]]),cone:lathe([[0,-.5],[.5,-.5],[0,.5]]),pillar:lathe([[0,-1],[.62,-1],[.56,-.12],[.66,-.08],[.66,0],[0,0]],24),bowl:lathe([[0,-.4],[.35,-.38],[.9,.1],[1,.4],[.92,.4],[.8,.12],[.3,-.2],[0,-.22]]),wing,petal,delta,hills:hills()};
   mesh=mesh||{};for(const k in src)mesh[k]=Object.assign(mesh[k]||{name:k},up(src[k]));boxes=new Map();
   const S=1024;sh=target(S,S);gl.bindTexture(gl.TEXTURE_2D,sh.t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
   const rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,S,S);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
@@ -135,7 +135,7 @@ window.ArenaGfx=function(canvas,{lock}={}){
  function pace(ms){ // step down when most of the last frames were slow
   if(Number.isInteger(lock)||q===0||ms>250)return;count++;if(ms>27)slow++;if(count>=50){if(slow>30){q--;resize()}count=slow=0}
  }
- let S=null,list=[],cam={eye:[0,0,5],right:[1,0,0],up:[0,1,0],fwd:[0,0,-1],tx:1,ty:1};
+ let S=null,list=[],rec=null,cam={eye:[0,0,5],right:[1,0,0],up:[0,1,0],fwd:[0,0,-1],tx:1,ty:1};
  const SKY={top:[.03,.08,.2],hor:[.16,.42,.5],low:[.03,.09,.14],sun:[.45,.75,.5],sunCol:[1,.93,.8],stars:1};
  function scene(o){
   S={fog:.018,pre:null,shadow:7,at:o.target||[0,0,0],time:0,...o,sky:{...SKY,...o.sky}};S.sky.sun=norm(S.sky.sun);list=[];
@@ -147,8 +147,15 @@ window.ArenaGfx=function(canvas,{lock}={}){
  function draw(m,p,r,s,col,o={}){
   if(typeof m==='string')m=mesh[m];if(typeof s==='number')s=[s,s,s];
   if(m===mesh.box&&(s[0]!==s[1]||s[1]!==s[2])){const key=s.map(x=>x.toFixed(2)).join();let b=boxes.get(key);if(!b&&boxes.size<160){b=up(rbox(...s,Math.min(.09,Math.min(...s)*.3)));boxes.set(key,b)}if(b){m=b;s=[1,1,1]}}
-  let M=trs(...p,...r,...s);if(o.m)M=mul(o.m,M);if(S.pre)M=mul(S.pre,M);list.push({m,M,col,o});
+  let M=trs(...p,...r,...s);if(o.m)M=mul(o.m,M);if(rec){rec.push({m,M,col,o});return}if(S.pre)M=mul(S.pre,M);list.push({m,M,col,o});
  }
+ // Join many still shapes into a few, one for each colour. put() draws the result anywhere.
+ function bake(fn){
+  rec=[];fn();const by=new Map();for(const d of rec){const {m:_,...o}=d.o,k=d.col.join()+JSON.stringify(o);if(!by.has(k))by.set(k,{col:d.col,o,p:[],n:[]});const g=by.get(k),{p,n}=d.m.raw,M=d.M,N=normalMat(M);
+   for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],z=p[i+2],a=n[i],b=n[i+1],c=n[i+2];g.p.push(M[0]*x+M[4]*y+M[8]*z+M[12],M[1]*x+M[5]*y+M[9]*z+M[13],M[2]*x+M[6]*y+M[10]*z+M[14]);g.n.push(...norm([N[0]*a+N[3]*b+N[6]*c,N[1]*a+N[4]*b+N[7]*c,N[2]*a+N[5]*b+N[8]*c]))}}
+  rec=null;return [...by.values()].map(g=>({m:up(g),col:g.col,o:g.o}));
+ }
+ function put(baked,M,far){for(const b of baked)list.push({m:b.m,M,col:b.col,o:far?{...b.o,cast:false}:b.o})}
  function bind(m,n){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);if(n){gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12)}}
  function full(p,src,dst,d){gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:canvas.width,dst?dst.h:canvas.height);gl.useProgram(p.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,src.t);gl.uniform1i(p.u.uT,0);if(d)gl.uniform2f(p.u.uD,...d);gl.drawArrays(gl.TRIANGLES,0,3)}
  function skyU(u,sk,t){gl.uniform3fv(u.uTop,sk.top);gl.uniform3fv(u.uHor,sk.hor);gl.uniform3fv(u.uLow,sk.low);gl.uniform3fv(u.uSun,sk.sun);gl.uniform3fv(u.uSunCol,sk.sunCol);if(u.uStars)gl.uniform1f(u.uStars,sk.stars);if(u.uTime)gl.uniform1f(u.uTime,t)}
@@ -169,9 +176,9 @@ window.ArenaGfx=function(canvas,{lock}={}){
   }
  }
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
- canvas.addEventListener('webglcontextrestored',()=>{try{init();lost=false}catch{}});
+ canvas.addEventListener('webglcontextrestored',()=>{try{init();lost=false;canvas.dispatchEvent(new Event('gfxrestored'))}catch{}});
  new ResizeObserver(resize).observe(canvas);resize();
- return {ok:true,scene,draw,flush,pace,trs,mul,norm,
+ return {ok:true,scene,draw,bake,put,flush,pace,trs,mul,norm,
   pre(m){S.pre=m},get aspect(){return W/H},get quality(){return q},get lost(){return lost},
   ray(px,py){const x=(px/W*2-1)*cam.tx,y=(1-py/H*2)*cam.ty;return {o:cam.eye,d:norm([0,1,2].map(k=>cam.fwd[k]+cam.right[k]*x+cam.up[k]*y))}}};
 };

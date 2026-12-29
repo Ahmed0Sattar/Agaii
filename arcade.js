@@ -173,6 +173,7 @@ const tabDefs=[
 function renderStats(){
   const arn=$('arcArena');if(arn){arn.href='arena.html?lang='+langs[i];arn.querySelector('b').textContent=t('یاریگەی ٣ ڕەهەندیی مێشک (3D)|ألعاب العقل ثلاثية الأبعاد (3D)|3D Mind Games Arena');arn.querySelector('small').textContent=t('هەشت یاری بۆ سەرنج و بیرەوەری، لەگەڵ دۆخی هێمن|ثماني ألعاب للتركيز والذاكرة مع وضع هادئ|Eight focus and memory games, with a calm mode')}
   const gym=$('arcGym');gym.href='gym.html?lang='+langs[i];gym.querySelector('b').textContent=t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym');gym.querySelector('small').textContent=t('٨ یاریی زانستی بۆ بیرەوەری و سەرنج|٨ ألعاب علمية للذاكرة والتركيز|8 science-backed memory and focus drills');
+  const baz=$('arcBazaar');if(baz){baz.href='bazaar.html?lang='+langs[i];baz.querySelector('b').textContent=t('ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D');baz.querySelector('small').textContent=t('لیست، کار، ناو و سەرنج لە بازاڕدا|قائمة ومهام وأسماء وتركيز في السوق|Lists, errands, names and focus in a 3D bazaar')}
   const pal=$('arcPalace');pal.href='palace.html?lang='+langs[i];pal.querySelector('b').textContent=t('کۆشکی بیرەوەریی سێ ڕەهەندی|قصر الذاكرة ثلاثي الأبعاد|3D Memory Palace');pal.querySelector('small').textContent=t('١٠ ژوور · ١٠٠ وێستگە · وشە، ژمارە و وانەکانی خۆت|١٠ غرف · ١٠٠ محطة · كلمات وأرقام ودروسك|10 rooms · 100 stations · words, numbers and your lessons');
   const d=todayNum();
   const solvedToday=store.dailySolved.includes(d);
