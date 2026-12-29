@@ -238,7 +238,7 @@ function showGameOver(id,st){
 function showIntroOverlay(){
   playing=false;rule('');
   const g=GAMES[activeGame];
-  $('arnOverlay').hidden=false;$('arnRestart').hidden=true;$('ovShare').hidden=$('ovChallenge').hidden=$('ovStats').hidden=true;$('ovNote').textContent='';
+  $('arnOverlay').hidden=!engine?.ok;$('arnRestart').hidden=true;$('ovShare').hidden=$('ovChallenge').hidden=$('ovStats').hidden=true;$('ovNote').textContent='';
   $('ovTitle').textContent=(dailyMode?'📅 #'+d(puzzleNum(dailySeed))+' · ':'')+t(g.name);
   $('ovBody').textContent=(dailyMode&&beatTarget>0?t('🏆 هاوڕێیەکت چاڵێنجت دەکات. ئامانج: |🏆 صديق يتحدّاك. الهدف: |🏆 A friend has challenged you. Score to beat: ')+d(beatTarget)+'. ':'')+t(g.intro);
   $('ovGo').textContent=t('دەست پێ بکە|ابدأ|Start');$('ovCalm').hidden=dailyMode;
