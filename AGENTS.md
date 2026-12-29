@@ -16,3 +16,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 12. `news-feed.json` updates itself every day. Keep the `SKIP` list, use journals and official bodies only (no press-release sites), and never give an old story a new date.
 
 - Labyrinth boards are in `arena-levels.js`. After changing one, run `node tests/labyrinth.mjs`; it proves every board can be finished.
+- Family Health (`health.html`, `card.html`, `health-data.js`): printed emergency cards store list positions. Only add to the END of `CONDITIONS`, `ALLERGIES`, `ALERTS`, `BLOOD` and `LETTERS`. Never reorder or delete, or old cards will show the wrong illness. Never give doses, never claim two medicines are safe together, never show brand promotion, and keep “not recorded” different from “none known”. No counting or network calls on `card.html`.

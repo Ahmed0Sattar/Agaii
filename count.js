@@ -4,7 +4,7 @@
 if(location.hostname!=='ahmed0sattar.github.io'||navigator.webdriver||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||window.agaiiCounted)return;
 window.agaiiCounted=true;
 const file=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
-if(/^(chat|founder|creator|stats|404)$/.test(file))return;
+if(/^(card|chat|founder|creator|stats|404)$/.test(file))return;
 const m=file.match(/^(ckb|ar|en)(?:-(.+))?$/),lang=m?m[1]:new URLSearchParams(location.search).get('lang')||'ckb';
 let from;
 try{

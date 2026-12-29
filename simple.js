@@ -63,6 +63,7 @@ const groups=[
   [page('cards'),'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','٥ کارتی هێمن و ستۆریی ١٠٨٠×١٩٢٠|٥ بطاقات هادئة وتصدير ستوري|5 daily psychology cards & Story PNG'],
   [page('night'),'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','تیشکی گەرم، هەناسەی ٤-٧-٨ و دەنگی شەو|ضوء دافئ وتنفس ٤-٧-٨ وصوتيات نوم|Warm amber light, 4-7-8 breath & sleep audio'],
   [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps'],
+  [page('health'),'تەندروستیی خێزان|صحة العائلة|Family Health','دەرمان، هەستیاری و کارتی فریاکەوتن|أدوية وحساسية وبطاقة طوارئ|Medicines, allergies and an emergency card'],
   [page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','پەڕەی کوردی و ئینگلیزیی پزیشکی|ورقة بلغتك وبالإنجليزية الطبية|Kurdish ↔ Clinical English sheet'],
   [page('brave'),'هەنگاوی بوێری|خطوات شجاعة صغيرة|Small brave steps','٢٤ ڕاهێنانی بچووک|٢٤ تجربة صغيرة|24 small experiments'],
   [page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','پێشبینی بکە، دواتر بیپشکنە|توقّع ثم تحقّق|Predict, then check'],
@@ -103,6 +104,7 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
  start.href=page('start');const choices=q('.four32');
  if(choices){
   const row=make('div','wayfinding wrap');
+  const fam=make('a','fam50','<span aria-hidden="true">🩺</span><span><b>'+t('تەندروستیی خێزان|صحة العائلة|Family Health')+'</b><small>'+t('بە کوردی بینووسە، پزیشک بە عەرەبی یان ئینگلیزی دەیخوێنێتەوە|اكتب بلغتك، ويقرأ الطبيب بالعربية أو الإنجليزية|Write in Kurdish, the doctor reads Arabic or English')+'</small></span><i aria-hidden="true">'+arrow+'</i>');fam.href='health.html?lang='+lang;
   const heading=make('h2','',t('بەشەکان|استكشف ئاگایی|Explore Agaii'));
   const tools=make('button','browseTools',t('هەموو ئامرازەکان|كل الأدوات|All tools')+' '+arrow);
   tools.type='button';
@@ -110,7 +112,7 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
   tools.onclick=()=>q(".toolOpen")?.click();
   row.append(heading);
   if(q('.toolOpen'))row.append(tools);
-  choices.before(row);
+  fam.classList.add('wrap');choices.before(fam,row);
   // Choose a perspective, without storing a role or personal information.
   const modes=[
    ['ژیانی ڕۆژانە|الحياة اليومية|Everyday life','M12 21C-7 9 5 0 12 8C19 0 31 9 12 21Z'],
