@@ -560,7 +560,7 @@ window.agaiiRemindCenter={
 
 /* Invitation for every visitor: one small bar, one tap. The phone itself then asks for permission. */
 (()=>{
-const KEY='agaii.invite.v1',INSTALL='agaii.install.v1',QUIET=/\/(now|help|chat|visit|founder|creator)(\.html)?$/;
+const KEY='agaii.invite.v1',INSTALL='agaii.install.v1',QUIET=/\/(now|help|health|card|chat|visit|founder|creator)(\.html)?$/;
 const memory=(k=KEY)=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}};
 const remember=(o,k=KEY)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch{}};
 const rested=k=>{const m=memory(k);return !((m.no||0)>=3||(m.no&&dayNum()-m.day<7))};

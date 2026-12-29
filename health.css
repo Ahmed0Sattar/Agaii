@@ -1,0 +1,69 @@
+.hc{max-width:760px;margin:auto}
+#app{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,4.5vw,30px);margin-top:10px;box-shadow:0 9px 36px #05254508}
+#app h2{font-size:1.36rem;margin:0 0 8px;outline:0}#app h3{font-size:1.08rem;margin:22px 0 8px}
+#app p{margin:6px 0 12px}.soft{color:var(--muted);font-size:16px;line-height:1.7}
+#title{font-size:clamp(1.6rem,6vw,2.2rem);margin:6px 0}#lead{margin:0 0 8px;color:var(--muted)}
+#app button,#app .btn,.cardbtn{min-height:46px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--ink);padding:9px 16px;font:bold 17px/1.5 Agaii,Arial,sans-serif;cursor:pointer;text-align:center}
+#app button.go,.cardbtn.go{background:var(--button,#006c71);color:#fff;border-color:transparent}
+#app button.plain{background:none;border:0;color:var(--teal);text-decoration:underline;text-underline-offset:5px;padding-inline:8px}
+#app button.danger{color:#b3261e;border-color:#d98b85}
+:root.dark #app button.danger{color:#ffb4ab;border-color:#a05a54}
+#app button:disabled{opacity:.55;cursor:default}
+:is(#app,.cardbtn) :focus-visible,.cardbtn:focus-visible,#app button:focus-visible{outline:3px solid #d6932b;outline-offset:2px}
+.rowb{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.rowb>*{flex:1 1 140px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+#app .people button{display:grid;justify-items:center;gap:1px;padding:13px 8px;border-radius:20px;line-height:1.4}
+.people span{font-size:34px;line-height:1.3}.people small{font-weight:normal;font-size:14px}
+.med{border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:10px 0}
+.med>b{display:block;font-size:1.1rem;line-height:1.5}.med>span{display:block}
+.med .week{display:block;background:#fff0cf;color:#5b3b00;border-radius:10px;padding:5px 11px;font-weight:bold;margin:7px 0}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}#app .slots button{flex:1 1 118px;line-height:1.35;padding:8px}
+#app .slots button[aria-pressed=true]{background:#d4f2de;color:#0e4023;border-color:#3c9a60}
+.slots small{display:block;font-weight:normal;color:inherit;font-size:14px}
+.note{border-radius:15px;padding:12px 16px;background:var(--bg);margin:12px 0;font-size:16.5px;line-height:1.75}
+.note.warn{background:#fff0cf;color:#4f3400}.note.warn button,.note.warn a{color:#4f3400!important}
+.note.red{background:#ffe3df;color:#6d130c}
+#app label.f{display:block;font-weight:bold;margin:15px 0 5px}
+#app :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){width:100%;min-height:48px;border:1px solid var(--muted);border-radius:13px;background:var(--bg);color:var(--ink);font:17px/1.6 Agaii,Arial,sans-serif;padding:9px 13px;font-weight:normal;cursor:auto}
+#app textarea{min-height:86px;resize:vertical}
+.picks{display:flex;flex-wrap:wrap;gap:7px;border:0;padding:0;margin:8px 0}
+.picks label{position:relative;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:6px 15px;background:var(--bg);cursor:pointer;font-size:16px;line-height:1.45}
+.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.picks label:has(input:checked){background:var(--button,#006c71);color:#fff;border-color:transparent;font-weight:bold}
+.picks label:has(input:focus-visible){outline:3px solid #d6932b;outline-offset:2px}
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}legend{font-weight:bold;font-size:1.06rem;padding:0;line-height:1.6}
+.ck{display:flex;gap:11px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}.ck input{width:23px;height:23px;flex:none;margin:4px 0 0;accent-color:#08817a}
+#app details{margin-top:14px}#msg:empty{display:none}#msg{position:sticky;bottom:12px;background:#0f3d3f;color:#fff;border-radius:16px;padding:11px 18px;font-weight:bold;text-align:center;z-index:4;margin-top:12px}
+.days{display:flex;align-items:center;justify-content:space-between;gap:8px}#app .days button{min-width:46px;padding:6px}
+.qr{max-width:330px;margin:12px auto;background:#fff;border-radius:18px;padding:6px}.qr svg{display:block;width:100%;height:auto}
+/* The emergency card */
+.mc{border:3px solid #b3261e;border-radius:22px;overflow:hidden;background:#fff;color:#1b2733;color-scheme:light;font-size:17px;line-height:1.55}
+.mc h2,.mc h3,.mc p{margin:0;color:inherit}.mc-head{display:flex;gap:14px;align-items:center;background:#b3261e;color:#fff;padding:14px 18px}.mc-head>span{font-size:38px;line-height:1}
+#app .mc h2,.mc h2{font-size:1.4rem;margin:0}.mc-head small{color:#fff;font-size:15px}
+.mc section{padding:12px 18px;border-bottom:1px solid #dfe5ea;margin:0}#app .mc h3,.mc h3{font-size:1rem;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.mc h3 small{font-weight:normal}.mc small{color:#4b5b69;font-size:15px}.mc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mc li{display:flex;flex-wrap:wrap;gap:0 11px;align-items:baseline;border-inline-start:4px solid #9db3c2;padding-inline-start:10px}.mc li b{font-size:1.08rem;flex-basis:100%}
+.mc .red{background:#ffeeec}.mc .red li{border-color:#b3261e}.mc .amber{background:#fff6df}.mc .amber li{border-color:#c98500}
+.mc p{display:flex;flex-wrap:wrap;gap:0 10px}.mc p b{flex-basis:100%}.mc .unknown{background:#ffe08a;border-radius:10px;padding:7px 12px}.mc .bg{font-size:1.9rem;font-weight:bold;line-height:1.3}.mc .soft,.mc .soft b{font-weight:normal;font-size:15px;color:#4b5b69}
+.mc .call{display:block;background:#0b6a45;color:#fff;text-decoration:none;border-radius:14px;padding:11px 16px;margin-top:8px;font-size:1.1rem;min-height:48px}
+.mc footer{padding:12px 18px;font-size:15px;color:#4b5b69}.mc footer b{font-weight:normal}
+/* Doctor page */
+.doc{background:#fff;color:#16242f;color-scheme:light;border:1px solid #cbd8df;border-radius:14px;padding:clamp(14px,4vw,28px);font-size:16px;line-height:1.6}
+#app .doc h2{font-size:1.25rem}#app .doc h3{font-size:1rem;border-bottom:2px solid #16242f;margin:18px 0 6px;padding-bottom:3px}.doc ul{margin:4px 0;padding-inline-start:22px}.doc .soft{color:#4b5b69;font-size:14.5px}
+.doc table{width:100%;border-collapse:collapse}.doc :is(th,td){border:1px solid #b8c7d0;padding:6px 9px;text-align:start;vertical-align:top;overflow-wrap:anywhere}.doc .big{background:#ffe3df;padding:7px 12px;border-radius:8px;font-weight:bold}
+#wallet{display:none}
+@media print{
+ @page{margin:12mm}
+ body{background:#fff!important;color:#000!important;padding:0!important;max-width:none!important}
+ body>*:not(main),main>*:not(#app),#app>*:not(.print),.noprint{display:none!important}
+ main,#app{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:#fff!important}
+ .doc{border:0;padding:0}.doc table,.doc tr{break-inside:avoid}
+ html.wallet #app>.print{display:none!important}html.wallet #wallet{display:flex!important}
+}
+/* Two halves, each the size of a bank card, folded in the middle */
+#wallet{direction:ltr;width:171mm;height:54mm;border:.3mm dashed #888;color:#000;background:#fff;font:8.5pt/1.25 Agaii,Arial,sans-serif}
+#wallet>div{width:85.5mm;height:54mm;padding:3mm;overflow:hidden}#wallet>div+div{border-left:.3mm dashed #888;display:flex;gap:2.5mm;align-items:center}
+#wallet .q{width:46mm;flex:none}#wallet .q svg{display:block;width:100%;height:auto}
+#wallet b.t{display:block;background:#b3261e!important;color:#fff!important;padding:.8mm 2mm;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}#wallet p{margin:1mm 0 0}#wallet .n{font-size:11.5pt;font-weight:bold}
+#app .mc-head small,.mc .mc-head small{color:#fff}
+@media screen and (max-width:620px){.doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.doc :is(table,tbody,tr,td){display:block}.doc tr{border:1px solid #b8c7d0;border-radius:10px;padding:8px 11px;margin:8px 0}.doc td{border:0;padding:2px 0}.doc td[data-h]::before{content:attr(data-h) ":";display:block;unicode-bidi:isolate;color:#4b5b69;font-size:14.5px}}

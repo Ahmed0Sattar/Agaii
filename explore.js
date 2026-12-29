@@ -57,6 +57,7 @@ function directory(){
    [page('help'),t('یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help')],
    tools.doctors,
    [page('now'),t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?')],
+   [page('health'),t('تەندروستیی خێزان|صحة العائلة|Family Health')],
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
   ['ڕۆژی من|يومي|My day',[
    [page('daily'),t('ئەمڕۆ|اليوم|Today')],
@@ -243,6 +244,7 @@ function installSearch(page){
  ['together','چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','friends'],
  ['bonds','پەیوەندییەکان|العلاقات|Relationships','marriage couples الزواج هاوسەرگیری'],
  ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour'],
+ ['health','تەندروستیی خێزان|صحة العائلة|Family Health','family health medicine medicines allergy emergency card QR doctor record blood group دەرمان هەستیاری خێزان کارت پزیشک شەکرە پەستان أدوية حساسية بطاقة طوارئ عائلة'],
  ['visit','ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','doctor appointment psychiatrist clinic symptoms نۆرە پزیشک کلینیک نیشانە دیدار طبيب موعد عيادة أعراض'],
  ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
