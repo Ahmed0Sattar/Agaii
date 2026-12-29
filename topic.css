@@ -41,3 +41,5 @@ section{margin-bottom:22px}
   --bg:#0c2124;--paper:#142f32;--panel:var(--paper);--white:var(--paper);--wash:#203e40;--shadow:none
  }
 }
+/* Holds the place of the safety bar (seal.js), so nothing jumps while the page loads */
+@media screen{body:not(:has(>.bar53))::before{content:'';display:block;height:48px}}
