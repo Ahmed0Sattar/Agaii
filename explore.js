@@ -59,6 +59,9 @@ function directory(){
    tools.doctors,
    [page('now'),t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?')],
    [page('health'),t('تەندروستیی خێزان|صحة العائلة|Family Health')],
+   [page('reset'),t('ڕێگەیەک لە ١٢ خولەکدا|١٢ دقيقة لنفسك|A 12-minute reset')],
+   [page('check'),t('خۆپشکنین بۆ پزیشک|فحص ذاتي للطبيب|Self-check for the doctor')],
+   [page('treat'),t('ڕاستی دەربارەی چارەسەر|الحقيقة عن العلاج|The truth about treatment')],
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
   ['ڕۆژی من|يومي|My day',[
    [page('daily'),t('ئەمڕۆ|اليوم|Today')],
@@ -74,6 +77,7 @@ function directory(){
   ['بابەت و کۆرس|المواضيع والدورات|Topics and courses',[
    tools.topics,tools.academy,tools.paths,
    [page('start'),t('کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?')],
+   [page('story'),t('چیرۆکی هیوا (٥ بەش)|قصة هيوا (٥ أجزاء)|Hiwa’s story (5 parts)')],
    [page('course'),t('کۆرسی CBT|دورة CBT|CBT course')],
    [page('social-course'),t('کۆرسی ترس لە خەڵک|دورة القلق الاجتماعي|Social anxiety course')],
    [page('anxiety-course'),t('کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course')],
@@ -247,6 +251,10 @@ function installSearch(page){
  ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour'],
  ['firstaid','فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','first aid emergency choking burn bleeding stroke seizure fit epilepsy cpr heart attack chest pain فریاگوزاری خنکان سووتان خوێن جەڵتە فێ گەشکە دڵ سنگ إسعاف اختناق غصة حرق نزيف جلطة سكتة تشنج صرع قلب صدر'],
  ['health','تەندروستیی خێزان|صحة العائلة|Family Health','family health medicine medicines allergy emergency card QR doctor record blood group دەرمان هەستیاری خێزان کارت پزیشک شەکرە پەستان أدوية حساسية بطاقة طوارئ عائلة'],
+ ['reset','ڕێگەیەک لە ١٢ خولەکدا|١٢ دقيقة لنفسك|A 12-minute reset','sad low overthinking hopeless reset دڵتەنگ خەم بیرکردنەوە بێهیوا حزين تفكير يأس'],
+ ['story','چیرۆکی هیوا|قصة هيوا|Hiwa’s story','story program energy depression behavioural activation چیرۆک وزە خەمۆکی قصة طاقة اكتئاب'],
+ ['check','خۆپشکنینی مەزاج و نیگەرانی|فحص المزاج والقلق|Mood and anxiety self-check','phq gad test score self check پشکنین تاقیکردنەوە خەمۆکی نیگەرانی فحص اختبار اكتئاب قلق'],
+ ['treat','ڕاستی دەربارەی چارەسەر|الحقيقة عن العلاج|The truth about treatment','addiction medicine side effects therapy family دەرمان ئالوودە خێزان دواء إدمان عائلة'],
  ['visit','ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','doctor appointment psychiatrist clinic symptoms نۆرە پزیشک کلینیک نیشانە دیدار طبيب موعد عيادة أعراض'],
  ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
@@ -403,7 +411,7 @@ function open(editing){
  sheet.append(directory());
  const about=make('a','toolBack',t('دەربارەی ئاگایی|عن ئاگایی|About Agaii'));about.href=lang+'-about.html';
  const notifyBtn=make('button','vlt-trigger',t('🔔 ئاگادارکردنەوە و بیرهێنانەوەی ڕۆژانە|🔔 الإشعارات والتذكير اليومي|🔔 Daily Notifications & Reminders'));notifyBtn.type='button';notifyBtn.style.marginTop='12px';notifyBtn.onclick=()=>{sheet.close();window.agaiiRemindCenter?.open({lang})};
- const vaultBtn=make('button','vlt-trigger',t('قوفڵی PIN و پاشەکەوت|قفل PIN والنسخ الاحتياطي|Privacy PIN & Backup'));vaultBtn.type='button';vaultBtn.style.marginTop='8px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
+ const vaultBtn=make('button','vlt-trigger',t('قوفڵ و پاشەکەوت|القفل والنسخ الاحتياطي|Lock and backup'));vaultBtn.type='button';vaultBtn.style.marginTop='8px';vaultBtn.onclick=()=>{sheet.close();window.agaiiVault?.open()};
  sheet.append(notifyBtn,vaultBtn,about);
  if(isHome){const own=make('button','toolBack',t('کورتەڕێگاکانی خۆم هەڵبژێرە|اختر اختصاراتي|Choose my own shortcuts'));own.type='button';own.onclick=()=>{sheet.close();open(true)};sheet.append(own)}
  }else{
@@ -422,5 +430,5 @@ function open(editing){
 }
 update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
 for(const href of ['vault.css','sos.css','remind.css']){if(!document.querySelector('link[href="'+href+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}}
-for(const src of ['vault.js','sos.js','remind.js']){if(!document.querySelector('script[src="'+src+'"]')){const s=document.createElement('script');s.defer=true;s.src=src;document.head.append(s)}}
+for(const src of ['seal.js','vault.js','sos.js','remind.js','reviews.js']){if(!document.querySelector('script[src="'+src+'"]')){const s=document.createElement('script');s.defer=true;s.src=src;document.head.append(s)}}
 })();

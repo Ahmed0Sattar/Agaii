@@ -17,6 +17,8 @@ function due(){ // things the person already asked Agaii to keep
   // The home page may be seen by others, so it never says whose medicine or which one
   if(n)out.push(['health',digits(n)+t(' نیشانەی دەرمان ماوە|  علامات أدوية متبقية|'+(n>1?' medicine marks left':' medicine mark left')),'ئەگەر بەکارت هێناوە نیشانەی بکە. دوو ژەم پێکەوە مەخۆ.|علّمها إذا أخذتها. لا تأخذ جرعتين معاً.|Mark them if taken. Don’t take two doses together.',page('health')])}
  const b=read('agaii.bazaar.v1'),today=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;if(Number.isInteger(b?.due)&&b.due<=today)out.push(['brain','ڕۆژەکەی قەیسەریت لەبیر ماوە؟|هل تتذكر يومك في القيصرية؟|Do you remember your day in the Qaysari?','تاقیکردنەوەیەکی دوو خولەکی|اختبار من دقيقتين|A two-minute check',page('bazaar')]);
+ const r=read('agaii.reset.v1'),dn=Math.floor((Date.now()+108e5)/864e5);if(r&&Number.isInteger(r.day)&&dn>r.day&&dn-r.day<8)out.push(['list','هەنگاوە بچووکەکەت چۆن بوو؟|كيف كانت خطوتك الصغيرة؟|How was your small step?','تەنانەت بەشێکیشی هەژمار دەکرێت|حتى جزء منها يُحسب|Even part of it counts',page('reset')]);
+ const st=read('agaii.story.v1');if(st&&st.done>0&&st.done<5&&Number.isInteger(st.last)&&today-st.last>=4)out.push(['talk','بەشی داهاتووی چیرۆکەکە ئامادەیە|الجزء التالي من القصة جاهز|The next part of the story is ready','نزیکەی ١٠ خولەک|نحو ١٠ دقائق|About 10 minutes',page('story')]);
  return out;
 }
 const IDEAS={
@@ -39,8 +41,15 @@ function refresh(force){
 }
 
 /* ---------- One question ---------- */
-const need=make('section','need50 wrap');need.setAttribute('aria-labelledby','need50t');const nt=make('h2','',t('چیت پێویستە؟|ماذا تحتاج؟|What do you need?'));nt.id='need50t';const grid=make('div','grid50');let sleep;
-for(const [cls,ic,name,u] of [['calm','heart','دڵەڕاوکێم هەیە|أشعر بالقلق|I feel anxious',page('now')],['rest','moon','خەوم نایەت|لا أستطيع النوم|I can’t sleep',page('night')],['warm','sun','دڵتەنگم|أشعر بالحزن|I feel low',page('start')],['bond','people','کێشەم لەگەڵ کەسێک هەیە|لدي مشكلة مع شخص|A problem with someone',page('say')],['kin50','health','تەندروستیی خێزان|صحة العائلة|Family health',page('health')],['help','doctor','پسپۆڕێکم دەوێت|أحتاج إلى مختص|Find a specialist','#doctors']]){const a=make('a','n50 '+cls);a.href=u;const s=make('span','i50');s.append(icon(ICONS[ic]));a.append(s,make('b','',t(name)));grid.append(a);if(cls==='rest')sleep=a}
+const need=make('section','need50 wrap');need.setAttribute('aria-labelledby','need50t');const nt=make('h2','',t('چیت پێویستە؟|ماذا تحتاج؟|What do you need?'));nt.id='need50t';const grid=make('div','doors51');let sleep;
+// Three doors. Each opens to a few plain choices, and only one is open at a time.
+for(const [cls,ic,name,hint,links] of [
+ ['now51','heart','ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now','ئارامبوونەوە و هەنگاوێکی کورت|تهدئة وخطوة قصيرة|Calm down and take one short step',[['ئارامبوونەوە لە ٢ خولەکدا|تهدئة خلال دقيقتين|Calm down in 2 minutes',page('now')],['زۆر دڵتەنگم · ١٢ خولەک|أنا حزين جداً · ١٢ دقيقة|I feel very low · 12 minutes',page('reset','&for=low')],['بیرکردنەوەم ناوەستێت · ١٢ خولەک|لا أتوقف عن التفكير · ١٢ دقيقة|I can’t stop overthinking · 12 minutes',page('reset','&for=worry')],['خەوم نایەت|لا أستطيع النوم|I can’t sleep','sleep'],['لە مەترسیدام|أنا في خطر|I’m in danger',i?'#support':'#help','red51']]],
+ ['week51','sun','هەفتەیەکی جێگیرتر|أسبوع أكثر استقراراً|A steadier week','چیرۆک و هەنگاوی ڕۆژانە|قصة وخطوات يومية|A story and small daily steps',[['چیرۆکی هیوا · ٥ بەش|قصة هيوا · ٥ أجزاء|Hiwa’s story · 5 parts',page('story')],['ڕۆژەکەم: مەزاج و سێ هەنگاو|يومي: المزاج وثلاث خطوات|My day: mood and three steps',page('daily')],['کێشەم لەگەڵ کەسێک هەیە|لدي مشكلة مع شخص|A problem with someone',page('say')],['کۆرسێک بۆ من|دورة تناسبني|A course for me',page('start')]]],
+ ['doc51','doctor','پزیشک و خێزان|الطبيب والعائلة|Doctor and family','خۆت ئامادە بکە و پسپۆڕ بدۆزەرەوە|استعد وابحث عن مختص|Prepare and find a specialist',[['خۆپشکنین بۆ پزیشک|فحص ذاتي للطبيب|Self-check for the doctor',page('check')],['پەڕەی پزیشک|ورقة الطبيب|The doctor’s page',page('visit')],['پسپۆڕێک بدۆزەرەوە|ابحث عن مختص|Find a specialist','#doctors'],['ڕاستی دەربارەی چارەسەر|الحقيقة عن العلاج|The truth about treatment',page('treat')],['تەندروستیی خێزان|صحة العائلة|Family Health',page('health')]]]]){
+ const d=make('details','door51 '+cls),sm=make('summary'),ico=make('span','i50'),tx=make('span','x50'),ul=make('div','links51');d.name='doors51';ico.append(icon(ICONS[ic]));tx.append(make('b','',t(name)),make('small','',t(hint)));sm.append(ico,tx);
+ for(const [n,u,c] of links){const a=make('a',c||'',t(n));if(u==='sleep')sleep=a;else a.href=u;ul.append(a)}
+ d.append(sm,ul);d.addEventListener('toggle',()=>{if(d.open)for(const x of grid.children)if(x!==d)x.open=false});grid.append(d)}
 const guide=make('a','guide50',t('نازانیت؟ با ڕێنماییت بکەین|لست متأكداً؟ دعنا نرشدك|Not sure? Let us guide you')+' '+(i===2?'→':'←'));guide.href=page('help');const aid=make('a','aid50');aid.href=page('firstaid');aid.append(icon('M12 5v14M5 12h14'),make('b','',t('فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid')),make('small','',t('خنکان، سووتان، خوێن، جەڵتە، فێ|اختناق، حرق، نزيف، سكتة، تشنج|Choking, burn, bleeding, stroke, seizure')));need.append(nt,grid,aid,guide);
 
 /* ---------- Everything else waits in one place ---------- */

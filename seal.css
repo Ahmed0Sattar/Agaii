@@ -1,0 +1,14 @@
+.seal51{width:min(460px,92vw);border:1px solid var(--line,#dfe3d8);border-radius:24px;padding:22px;background:var(--paper,var(--white,#fff));color:var(--ink,#163e3e);font-family:Agaii,Tahoma,Arial,sans-serif;line-height:1.8}
+.seal51::backdrop{background:var(--bg,#f8f6f0);opacity:.98}
+.seal51 h2{margin:0 0 6px;font-size:1.3rem;line-height:1.5}
+.seal51 label{display:block;font-weight:700;margin-top:12px}
+.seal51 input{display:block;width:100%;min-height:50px;padding:8px 14px;border-radius:14px;border:1px solid var(--muted,#4b6664);background:transparent;color:inherit;font:inherit}
+.seal51 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.seal51 :is(button,a){min-height:48px;display:inline-flex;align-items:center;padding:6px 20px;border-radius:16px;border:1px solid var(--line,#dfe3d8);background:none;color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.seal51 .go{background:var(--button,#08695f);color:#fff;border:0}
+.seal51 .plain{border:0;padding:0;margin-top:8px;text-decoration:underline;font-weight:400}
+.seal51 .msg{min-height:1.8em;margin:8px 0 0;font-weight:700}
+.exit51{position:fixed;z-index:60;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:46px;padding:6px 16px;border-radius:24px;border:1px solid var(--muted,#4b6664);background:var(--paper,#fff);color:var(--ink,#163e3e);font:700 .95rem Agaii,Tahoma,Arial,sans-serif;box-shadow:0 4px 14px #0003;cursor:pointer}
+:is(.seal51,.exit51) :focus-visible,.exit51:focus-visible{outline:3px solid var(--teal,#096a60);outline-offset:2px}
+body:has(.exit51){padding-bottom:84px}
+@media print{.exit51{display:none}}

@@ -18,3 +18,7 @@ People may open this site on the worst day of their life. Safety comes before ne
 - Labyrinth boards are in `arena-levels.js`. After changing one, run `node tests/labyrinth.mjs`; it proves every board can be finished.
 - Family Health (`health.html`, `card.html`, `health-data.js`): printed emergency cards store list positions. Only add to the END of `CONDITIONS`, `ALLERGIES`, `ALERTS`, `BLOOD` and `LETTERS`. Never reorder or delete, or old cards will show the wrong illness. Never give doses, never claim two medicines are safe together, never show brand promotion, and keep “not recorded” different from “none known”. No counting or network calls on `card.html`.
 - First aid (`firstaid.js`): people follow it while someone may be dying. Never change a step, number or order without checking the sources on that card again. Keep 122 and 911 on every screen, keep adult, child and baby steps separate, and never add medicine doses.
+- Self-check (`check.js`): never show a severity label in Kurdish or Arabic until a tested translation is used. Never add the Insomnia Severity Index (copyrighted). Question 9 must always open the help box at once.
+- `reviews.js`: add a reviewer only after a real named professional agreed in writing.
+- `seal.js`: locked notes cannot be recovered. Run `python3 tests/seal.py` after any change, and never delete a note before its box is stored.
+- Danger words live only in `chat.js`. After changing them run `node tests/safety-words.mjs --write`, then `node tests/safety-words.mjs`.

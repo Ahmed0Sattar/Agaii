@@ -22,6 +22,11 @@ const t=s=>s.split('|')[i],n=x=>i===2?x.toLocaleString('en'):String(x).replace(/
 const el=(p,tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;p.append(e);return e};
 const from={card:'کارتی QR|بطاقة QR|QR card',search:'گەڕان (Google و هی تر)|البحث (Google وغيره)|Search (Google and others)',social:'سۆشیال میدیا|وسائل التواصل|Social media',direct:'ڕاستەوخۆ یان لە ئەپەکەوە|مباشرة أو من التطبيق|Directly or from the app',other:'ماڵپەڕی تر|مواقع أخرى|Other websites'};
 const names={ckb:'کوردی|الكردية|Kurdish',ar:'عەرەبی|العربية|Arabic',en:'ئینگلیزی|الإنجليزية|English'};
+// Ratings from people who chose to share them after the 12-minute reset: before and after, 1 to 5. Totals only.
+function results(o,out){const rows=Object.entries(out).map(([k,c])=>[...k.split('-'),c]).filter(r=>r.length===5&&/^(low|worry)$/.test(r[0])&&r.slice(1,4).every(x=>/^[1-5]$/.test(x)));if(!rows.length)return;
+ el(o,'h2',t('ڕێگەی ١٢ خولەکی: پێش و پاش|١٢ دقيقة لنفسك: قبل وبعد|12-minute reset: before and after'));
+ for(const [tr,tn] of [['low','دڵتەنگی|الحزن|Feeling low'],['worry','زۆر بیرکردنەوە|كثرة التفكير|Overthinking']])[['ناڕەحەتی (کەمتر باشترە)|الضيق (الأقل أفضل)|Distress (lower is better)'],['هەستی کۆنترۆڵ|الشعور بالسيطرة|Sense of control'],['هیوا|الأمل|Hope']].forEach(([q],j)=>{const g=rows.filter(r=>r[0]===tr&&+r[1]===j+1),m=g.reduce((a,r)=>a+r[4],0);if(!m)return;const av=x=>g.reduce((a,r)=>a+r[x]*r[4],0)/m,r=el(o,'div',null,'row');el(r,'span',t(tn)+' · '+t(q));el(r,'b',n(+av(2).toFixed(1))+' → '+n(+av(3).toFixed(1))+' ('+n(m)+')').dir='ltr'});
+ el(o,'p',t('ئەمە سەلماندن نییە: گروپی بەراورد نییە، و تەنها ئەوانە دەیانژمێرین کە تەواویان کرد و ڕازی بوون. دوای نزیکەی ٢٠٠ کەس دەست بە بەراوردکردن بکە.|هذا ليس برهاناً: لا توجد مجموعة مقارنة، ونعدّ فقط من أكمل ووافق. انتظر نحو ٢٠٠ شخص قبل المقارنة.|This isn’t proof: there is no comparison group, and it only counts people who finished and agreed. Wait for about 200 people before comparing.'))}
 function draw(){
  document.documentElement.lang=L[i];document.documentElement.dir=i===2?'ltr':'rtl';
  $('langs').replaceChildren();['کوردی','العربية','English'].forEach((x,j)=>{const b=el($('langs'),'button',x);b.setAttribute('aria-pressed',i===j);b.onclick=()=>{i=j;draw()}});
@@ -30,11 +35,12 @@ function draw(){
  $('span').replaceChildren();for(const d of[1,7,30]){const b=el($('span'),'button',d===1?t('ئەمڕۆ|اليوم|Today'):t('ڕۆژی دوایی|يوماً الأخيرة|days').replace(/^/,i===2?'Last '+d+' ':n(d)+' '));b.setAttribute('aria-pressed',d===days);b.onclick=()=>{days=d;draw()}}
  const o=$('out');o.replaceChildren();
  if(!data){el(o,'p',bad?t('ژمارەکان بەردەست نین. دواتر هەوڵ بدەرەوە.|الأرقام غير متاحة. حاول لاحقاً.|The numbers aren’t available. Try again later.'):'…');return}
- const sum={p:{},l:{},f:{}};for(const [d,k,c] of data.rows)if(d>data.today-days){const g=sum[k[0]],x=k.slice(2);if(g)g[x]=(g[x]||0)+c}
+ const sum={p:{},l:{},f:{}},out={};for(const [d,k,c] of data.rows)if(d>data.today-days){const g=sum[k[0]],x=k.slice(2);if(k.startsWith('p:o-reset-'))out[k.slice(10)]=(out[k.slice(10)]||0)+c;else if(g)g[x]=(g[x]||0)+c}
  const total=g=>Object.values(g).reduce((a,b)=>a+b,0),big=el(o,'div',null,'big');
  for(const [v,s] of[[total(sum.f),'سەردان|زيارة|visits'],[total(sum.p),'پەڕەی کراوە|صفحة مفتوحة|pages opened'],[Object.keys(sum.p).length,'پەڕەی جیاواز|صفحة مختلفة|different pages']]){const b=el(big,'div');el(b,'b',n(v));el(b,'small',t(s))}
  if(!total(sum.p)){el(o,'p',t('هێشتا هیچ نییە.|لا شيء بعد.|Nothing yet.'));return}
  const list=(head,g,label,max=99)=>{el(o,'h2',t(head));const a=Object.entries(g).sort((x,y)=>y[1]-x[1]).slice(0,max),top=a[0]?.[1]||1;for(const [k,c] of a){const r=el(o,'div',null,'row');el(r,'i').style.width=c/top*100+'%';label(r,k);el(r,'b',n(c))}};
+ results(o,out);
  list('پەڕە زۆر کراوەکان|الصفحات الأكثر فتحاً|Most opened pages',sum.p,(r,k)=>el(r,'bdi',k==='index'?t('سەرەکی|الرئيسية|Home'):k),40);
  list('لە کوێوە هاتوون؟|من أين أتوا؟|Where they came from',sum.f,(r,k)=>el(r,'span',t(from[k]||k+'|'+k+'|'+k)));
  list('زمان|اللغة|Language',sum.l,(r,k)=>el(r,'span',t(names[k]||k+'|'+k+'|'+k)));
