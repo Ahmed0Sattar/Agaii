@@ -17,3 +17,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 
 - Labyrinth boards are in `arena-levels.js`. After changing one, run `node tests/labyrinth.mjs`; it proves every board can be finished.
 - Family Health (`health.html`, `card.html`, `health-data.js`): printed emergency cards store list positions. Only add to the END of `CONDITIONS`, `ALLERGIES`, `ALERTS`, `BLOOD` and `LETTERS`. Never reorder or delete, or old cards will show the wrong illness. Never give doses, never claim two medicines are safe together, never show brand promotion, and keep “not recorded” different from “none known”. No counting or network calls on `card.html`.
+- First aid (`firstaid.js`): people follow it while someone may be dying. Never change a step, number or order without checking the sources on that card again. Keep 122 and 911 on every screen, keep adult, child and baby steps separate, and never add medicine doses.

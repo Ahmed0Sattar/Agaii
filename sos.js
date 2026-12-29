@@ -168,6 +168,7 @@ function renderHelpView(panel){
       '<h3>'+t('پەیوەندی بە کەسێکی متمانەپێکراو|تواصل مع شخص تثق به|Message someone you trust')+'</h3>'+
       '<p>'+t('پێویست ناکات هیچ بنووسیت — نامەیەکی ئامادە بە یەک کرتە بنێرە یان کۆپی بکە.|لا تحتاج للكتابة — أرسل رسالة جاهزة بنقرة واحدة أو انسخها.|No need to type — send or copy a ready-made message in one tap.')+'</p>'+
       '<div class="sos-controls" style="justify-content:flex-start">'+
+      '<a class="sos-btn" href="firstaid.html?lang='+curLang()+'">'+t('فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid')+'</a>'+
         '<a class="sos-btn wa" target="_blank" rel="noopener noreferrer" href="'+waHref+'">'+t('ناردن لە واتساپ|إرسال عبر واتساب|Send on WhatsApp')+'</a>'+
         '<button type="button" class="sos-btn" id="sosCopy">'+t('کۆپیکردنی نامە|نسخ الرسالة|Copy message')+'</button>'+
       '</div>'+
@@ -184,6 +185,7 @@ function renderHelpView(panel){
       '</div>'+
     '</div>'+
     '<div class="sos-controls" style="justify-content:flex-start">'+
+      '<a class="sos-btn" href="firstaid.html?lang='+curLang()+'">'+t('فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid')+'</a>'+
       '<a class="sos-btn" href="now.html?lang='+curLang()+'">'+t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What should I do now?')+'</a>'+
       '<a class="sos-btn" href="'+homeUrl()+'#doctors">'+t('پزیشکانی دەروونی|الأطباء النفسيون|Specialists')+'</a>'+
     '</div>';
