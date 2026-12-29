@@ -1,5 +1,5 @@
 /* Home and section navigation */
-html.simple{--head:72px;--sky:#e1f2ea;--canvas:#f7f9f6}
+html.simple{--head:72px;--sky:#e1f2ea;--canvas:#faf7f1}
 html.simple.dark{--sky:#143639;--canvas:#0c2124}
 html.simple[data-palette=forest]{--sky:#e8efd8;--canvas:#f7f8f1;--primary:#385f38;--button:#385f38;--ink:#263f29;--wash:#eff3e7}
 .simple body{background:var(--canvas)}

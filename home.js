@@ -9,7 +9,7 @@
   a.querySelector('summary').firstElementChild.replaceWith(topicArt(a.id));
  });
  const settings=t('ڕێکخستن','التخصيص','Customize'),close=t('داخستن','إغلاق','Close');
- const themes=[['ocean',t('دەریا','المحيط','Ocean')],['forest',t('دارستان','الغابة','Forest')],['midnight',t('نیوەشەو','منتصف الليل','Midnight')]];
+ const themes=[['auto',t('خۆکار','تلقائي','Automatic')],['ocean',t('دەریا','المحيط','Ocean')],['forest',t('دارستان','الغابة','Forest')],['midnight',t('نیوەشەو','منتصف الليل','Midnight')]];
  const groups=[
  [t('خەو','النوم','Sleep'),'sleep','insomnia','nightmares'],
  [t('ئارامی','الهدوء','Calm'),'stress','mindfulness','reframe'],
@@ -20,10 +20,12 @@
  const pref=ui('dialog','preferences','<div class="prefTop"><h2 id="prefLabel">'+settings+'</h2><button class="soft" aria-label="'+close+'">×</button></div><h3>'+t('ڕەنگی ماڵپەڕ','المظهر','Appearance')+'</h3><div class="palette"></div><h3>'+t('چی سەرنجت ڕادەکێشێت؟','ما الذي يهمّك؟','What interests you?')+'</h3><p>'+t('بابەتە هەڵبژێردراوەکان لە سەرەوەی پەڕەکە دەردەکەون.','تظهر اقتراحاتك في أعلى الصفحة.','Your suggested topics will appear at the top of the page.')+'</p><div class="interests"></div><label><input type="checkbox" id="keepInterests">'+t('حەزەکانم لەم وێبگەڕەدا بپارێزە. بەکارهێنەرانی تریش دەیانبینن.','احفظ اهتماماتي في هذا المتصفح. يمكن لمن يستخدمه رؤيتها.','Remember interests in this browser. Other people using it can see them.')+'</label><p class="prefError" role="status"></p><div class="prefTop"><button class="soft resetPrefs">'+t('پاککردنەوە','مسح الاهتمامات','Clear interests')+'</button><button class="solid applyPrefs">'+t('جێبەجێکردن','تطبيق','Apply')+'</button></div>');
  pref.setAttribute('aria-labelledby','prefLabel');document.body.append(pref);
  const key='agaii.interests.v1',valid=arr=>Array.isArray(arr)?[...new Set(arr.filter(i=>Number.isInteger(i)&&groups[i]))]:[];
- let selected=[],draft=[],themeName='ocean',draftTheme;
- try{const v=localStorage.getItem('agaii-theme');themeName=v==='dark'?'midnight':themes.some(([k])=>k===v)?v:'ocean';selected=valid(JSON.parse(localStorage.getItem(key)))}catch{}
- function paint(v){root.dataset.palette=v;root.classList.toggle('dark',v==='midnight');q('meta[name="theme-color"]').content=({forest:'#e7f3e6',ocean:'#e6f7fc',midnight:'#12213d'})[v]}
- paint(themeName);
+ let selected=[],draft=[],themeName='auto',draftTheme;
+ try{const v=localStorage.getItem('agaii-theme');themeName=v==='dark'?'midnight':themes.some(([k])=>k===v)?v:'auto';selected=valid(JSON.parse(localStorage.getItem(key)))}catch{}
+ // Automatic follows the phone's own light or dark setting
+ const dusk=matchMedia('(prefers-color-scheme:dark)');
+ function paint(v){if(v==='auto')v=dusk.matches?'midnight':'ocean';root.dataset.palette=v;root.classList.toggle('dark',v==='midnight');q('meta[name="theme-color"]').content=({forest:'#e7f3e6',ocean:'#faf7f1',midnight:'#0c2124'})[v]}
+ paint(themeName);dusk.addEventListener?.('change',()=>paint(pref.open?draftTheme:themeName));
  const panel=ui('section','personal wrap','<div class="prefTop"><h2>'+t('بۆ تۆ','لك','For you')+'</h2><button>'+settings+'</button></div><div class="picks"></div>');
  (q('.four32')||q('.intro')).after(panel);
  // Each row follows the interest order above. First four prompts rotate,
@@ -127,7 +129,7 @@
   selected=[...draft];themeName=draftTheme;paint(themeName);showPicks();
   try{
    if(keep.checked&&selected.length){localStorage.removeItem('agaii.interests.off');localStorage.setItem(key,JSON.stringify(selected))}else{localStorage.removeItem(key);if(!keep.checked)localStorage.setItem('agaii.interests.off','1')}
-   localStorage.setItem('agaii-theme',themeName)
+   themeName==='auto'?localStorage.removeItem('agaii-theme'):localStorage.setItem('agaii-theme',themeName)
   }catch{q('.prefError').textContent=t('گۆڕانکارییەکان تەنها لەم پەڕەیەدا بەردەستن.','التغييرات متاحة لهذه الصفحة فقط.','Changes apply to this page only.');return}
   pref.close();if(selected.length)panel.scrollIntoView({block:'nearest'})
  };
