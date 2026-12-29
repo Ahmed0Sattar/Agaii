@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T18:11:42.595Z",
+  "updatedAt": "2026-12-29T04:58:02.776Z",
   "sources": [
     "Europe PMC (Top Psychiatry Journals)"
   ],
@@ -165,6 +165,23 @@
       }
     },
     {
+      "id": "epmc-43244833",
+      "date": "2026-12-28",
+      "cat": "brain",
+      "tier": 1,
+      "studyType": "Meta-Analysis / Guideline",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106825",
+      "tool": "lab.html",
+      "title": {
+        "en": "Comparative efficacy of antidepressants, noninvasive brain stimulation, and their combination for major depressive disorder in young people: A network meta-analysis of randomized controlled trials"
+      },
+      "summary": {
+        "en": "Meta-Analysis / Guideline published in Psychol Med (Wang L et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
       "id": "epmc-43205022",
       "date": "2026-12-17",
       "cat": "youth",
@@ -229,23 +246,6 @@
       },
       "summary": {
         "en": "Meta-Analysis / Guideline published in Sleep (Iftikhar IH et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-43182231",
-      "date": "2026-12-14",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs0033291726106795",
-      "tool": "daily.html",
-      "title": {
-        "en": "Substance use and long-term outcomes of schizophrenia spectrum disorders: A systematic review and meta-analysis"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Psychol Med (Li Y et al.). Tap to read the original peer-reviewed record."
       },
       "live": true
     },
@@ -318,6 +318,23 @@
       "live": true
     },
     {
+      "id": "epmc-43244838",
+      "date": "2026-12-28",
+      "cat": "psychiatry",
+      "tier": 2,
+      "studyType": "Randomized Controlled Trial",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs003329172610693x",
+      "tool": "daily.html",
+      "title": {
+        "en": "Matching individuals to digital single-session interventions for depression: a machine-learning analysis of treatment-effect heterogeneity"
+      },
+      "summary": {
+        "en": "Randomized Controlled Trial published in Psychol Med (Jiwani Z et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
       "id": "epmc-43197459",
       "date": "2026-12-16",
       "cat": "psychiatry",
@@ -352,53 +369,36 @@
       "live": true
     },
     {
-      "id": "epmc-43242576",
-      "date": "2026-12-26",
-      "cat": "sleep",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Sleep",
-      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag326",
-      "tool": "night.html",
-      "title": {
-        "en": "Polysomnography and Self-Reported Sleep Among People Experiencing Homelessness: A Community-Based Participatory Approach"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Sleep (TaghiBeyglou B et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-43237583",
-      "date": "2026-12-24",
-      "cat": "sleep",
-      "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "Sleep",
-      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag327",
-      "tool": "night.html",
-      "title": {
-        "en": "Beyond the Hype? A Standardised Real-World Evaluation of Consumer Sleep Trackers (CST) in Extracting Sleep"
-      },
-      "summary": {
-        "en": "Peer-Reviewed Research published in Sleep (Topalidis PI et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
-    },
-    {
-      "id": "epmc-43231462",
-      "date": "2026-12-23",
+      "id": "epmc-43244844",
+      "date": "2026-12-28",
       "cat": "psychiatry",
       "tier": 3,
-      "studyType": "Peer-Reviewed Research",
-      "source": "JAMA Psychiatry",
-      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4312",
+      "studyType": "Clinical / Cohort Study",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106990",
       "tool": "daily.html",
       "title": {
-        "en": "Access to Psychiatrists and Psychologists in Affordable Care Act Marketplace Plans"
+        "en": "Total and cause-specific mortality and disability in patients with substance-induced psychosis: a cohort study in three national registries"
       },
       "summary": {
-        "en": "Peer-Reviewed Research published in JAMA Psychiatry (Haeder SF et al.). Tap to read the original peer-reviewed record."
+        "en": "Clinical / Cohort Study published in Psychol Med (Rognli EB et al.). Tap to read the original peer-reviewed record."
+      },
+      "live": true
+    },
+    {
+      "id": "epmc-43244841",
+      "date": "2026-12-28",
+      "cat": "youth",
+      "tier": 3,
+      "studyType": "Clinical / Cohort Study",
+      "source": "Psychol Med",
+      "url": "https://doi.org/10.1017%2Fs0033291726106941",
+      "tool": "study.html",
+      "title": {
+        "en": "Neighborhood social fragmentation and hippocampal volume: the moderating role of psychopathology among youth in the Philadelphia Neurodevelopmental Cohort"
+      },
+      "summary": {
+        "en": "Clinical / Cohort Study published in Psychol Med (Ku BS et al.). Tap to read the original peer-reviewed record."
       },
       "live": true
     }
