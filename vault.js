@@ -4,7 +4,7 @@ if(window.agaiiVault)return;
 
 const PIN_KEY='agaii.vault.pin.v1';
 const UNLOCK_KEY='agaii.vault.unlocked';
-const PRIVATE_PAGES=['daily.html','wellness.html','weekly.html','program.html','course.html','panic-course.html','depression-course.html','sleep-course.html','anxiety-course.html','social-course.html','brave.html','worry-journal.html','sleep-diary.html','ocd-course.html','visit.html','night.html'];
+const PRIVATE_PAGES=['daily.html','wellness.html','weekly.html','program.html','course.html','panic-course.html','depression-course.html','sleep-course.html','anxiety-course.html','social-course.html','brave.html','worry-journal.html','sleep-diary.html','ocd-course.html','visit.html','night.html','check.html','story.html','thought.html'];
 const BACKUP_ALLOW=/^(agaii\.[a-z0-9._-]+|agaii-theme)$/i;
 const SKIP_EXPORT=new Set([PIN_KEY]);
 
@@ -286,6 +286,8 @@ function renderDialog(statusText='',isErr=false){
       '<div class="vlt-row" id="vltPinActions"></div>'+
     '</div>'+
 
+    '<div class="vlt-card" id="vltSeal"></div>'+
+
     '<div class="vlt-card">'+
       '<h3>'+t('پاشەکەوت و گەڕاندنەوە (JSON)|النسخ الاحتياطي والاستعادة|1-Tap Backup & Restore')+'</h3>'+
       '<div class="vlt-stats">'+
@@ -310,6 +312,17 @@ function renderDialog(statusText='',isErr=false){
     '<div class="vlt-status'+(isErr?' err':'')+'" id="vltMsg" role="status">'+statusText+'</div>';
 
   dialog.querySelector('#vltClose').onclick=()=>dialog.close();
+
+  {const S=window.agaiiSeal,box=dialog.querySelector('#vltSeal');if(!S?.supported)box.remove();else{
+    const mk=(tag,text,cls,fn)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn){e.type='button';e.onclick=fn}box.append(e);return e};
+    mk('h3',t('قوفڵی بەهێز (شفرەکردن)|القفل القوي (تشفير)|Strong lock (encryption)'));
+    mk('p',t('ڕۆژنامچە، نیگەرانی، خەو، خۆپشکنین و پەڕەی پزیشک بە وشەیەکی نهێنی دەشارێتەوە. لەکاتی «ئێستا قوفڵی بکە»، دەرچوونی خێرا یان کردنەوەی داهاتووی ئاگایی قوفڵ دەبن. هەتا ئەو کاتە دەخوێنرێنەوە. تەندروستیی خێزان ناگرێتەوە.|يخفي اليوميات والقلق والنوم والفحص الذاتي وورقة الطبيب بكلمة مرور. تُقفل عند «اقفل الآن» أو الخروج السريع أو عند فتح ئاگایی المرة القادمة. وحتى ذلك الحين تبقى مقروءة. لا يشمل صحة العائلة.|Hides your journal, worries, sleep, self-check and doctor’s page behind a password. They lock when you tap “Lock now”, use quick exit, or next open Agaii. Until then they can be read. Family Health isn’t included.'));
+    const row=document.createElement('div');row.className='vlt-row';const add=(text,cls,fn)=>row.append(mk('button',text,'vlt-btn '+cls,fn));
+    if(!S.on())add(t('وشەی نهێنی دابنێ|ضع كلمة مرور|Set a password'),'primary',()=>{dialog.close();S.setup()});
+    else if(S.isOpen()){add(t('ئێستا قوفڵی بکە|اقفل الآن|Lock now'),'primary',()=>S.lock());add(t('قوفڵەکە لاببە|أزل القفل|Turn off'),'danger',()=>{S.remove();renderDialog(t('قوفڵی بەهێز لابرا.|أُزيل القفل القوي.|Strong lock turned off.'))})}
+    else add(t('بیکەرەوە|افتح|Unlock'),'primary',()=>{dialog.close();S.unlock()});
+    box.append(row);mk('p',t('دەرچوونی خێرا پەڕەکە دەگۆڕێت، بەڵام مێژووی وێبگەڕ ناسڕێتەوە.|الخروج السريع يغيّر الصفحة لكنه لا يمحو سجل المتصفح.|Quick exit changes the page but doesn’t clear the browser history.'));
+  }}
 
   const pinActions=dialog.querySelector('#vltPinActions');
   if(!hasPin){

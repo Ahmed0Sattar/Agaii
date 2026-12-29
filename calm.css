@@ -29,16 +29,9 @@ html.calm50:not(.dark):is([data-time=morning],[data-time=evening]) .calm32:befor
 .x50 b{font-size:1.15rem;line-height:1.5}
 .x50 small{font-size:.95rem;line-height:1.6;color:var(--text)}
 .card50>i{font-style:normal;font-size:1.3rem;color:var(--primary)}
-.grid50{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.n50{display:grid;justify-items:start;align-content:start;gap:12px;padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--white);color:var(--ink);text-decoration:none;line-height:1.5}
-.n50 .i50{background:var(--c1);color:var(--k1)}
-.rest .i50{background:var(--c2);color:var(--k2)}
-.warm .i50{background:var(--c3);color:var(--k3)}
-.bond .i50{background:var(--c4);color:var(--k4)}
-.kin50 .i50{background:var(--c5);color:var(--k5)}
 .guide50{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;color:var(--primary);font-weight:700;text-decoration:none}
 .guide50:hover{text-decoration:underline}
-:is(.card50,.n50):hover{border-color:var(--primary)}
+.card50:hover{border-color:var(--primary)}
 .more50>summary{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;min-height:68px;padding:12px 20px;border:1px solid var(--line);border-radius:22px;background:var(--white);cursor:pointer;list-style:none}
 .more50>summary::-webkit-details-marker{display:none}
 .more50>summary b{color:var(--primary);font-size:1.08rem;line-height:1.5}
@@ -55,13 +48,9 @@ html.calm50:not(.dark):is([data-time=morning],[data-time=evening]) .calm32:befor
 :is(.card50,.n50,.guide50,.swap50,.more50>summary):focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 @media(max-width:970px){
  .calm50 .utility #openHub{display:none}
- .grid50{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){
  .for50,.need50,.more50{margin-block:18px}
- .grid50{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .n50{padding:14px;gap:9px}
- .n50 b{font-size:1rem}
  .i50{width:46px;height:46px;border-radius:15px}
  .card50{padding:15px;gap:13px}
  .x50 b{font-size:1.07rem}
@@ -80,3 +69,16 @@ html.simple .in50 .customize span{display:inline;position:static;width:auto;heig
 .aid50 small{color:var(--text);font-size:.92rem}
 .aid50:hover b{text-decoration:underline}
 .aid50:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+/* Three doors */
+.doors51{display:grid;gap:12px}
+html.simple .door51{margin:0;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--white);overflow:hidden}
+html.simple .door51>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;min-height:84px;padding:14px 18px;cursor:pointer;list-style:none;color:var(--ink)}
+.door51>summary::-webkit-details-marker{display:none}
+html.simple .door51>summary::after{content:'+';font-size:1.5rem;color:var(--primary)}html.simple .door51[open]>summary::after{content:'−'}
+.now51 .i50{background:var(--button);color:#fff}.week51 .i50{background:var(--c3);color:var(--k3)}.doc51 .i50{background:var(--c5);color:var(--k5)}
+.links51{display:grid;gap:8px;padding:2px 16px 16px}
+.links51 a{display:flex;align-items:center;min-height:52px;padding:8px 16px;border-radius:16px;background:var(--wash);color:var(--ink);font-weight:700;text-decoration:none;line-height:1.5}
+.links51 a:hover{text-decoration:underline}.links51 .red51{background:none;border:2px solid #b3261e}
+:is(.door51>summary,.links51 a):focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+@media(min-width:760px){.links51{grid-template-columns:1fr 1fr}}

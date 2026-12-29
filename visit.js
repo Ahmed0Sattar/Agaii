@@ -175,6 +175,10 @@ function getSelectedSymptoms(){
   return list;
 }
 
+/* Lines from the self-check (check.js), kept for this tab only and shown until the visitor removes them */
+let checkLines=[];
+try{const c=JSON.parse(sessionStorage.getItem('agaii.check.now')||'null');if(Array.isArray(c))checkLines=c.filter(x=>typeof x==='string').slice(0,12)}catch{}
+
 function buildPlainText(){
   const syms=getSelectedSymptoms();
   const dur=DURATIONS.find(d=>d[0]===state.duration)||DURATIONS[1];
@@ -191,6 +195,8 @@ function buildPlainText(){
     '• Consultation context: '+prv[2],
     '• Symptom duration: '+dur[2],
     state.reason?'• Patient’s chief concern (own words): '+state.reason:null,
+    checkLines.length?'• Self-check (Agaii):':null,
+    ...checkLines.map(x=>'  - '+x),
     '• Reported symptoms ('+syms.length+'):',
     ...(syms.length?syms.map(s=>'  - '+s.en):['  - None checked yet']),
     imps.length?'• Functional impact: '+imps.map(x=>x[2]).join('; '):null,
@@ -257,6 +263,7 @@ function renderSheet(){
         (syms.length?'<ul>'+syms.map(s=>'<li>'+esc(i===1?s.ar:s.ckb)+'</li>').join('')+'</ul>':'<p>'+(i===1?'لم تُحدّد أعراض بعد.':'هێشتا هیچ نیشانەیەک دیاری نەکراوە.')+'</p>')+
         (imps.length?'<h5>'+(i===1?'التأثير على الحياة اليومية':'کاریگەری لەسەر ژیانی ڕۆژانە')+'</h5><p>'+imps.map(x=>esc(x[1].split('|')[i===1?1:0])).join('، ')+'</p>':'')+
         (state.meds?'<h5>'+(i===1?'الأدوية أو الحالات الصحية':'دەرمان یان نەخۆشیی تر')+'</h5><p>'+esc(state.meds)+'</p>':'')+
+        (checkLines.length?'<h5>'+(i===1?'الفحص الذاتي':'خۆپشکنین')+'</h5><p>'+(i===1?'أُضيفت إجاباتك عن المزاج والقلق والنوم إلى قسم الطبيب.':'وەڵامەکانت لەسەر مەزاج، نیگەرانی و خەو بۆ بەشی پزیشک زیاد کراون.')+'</p>':'')+
         jLocal+
         ((qs.length||state.customQ)?'<h5>'+(i===1?'أسئلتي للطبيب':'پرسیارەکانم بۆ پزیشک')+'</h5><ul>'+qs.map(q=>'<li>'+esc(q[1].split('|')[i===1?1:0])+'</li>').join('')+(state.customQ?'<li>'+esc(state.customQ)+'</li>':'')+'</ul>':'')+
       '</div>'+
@@ -267,6 +274,7 @@ function renderSheet(){
         '<p dir="auto">'+(state.reason?esc(state.reason):'<em>Not entered in free text — see symptom checklist below.</em>')+'</p>'+
         '<h5>Onset, Duration & Context</h5>'+
         '<p><b>Duration:</b> '+esc(dur[2])+'<br><b>History:</b> '+esc(prv[2])+(state.sleep?'<br><b>Sleep:</b> '+esc(slp[2]):'')+'</p>'+
+        (checkLines.length?'<h5>Self-Check (PHQ-9, GAD-7, Sleep)</h5><ul>'+checkLines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
         '<h5>Self-Reported Symptoms ('+syms.length+')</h5>'+
         (syms.length?'<ul>'+syms.map(s=>'<li>'+esc(s.en)+'</li>').join('')+'</ul>':'<p><em>No checklist items selected yet.</em></p>')+
         (imps.length?'<h5>Functional Impairment</h5><p>'+imps.map(x=>esc(x[2])).join(' · ')+'</p>':'')+
@@ -310,6 +318,12 @@ function renderForm(){
   $('hintReason').textContent=t('ئارەزوومەندانەیە — یەک یان دوو ڕستەی سادە بەسە (ناوی تەواو مەنووسە ئەگەر ئامێرەکە هاوبەشە).|اختياري — جملة أو جملتان تكفيان (تجنّب كتابة اسمك الكامل على جهاز مشترك).|Optional — one or two plain sentences (omit your full name on shared devices).');
   $('visReason').placeholder=t('بۆ نموونە: ماوەی مانگێکە خەوم تێکچووە و دڵم لەناکاو خێرا لێدەدات…|مثال: منذ شهر ونومي متقطع وأشعر بخفقان مفاجئ وقلق مستمر…|e.g. For the past month I have woken up exhausted with sudden heart-racing episodes…');
   $('visReason').value=state.reason;
+
+  let ck=$('visCheck');if(!ck){ck=document.createElement('p');ck.id='visCheck';$('visUrgent').after(ck)}
+  ck.replaceChildren();const ca=document.createElement(checkLines.length?'button':'a');ca.className='vis-btn';
+  if(checkLines.length){ca.type='button';ca.textContent='✕ '+t('خۆپشکنینەکە لە پەڕەی پزیشک لاببە|أزل الفحص الذاتي من ورقة الطبيب|Remove the self-check from the doctor’s page');ca.onclick=()=>{checkLines=[];try{sessionStorage.removeItem('agaii.check.now')}catch{}renderForm()}}
+  else{ca.href='check.html?lang='+langs[i];ca.textContent=t('خۆپشکنینی ٤ خولەکی زیاد بکە|أضف فحصاً ذاتياً من ٤ دقائق|Add a 4-minute self-check')}
+  ck.append(ca);
 
   $('visImportJournal').textContent='📓 '+t('هێنانی پوختەی ٢٨ ڕۆژ لە ڕۆژنامچەی ئاگایی|إدراج ملخص ٢٨ يوماً من يومياتي|Add 28-day stats from my Agaii journal');
 
