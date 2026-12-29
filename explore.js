@@ -89,7 +89,7 @@ function directory(){
    [page('why'),t('بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?')],
    [page('discover'),t('خۆت بناسە|اكتشف نفسك|Discover yourself')]]],
   ['یاری و بیرەوەری|الألعاب والذاكرة|Games and memory',[
-   tools.games,[page('palace'),t('کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|Memory palace · 3D')],
+   tools.games,[page('bazaar'),t('ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D')],[page('palace'),t('کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|Memory palace · 3D')],
    [page('focuslab'),t('تاقیگەی مێشک|مختبر العقل|Mind Lab')],
    [page('detective'),t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective')],
    [page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
@@ -250,6 +250,7 @@ function installSearch(page){
  ['focuslab','تاقیگەی مێشک|مختبر العقل|Mind Lab','advanced psychological games flanker rotation switch یاری ألعاب تركيز'],
  ['life','ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','life simulator scenarios stories چیرۆک محاكاة قصص'],
  ['gym','ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','memory focus attention technique 8 drills'],
+ ['bazaar','ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','qaysari bazaar memory game list errands names faces focus قەیسەری بازاڕ لیست ناو'],
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
  ['arcade','یاریگەی مێشک|ساحة العقل|Mind Arcade','brain puzzle connections stroop']
  ])add(3,page(id),label,id+' '+extra)

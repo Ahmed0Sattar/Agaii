@@ -30,6 +30,7 @@ const CHALLENGES=[
   {href:page('arena')+'&game=garden3d#daily',name:'باخچەکە · 3D|الحديقة · 3D|Garden · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
   {href:page('arena')+'&game=twist3d#daily',name:'سووڕاندنی شێوە · 3D|تدوير الشكل · 3D|Twist · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
   {href:page('arena')+'#zen3d',name:'تۆپی هاوسەنگی · 3D|كرة التوازن · 3D|Labyrinth · 3D',sub:'١٠ تەختە، بێ کاتژمێر|عشرة ألواح بلا مؤقّت|Ten boards, no timer'},
+  {href:page('bazaar'),name:'ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D',sub:'لیست، کار، ناو و سەرنج لە بازاڕدا|قائمة ومهام وأسماء وتركيز في السوق|Lists, errands, names and focus in a 3D bazaar'},
   {href:page('palace'),name:'کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|3D Memory Palace',sub:'١٠ ژوور و ١٠٠ وێستگە بۆ بیرەوەری|١٠ غرف و١٠٠ محطة للذاكرة|10 rooms, 100 stations in 3D'},
   {href:page('focuslab'),name:'تاقیگەی مێشک|مختبر العقل|Mind Lab',sub:'٣ ڕاهێنانی پێشکەوتووی سەرنج|٣ ألعاب نفسية متقدمة|3 advanced focus & switching drills'},
   {href:page('arcade'),name:'پەیوەندیی مێشکی ئەمڕۆ|لغز الروابط اليومي|Daily Mind Connections',sub:'مەتەڵێکی نوێ هەموو بەیانییەک|لغز جديد كل صباح|A fresh puzzle every morning'}
