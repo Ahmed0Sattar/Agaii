@@ -57,3 +57,10 @@ dialog.remindModal::backdrop{background:#071f3ec2;overflow:hidden;overscroll-beh
 .remInviteRow .yes{background:var(--button,#006c71);border-color:transparent;color:#fff}
 .remInviteRow button:focus-visible{outline:3px solid var(--primary,#006c71);outline-offset:2px}
 @media(max-width:760px){body:has(.dock){--dockGap:146px}}
+.remInviteTop{display:flex;gap:13px;align-items:flex-start}
+.remInviteTop img{border-radius:12px;flex:none}
+.remGuide{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:9px}
+.remGuide li{display:flex;gap:12px;align-items:center;font-size:.95rem;line-height:1.55}
+.remPic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--primary,#006c71) 13%,var(--paper,#fff));color:var(--primary,#006c71)}
+.remPick{min-width:0;max-width:100%}
+.remPick .remSelect{width:0;flex:1 1 0;max-width:100%}

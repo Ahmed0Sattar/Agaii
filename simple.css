@@ -1,7 +1,7 @@
 /* One part of the home page at a time (see simple.js) */
 .simple :is(#topics,#support,#help,#doctors,#checkin,#today,#games,#tools,#basics,#care,#listen,#questions,.intro-note,.editorial,.now32,.play32v):not(.on32){display:none!important}
 .simple #topics~.soft:not(.on32){display:none}
-.simple:not([data-view=home]) :is(.intro,.four32,.dailyHub,.strips34,.feel32,.toolArea,.personal){display:none!important}
+.simple:not([data-view=home]) :is(.intro,.fold44,.wayfinding,.four32,.dailyHub,.strips34,.feel32,.toolArea,.personal){display:none!important}
 .back32{display:none}
 .simple:not([data-view=home]) .back32{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline:max(4.6vw,calc((100vw - 1180px)/2));color:var(--primary);font-weight:700;text-decoration:none}
 .simple main .section.on32{padding-top:10px;border-top:0}
@@ -129,3 +129,19 @@ html:not(.simple) :is(.find31,.toolArea,.play32){display:none}
 a.chat37{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-block:8px;min-height:46px;padding:7px 18px;background:var(--button);color:white;font-weight:700;border-radius:24px;text-decoration:none}
 a.chat37:before{content:'•••';line-height:1;border:1.5px solid;border-radius:10px 10px 10px 2px;padding:0 4px 2px}
 a.chat37:hover{text-decoration:underline}
+
+/* Folded parts of the home page */
+.simple .fold44{margin-block:0 14px;border:0;padding:0;background:none;box-shadow:none}
+.fold44>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;min-height:64px;padding:12px 18px;border:1px solid var(--line);border-radius:18px;background:var(--white);color:var(--ink);cursor:pointer;list-style:none}
+.fold44>summary::-webkit-details-marker{display:none}
+.fold44>summary span{grid-row:1/3;font-size:1.5rem}
+.fold44>summary b{line-height:1.5;color:var(--primary)}
+.fold44>summary small{grid-column:2;line-height:1.55;color:var(--muted,var(--text))}
+.fold44>summary::after{content:'+';grid-row:1/3;grid-column:3;font-size:1.4rem;color:var(--primary)}
+.fold44[open]>summary::after{content:'−'}
+.fold44>summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.fold44>.wrap{width:100%;max-width:none;padding-inline:0;margin-inline:0}
+.fold44[open]>summary{margin-bottom:14px}
+.simple .fold44>:is(.dailyHub,.personal){padding:16px;margin-block:0 14px}
+
+.simple[data-view=home] .toolArea>.toolOpen{display:none}

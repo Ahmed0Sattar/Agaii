@@ -31,3 +31,5 @@ jobs:
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "The site will refresh with the next change"
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Check that the sender answers
+        run: node push-worker/check.mjs

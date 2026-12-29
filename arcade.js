@@ -171,7 +171,7 @@ const tabDefs=[
 ];
 
 function renderStats(){
-  const arn=$('arcArena');if(arn){arn.href='arena.html?lang='+langs[i];arn.querySelector('b').textContent=t('یاریگەی ٣ ڕەهەندیی مێشک (3D)|ألعاب العقل ثلاثية الأبعاد (3D)|3D Mind Games Arena');arn.querySelector('small').textContent=t('کوب، تونێلی سەرنج و تۆپی هاوسەنگی بە WebGL|مكعب الذاكرة ونفق التركيز والمتاهة ثلاثية الأبعاد|3D Cube Matrix, Focus Tunnel & Mind Labyrinth')}
+  const arn=$('arcArena');if(arn){arn.href='arena.html?lang='+langs[i];arn.querySelector('b').textContent=t('یاریگەی ٣ ڕەهەندیی مێشک (3D)|ألعاب العقل ثلاثية الأبعاد (3D)|3D Mind Games Arena');arn.querySelector('small').textContent=t('هەشت یاری بۆ سەرنج و بیرەوەری، لەگەڵ دۆخی هێمن|ثماني ألعاب للتركيز والذاكرة مع وضع هادئ|Eight focus and memory games, with a calm mode')}
   const gym=$('arcGym');gym.href='gym.html?lang='+langs[i];gym.querySelector('b').textContent=t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym');gym.querySelector('small').textContent=t('٨ یاریی زانستی بۆ بیرەوەری و سەرنج|٨ ألعاب علمية للذاكرة والتركيز|8 science-backed memory and focus drills');
   const pal=$('arcPalace');pal.href='palace.html?lang='+langs[i];pal.querySelector('b').textContent=t('کۆشکی بیرەوەریی سێ ڕەهەندی|قصر الذاكرة ثلاثي الأبعاد|3D Memory Palace');pal.querySelector('small').textContent=t('١٠ ژوور · ١٠٠ وێستگە · وشە، ژمارە و وانەکانی خۆت|١٠ غرف · ١٠٠ محطة · كلمات وأرقام ودروسك|10 rooms · 100 stations · words, numbers and your lessons');
   const d=todayNum();
@@ -484,7 +484,7 @@ function renderEmotions(){
     stage.innerHTML=
       '<h2>🎨 '+t('چەرخی هەستەکان · تەواو|عجلة المشاعر · مكتمل|Emotion Wheel · Complete')+'</h2>'+
       '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Score')+': <b>'+emo.score+' / '+EMOTIONS.length+'</b> · '+t('باشترین|الأفضل|Best')+': <b>'+store.emoBest+'</b></p>'+
-      '<p class="cbt-explain">'+t('توێژینەوەکان دەڵێن کاتێک ناوی ورد بۆ هەستەکەت دەدۆزیتەوە (Emotional Granularity)، توندیی هەستە ناخۆشەکان کەمتر دەبێتەوە.|تشير الأبحاث إلى أن تسمية المشاعر بدقة تخفّف شدتها وتساعدك على اختيار استجابة أهدأ.|Research shows that naming emotions with precision (“emotional granularity”) lowers stress and improves emotional regulation.')+'</p>'+
+      '<p class="cbt-explain">'+t('هەندێک توێژینەوە پەیوەندییەک دەبینن لەنێوان ناونانی وردی هەست و باشتر مامەڵەکردن لەگەڵیدا. مانای ئەوە نییە بۆ هەموو کەسێک کار دەکات.|تربط بعض الدراسات بين تسمية المشاعر بدقة والتعامل معها بشكل أفضل. لا يعني ذلك أنها تنفع كل شخص.|Some studies link naming feelings precisely (“emotional granularity”) with handling them better. That doesn’t mean it helps everyone.')+'</p>'+
       '<div class="arc-row"><button type="button" class="arc-btn go" id="emoAgain">'+t('دووبارە یاری بکە|العب مجدداً|Play again')+'</button></div>';
     stage.querySelector('#emoAgain').onclick=()=>{emo={idx:0,score:0,picked:null};renderEmotions()};
     return;

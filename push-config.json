@@ -1,1 +1,4 @@
-{"endpoint":"","vapidPublicKey":""}
+{
+ "endpoint": "https://agaii-push.agaii-uaauw7.workers.dev",
+ "vapidPublicKey": "BMH0acAWMWG4-D-_Gup1IH1vSllzf7hGoBXg8vL6BmL3QrNU0uIe0tMWawN3_R9XO5UNEE7nW7_AcBzUjfdnJIE"
+}

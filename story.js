@@ -51,7 +51,7 @@ window.storyCard=(box,i,topic,names)=>{
  const share=elem('button',controls,t('هاوبەشکردن|مشاركة|Share image'));
  const status=elem('small',controls);status.setAttribute('role','status');
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
- const logo=new Image();logo.src='logo.webp';
+ const logo=new Image();logo.src='bloom.svg';
  const ready=Promise.all([document.fonts.load('bold 54px Agaii').catch(()=>null),logo.decode().catch(()=>null)]);
  function clear(){if(url)URL.revokeObjectURL(url);url='';file=null;save.hidden=share.hidden=true;view.hidden=true;view.removeAttribute('src');save.removeAttribute('href')}
  const observer=new MutationObserver(()=>{if(!box.isConnected){version++;clear();observer.disconnect()}});

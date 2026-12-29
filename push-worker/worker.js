@@ -1,5 +1,6 @@
 // Agaii daily reminder sender (Cloudflare Workers, free plan).
-// Stores only: the phone's push address and the chosen time(s). No names, no text, no health data.
+// It also keeps daily page totals for count.js (see Counter below).
+// For reminders it stores only: the phone's push address and the chosen time(s). No names, no text, no health data.
 // Messages carry no content: sw.js on the phone picks a neutral sentence by itself.
 //
 // Storage (KV), one empty value per key so sending needs no extra reads:
@@ -20,6 +21,35 @@ export function goodEndpoint(value) {
   } catch { return false; }
 }
 
+// Page counts: only totals per day are kept ("this page was opened 12 times"). Nothing about who opened it.
+const LANGS = ['ckb', 'ar', 'en'], FROM = ['card', 'search', 'social', 'other', 'direct'];
+const KEEP_DAYS = 400, MAX_KEYS = 600;
+const iraqDay = now => Math.floor((now + 3 * 36e5) / 864e5);
+
+export class Counter {
+  constructor(state) {
+    this.sql = state.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS c (d INTEGER, k TEXT, n INTEGER, PRIMARY KEY (d, k)) WITHOUT ROWID');
+  }
+  async fetch(req) {
+    const today = iraqDay(Date.now());
+    if (req.method === 'GET') {
+      const rows = [...this.sql.exec('SELECT d, k, n FROM c WHERE d > ? ORDER BY d', today - 31)];
+      return Response.json({ today, rows: rows.map(r => [r.d, r.k, r.n]) });
+    }
+    const keys = await req.json();
+    if (!this.seen || this.seen.day !== today) {
+      this.sql.exec('DELETE FROM c WHERE d < ?', today - KEEP_DAYS);
+      this.seen = { day: today, keys: new Set([...this.sql.exec('SELECT k FROM c WHERE d = ?', today)].map(r => r.k)) };
+    }
+    for (const k of keys) {
+      if (!this.seen.keys.has(k)) { if (this.seen.keys.size >= MAX_KEYS) continue; this.seen.keys.add(k); }
+      this.sql.exec('INSERT INTO c (d, k, n) VALUES (?, ?, 1) ON CONFLICT (d, k) DO UPDATE SET n = n + 1', today, k);
+    }
+    return new Response(null, { status: 204 });
+  }
+}
+
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const enc = s => new TextEncoder().encode(s);
 const pad = n => String(n).padStart(3, '0');
@@ -32,20 +62,30 @@ async function forget(env, id, buckets) {
 
 export default {
   async fetch(req, env) {
-    const headers = { 'Access-Control-Allow-Origin': SITE, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Content-Type': 'application/json', 'Vary': 'Origin' };
+    const headers = { 'Access-Control-Allow-Origin': SITE, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Content-Type': 'application/json', 'Vary': 'Origin' };
     const say = (status, body) => new Response(JSON.stringify(body), { status, headers });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (req.headers.get('Origin') !== SITE) return say(403, { ok: false });
+    const path = new URL(req.url).pathname, counter = () => env.COUNTER.get(env.COUNTER.idFromName('all'));
+    if (req.method === 'GET' && path === '/totals') return say(200, await (await counter().fetch('https://counter/')).json());
     if (req.method !== 'POST') return say(405, { ok: false });
     if (Number(req.headers.get('Content-Length') || 0) > 4000) return say(413, { ok: false });
 
     let body;
     try { body = await req.json(); } catch { return say(400, { ok: false }); }
+
+    if (path === '/count') {
+      if (typeof body?.p !== 'string' || !/^[a-z0-9-]{1,40}$/.test(body.p) || !LANGS.includes(body.l)) return say(400, { ok: false });
+      const keys = ['p:' + body.p, 'l:' + body.l];
+      if (FROM.includes(body.f)) keys.push('f:' + body.f); // sent only on the first page of a visit
+      await counter().fetch('https://counter/', { method: 'POST', body: JSON.stringify(keys) });
+      return new Response(null, { status: 204, headers });
+    }
+
     if (!goodEndpoint(body?.endpoint)) return say(400, { ok: false });
 
     const h = await hash(body.endpoint), id = b64url(h);
     const old = (await env.SUBS.getWithMetadata('r:' + id)).metadata?.b || [];
-    const path = new URL(req.url).pathname;
 
     if (path === '/unsubscribe') {
       await forget(env, id, old);

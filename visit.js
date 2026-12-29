@@ -297,7 +297,7 @@ function renderForm(){
     'لە ژووری پزیشکدا زۆرجار مرۆڤ بەهۆی شەرم یان پەلەپەل نیوەی نیشانە و پرسیارەکانی بیردەچێتەوە. لێرە بە کوردی دیارییان بکە؛ ئاگایی یەکسەر پەڕەیەکی ڕوون بە کوردی و ئینگلیزیی پزیشکی دروست دەکات بۆ ئەوەی پیشانی پزیشکەکەتی بدەیت.|في العيادة ينسى الكثيرون نصف الأعراض والأسئلة بسبب التوتر. حدّدها هنا بلغتك ليُنشئ ئاگایی ملخصاً واضحاً بلغتك وبالإنجليزية الطبية لتعرضه على طبيبك.|It is easy to freeze or forget key symptoms during a short clinic visit. Check them off here in Kurdish, Arabic, or English to generate a side-by-side Kurdish + Clinical English handout for your doctor.'
   );
   $('visPriv').textContent='🔒 '+t(
-    'تایبەتمەندیی ١٠٠٪: هیچ وشەیەک نانێردرێت بۆ هیچ سێرڤەرێک. بە نوێکردنەوەی پەڕەکەش نامێنێتەوە مەگەر خۆت نیشانەی پاشەکەوتکردن هەڵبژێریت.|خصوصية ١٠٠٪: لا يُرسل أي حرف لأي خادم، ولا يُحفظ شيء عند إغلاق الصفحة ما لم تختر الحفظ بنفسك.|100% Private: Nothing is ever sent to any server, and nothing stays stored after closing unless you tick Remember below.'
+    'ئەوەی لێرە دەینووسیت نانێردرێت بۆ هیچ شوێنێک. بە داخستنی پەڕەکە نامێنێتەوە، مەگەر خۆت نیشانەی پاشەکەوتکردن هەڵبژێریت.|ما تكتبه هنا لا يُرسل إلى أي مكان، ولا يبقى بعد إغلاق الصفحة ما لم تختر الحفظ بنفسك.|What you write here isn’t sent anywhere, and it doesn’t stay after you close the page unless you tick Remember below.'
   );
 
   $('visUrgent').innerHTML=

@@ -1,4 +1,4 @@
-/* "Where do I start?" Safety first, then at most three questions. Nothing is stored, sent or put in the address. */
+// Answers stay in memory. Only a general practice counter can be saved with consent.
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),langs=['ckb','ar','en'],stage=$('stage'),root=document.documentElement;
@@ -108,6 +108,96 @@ function choose(next){
  else step(next)
 }
 function restart(){path=['safe'];history.pushState({n:1},'');move=true;draw()}
+// Only everyday routes have a practice plan. Urgent and high-impact routes bypass it.
+const practices={
+ rWorry:[
+ 'نیگەرانییەک هەڵبژێرە. ئەمڕۆ دەتوانیت شتێکی بچووک بۆی بکەیت؟|اختار شي واحد يشغل بالك. تگدر تسوي له خطوة صغيرة اليوم؟|Pick one worry. Is there a small part you can act on today?',
+ 'ئەگەر دەتوانیت کارێک بۆ نیگەرانییەکەت بکەیت، کاتێکی بۆ دابنێ. ئەگەر نا، سەرنج بدەوە بە کاری ئێستات.|إذا تگدر تسوي شي بخصوص قلقك، حدّد وقت إله. إذا ما تگدر، رجّع انتباهك للي تسويه هسه.|If you can act on a worry, choose a time for the first step. Otherwise, return your attention to what you’re doing.',
+ 'لەنێوان ئەوەی دەیزانیت و ئەوەی پێشبینی دەکەیت جیاوازی بکە.|فرّق بين الشي اللي تعرفه والشي اللي تتوقعه.|Name one fact and one prediction. Which one is shaping your next step?'],
+ rLow:[
+ 'کارێکی بچووک هەڵبژێرە کە پێشتر حەزت لێبوو. بۆ دوو خولەک تاقی بکەرەوە.|اختار شي بسيط كنت تحبه وجرّبه لدقيقتين.|Pick something small you used to enjoy. Try it for two minutes.',
+ 'ئەگەر پێت خۆشە، سڵاوێک بۆ کەسێکی جێی متمانە بنێرە.|إذا تحب، ابعث سلام لشخص تثق بيه.|If you feel comfortable, send a short hello to someone you trust.',
+ 'کارێکی ڕۆژانە ئاسانتر بکە. تەنها یەک بەشی بچووکی بکە.|بسّط شغلة يومية وسوّي جزء صغير منها.|Make an everyday task easier. Do just one small part.'],
+ rSleep:[
+ 'بۆ ئەمشەو کارێکی ئارام هەڵبژێرە، وەک خوێندنەوەی لاپەڕەیەک پێش خەو.|اختار شي هادئ لهالليلة، مثل قراءة صفحة قبل النوم.|Choose a quiet activity for tonight, like reading a page before bed.',
+ 'ببینە چ ڕووناکی یان دەنگێک دەتوانیت لە ژوورەکەت کەم بکەیتەوە.|شوف إذا تگدر تقلل ضوء أو صوت مزعج بغرفتك.|Notice one source of light or noise you could reduce in your room.',
+ 'کاتێکی گونجاو بۆ هەستان هەڵبژێرە کە بتوانیت زۆربەی ڕۆژان پەیڕەوی بکەیت.|اختار وقت للنهوض تگدر تلتزم بيه أغلب الأيام.|Choose a wake-up time that could work on most days.'],
+ rLearn:[
+ 'ڕووداوێکی ئاسایی ئەمڕۆت بیربهێنەرەوە. کام بیر بە مێشکتدا هات؟|تذكّر موقف عادي اليوم. شنو الفكرة اللي خطرت ببالك؟|Recall an ordinary moment today. What thought came to mind?',
+ 'هەستێک ناو بنێ. دوای ئەو هەستە چیت کرد؟|سمّي شعور واحد. شنو سويت بعد ما حسّيت بيه؟|Name one feeling. What did you do next?',
+ 'چ ڕوونکردنەوەیەکی تری ئەو ڕووداوە هەیە؟|شنو تفسير ثاني ممكن للموقف؟|What’s another possible explanation for that moment?']
+};
+practices.rFew=practices.rLow;
+const review42='کام هەنگاو سوودی هەبوو؟ یەکێک هەڵبژێرە بۆ دووبارەکردنەوە، یان بیگۆڕە.|أي خطوة فادتك؟ اختار وحدة تكررها أو تغيّرها.|Which step helped? Choose one to repeat or adapt.';
+const progressKey='agaii.practice.count.v1';
+let days=7,done=0,saving=false,storageError=false;
+try{
+ const value=localStorage.getItem(progressKey);
+ if(value){
+  const [length,count]=JSON.parse(value);
+  if([7,30].includes(length)&&Number.isInteger(count)&&count>=0&&count<=length){
+   days=length;done=count;saving=true;
+  }
+ }
+}catch{/* Keep the guide usable when storage is blocked. */}
+function saveCount(){
+ try{
+  if(saving)localStorage.setItem(progressKey,JSON.stringify([days,done]));
+  else localStorage.removeItem(progressKey);
+  storageError=false;
+ }catch{storageError=true;saving=false}
+}
+function plan42(key){
+ const actions=practices[key];
+ const box=add(stage,'section','','plan42');
+ const num=n=>n.toLocaleString(['ar','ar','en'][i]);
+ add(box,'h2',t('پلانی ڕاهێنانت|خطة تمارينك|Your practice plan'));
+ add(box,'p',t('ڕۆژانە یەک هەنگاو، بە پێی توانای خۆت. ئەمە بۆ فێربوونە.|خطوة باليوم حسب قدرتك. الخطة للتعلّم فقط.|One step a day, at your pace. This plan is for learning.'));
+ const choices=add(box,'div','','period42');
+ const buttons=[7,30].map(n=>add(choices,'button',num(n)+t(n===7?' ڕۆژ| أيام| days':' ڕۆژ| يوم| days'),'',
+  ()=>{days=n;update()}));
+ const status=add(box,'div','','status42');
+ status.setAttribute('aria-live','polite');
+ const meter=add(status,'progress');
+ const count=add(status,'b');
+ const focus=add(status,'small');
+ const task=add(status,'p');
+ const controls=add(box,'div','','controls42');
+ const next=add(controls,'button',t('کردم|أنجزت الخطوة|Mark step done'),'finish42',()=>{done++;update();if(done===days)undo.focus()});
+ const undo=add(controls,'button',t('گەڕانەوە|تراجع|Undo'),'backq',()=>{done--;update();if(!done)next.focus()});
+ const reset=add(controls,'button',t('سفرکردنەوە|تصفير العدد|Reset count'),'backq',()=>{done=0;update();next.focus()});
+ const label=add(box,'label');
+ const opt=add(label,'input');opt.type='checkbox';
+ opt.onchange=()=>{saving=opt.checked;saveCount();update(false)};
+ add(label,'span',t('تەنها ماوە و ژمارەی هەنگاوەکان لەم وێبگەڕە هەڵبگرە.|احفظ فقط المدة وعدد الخطوات بهذا المتصفح.|Remember only the length and step count in this browser.'));
+ add(box,'small',t('ژمێرەرەکە بۆ هەموو بابەتەکان یەکە. بۆ سڕینەوە نیشانەکە لابەرە. وەڵامەکان هەڵناگیرێن.|العدّاد مشترك لكل المواضيع. ألغِ التحديد لمسح المحفوظ. ما نحفظ إجاباتك.|One counter across topics. Uncheck to erase saved progress. Answers are never saved.'));
+ const error=add(box,'small');error.setAttribute('role','alert');
+ function update(persist=true){
+  if(persist&&saving)saveCount();
+  opt.checked=saving;
+  error.textContent=storageError?t('هەڵگرتن یان سڕینەوە نەکرا. ڕێکخستنەکانی وێبگەڕ بپشکنە.|تعذّر الحفظ أو المسح. راجع إعدادات المتصفح.|Could not save or clear progress. Check your browser settings.'):'';
+  buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(days===[7,30][j]));b.disabled=j===0&&done>7});
+  meter.max=days;meter.value=done;
+  count.textContent=num(done)+t(' لە | من | of ')+num(days)+t(' تەواوبوو| مكتمل| complete');
+  meter.setAttribute('aria-label',count.textContent);
+  const themes=[
+   'یەکەم هەوڵت بدە|جرّب أول خطوة|Try a first step',
+   'کاتێکی گونجاو بۆ ڕاهێنان بدۆزەرەوە|اختار وقت يناسبك للتمرين|Find a time that fits your day',
+   'هەنگاوەکە ئاسانتر بکە|سهّل الخطوة على نفسك|Make the step easier',
+   'بە شێوازی خۆت ڕاهێنان بکە|طبّق التمرين بطريقتك|Adapt the exercise to your routine',
+   'بڕیار بدە کام هەنگاو بەردەوام دەکەیت|قرّر شنو تحب تستمر عليه|Decide what to keep'
+  ];
+  focus.textContent=days===30&&done<days?t(themes[Math.floor(done/7)]):'';
+  // Repeat three skills twice, then reflect on day seven.
+  const review=done%7===6||done===days-1;
+  task.textContent=done===days?t('تەواوت کرد! کام هەنگاو بەردەوام دەکەیت؟|كملت! أي خطوة تحب تستمر عليها؟|Plan complete. Which step would you like to keep?'):
+   t('ڕۆژ |يوم |Day ')+num(done+1)+' · '+t(review?review42:actions[(done%7)%3]);
+  next.disabled=done===days;undo.disabled=reset.disabled=!done;
+ }
+ update(false);
+ add(box,'a',t('یارمەتیی گونجاو بدۆزەرەوە|اعثر على المساعدة المناسبة|Find professional support')+arrow()).href=course('help')();
+}
+
 function result(key){
  const hard=key[0]==='!',r=R[hard?key.slice(1):key],h=add(stage,'h1',t(hard?'دوو هەنگاو بۆ تۆ|خطوتان لك|Two steps for you':r.h));h.id='heading';h.tabIndex=-1;
  if(r.c){const c=add(stage,'div','','calls');for(const [n,l] of r.c){const a=add(c,'a');a.href='tel:'+n;add(a,'b','☎ '+(i===2?n:n.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])));add(a,'span',t(l))}add(stage,'p',t(r.w))}
@@ -117,6 +207,7 @@ function result(key){
   add(stage,'p',t(r.w))
  }
  if(r.d){const b=add(stage,'div','','box care');add(b,'b',t('گرنگ|مهم|Important'));b.append(t(r.d))}
+ if(Object.hasOwn(practices,key))plan42(key);
  const extra=[...(r.a||[])];if(hard&&!extra.includes(VISIT))extra.push(VISIT);
  if(extra.length){add(stage,'h2',t('ئەمانەش یارمەتیدەرن|قد يفيدك أيضاً|Also helpful'));const u=add(stage,'ul','','also');for(const [to,l] of extra){const a=add(add(u,'li'),'a',t(l));a.href=to()}}
  if(!r.c)add(stage,'p',t('ئەمە دەستنیشانکردنی نەخۆشی نییە، تەنها شوێنێکە بۆ دەستپێک. ئەگەر تەمەنت لە ١٨ کەمترە، لەگەڵ گەورەیەکی جێی متمانە بیخوێنەرەوە. ئەگەر دوای چەند هەفتەیەک باشتر نەبوویت، پزیشک ببینە.|هذا ليس تشخيصاً، بل مكان للبداية فقط. إن كان عمرك دون ١٨ فاقرأه مع شخص كبير تثق به. وإن لم تتحسن بعد أسابيع فراجع طبيباً.|This isn’t a diagnosis, only a place to start. If you’re under 18, read it with an adult you trust. If you’re no better after a few weeks, see a doctor.'),'review')
@@ -124,10 +215,11 @@ function result(key){
 function draw(){
  root.lang=langs[i];root.dir=i===2?'ltr':'rtl';
  document.querySelectorAll('header nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>{i=j;history.replaceState(history.state,'','?lang='+langs[i]);draw()}});
- $('home').href=['./','ar.html','en.html'][i];document.title=t('کام کۆرس بۆ منە؟ ڕێنیشاندەری یەک خولەک|أي دورة تناسبني؟ دليل الدقيقة|Which course is for me? A one-minute guide')+' | '+(i===2?'Agaii':'ئاگایی');
+ $('home').href=['./','ar.html','en.html'][i];document.title=t('ڕێنیشاندەری ئاگایی|دليل ئاگایی|Agaii Navigator')+' | '+(i===2?'Agaii':'ئاگایی');
  stage.replaceChildren();const last=path.at(-1),key=last.startsWith('life:')?'life':last,q=Q[key],n=path.length;
  if(q){
   const bar=add(stage,'div','','steps');bar.setAttribute('aria-hidden','true');for(let k=1;k<=5;k++)add(bar,'i','',k<=n?'on':'');
+  if(n===1)add(stage,'b',t('ڕێنیشاندەری ئاگایی|دليل ئاگایی|Agaii Navigator'),'guide42');
   if(n===1)add(stage,'p',t('لە کوێوە دەست پێ بکەم؟ چەند پرسیارێکی کورت، یەک هەنگاوی گونجاو. هیچ وەڵامێک پاشەکەوت ناکرێت.|من أين أبدأ؟ أسئلة قصيرة وخطوة مناسبة واحدة. لا تُحفظ أي إجابة.|Where do I start? A few short questions, one fitting step. No answers are saved.'),'lead');
   const h=add(stage,'h1',t(q.h));h.id='heading';h.tabIndex=-1;if(q.p)add(stage,'p',t(q.p));
   const o=add(stage,'div','','opts');q.o.forEach(([ic,l,to])=>{const b=add(o,'button','',!ic?'none':q.red?'red':'',()=>choose(to));if(ic)add(b,'span',ic).setAttribute('aria-hidden','true');b.append(t(l))})

@@ -39,6 +39,8 @@ function menu(){
   const b=button('',()=>play(id),'',deck);
   add('span',icon,'',b).ariaHidden='true';add('b',t(name),'',b);add('em',t(rule),'',b);
  });
+ const more=add('p','','three');
+ ['birds3d','sort3d','twist3d'].forEach((g,k)=>{const a=add('a',t(['باڵندەی ناوەڕاست|طائر الوسط|Middle bird','گۆڕینی یاسا|تبديل القاعدة|Rule switch','سووڕاندنی شێوە|تدوير الشكل|Twist'][k])+' · 3D','',more);a.href='arena.html?lang='+langs[i]+'#'+g});
 }
 function shuffle(a){
  for(let j=a.length-1;j>0;j--){

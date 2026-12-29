@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#102f52"/><text x="32" y="43" text-anchor="middle" font-family="Tahoma,Arial" font-size="32" fill="white">ئا</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="64" height="64"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#dff1e8"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#g)"/><g transform="translate(3.3599999999999994 4.22) scale(0.86)">
+<circle cx="24" cy="9" r="6" fill="#eeac49"/>
+<path fill="#269a80" d="M24 17Q10 30 24 43Q38 30 24 17M6 10Q20 14 18 27Q5 24 6 10M42 10Q28 14 30 27Q43 24 42 10"/>
+<path fill="#0a7167" d="M1 24Q18 25 22 43Q4 42 1 24M47 24Q30 25 26 43Q44 42 47 24"/>
+</g></svg>

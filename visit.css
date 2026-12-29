@@ -21,8 +21,7 @@ header nav button[aria-pressed="true"]{background:var(--button,#006f79);color:#f
   border-inline-start:4px solid #c72a34;font-size:.9rem;line-height:1.7;
   color:var(--ink,#102e48);
 }
-.vis-urgent a{color:#c72a34;font-weight:700;text-decoration:underline}
-:root.dark .vis-urgent a{color:#ff9ba3}
+.vis-urgent a{color:light-dark(#b01f29,#ff9ba3);font-weight:700;text-decoration:underline}
 
 .vis-form{display:grid;gap:16px}
 .vis-card{
@@ -124,11 +123,12 @@ fieldset.vis-card legend{
 .vis-toolbar h2{margin:0;font-size:1.3rem}
 
 .vis-sheet{
+  /* Always a white sheet on screen and paper, whatever the theme */
+  color-scheme:light;--ink:#102e48;--text:#3a566a;--muted:#3a566a;--primary:#006068;--wash:#f4f9fb;--white:#fff;--line:#cbdbe2;
   background:#fff;color:#102e48;
   border:2px solid #006f79;border-radius:20px;padding:24px;
   box-shadow:0 14px 36px rgba(10,36,54,.1);
 }
-:root.dark .vis-sheet{background:#102636;color:#f2f9fd;border-color:#5ed0c8}
 
 .vis-sheet-top{
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;

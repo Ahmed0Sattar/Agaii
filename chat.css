@@ -1,3 +1,4 @@
+@import url("base-ui.css");
 @font-face{font-family:Agaii;src:url(Regular.woff);font-display:swap}
 @font-face{font-family:Agaii;src:url(Bold.woff);font-weight:700;font-display:swap}
 :root{--bg:#edf6f7;--panel:#fff;--ink:#123447;--muted:#496573;--teal:#006c70;--line:#c9dfe1;--red:#963a28}
@@ -37,3 +38,10 @@ input::placeholder{color:var(--muted)}
 #choices button[data-topic$="2"],#choices button[data-topic="done"]{background:var(--teal);color:var(--panel)}
 @media(max-height:620px){#choices{flex-wrap:wrap;max-height:110px}body{min-height:620px}}
 .callRow{display:flex;gap:8px;margin:8px 0 2px}.callRow .call{flex:1;margin:0;text-align:center;padding:4px 8px;font-size:.92rem;line-height:1.35}
+
+@media(prefers-color-scheme:dark){
+ html:root{
+  --ink:#f3fbf7;--muted:#c2d8d2;--line:#355451;--teal:#93e5cc;
+  --bg:#0c2124;--paper:#142f32;--panel:var(--paper);--white:var(--paper);--wash:#203e40;--shadow:none
+ }
+}

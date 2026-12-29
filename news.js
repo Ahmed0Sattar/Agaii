@@ -27,6 +27,7 @@ const editionNum=()=>Math.max(1,dayNum()-Math.floor(Date.UTC(2026,0,1)/864e5)+1)
 try{
   const p=localStorage.getItem('agaii-theme');
   if(p&&['midnight','dark','ocean','forest'].includes(p))root.dataset.palette=p;
+  else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.palette='dark';
 }catch{}
 
 // Strict opt-in reading list state (zero auto-writes to localStorage)
@@ -473,6 +474,8 @@ function renderDesk(){
   });
 }
 
+// Headlines come from other sites, so they are shown as plain text only
+const plain=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function renderWire(){
   $('nwWireTitle').textContent='🧬 '+t('تۆڕی توێژینەوە جیهانییەکانی دەروونپزیشکی (Live Wire)|شبكة أبحاث الطب النفسي العالمية (مباشر)|Global Psychiatry & Psychology Research Wire');
   $('nwWireSub').textContent=t('ڕۆژانە نوێ دەکرێتەوە لە گۆڤارە باوەڕپێکراوەکانەوە (Lancet Psychiatry · JAMA Psychiatry · WHO · NIMH · Europe PMC).|تُحدّث يومياً من أرقى الدوريات المحكّمة (Lancet Psychiatry · JAMA Psychiatry · WHO · NIMH · Europe PMC).|Updated daily from peer-reviewed psychiatry & psychology journals (Lancet Psychiatry · JAMA Psychiatry · WHO · NIMH · Europe PMC).');
@@ -495,7 +498,7 @@ function renderWire(){
     return;
   }
 
-  items.slice(0,18).forEach(it=>{
+  items.slice(0,24).forEach(it=>{
     const tier=TIER_META[it.tier||3]||TIER_META[3];
     const isSaved=savedIds.has(it.id);
     const el=document.createElement('article');
@@ -508,15 +511,15 @@ function renderWire(){
           <span class="nw-badge ${tier.cls}">${t(tier.lbl)}</span>
           ${isEnOnly?`<span class="nw-badge">${t('ئینگلیزیی ڕەسەن|النص الأصلي بالإنجليزية|Original EN')}</span>`:''}
         </div>
-        <span class="nw-wire-date" dir="ltr">${it.date||''} · ${it.source||''}</span>
+        <span class="nw-wire-date" dir="ltr">${it.date?plain(it.date)+' · ':''}${plain(it.source)}</span>
       </div>
-      <h3 dir="${isEnOnly?'ltr':'auto'}">${pickObj(it.title)}</h3>
-      <p dir="${isEnOnly?'ltr':'auto'}">${pickObj(it.summary)}</p>
+      <h3 dir="${isEnOnly?'ltr':'auto'}">${plain(pickObj(it.title))}</h3>
+      <p dir="${isEnOnly?'ltr':'auto'}">${plain(pickObj(it.summary))}</p>
     `;
 
     const row=document.createElement('div');row.className='nw-act-row';
     const left=document.createElement('div');left.className='nw-act-left';
-    if(it.url){
+    if(/^https:\/\//.test(it.url||'')){
       const ext=document.createElement('a');ext.className='nw-act-btn';ext.href=it.url;ext.target='_blank';ext.rel='noopener noreferrer';
       ext.textContent='↗ '+t('خوێندنەوەی سەرچاوە|قراءة المصدر الأصلي|Read paper / source');
       left.append(ext);
@@ -595,6 +598,7 @@ function renderAll(){
   renderDesk();
   renderWire();
   renderDecoder();
+  $('nwCare').innerHTML=t('ئەمانە زانیاریی گشتین، نەک چارەسەر. هێشتا پزیشک پێداچوونەوەی بۆ نەکردووە. لەبەر هەواڵێک دەرمانەکەت مەگۆڕە و ڕایمەگرە. ئەگەر بیر لە مردن یان زیانگەیاندن بە خۆت دەکەیتەوە، ئێستا پەیوەندی بکە: کوردستان <a href="tel:122">١٢٢</a>، شوێنەکانی تری عێراق <a href="tel:911">٩١١</a>.|هذه معلومات عامة وليست علاجاً، ولم يراجعها طبيب بعد. لا تغيّر دواءك ولا توقفه بسبب خبر. إن كنت تفكر في الموت أو إيذاء نفسك فاتصل الآن: كوردستان <a href="tel:122">١٢٢</a>، باقي العراق <a href="tel:911">٩١١</a>.|This is general information, not treatment, and no doctor has reviewed it yet. Don’t change or stop a medicine because of a news story. If you’re thinking about death or hurting yourself, call now: Kurdistan <a href="tel:122">122</a>, rest of Iraq <a href="tel:911">911</a>.');
 }
 
 // Load bundled/daily-updated news-feed.json
@@ -616,13 +620,15 @@ async function syncLiveEuropePMC(){
   if(liveSyncing)return;
   liveSyncing=true;renderWire();
   try{
-    const q='("Lancet Psychiatry" OR "JAMA Psychiatry" OR "World Psychiatry" OR "Nat Ment Health" OR "Am J Psychiatry" OR "Sleep") AND (OPEN_ACCESS:Y OR ABSTRACT:Y)';
-    const url='https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(q)+'&resultType=lite&sort_date=y&pageSize=12&format=json';
+    const q='(JOURNAL:"Lancet Psychiatry" OR JOURNAL:"JAMA Psychiatry" OR JOURNAL:"World Psychiatry" OR JOURNAL:"Nat Ment Health" OR JOURNAL:"Am J Psychiatry" OR JOURNAL:"Sleep") AND SRC:MED';
+    // Same rule as scripts/fetch-news.mjs
+    const SKIP=/^(correction|corrigendum|erratum|retraction|expression of concern|reply|editorial|comment|authors?['’] reply|in memoriam|obituary|issue information|table of contents)|[-–—:]\s*(authors?['’] )?reply$|\b(suicid\w*|self-?harm\w*|self-?injur\w*|overdos\w*|euthanasia|assisted dying|paraquat|pesticide\w*|poison\w*|lethal\w*|hanging|firearm\w*|abortion\w*|homicid\w*|rape|sexual (abuse|assault|violence)|anorexi\w*|bulimi\w*)\b/i;
+    const url='https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(q)+'&resultType=lite&sort=P_PDATE_D%20desc&pageSize=40&format=json';
     const res=await fetch(url,{signal:AbortSignal.timeout(9000)});
     if(!res.ok)throw new Error('HTTP '+res.status);
     const json=await res.json();
     const list=json?.resultList?.result||[];
-    const fresh=list.filter(r=>r?.title).map(r=>{
+    const fresh=list.filter(r=>r?.title&&!SKIP.test(r.title)).slice(0,12).map(r=>{
       const title=String(r.title).replace(/<[^>]+>/g,'').replace(/\.$/,'').trim();
       const j=r.journalTitle||'Peer-Reviewed Journal';
       const hay=(title+' '+j).toLowerCase();

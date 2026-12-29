@@ -2,19 +2,19 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><meta name="apple-mobile-web-app-title" content="Agaii">
 <meta name="color-scheme" content="light dark">
 <title>یاریگەی ٣ ڕەهەندیی مێشک · Agaii 3D Mind Arena</title>
-<meta name="description" content="سێ یاریی پێشکەوتووی سێ ڕەهەندی (3D WebGL) بۆ بیرەوەری، سەرنج و هاوسەنگی بە کوردیی سۆرانی، عەرەبی و ئینگلیزی. ١٠٠٪ بێ ئینتەرنێت و بێ هیچ ڕیکلامێک.">
+<meta name="description" content="هەشت یاریی سێ ڕەهەندی بۆ سەرنج و بیرەوەری، بە کوردی، عەرەبی و ئینگلیزی. بێ ئینتەرنێت کار دەکەن.">
 <link rel="canonical" href="https://ahmed0sattar.github.io/Agaii/arena.html">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="topic.css">
 <link rel="stylesheet" href="explore.css">
 <link rel="stylesheet" href="arena.css">
-<script defer src="arena-3d.js"></script>
+<script defer src="arena-gfx.js"></script><script defer src="arena-levels.js"></script><script defer src="arena-3d.js"></script>
 <script defer src="arena.js"></script>
 <script defer src="explore.js"></script>
-</head>
+<script defer src="count.js"></script></head>
 <body>
 <header>
   <a id="home" href="./"><img src="logo.webp" width="36" height="36" alt="">Agaii</a>
@@ -27,25 +27,19 @@
 <main class="arn-main">
   <section class="arn-hero" aria-labelledby="arnTitle">
     <div>
-      <span class="arn-eyebrow">WebGL · 3D · OFFLINE</span>
-      <h1 id="arnTitle" tabindex="-1">یاریگەی ٣ ڕەهەندیی مێشک</h1>
+            <h1 id="arnTitle" tabindex="-1">یاریگەی ٣ ڕەهەندیی مێشک</h1>
       <p id="arnSub"></p>
     </div>
     <div class="arn-best" id="arnBest" aria-live="polite"></div>
   </section>
 
-  <div class="arn-tabs" id="arnTabs" role="tablist" aria-label="3D games">
-    <button type="button" class="arn-tab" role="tab" id="tab-matrix3d" data-game="matrix3d" aria-selected="true"></button>
-    <button type="button" class="arn-tab" role="tab" id="tab-tunnel3d" data-game="tunnel3d" aria-selected="false"></button>
-    <button type="button" class="arn-tab" role="tab" id="tab-zen3d" data-game="zen3d" aria-selected="false"></button>
-  </div>
+  <div class="arn-tabs" id="arnTabs" role="tablist"></div>
 
   <div class="arn-daily-banner" id="arnDailyBanner" hidden></div>
 
   <section class="arn-stage-wrap" id="arnPanel" role="tabpanel" aria-labelledby="tab-matrix3d">
     <div class="arn-toolbar" role="toolbar" aria-label="Game controls">
       <div class="arn-bar-group" role="group" aria-label="Session">
-        <button type="button" class="arn-btn primary" id="arnStart"></button>
         <button type="button" class="arn-btn" id="arnRestart" hidden></button>
         <button type="button" class="arn-btn" id="arnDaily" aria-pressed="false"></button>
       </div>
@@ -70,6 +64,7 @@
           <div class="arn-ov-stats" id="ovStats" hidden></div>
           <div class="arn-ov-actions">
             <button type="button" class="arn-btn primary lg" id="ovGo"></button>
+            <button type="button" class="arn-btn lg" id="ovCalm"></button>
             <button type="button" class="arn-btn" id="ovShare" hidden></button>
             <button type="button" class="arn-btn" id="ovChallenge" hidden></button>
           </div>

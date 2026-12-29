@@ -1,3 +1,5 @@
+// Keep Chrome's install offer for remind.js, which loads later
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.agaiiInstallEvent=e});
 (()=>{
 const root=document.documentElement,isHome=!!document.querySelector('.intro'),q=s=>document.querySelector(s),langs=['ckb','ar','en'];
 let lang,i,tools,home;
@@ -22,6 +24,8 @@ function make(tag,cls,text){const e=document.createElement(tag);e.className=cls;
 let pins=defaults;
 try{const ids=JSON.parse(localStorage.getItem(key));if(Array.isArray(ids)&&ids.length===4&&new Set(ids).size===4&&ids.every(k=>Object.hasOwn(icons,k)&&k!=='all'&&k!=='help'))pins=ids;
 if(!isHome&&q('link[href="topic.css"]')){const p=localStorage.getItem('agaii-theme');if(['midnight','dark','ocean','forest'].includes(p))root.dataset.palette=p}
+// Dark colours in the tool styles hang on this class. The home page sets it itself.
+if(!isHome){const night=matchMedia('(prefers-color-scheme:dark)'),mark=()=>{const p=root.dataset.palette;root.classList.toggle('dark',p?p==='midnight'||p==='dark':night.matches)};mark();night.addEventListener?.('change',mark)}
 }catch{}
 const sheet=make('dialog','toolSheet');sheet.setAttribute('aria-labelledby','toolTitle');document.body.append(sheet);
 const trigger=(isHome&&q('.toolArea .toolOpen'))||make('button','toolOpen');trigger.onclick=()=>open(false);

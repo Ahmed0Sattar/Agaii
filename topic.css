@@ -1,3 +1,4 @@
+@import url("base-ui.css");
 @font-face{font-family:Agaii;src:url(Regular.woff);font-display:swap}
 @font-face{font-family:Agaii;src:url(Bold.woff);font-weight:bold;font-display:swap}
 :root{--bg:#eff7f7;--paper:white;--line:#d3e6e5;--ink:#142f48;--teal:#006c71;--muted:#496277}
@@ -33,3 +34,10 @@ section{margin-bottom:22px}
 .reportBox select,.reportBox textarea{display:block;width:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;border:1px solid var(--muted);margin:6px 0 14px}
 .reportBox a{display:inline-block;margin-inline-end:16px;min-height:44px}
 .reportBox button{background:#006c71;color:white}
+
+@media(prefers-color-scheme:dark){
+ html:root{
+  --ink:#f3fbf7;--muted:#c2d8d2;--line:#355451;--teal:#93e5cc;
+  --bg:#0c2124;--paper:#142f32;--panel:var(--paper);--white:var(--paper);--wash:#203e40;--shadow:none
+ }
+}

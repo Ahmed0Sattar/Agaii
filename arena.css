@@ -35,7 +35,9 @@ html:is([data-palette=midnight],[data-palette=dark]){--arn-bg:#0c1828;--arn-card
 
 .arn-btn{min-block-size:48px;padding:8px 16px;border-radius:14px;border:1px solid var(--arn-line);background:color-mix(in srgb,var(--arn-card) 86%,var(--arn-accent) 6%);color:var(--arn-ink);font:700 .96rem/1.3 Agaii,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .arn-btn.primary{background:var(--arn-accent);color:#062322;border-color:transparent}
-html:not([data-palette=midnight]):not([data-palette=dark]) .arn-btn.primary{color:#fff}
+.arn-btn.primary{color:light-dark(#fff,#062322)}
+html:is([data-palette=ocean],[data-palette=forest]) .arn-btn.primary{color:#fff}
+html:is([data-palette=midnight],[data-palette=dark]) .arn-btn.primary{color:#062322}
 .arn-btn.lg{min-block-size:52px;padding-inline:26px;font-size:1.05rem}
 .arn-btn[aria-pressed="true"]:not(.primary){background:color-mix(in srgb,var(--arn-accent) 18%,var(--arn-card));border-color:var(--arn-accent)}
 .arn-btn:focus-visible{outline:3px solid var(--arn-accent);outline-offset:2px}
@@ -60,7 +62,7 @@ html:not([data-palette=midnight]):not([data-palette=dark]) .arn-btn.primary{colo
 .arn-ov-card p{margin:0 0 16px;color:#cae2ea;line-height:1.7}
 .arn-ov-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-block-end:16px}
 .arn-ov-stats span{padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:700;font-size:.9rem}
-.arn-ov-card .arn-btn.primary{background:#4ad6c8;color:#062322}
+.arn-ov-card .arn-btn.primary{background:#4ad6c8;color:#062322!important}
 
 .arn-nogl{position:absolute;inset:0;margin:0;padding:24px;display:grid;place-items:center;text-align:center;background:#102336;color:#fff;font-size:1.05rem;line-height:1.8}
 .arn-nogl[hidden]{display:none}
@@ -108,3 +110,44 @@ html:not([data-palette=midnight]):not([data-palette=dark]) .arn-btn.primary{colo
 .arn-ov-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .arn-ov-card .arn-btn:not(.primary){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
 .arn-ov-note{margin:10px 0 0;min-height:1.3em;font-size:.88rem;color:#7ef0df;font-weight:700}
+
+/* Eight games */
+.arn-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;overflow:visible;border:0}
+.arn-tabs .arn-tab{min-block-size:84px;padding:8px 4px;border:1px solid var(--arn-line);border-radius:16px;background:var(--arn-card);color:var(--arn-ink);align-content:start;gap:4px;white-space:normal}
+.arn-tab span{font-size:1.6rem;line-height:1.25}.arn-tab b{font-size:.84rem;line-height:1.35;overflow-wrap:break-word}
+.arn-tabs .arn-tab[aria-selected="true"],.arn-tabs .arn-tab[aria-selected="true"]:hover{background:color-mix(in srgb,var(--arn-accent) 14%,var(--arn-card));color:var(--arn-ink);border-color:var(--arn-accent);box-shadow:0 0 0 1px var(--arn-accent)}
+.arn-tab[aria-selected="true"]::after{content:none}
+.arn-rule.violet{background:#c9b3ff;color:#241246}
+.arn-rule.not{outline:3px dashed #fff;outline-offset:3px}
+.arn-hud,.arn-rule{z-index:2}.arn-pill:empty{display:none}
+.arn-rule{white-space:nowrap}
+#arenaCanvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.arn-pad{flex-wrap:nowrap;max-inline-size:620px;margin-inline:auto}
+.arn-pad button{flex:1 1 0;min-inline-size:0;min-block-size:58px;font-size:1.05rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.arn-pad .go{background:var(--arn-accent);color:light-dark(#fff,#062322);border-color:transparent}
+html:is([data-palette=ocean],[data-palette=forest]) .arn-pad .go{color:#fff}html:is([data-palette=midnight],[data-palette=dark]) .arn-pad .go{color:#062322}
+.pad-twist3d button:not(.go){flex:0 0 54px}
+html.arn-lock{overflow:hidden}
+.arn-stage-wrap.big{position:fixed;inset:0;z-index:200;border:0;border-radius:0;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));overflow:auto}
+.big .arn-viewport{flex:1 1 auto;aspect-ratio:auto;max-block-size:none;min-block-size:240px}
+.big .arn-toolbar{margin-block-end:8px;flex-wrap:nowrap}.big .arn-status{margin-block:8px 4px}
+@media(max-width:760px){
+ .arn-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.arn-tab b{font-size:.78rem}
+ .arn-hero h1{font-size:1.5rem;margin:0 0 2px}.arn-hero{margin-block-end:12px}
+ .arn-viewport{aspect-ratio:9 / 10;max-block-size:62dvh}
+ .arn-stage-wrap{padding:10px;scroll-margin-top:62px}
+ .arn-overlay{padding:10px}.arn-ov-card{padding:18px 16px;max-block-size:100%;overflow:auto}
+ .arn-toolbar{gap:6px}.arn-bar-group{gap:6px}.arn-toolbar .arn-btn{padding:6px 10px;font-size:.86rem;min-block-size:44px}
+}
+.arn-pad{inline-size:100%}
+.big #arnDaily{display:none}
+@media(max-width:760px){
+ /* While the card is open the stage grows with it, so the start button is always in view */
+ .arn-viewport:has(.arn-overlay:not([hidden])){aspect-ratio:auto;max-block-size:none;min-block-size:0}
+ .arn-viewport:has(.arn-overlay:not([hidden])) #arenaCanvas{position:absolute;inset:0}
+ .arn-viewport .arn-overlay{position:relative;min-block-size:320px}
+ .arn-ov-card{max-block-size:none;overflow:visible;padding:16px 14px}.arn-ov-card p{line-height:1.6;margin-block-end:12px}
+ .arn-viewport:has(.arn-overlay:not([hidden])) .arn-hud{display:none}
+ .arn-ov-actions .arn-btn{flex:1 1 40%}
+}
+@media(max-width:345px){.arn-tab b{font-size:.68rem}}

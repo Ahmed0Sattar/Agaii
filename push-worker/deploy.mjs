@@ -28,7 +28,10 @@ const config = JSON.parse(await readFile(CONFIG, 'utf8').catch(() => '{}'));
 const secrets = (await cf('GET', script + '/secrets', null, true) || []).map(s => s.name);
 const keep = !!config.vapidPublicKey && ['VAPID_PRIVATE_JWK', 'VAPID_PUBLIC_KEY'].every(n => secrets.includes(n));
 let publicKey = config.vapidPublicKey;
-const bindings = [{ type: 'kv_namespace', name: 'SUBS', namespace_id: kv.id }];
+const bindings = [{ type: 'kv_namespace', name: 'SUBS', namespace_id: kv.id }, { type: 'durable_object_namespace', name: 'COUNTER', class_name: 'Counter' }];
+// The counter's small database is created once
+const tag = (await cf('GET', base + '/workers/scripts')).find(s => s.id === NAME)?.migration_tag;
+const migrations = tag ? undefined : { new_tag: 'v1', steps: [{ new_sqlite_classes: ['Counter'] }] };
 if (!keep) {
   const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   publicKey = Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url');
@@ -36,14 +39,15 @@ if (!keep) {
 }
 
 const form = new FormData();
-form.set('metadata', new Blob([JSON.stringify({ main_module: 'worker.js', compatibility_date: '2026-01-01', bindings, ...(keep ? { keep_bindings: ['secret_text'] } : {}) })], { type: 'application/json' }));
+form.set('metadata', new Blob([JSON.stringify({ main_module: 'worker.js', compatibility_date: '2026-01-01', bindings, ...(migrations ? { migrations } : {}), ...(keep ? { keep_bindings: ['secret_text'] } : {}) })], { type: 'application/json' }));
 form.set('worker.js', new Blob([await readFile(new URL('./worker.js', import.meta.url))], { type: 'application/javascript+module' }), 'worker.js');
 await cf('PUT', script, form);
-await cf('PUT', script + '/schedules', [{ cron: '*/2 * * * *' }]);
 
+// A new Cloudflare account has no web address yet, and the timer needs one first
 let sub = (await cf('GET', base + '/workers/subdomain', null, true))?.subdomain;
 if (!sub) sub = (await cf('PUT', base + '/workers/subdomain', { subdomain: 'agaii-' + Math.random().toString(36).slice(2, 8) })).subdomain;
 await cf('POST', script + '/subdomain', { enabled: true });
+await cf('PUT', script + '/schedules', [{ cron: '*/2 * * * *' }]);
 
 await writeFile(CONFIG, JSON.stringify({ endpoint: `https://${NAME}.${sub}.workers.dev`, vapidPublicKey: publicKey }, null, 1) + '\n');
 console.log(keep ? 'Updated. Existing keys kept.' : 'Set up with new keys.');
