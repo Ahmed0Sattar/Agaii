@@ -24,3 +24,8 @@ html.dark .ver53{background:#4a3a20;color:#fbd59b}html.dark .ver53.ok{background
 .care .card>p:first-child{margin-top:0}
 .sheet53 .q53 a{all:unset;display:block;cursor:pointer;font-size:.8rem;line-height:1.5;color:#0b5f55;text-decoration:underline;word-break:break-all}.sheet53 .q53 a:focus-visible{outline:3px solid #0b5f55}
 @media(max-width:480px){.carepage>header{padding:8px 0;flex-wrap:nowrap}.carepage>header nav{flex-wrap:nowrap;gap:6px}.carepage>header nav button{padding:4px 11px;font-size:.88rem;min-height:44px}}
+.chips54{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips54 a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none}
+.begin54{padding-inline-start:2.6em!important}.begin54 li{margin-block:8px}.begin54 p{margin:2px 0 0}.grp54{margin:22px 0 8px;color:var(--teal)}
+.care .how54{padding:0;margin-block:8px}.how54>summary{cursor:pointer;padding:14px 18px;list-style-position:inside}.how54>summary small{display:block;color:var(--muted);font-size:.95rem;line-height:1.6;font-weight:400}.how54>:not(summary){margin-inline:18px}.how54 .row{margin-bottom:16px}
+.care :is(#aim,#begin,#who,#tools,#safe,#tips,.how54){scroll-margin-top:62px}
+.care:is(:lang(ckb),:lang(ar)) ol{list-style-type:arabic-indic}

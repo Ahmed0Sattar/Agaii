@@ -73,9 +73,11 @@ const css=document.createElement('link');css.rel='stylesheet';css.href='seal.css
 // The safety bar: urgent help and a quick exit, at the top of every page.
 if(!NOBAR.includes(page)){
  const bar=el(document.body,'div','','bar53');document.body.prepend(bar);bar.setAttribute('role','region');document.documentElement.classList.add('has53');
- const h=el(bar,'button','','help53'),x=el(bar,'button','','exit53');h.type=x.type='button';
- const paint=()=>{bar.setAttribute('aria-label',t('یارمەتی خێرا و دەرچوون|المساعدة العاجلة والخروج|Urgent help and exit'));h.textContent=t('یارمەتی خێرا|مساعدة عاجلة|Urgent help');x.textContent='✕ '+t('دەرچوونی خێرا|خروج سريع|Quick exit')};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const h=el(bar,'button','','help53'),g=el(bar,'button','','guide53'),x=el(bar,'button','','exit53');h.type=g.type=x.type='button';const gi=el(g,'i','?'),gt=el(g,'span');gi.setAttribute('aria-hidden','true');
+ const paint=()=>{bar.setAttribute('aria-label',t('یارمەتی خێرا و دەرچوون|المساعدة العاجلة والخروج|Urgent help and exit'));h.textContent=t('یارمەتی خێرا|مساعدة عاجلة|Urgent help');gt.textContent=t('ڕێنمایی|دليل|Guide');g.setAttribute('aria-label',t('ڕێنمایی: چۆن ئەم پەڕەیە بەکاربهێنم؟|دليل: شلون أستعمل هالصفحة؟|Guide: how to use this page'));x.textContent='✕ '+t('دەرچوونی خێرا|خروج سريع|Quick exit')};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  x.onclick=leave;
+ const load=u=>new Promise((ok,no)=>{const j=el(document.head,'script');j.src=u;j.onload=ok;j.onerror=no});
+ g.onclick=async()=>{try{if(!window.GUIDE)await load('data/guide.js');if(!window.agaiiHelp)await load('pagehelp.js');window.agaiiHelp()}catch{location.href='guide.html?lang='+['ckb','ar','en'][lang()]}};
  h.onclick=()=>{const go=()=>window.agaiiSOS.open(2);if(window.agaiiSOS)return go();const far=()=>{location.href='now.html?lang='+['ckb','ar','en'][lang()]};if(!document.querySelector('link[href="sos.css"]')){const l=el(document.head,'link');l.rel='stylesheet';l.href='sos.css'}const j=el(document.head,'script');j.src='sos.js';j.onload=()=>{document.getElementById('agaiiSosBtn')?.classList.add('gone53');window.agaiiSOS?go():far()};j.onerror=far}
 }
 /* Clear session: forgets everything typed or chosen on this visit. Notes the person chose to save are kept (and locked again, if a lock is on). */
