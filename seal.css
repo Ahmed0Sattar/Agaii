@@ -8,7 +8,14 @@
 .seal51 .go{background:var(--button,#08695f);color:#fff;border:0}
 .seal51 .plain{border:0;padding:0;margin-top:8px;text-decoration:underline;font-weight:400}
 .seal51 .msg{min-height:1.8em;margin:8px 0 0;font-weight:700}
-.exit51{position:fixed;z-index:60;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:46px;padding:6px 16px;border-radius:24px;border:1px solid var(--muted,#4b6664);background:var(--paper,#fff);color:var(--ink,#163e3e);font:700 .95rem Agaii,Tahoma,Arial,sans-serif;box-shadow:0 4px 14px #0003;cursor:pointer}
-:is(.seal51,.exit51) :focus-visible,.exit51:focus-visible{outline:3px solid var(--teal,#096a60);outline-offset:2px}
-body:has(.exit51){padding-bottom:84px}
-@media print{.exit51{display:none}}
+/* Safety bar */
+.bar53{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:none;margin:0;box-sizing:border-box;height:48px;padding:0 max(12px,env(safe-area-inset-left));background:#0b4f49;color:#fff;font-family:Agaii,Tahoma,Arial,sans-serif}
+.bar53 button{min-height:44px;margin:0;padding:4px 14px;border:0;border-radius:12px;background:none;color:#fff;font:700 1rem/1.3 Agaii,Tahoma,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:none}
+.bar53 .help53{display:inline-flex;align-items:center;gap:8px}.bar53 .help53::before{content:'';width:18px;height:18px;border-radius:50%;background:linear-gradient(#fff,#fff) center/10px 2.6px no-repeat,linear-gradient(#fff,#fff) center/2.6px 10px no-repeat,#c0392b}
+.bar53 button:hover{background:#ffffff22}.bar53 button:focus-visible{outline:3px solid #ffd98a;outline-offset:-3px}
+.has53 body>header{top:48px}.has53 body>.toolRow.sos-bar{position:static}.has53 .nw-top{top:48px}.has53 #calls{top:48px!important}
+.has53 .sos-fab:not(.sos-inline),.gone53{display:none!important}.has53 body.sos-space{padding-bottom:max(84px,var(--dockGap,0px))}
+html.has53{scroll-padding-top:calc(48px + var(--head,0px))}
+.ok53{position:fixed;z-index:95;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:12px 18px;border-radius:16px;background:#0b4f49;color:#fff;font:700 1rem/1.7 Agaii,Tahoma,Arial,sans-serif;text-align:center}
+@media(max-width:970px){.has53 body:has(.intro)>header{position:relative;top:0}}
+@media print{.bar53,.ok53{display:none!important}}

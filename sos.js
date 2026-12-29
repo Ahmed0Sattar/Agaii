@@ -11,6 +11,11 @@ const t=s=>s.split('|')[langIdx()];
 const homeUrl=()=>['./','ar.html','en.html'][langIdx()];
 const curLang=()=>['ckb','ar','en'][langIdx()];
 
+/* Hospitals to show under the emergency numbers. Add one only after phoning it, for example:
+   {name:'ناو|الاسم|Name',phone:'+9647500000000',verified:'2027-01-15'}
+   An empty list shows nothing. Never add a number that was not checked. */
+const HOSPITALS=[];
+
 /* Floating button */
 const fab=document.createElement('button');
 fab.type='button';
@@ -182,14 +187,17 @@ function renderHelpView(panel){
         '<a class="sos-call" href="tel:911"><strong>911</strong><small>'+t('عێراق، دەرەوەی کوردستان|العراق خارج كوردستان|Iraq outside Kurdistan')+'</small></a>'+
         '<a class="sos-call" href="tel:104"><strong>104</strong><small>'+t('پۆلیس|الشرطة|Police')+'</small></a>'+
         '<a class="sos-call" href="tel:119"><strong>119</strong><small>'+t('هێڵی پاراستنی خێزان (کوردستان)|حماية الأسرة (كوردستان)|KRG Family Helpline')+'</small></a>'+
+      HOSPITALS.filter(h=>h.phone&&h.verified).map(h=>'<a class="sos-call" href="tel:'+h.phone+'"><strong dir="ltr">'+h.phone+'</strong><small>'+t(h.name)+'</small></a>').join('')+
       '</div>'+
     '</div>'+
     '<div class="sos-controls" style="justify-content:flex-start">'+
       '<a class="sos-btn" href="firstaid.html?lang='+curLang()+'">'+t('فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid')+'</a>'+
       '<a class="sos-btn" href="now.html?lang='+curLang()+'">'+t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What should I do now?')+'</a>'+
-      '<a class="sos-btn" href="'+homeUrl()+'#doctors">'+t('پزیشکانی دەروونی|الأطباء النفسيون|Specialists')+'</a>'+
+      '<a class="sos-btn" href="directory.html?lang='+curLang()+'">'+t('پزیشکانی دەروونی|الأطباء النفسيون|Specialists')+'</a>'+
     '</div>';
 
+  // The phone numbers always come first
+  panel.prepend(panel.querySelector('.sos-nums').closest('.sos-box'));
   panel.querySelector('#sosCopy').onclick=async()=>{
     try{
       await navigator.clipboard.writeText(waText);

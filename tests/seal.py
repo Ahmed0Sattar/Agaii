@@ -14,7 +14,7 @@ with sync_playwright() as p:
   g.evaluate("agaiiSeal.setup()");g.fill('.seal51 input >> nth=0','short');g.fill('.seal51 input >> nth=1','short');g.click('.seal51 .go');step('short password refused',not g.evaluate('agaiiSeal.on()'))
   for n in (0,1):g.fill('.seal51 input >> nth=%d'%n,'گوڵی سوور 7')
   g.click('.seal51 .go');g.wait_for_function('agaiiSeal.on()&&agaiiSeal.isOpen()',timeout=20000);step('notes still readable while unlocked','SECRETNOTE' in g.evaluate(LS))
-  g.wait_for_selector('#vltSeal');g.click('.vlt-close');g.click('.exit51');g.wait_for_url('https://www.google.com/**');step('quick exit leaves',True)
+  g.wait_for_selector('#vltSeal');g.click('.vlt-close');g.click('.exit53');g.wait_for_url('https://www.google.com/**');step('quick exit leaves',True)
   g.goto(B+'treat.html?lang=en');g.wait_for_timeout(600);x=g.evaluate(LS);step('locked after quick exit','SECRET' not in x and 'boxes' in x and J not in json.loads(x))
   g.evaluate("k=>localStorage.setItem(k,JSON.stringify([{id:3,mood:2,note:'written while locked'}]))",J)
   g.goto(B+'daily.html?lang=en');g.wait_for_selector('#agaiiSealGate[open]',timeout=9000);step('private page asks for the password',True)

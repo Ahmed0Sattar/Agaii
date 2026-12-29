@@ -118,7 +118,11 @@ const groups=`بەها و باوەڕ|القيم والمعتقدات|Values and 
 چ شتێک هێشتا ناڕوونە؟|ما الذي لا يزال غير واضح؟|What still feels uncertain?
 پێش پابەندبوون چی بپرسین؟|ماذا نحتاج أن نسأل قبل الالتزام؟|What do we still need to ask before committing?
 کەی جارێکی تر دانیشین و قسە بکەین؟|متى نجلس لنتحدث مجدداً؟|When should we sit down and talk again?`.split('\n\n').map(g=>g.split('\n'));
-const topics=`پەیوەندیی تەندروست|علاقة صحية|Healthy relationships
+const topics=`نیشانەی مەترسی|علامات خطر|Red flags
+مۆبایلەکەت دەپشکنێت، لە هاوڕێ و خێزانت دوورت دەخاتەوە، پارەت کۆنترۆڵ دەکات، سووکایەتیت پێ دەکات، بەپەلە دەتخاتە ژێر فشار یان دەڵێت «ئەگەر جێم بهێڵیت خۆم دەکوژم». ئەمانە خۆشەویستی نین. زۆرجار دوای هاوسەرگیری زیاتر دەبن، نەک کەمتر.|يفتش موبايلك، يبعدك عن ربعك وأهلك، يسيطر على فلوسك، يهينك، يستعجلك، أو يگول «إذا تعوفني أموّت نفسي». هاي مو محبة. وغالباً تزيد بعد الزواج مو تقل.|Checks your phone, cuts you off from friends and family, controls your money, humiliates you, rushes you, or says “I’ll kill myself if you leave.” This isn’t love. It often grows after marriage, not less.
+لەگەڵ ئەو کەسە بەتەنها ڕووبەڕوو مەبەوە ئەگەر دەترسیت. بە کەسێکی متمانەپێکراو بڵێ. هێڵی پاراستنی خێزان لە کوردستان ١١٩، مەترسیی دەستبەجێ ١٢٢ یان ٩١١.|لا تواجهه وحدك إذا تخاف. گول لشخص تثق بيه. خط حماية الأسرة بكوردستان ١١٩، خطر فوري ١٢٢ أو ٩١١.|Don’t confront them alone if you’re afraid. Tell someone you trust. Family protection line in Kurdistan 119, immediate danger 122 or 911.
+
+پەیوەندیی تەندروست|علاقة صحية|Healthy relationships
 هەردووکتان دەتوانن بەبێ ترس نەخێر بڵێن، هاوڕێ ببینن و ڕاتان بگۆڕن. ئەم هەفتەیە هەر یەکەتان یەک پێداویستی بڵێت و ئەوی تر بە وشەی خۆی دووبارەی بکاتەوە.|لكل منكما أن يرفض ويلتقي بأصدقائه ويغيّر رأيه دون خوف. هذا الأسبوع، عبّر كل منكما عن احتياج وليعد الآخر صياغته.|Both people can say no, see friends and change their minds without fear. This week, take turns naming one need and reflecting back what you heard.
 «کاتێک دەگەڕێمەوە ماڵەوە پێویستم بە کەمێک ئارامییە. تۆ چیت پێویستە؟»|«أحتاج بعض الهدوء عندما أعود للبيت. ماذا تحتاج أنت؟»|“I need a little quiet when I get home. What helps you?”
 
@@ -191,6 +195,7 @@ function render(){
  const mark=btn(a,'',()=>{if(kept.has(pos))kept.delete(pos);else kept.add(pos);sync()});
  function sync(){mark.textContent=t(kept.has(pos)?'لە لیست لایبە|أزل من القائمة|Remove from shortlist':'زیادی بکە بۆ لیست|أضف للقائمة|Add to shortlist');shortlist.textContent=list.replace(/\d+/,kept.size);shortlist.disabled=!kept.size}
  sync();
+ let x0=null;a.ontouchstart=e=>{x0=e.changedTouches[0].clientX};a.ontouchend=e=>{if(x0===null)return;const d=(e.changedTouches[0].clientX-x0)*(i===2?-1:1);x0=null;if(Math.abs(d)>70){const n=pos+(d>0?1:-1);if(n>=0&&n<100)go('card',n)}};
  const controls=el(a,'div','','row');
  if(pos>0)btn(controls,t('پێشوو|السابق|Previous'),()=>go('card',pos-1));
  btn(controls,t('هەڕەمەکی|عشوائي|Shuffle'),()=>go('card',(pos+1+Math.floor(Math.random()*99))%100));

@@ -275,3 +275,5 @@ footer>a:last-child{margin-inline-start:auto;color:var(--primary);text-decoratio
 @media(max-width:700px){#shelves{grid-template-columns:1fr 1fr;gap:6px}#shelves button{font-size:.875rem;padding:6px;gap:5px}#shelves .spot{width:34px}.librarySearch{flex-wrap:wrap;gap:5px}.librarySearch input{padding-inline:8px}#pages{gap:4px}#pages button{min-width:40px}.article .spot{width:76px}}
 
 .article .readTopic{display:inline-flex;margin-inline-start:1em;align-items:center;min-height:44px;color:var(--primary);font-weight:bold}
+/* Holds the place of the safety bar (seal.js), so nothing jumps while the page loads */
+@media screen{body:not(:has(>.bar53))::before{content:'';display:block;height:48px}}

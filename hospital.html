@@ -43,7 +43,7 @@ footer p{margin:0;font-weight:700;color:#923520}
 #help{color:#923520;font-weight:700}
 @media(max-width:650px){.grid{grid-template-columns:1fr;gap:8px}.room{padding:12px}.hero svg{display:none}body{padding-inline:12px}nav{gap:0}nav button{padding-inline:8px}}
 </style>
-</head>
+<script defer src="seal.js"></script></head>
 <body>
 <header><a id="home" href="./">Agaii</a><nav></nav></header>
 <main></main><footer></footer>
@@ -173,6 +173,7 @@ function draw(focus=true){
  el(footer,'p',t('ئەگەر خۆت بیر لە مردن یان زیانگەیاندن بە خۆت دەکەیتەوە، ئێستا پەیوەندی بکە: ١٢٢ لە کوردستان، ٩١١ لە شوێنەکانی تری عێراق.|إذا كنت أنت تفكر في الموت أو إيذاء نفسك فاتصل الآن: ١٢٢ في كوردستان، ٩١١ في باقي العراق.|If you yourself are thinking about death or self-harm, call now: 122 in Kurdistan, 911 in the rest of Iraq.'));
  el(footer,'small',t('تەنها بۆ فێربوونە. پشکنینی کلینیکیی سەربەخۆ نەکراوە. بە نوێکردنەوەی پەڕەکە پێشکەوتنت دەسڕێتەوە.|للتدريب فقط. لم تتم مراجعة المحتوى سريرياً بشكل مستقل. تحديث الصفحة يمسح التقدّم.|For training only. Independent clinical review is pending. Reloading clears progress.'));
  el(footer,'a',t('چاوپێکەوتنەکان|مقابلات المرضى|Practise full interviews')).href='patients.html?lang='+code;
+ el(footer,'a',t('یەکەم سەردانم بۆ پزیشکی دەروونی|أول زيارة إلي للطبيب النفسي|My first psychiatric appointment')).href='first-visit.html?lang='+code;
  el(footer,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Urgent help')).href=home+(lang?'#support':'#help');
  if(focus){const h=main.querySelector('h1');h.tabIndex=-1;h.focus();scrollTo(0,0)}
 }

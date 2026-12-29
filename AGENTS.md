@@ -23,3 +23,11 @@ People may open this site on the worst day of their life. Safety comes before ne
 - `seal.js`: locked notes cannot be recovered. Run `python3 tests/seal.py` after any change, and never delete a note before its box is stored.
 - Danger words live only in `chat.js`. After changing them run `node tests/safety-words.mjs --write`, then `node tests/safety-words.mjs`.
 - Before creating a file, check that the name is free (`ls`). After changing `sw.js` run `node tests/offline.mjs`.
+
+## Rules for the topic modules (`data/`, `mod.js`)
+- Words live in `data/*.js`, one file per module; read `data/README.md` first and run `node tests/modules.mjs` after a change.
+- Never build: public confession walls or comments, automatic diagnoses or severity labels, a chatbot posing as a psychiatrist, medicine adverts, sponsors or brand names, doctor rankings or stars, marriage compatibility scores, or explanations that blame everything on childhood.
+- Never ask for a login, a name or an email. Nothing typed in these pages is saved.
+- Directory (`data/directory.js`): never invent a person, address or phone. `verified` is only for entries confirmed by phone or in person. Entries with `[VERIFY` in the name stay hidden.
+- Medicine page: generic names only, no doses. Faith page: keep `draft:true` until both a clinician and a religious scholar have checked it, and keep the two perspectives on separate cards.
+- The safety bar (urgent help and quick exit) in `seal.js` stays on every page except `card.html`.

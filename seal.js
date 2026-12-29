@@ -1,4 +1,4 @@
-// Real encryption for private notes, plus a quick exit button.
+// Real encryption for private notes, plus the safety bar (urgent help and quick exit) and Clear session.
 // A password unlocks a private key; a public key lets the page lock notes again without asking for the password.
 // Nothing leaves the phone. Notes are readable only between unlocking and locking (or the next time Agaii opens).
 (()=>{
@@ -6,7 +6,7 @@
 if(window.agaiiSeal)return;
 const KEY='agaii.sealed.v1',OPEN='agaii.seal.open',ROUNDS=600000;
 const DATA=['agaii.journal.v1','agaii.worryjournal.v1','agaii.sleepdiary.v1','agaii.visit.v1','agaii.check.v1','agaii.reset.v1','agaii.story.v1','agaii.summary.v1','agaii.night.v1','agaii.brave.v1','agaii.daily.v1'];
-const GATE=['daily','wellness','weekly','worry-journal','sleep-diary','visit','brave','check','story','thought'],EXIT=[...GATE,'reset','treat','now','help','chat','health','night','say','start','program','course','panic-course','depression-course','sleep-course','anxiety-course','social-course','ocd-course'];
+const GATE=['daily','wellness','weekly','worry-journal','sleep-diary','visit','brave','check','story','thought'],NOBAR=['card','founder','404'];
 const page=(location.pathname.split('/').pop()||'').replace(/\.html$/,''),lang=()=>Math.max(0,['ckb','ar','en'].indexOf(document.documentElement.lang)),t=s=>s.split('|')[lang()];
 const b64=a=>{let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=s=>new TextEncoder().encode(s),dec=a=>new TextDecoder().decode(a),S=globalThis.crypto?.subtle;
 const conf=()=>{try{const c=JSON.parse(localStorage.getItem(KEY));return c&&c.v===1&&c.pub&&c.priv&&Array.isArray(c.boxes)?c:null}catch{return null}};
@@ -70,8 +70,18 @@ async function remove(){localStorage.removeItem(KEY);setOpen(false)} // offered 
 async function leave(){document.documentElement.style.visibility='hidden';try{sessionStorage.removeItem('agaii.vault.unlocked');sessionStorage.removeItem('agaii.check.now');await Promise.race([conf()?seal():null,new Promise(r=>setTimeout(r,700))])}catch{}location.replace('https://www.google.com/')}
 
 const css=document.createElement('link');css.rel='stylesheet';css.href='seal.css';document.head.append(css);
-if(EXIT.includes(page)){const b=el(document.body,'button','','exit51');b.type='button';const paint=()=>{b.textContent='✕ '+t('دەرچوونی خێرا|خروج سريع|Quick exit')};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});b.onclick=leave}
-window.agaiiSeal={supported:!!S,on:()=>!!conf(),isOpen,setup:()=>ask('new'),unlock:()=>ask('open'),lock,remove,_:{create,seal,open,merge}};
+// The safety bar: urgent help and a quick exit, at the top of every page.
+if(!NOBAR.includes(page)){
+ const bar=el(document.body,'div','','bar53');document.body.prepend(bar);bar.setAttribute('role','region');document.documentElement.classList.add('has53');
+ const h=el(bar,'button','','help53'),x=el(bar,'button','','exit53');h.type=x.type='button';
+ const paint=()=>{bar.setAttribute('aria-label',t('یارمەتی خێرا و دەرچوون|المساعدة العاجلة والخروج|Urgent help and exit'));h.textContent=t('یارمەتی خێرا|مساعدة عاجلة|Urgent help');x.textContent='✕ '+t('دەرچوونی خێرا|خروج سريع|Quick exit')};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ x.onclick=leave;
+ h.onclick=()=>{const go=()=>window.agaiiSOS.open(2);if(window.agaiiSOS)return go();const far=()=>{location.href='now.html?lang='+['ckb','ar','en'][lang()]};if(!document.querySelector('link[href="sos.css"]')){const l=el(document.head,'link');l.rel='stylesheet';l.href='sos.css'}const j=el(document.head,'script');j.src='sos.js';j.onload=()=>{document.getElementById('agaiiSosBtn')?.classList.add('gone53');window.agaiiSOS?go():far()};j.onerror=far}
+}
+/* Clear session: forgets everything typed or chosen on this visit. Notes the person chose to save are kept (and locked again, if a lock is on). */
+async function clear(){try{for(const k of Object.keys(sessionStorage))if(k.startsWith('agaii')&&k!==OPEN)sessionStorage.removeItem(k);if(conf())await seal()}catch{}document.querySelectorAll('input,textarea').forEach(e=>{if(e.type==='checkbox'||e.type==='radio')e.checked=false;else e.value=''});const u=new URL(location.href);u.hash='';u.searchParams.set('cleared','1');location.replace(u)}
+if(new URLSearchParams(location.search).has('cleared')){const u=new URL(location.href);u.searchParams.delete('cleared');history.replaceState(null,'',u);const m=el(document.body,'p',t('✓ ئەم دانیشتنە پاک کرایەوە. تۆماری پاشەکەوتکراو نەسڕایەوە.|✓ انمسحت الجلسة. الملاحظات اللي حفظتها ما انمسحت.|✓ This session is cleared. Notes you saved were not deleted.'),'ok53');m.setAttribute('role','status');setTimeout(()=>m.remove(),6000)}
+window.agaiiSeal={supported:!!S,on:()=>!!conf(),isOpen,setup:()=>ask('new'),unlock:()=>ask('open'),lock,remove,clear,_:{create,seal,open,merge}};
 (async()=>{const c=conf();if(!c||!S||isOpen())return;if(await otherOpen()){setOpen(true);return}
  const had=DATA.some(k=>localStorage.getItem(k)!==null);if(had)await seal();if(GATE.includes(page)&&conf().boxes.length){if(had)location.reload();else ask('open')}})().catch(()=>{});
 })();

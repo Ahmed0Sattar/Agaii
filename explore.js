@@ -53,6 +53,11 @@ function directory(){
  const sections=[
   ['یارمەتی و چاودێری|الدعم والرعاية|Help and care',[
    [home+(i?'#support':'#help'),t('ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now')],
+   [page('feelings'),t('ڕاستی هەستەکەم چییە؟|شنو حقيقة إحساسي؟|What am I really feeling?')],
+   [page('hard'),t('ئەو شتانەی ناتوانین باسیان بکەین|أشياء ما نگدر نحچي بيها|Things we cannot talk about')],
+   [page('teach'),t('چۆن بە خێزانەکەم بڵێم؟|شلون أشرح لأهلي؟|Explain it to my family')],
+   [page('first-visit'),t('یەکەم سەردانم بۆ پزیشکی دەروونی|أول زيارة إلي للطبيب النفسي|My first psychiatric appointment')],
+   [page('directory'),t('لە کوێ یارمەتی وەربگرم؟|وين ألگى مساعدة؟|Where can I get help?')],
    [page('firstaid'),t('فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid')],
    [page('chat'),t('چاتی ئاگایی|دردشة ئاگایی|Agaii Chat')],
    [page('help'),t('یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help')],
@@ -61,7 +66,7 @@ function directory(){
    [page('health'),t('تەندروستیی خێزان|صحة العائلة|Family Health')],
    [page('reset'),t('ڕێگەیەک لە ١٢ خولەکدا|١٢ دقيقة لنفسك|A 12-minute reset')],
    [page('check'),t('خۆپشکنین بۆ پزیشک|فحص ذاتي للطبيب|Self-check for the doctor')],
-   [page('treat'),t('ڕاستی دەربارەی چارەسەر|الحقيقة عن العلاج|The truth about treatment')],
+   [page('treat'),t('دەرمانە دەروونییەکان و چارەسەر|الأدوية النفسية والعلاج|Psychiatric medicines and treatment')],
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
   ['ڕۆژی من|يومي|My day',[
    [page('daily'),t('ئەمڕۆ|اليوم|Today')],
@@ -86,9 +91,12 @@ function directory(){
    [page('ocd-course'),t('کۆرسی وەسواس|دورة الوسواس|OCD course')],
    [page('panic-course'),t('کۆرسی پانیک|دورة الهلع|Panic course')],
    [page('dictionary'),t('فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary')],
+   [page('students'),t('دەروونناسیی خوێندکار|نفسية الطالب|Student psychology')],
+   [page('faith'),t('ئایین و دەروونناسی|الدين وعلم النفس|Psychology and faith')],
+   [page('clinicians'),t('بۆ پزیشک و مامۆستایان|للأطباء والمعلمين|For clinicians and teachers')],
    [page('study'),t('خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams')]]],
   ['پەیوەندی و گفتوگۆ|العلاقات والحوار|Relationships and conversations',[
-   tools.conversations,[page('say'),t('چی بڵێم؟|ماذا أقول؟|What should I say?')],
+   tools.conversations,[page('family'),t('خێزانی کوردی: حەوت ڕووداو|العائلة الكوردية: سبع مواقف|Kurdish family: seven scenes')],[page('say'),t('چی بڵێم؟|ماذا أقول؟|What should I say?')],
    [page('question'),t('پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day')],
    [page('together'),t('چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?')],
    [page('bonds'),t('پێش هاوسەرگیری|قبل الزواج|Before marriage')],
@@ -103,7 +111,7 @@ function directory(){
    [page('gym'),t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')],
    tools.lab]],
   ['دەنگ و چیرۆک|الصوت والقصص|Audio and stories',[
-   tools.podcast,tools.relax,tools.media,[page('creator'),t('دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator')]]]
+   [page('voice'),t('دەنگی ئاگایی|صوت ئاگایی|Agaii Voice')],tools.podcast,tools.relax,tools.media,[page('creator'),t('دروستکردنی کارتی چیرۆک|تصميم بطاقات القصص|Story card creator')]]]
  ];
  if(isHome&&!i){
   for(const a of document.querySelectorAll('.quick a[href^="#"]')){
@@ -254,7 +262,17 @@ function installSearch(page){
  ['reset','ڕێگەیەک لە ١٢ خولەکدا|١٢ دقيقة لنفسك|A 12-minute reset','sad low overthinking hopeless reset دڵتەنگ خەم بیرکردنەوە بێهیوا حزين تفكير يأس'],
  ['story','چیرۆکی هیوا|قصة هيوا|Hiwa’s story','story program energy depression behavioural activation چیرۆک وزە خەمۆکی قصة طاقة اكتئاب'],
  ['check','خۆپشکنینی مەزاج و نیگەرانی|فحص المزاج والقلق|Mood and anxiety self-check','phq gad test score self check پشکنین تاقیکردنەوە خەمۆکی نیگەرانی فحص اختبار اكتئاب قلق'],
- ['treat','ڕاستی دەربارەی چارەسەر|الحقيقة عن العلاج|The truth about treatment','addiction medicine side effects therapy family دەرمان ئالوودە خێزان دواء إدمان عائلة'],
+ ['treat','دەرمانە دەروونییەکان و چارەسەر|الأدوية النفسية والعلاج|Psychiatric medicines and treatment','addiction medicine side effects therapy family دەرمان ئالوودە خێزان دواء إدمان عائلة'],
+ ['feelings','ڕاستی هەستەکەم چییە؟|شنو حقيقة إحساسي؟|What am I really feeling?','feeling word dictionary دڵم تەنگە تاقەتم نییە مێشکم ناوەستێت ضايج مخنوگ إحساس numb empty'],
+ ['hard','ئەو شتانەی ناتوانین باسیان بکەین|أشياء ما نگدر نحچي بيها|Things we cannot talk about','shame secret marriage pressure divorce infertility intrusive thoughts money شەرم نهێنی تەڵاق عيب سر طلاق خەڵک چی دەڵێن'],
+ ['family','خێزانی کوردی|العائلة الكوردية|Kurdish family simulator','family simulator scenes marriage failure guests خێزان عائلة ضيوف زواج'],
+ ['teach','چۆن بە خێزانەکەم بڵێم؟|شلون أشرح لأهلي؟|Explain it to my family','teach family mother father depression panic whatsapp card خێزان دایک باوک أهل أم أب'],
+ ['first-visit','یەکەم سەردانم بۆ پزیشکی دەروونی|أول زيارة إلي للطبيب النفسي|My first psychiatric appointment','first appointment psychiatrist fees confidentiality privacy سەردان نهێنی نرخ موعد سرية أجور'],
+ ['faith','ئایین و دەروونناسی|الدين وعلم النفس|Psychology and faith','faith islam prayer waswas ocd wudu jinn evil eye sabr ئیمان نوێژ وەسواس جن چاوەزار سەبر إيمان صلاة وسواس حسد صبر'],
+ ['students','دەروونناسیی خوێندکار|نفسية الطالب|Student psychology','student exam grade 12 university medical osce burnout پۆلی ١٢ وەزاری زانکۆ سادس وزاري جامعة طب'],
+ ['voice','دەنگی ئاگایی|صوت ئاگایی|Agaii Voice','voice audio night overthinking دەنگ صوت'],
+ ['directory','لە کوێ یارمەتی وەربگرم؟|وين ألگى مساعدة؟|Where can I get help?','doctor psychiatrist erbil hospital clinic directory پزیشک هەولێر نەخۆشخانە طبيب أربيل مستشفى'],
+ ['clinicians','بۆ پزیشک و مامۆستایان|للأطباء والمعلمين|For clinicians and teachers','clinician handout qr print doctor psychologist چاپ پزیشک طبيب طباعة'],
  ['visit','ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','doctor appointment psychiatrist clinic symptoms نۆرە پزیشک کلینیک نیشانە دیدار طبيب موعد عيادة أعراض'],
  ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)

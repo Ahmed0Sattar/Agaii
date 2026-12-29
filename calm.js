@@ -1,4 +1,4 @@
-// A quieter home: one suggestion chosen for this moment, one question, and everything else in one place.
+// A quieter home: four doors, one suggestion chosen for this moment, and everything else in one place.
 // It looks only at the clock and at what is already saved in this browser. Nothing is sent or recorded.
 (()=>{
 'use strict';
@@ -40,13 +40,15 @@ function refresh(force){
  sleep.href=p==='night'||p==='evening'?page('night'):lang+'-insomnia.html';shown=p
 }
 
-/* ---------- One question ---------- */
-const need=make('section','need50 wrap');need.setAttribute('aria-labelledby','need50t');const nt=make('h2','',t('چیت پێویستە؟|ماذا تحتاج؟|What do you need?'));nt.id='need50t';const grid=make('div','doors51');let sleep;
-// Three doors. Each opens to a few plain choices, and only one is open at a time.
+/* ---------- Four doors ---------- */
+const slogan=make('p','slogan53',t('بۆ ئەو هەستانەی بە وشە ناوترێن.|للمشاعر اللي ما تگدر تعبّر عنها.|For the feelings you cannot put into words.'));intro.querySelector('h1')?.after(slogan);
+const need=make('section','need50 wrap');need.setAttribute('aria-labelledby','need50t');const nt=make('h2','',t('ئەمڕۆ چی تۆی هێناوەتە ئێرە؟|شنو اللي جابك اليوم؟|What brings you here today?'));nt.id='need50t';const grid=make('div','doors51');let sleep;
+// Each door opens to a few plain choices, and only one is open at a time.
 for(const [cls,ic,name,hint,links] of [
- ['now51','heart','ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now','ئارامبوونەوە و هەنگاوێکی کورت|تهدئة وخطوة قصيرة|Calm down and take one short step',[['ئارامبوونەوە لە ٢ خولەکدا|تهدئة خلال دقيقتين|Calm down in 2 minutes',page('now')],['زۆر دڵتەنگم · ١٢ خولەک|أنا حزين جداً · ١٢ دقيقة|I feel very low · 12 minutes',page('reset','&for=low')],['بیرکردنەوەم ناوەستێت · ١٢ خولەک|لا أتوقف عن التفكير · ١٢ دقيقة|I can’t stop overthinking · 12 minutes',page('reset','&for=worry')],['خەوم نایەت|لا أستطيع النوم|I can’t sleep','sleep'],['لە مەترسیدام|أنا في خطر|I’m in danger',i?'#support':'#help','red51']]],
- ['week51','sun','هەفتەیەکی جێگیرتر|أسبوع أكثر استقراراً|A steadier week','چیرۆک و هەنگاوی ڕۆژانە|قصة وخطوات يومية|A story and small daily steps',[['چیرۆکی هیوا · ٥ بەش|قصة هيوا · ٥ أجزاء|Hiwa’s story · 5 parts',page('story')],['ڕۆژەکەم: مەزاج و سێ هەنگاو|يومي: المزاج وثلاث خطوات|My day: mood and three steps',page('daily')],['کێشەم لەگەڵ کەسێک هەیە|لدي مشكلة مع شخص|A problem with someone',page('say')],['کۆرسێک بۆ من|دورة تناسبني|A course for me',page('start')]]],
- ['doc51','doctor','پزیشک و خێزان|الطبيب والعائلة|Doctor and family','خۆت ئامادە بکە و پسپۆڕ بدۆزەرەوە|استعد وابحث عن مختص|Prepare and find a specialist',[['خۆپشکنین بۆ پزیشک|فحص ذاتي للطبيب|Self-check for the doctor',page('check')],['پەڕەی پزیشک|ورقة الطبيب|The doctor’s page',page('visit')],['پسپۆڕێک بدۆزەرەوە|ابحث عن مختص|Find a specialist','#doctors'],['ڕاستی دەربارەی چارەسەر|الحقيقة عن العلاج|The truth about treatment',page('treat')],['تەندروستیی خێزان|صحة العائلة|Family Health',page('health')]]]]){
+ ['now51','heart','هەست بە باشی ناکەم|مو زين اليوم|I don’t feel well today','وشەیەک بۆ هەستەکەت و هەنگاوێکی کورت|كلمة لإحساسك وخطوة قصيرة|A word for the feeling and one short step',[['ڕاستی هەستەکەم چییە؟|شنو حقيقة إحساسي؟|What am I really feeling?',page('feelings')],['ئارامبوونەوە لە ٢ خولەکدا|تهدئة بدقيقتين|Calm down in 2 minutes',page('now')],['زۆر دڵتەنگم · ١٢ خولەک|حزين كلش · ١٢ دقيقة|I feel very low · 12 minutes',page('reset','&for=low')],['بیرکردنەوەم ناوەستێت · ١٢ خولەک|تفكيري ما يوگف · ١٢ دقيقة|I can’t stop overthinking · 12 minutes',page('reset','&for=worry')],['خەوم نایەت|ما يجيني نوم|I can’t sleep','sleep'],['لە مەترسیدام|أنا بخطر|I’m in danger',i?'#support':'#help','red51']]],
+ ['week51','talk','دەمەوێت لە کێشەیەک تێبگەم|أريد أفهم مشكلة أمر بيها|I want to understand a problem','خێزان، شەرم، پارە، پەیوەندی|عائلة، خجل، فلوس، علاقات|Family, shame, money, relationships',[['ئەو شتانەی ناتوانین باسیان بکەین|أشياء ما نگدر نحچي بيها|Things we cannot talk about',page('hard')],['خێزانی کوردی: حەوت ڕووداو|العائلة الكوردية: سبع مواقف|Kurdish family: seven scenes',page('family')],['چیرۆکی هیوا · ٥ بەش|قصة هيوا · ٥ أجزاء|Hiwa’s story · 5 parts',page('story')],['هەموو بابەتەکان|كل المواضيع|All topics','#topics']]],
+ ['help51','people','دەمەوێت یارمەتی کەسێک بدەم|أريد أساعد شخص قريب|I want to help someone close','چی بڵێم، چی نەڵێم؟|شنو أگول وشنو ما أگول؟|What to say and what not to say',[['چۆن بە خێزانەکەم بڵێم؟|شلون أشرح لأهلي؟|Explain it to my family',page('teach')],['چی بڵێم؟|شنو أگول؟|What should I say?',page('say')],['بۆ خێزانی کەسێک کە چارەسەر وەردەگرێت|لعائلة شخص ياخذ علاج|For the family of someone in treatment',page('treat','#family')],['تەندروستیی خێزان|صحة العائلة|Family Health',page('health')]]],
+ ['doc51','doctor','بەدوای یارمەتی پسپۆڕیدا دەگەڕێم|أبحث عن مساعدة مختصة|I’m looking for professional help','یەکەم سەردان، دەرمان، ناونیشان|أول زيارة، أدوية، عناوين|First visit, medicines, addresses',[['یەکەم سەردانم|أول زيارة إلي|My first appointment',page('first-visit')],['لە کوێ یارمەتی وەربگرم؟|وين ألگى مساعدة؟|Where can I get help?',page('directory')],['دەرمانە دەروونییەکان|الأدوية النفسية|Psychiatric medicines',page('treat')],['خۆپشکنین بۆ پزیشک|فحص ذاتي للطبيب|Self-check for the doctor',page('check')],['پەڕەی پزیشک|ورقة الطبيب|The doctor’s page',page('visit')]]]]){
  const d=make('details','door51 '+cls),sm=make('summary'),ico=make('span','i50'),tx=make('span','x50'),ul=make('div','links51');d.name='doors51';ico.append(icon(ICONS[ic]));tx.append(make('b','',t(name)),make('small','',t(hint)));sm.append(ico,tx);
  for(const [n,u,c] of links){const a=make('a',c||'',t(n));if(u==='sleep')sleep=a;else a.href=u;ul.append(a)}
  d.append(sm,ul);d.addEventListener('toggle',()=>{if(d.open)for(const x of grid.children)if(x!==d)x.open=false});grid.append(d)}
@@ -57,6 +59,7 @@ const more=make('details','more50 wrap');more.id='more50';const sum=make('summar
 const wrap=q('#topics')?.parentElement,inner=make('div','in50');more.append(inner);
 q('.fam50')?.remove();for(const e of [q('.launchers'),q('.wayfinding'),q('.four32'),q('.feel32'),q('#myday44'),q('#work44'),q('.customize')])if(e)inner.append(e);
 for(const e of inner.children)e.classList.remove('wrap');
-intro.after(box,need,more);root.classList.add('calm50');refresh(true);
+const low=make('div','foot53 wrap');low.setAttribute('role','navigation');low.setAttribute('aria-label',t('بەشەکانی تر|أقسام ثانية|More sections'));for(const [n,u] of [['بۆ خوێندکاران|للطلاب|For students',page('students')],['پێش هاوسەرگیری|قبل الزواج|Before marriage',page('bonds')],['ئایین و دەروونناسی|الدين وعلم النفس|Psychology and faith',page('faith')],['دەنگی ئاگایی|صوت ئاگایی|Agaii Voice',page('voice')],['بۆ پزیشکان|للأطباء|For clinicians',page('clinicians')],['سیمولەیتەر|محاكيات|Simulators',page('life')],['نەخۆشخانەی خەیاڵی|المستشفى الافتراضي|Virtual hospital',page('hospital')],['سەربەخۆیی و تایبەتمەندی|الاستقلالية والخصوصية|Independence and privacy',lang+'-about.html#independence']]){const a=make('a','',t(n));a.href=u;low.append(a)}
+intro.after(need,box,more,low);root.classList.add('calm50');refresh(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});addEventListener('storage',()=>refresh());setInterval(()=>{if(!document.hidden)refresh()},300000);
 })();
