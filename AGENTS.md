@@ -22,3 +22,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 - `reviews.js`: add a reviewer only after a real named professional agreed in writing.
 - `seal.js`: locked notes cannot be recovered. Run `python3 tests/seal.py` after any change, and never delete a note before its box is stored.
 - Danger words live only in `chat.js`. After changing them run `node tests/safety-words.mjs --write`, then `node tests/safety-words.mjs`.
+- Before creating a file, check that the name is free (`ls`). After changing `sw.js` run `node tests/offline.mjs`.
