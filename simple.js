@@ -23,6 +23,7 @@ now.innerHTML='<h2 id="nowTitle">'+t('ئێستا یارمەتیم دەوێت|أ�
  .map(([n,s])=>'<a href="tel:'+n+'"><b dir="ltr">'+n+'</b><span>'+t(s)+'</span></a>').join('')+'</div>'+
  '<div class="next32"><button type="button" id="calm32">'+t('ئارامم بکەرەوە|ساعدني على الهدوء|Help me calm down')+'</button>'+
  '<a href="now.html?lang='+lang+'">'+t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What can I do now?')+'</a>'+
+ '<a href="firstaid.html?lang='+lang+'">'+t('فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid')+'</a>'+
  '<a href="help.html?lang='+lang+'">'+t('یارمەتیی گونجاو بدۆزەرەوە|شلون تلگى المساعدة المناسبة؟|Find the Right Help')+'</a>'+
  '<a href="#doctors">'+t('پسپۆڕێک بدۆزەرەوە|ابحث عن مختص|Find a specialist')+'</a>'+
  '<a href="visit.html?lang='+lang+'">'+t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for doctor visit')+'</a></div>';
@@ -63,6 +64,7 @@ const groups=[
   [page('cards'),'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','٥ کارتی هێمن و ستۆریی ١٠٨٠×١٩٢٠|٥ بطاقات هادئة وتصدير ستوري|5 daily psychology cards & Story PNG'],
   [page('night'),'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','تیشکی گەرم، هەناسەی ٤-٧-٨ و دەنگی شەو|ضوء دافئ وتنفس ٤-٧-٨ وصوتيات نوم|Warm amber light, 4-7-8 breath & sleep audio'],
   [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps'],
+  [page('firstaid'),'فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','خنکان، سووتان، خوێن، جەڵتە و فێ · بێ ئینتەرنێت|اختناق وحروق ونزيف وسكتة وتشنج · بلا إنترنت|Choking, burns, bleeding, stroke, seizures · works offline'],
   [page('health'),'تەندروستیی خێزان|صحة العائلة|Family Health','دەرمان، هەستیاری و کارتی فریاکەوتن|أدوية وحساسية وبطاقة طوارئ|Medicines, allergies and an emergency card'],
   [page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','پەڕەی کوردی و ئینگلیزیی پزیشکی|ورقة بلغتك وبالإنجليزية الطبية|Kurdish ↔ Clinical English sheet'],
   [page('brave'),'هەنگاوی بوێری|خطوات شجاعة صغيرة|Small brave steps','٢٤ ڕاهێنانی بچووک|٢٤ تجربة صغيرة|24 small experiments'],

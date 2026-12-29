@@ -1,0 +1,61 @@
+/* First aid: big, plain, one column. Red is only for calling and for danger. */
+.fa{--red:#b3261e;--redbg:#fdeceb;--redink:#8c1d18;--amb:#e0913a}
+html.dark .fa{--red:#b3261e;--redbg:#43201f;--redink:#ffc9c4}
+#calls{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 0;margin-bottom:10px;background:var(--bg)}
+#calls a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:18px;background:var(--red);color:#fff;text-decoration:none;line-height:1.3}
+#calls b{font-size:1.6rem}#calls span{font-size:.95rem}
+.fa h1{margin:6px 0 2px;line-height:1.4}.fa h1.sm{font-size:1.6rem}
+.fa h1:focus{outline:none;box-shadow:none}
+#lead{color:var(--muted);margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:grid;align-content:start;gap:10px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;line-height:1.5}
+.tile:first-child{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;background:var(--redbg);border-color:var(--red)}
+.tile:hover{border-color:var(--teal)}
+.tx{display:grid;gap:2px}.tx b{font-size:1.08rem}.tx small{color:var(--muted);font-size:.92rem}
+.ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--wash);color:var(--teal)}
+.tile:first-child .ic{background:var(--red);color:#fff}
+.ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fa section{margin-top:18px;padding:14px 18px;border-radius:20px;border:1px solid var(--line)}
+.fa section h2{font-size:1.12rem;margin:0 0 6px;line-height:1.5}
+.fa section ul{margin:0;padding-inline-start:20px}.fa section li{margin:7px 0;line-height:1.75}
+.ready,.sidebox{background:var(--wash)}
+.dont{background:var(--redbg)}.fa .dont h2{color:var(--redink)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:700;text-decoration:none}
+.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.ages button{min-height:52px;padding:6px;border-radius:15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;text-align:center}
+.ages button[aria-pressed=true]{background:var(--button,#08695f);color:#fff;border-color:transparent}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.pics figure{margin:0;padding:8px;border-radius:18px;background:var(--wash)}
+.pics svg{display:block;width:100%;max-height:190px}
+.pics figcaption{text-align:center;font-size:.88rem;line-height:1.5;color:var(--muted);padding:4px}
+.sidebox svg{max-height:130px}.sidebox .pics{margin:0}.sidebox figure{padding:0}
+body nav button[aria-pressed=false]{background:var(--paper);color:var(--ink);border-color:var(--line)}body nav button[aria-pressed=true]{background:var(--button,#08695f);color:#fff}
+.l{fill:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}.f{stroke-width:6}
+path.v{stroke:var(--amb)}circle.v{fill:var(--amb)}path.r{stroke:#1d8a7a}circle.r{fill:#1d8a7a}
+.g{stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.a{fill:none;stroke:#d23b30;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:none;stroke:var(--muted);stroke-width:9;stroke-linecap:round}.w{stroke:#3f9fc4;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 6}
+.c{fill:#fff;stroke:var(--muted);stroke-width:2.500}
+.o{fill:var(--paper);stroke:var(--amb);stroke-width:4}.s{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.d{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.tool{display:grid;justify-items:center;gap:8px;padding:14px;margin:12px 0;border-radius:20px;border:2px solid var(--teal);text-align:center}
+.go{min-height:54px;padding:8px 26px;border:0;border-radius:18px;background:var(--button,#08695f);color:#fff;font:inherit;font-weight:700;font-size:1.05rem}
+.tool small{color:var(--muted);font-size:.92rem;line-height:1.6}
+.count{font-size:2.2rem;line-height:1.3;font-variant-numeric:tabular-nums}.count:empty{display:none}
+.warn{margin:0;padding:10px 14px;border-radius:14px;background:var(--red);color:#fff;font-weight:700}.warn:empty{display:none}
+.beat{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--red);color:#fff;font-size:1.7rem;line-height:1.2}
+.beat:has(b:empty){display:none}
+.beat.rest{background:var(--button,#08695f);font-size:1.1rem}
+.beat.hit{animation:hit .3s ease-out}@keyframes hit{0%{transform:scale(.8)}100%{transform:none}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--paper);font-size:1.1rem;line-height:1.75}
+.steps .tool{grid-column:1/-1;margin:10px 0 2px}
+.steps li::before{content:counter(s,arabic-indic);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--button,#08695f);color:#fff;font-weight:700}
+html[lang=en] .steps li::before{content:counter(s)}
+.ring{grid-column:2;display:flex;gap:8px}
+.ring a{display:inline-grid;place-items:center;min-width:84px;min-height:46px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:1.2rem;text-decoration:none}
+.extra{padding:12px 16px;border-radius:16px;background:var(--wash);font-weight:700;line-height:1.8}
+.jump{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;padding:8px 16px;border-radius:18px;border:2px solid var(--red);color:var(--redink);font-weight:700;text-align:center;text-decoration:none;line-height:1.5}
+.src{margin-top:18px;font-size:.92rem;color:var(--muted);line-height:1.7}.src a{color:var(--teal);display:inline-block}
+.fa :is(a,button):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.beat.hit{animation:none}}
+@media print{#calls{position:static}.tool,.ages,.back,.jump{display:none}}
