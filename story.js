@@ -1,43 +1,81 @@
-// Hiwa's story: five sessions, three short parts each, four days apart so there is time to try things.
 (()=>{
-'use strict';
-const C=window.Care,{t,add,num}=C,D=window.STORY,$=id=>document.getElementById(id),KEY='agaii.story.v1',NAME='چیرۆکی هیوا|قصة هيوا|Hiwa’s story',GAP=4;
-const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
-let keep=false,st={done:0,last:0,mood:[],pick:[]};
-function load(){const r=C.read(KEY);keep=!!r;if(r)st={done:Math.min(5,Math.max(0,r.done|0)),last:Number.isInteger(r.last)?r.last:0,mood:(Array.isArray(r.mood)?r.mood:[]).slice(0,5).map(v=>Number.isInteger(v)&&v>=1&&v<=5?v:null),pick:(Array.isArray(r.pick)?r.pick:[]).slice(0,5).map(v=>Number.isInteger(v)&&v>=0&&v<4?v:null)}}
-const save=()=>{if(keep)C.write(KEY,st)};load();
-let at=null,part=0,scr=0,early=false;
-const PART=['چیرۆک|القصة|Story','تێگەیشتن|الفهم|Skill','هەنگاوی من|خطوتي|My step'];
-const wait=()=>keep&&st.done>0&&st.done<5?Math.max(0,GAP-(today()-st.last)):0;
-/* The picture changes with the story: closed curtain, then light, then people */
-const PIC=k=>{const o=Math.min(1,k/9),x=(66-46*o).toFixed(0),sun='<circle cx="150" cy="58" r="17" fill="#f3b75b" opacity="'+(.25+.75*o)+'"/>';return '<svg class="pic" viewBox="0 0 300 130" aria-hidden="true"><rect x="84" y="14" width="132" height="92" rx="8" fill="#cfe7ee" opacity="'+(.45+.55*o)+'"/>'+sun+'<path d="M84 92Q118 66 150 84T216 74V98a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8z" fill="#6fae97"/><rect x="84" y="14" width="'+x+'" height="92" fill="#8a7fb0"/><rect x="'+(216-x)+'" y="14" width="'+x+'" height="92" fill="#8a7fb0"/><rect x="84" y="14" width="132" height="92" rx="8" fill="none" stroke="#7c6a55" stroke-width="5"/>'+(k>=4?'<path d="M238 106h26l-4 18h-18z" fill="#b8683f"/><path d="M251 106V76" stroke="#3f8f74" stroke-width="4"/><circle cx="251" cy="72" r="'+(5+k*.5)+'" fill="#e0709a"/>':'<path d="M238 106h26l-4 18h-18z" fill="#b8683f"/><path d="M251 106V92" stroke="#3f8f74" stroke-width="4"/>')+(k>=12?'<g fill="#2a7f70"><circle cx="38" cy="66" r="11"/><path d="M22 124q0-42 16-42t16 42z"/></g><g fill="#d98a3a"><circle cx="64" cy="74" r="10"/><path d="M50 124q0-36 14-36t14 36z"/></g>':'<g fill="#d98a3a"><circle cx="46" cy="'+(74-k*.6)+'" r="11"/><path d="M30 124q0-'+(34+k*.5)+' 16-'+(34+k*.5)+'t16 '+(34+k*.5)+'z"/></g>')+'</svg>'};
-function hub(p){
- add(p,'h1',t(NAME));add(p,'p',t('پێنج بەش لەسەر گەڕاندنەوەی وزە بە هەنگاوی بچووک. هەر بەشێک نزیکەی ١٠ خولەکە، و چوار ڕۆژ لە نێوانیاندا بۆ تاقیکردنەوە.|خمسة أجزاء عن استعادة الطاقة بخطوات صغيرة. كل جزء نحو ١٠ دقائق، وبينها أربعة أيام للتجربة.|Five parts about getting energy back through small steps. Each takes about 10 minutes, with four days between them to try things.'),'lead');
- const l=add(p,'div','','opts'),w=wait();
- D.forEach((d,k)=>{const open=!keep||k<=st.done&&!(k===st.done&&w&&!early),b=add(l,'button','','',()=>{at=k;part=0;scr=0;draw(true)});b.disabled=!open;b.style.opacity=open?1:.6;add(b,'b',num(k+1)+'. '+t(d.n));add(b,'small',keep&&k<st.done?t('✓ تەواوت کرد|✓ أكملته|✓ Done'):!open?k===st.done?t('دەکرێتەوە دوای |يُفتح بعد |Opens in ')+num(w)+t(w===1?' ڕۆژ| يوم| day':' ڕۆژ| أيام| days'):t('دوای بەشی پێشوو|بعد الجزء السابق|After the part before it'):t('١٠ خولەک|١٠ دقائق|10 minutes'))});
- if(w&&!early){const c=add(p,'div','','card soft');add(c,'p',t('ئەم ڕۆژانە بۆ هەنگاوەکەن: |هذه الأيام لخطوتك: |These days are for your step: ')+(st.pick[st.done-1]!=null?t(D[st.done-1].do[st.pick[st.done-1]]):t(D[st.done-1].c)));add(c,'button',t('هەر ئێستا بیکەرەوە|افتحه الآن|Open it now anyway'),'b',()=>{early=true;draw()})}
- if(keep&&st.done>=5){const c=add(p,'div','','card soft');add(c,'p',t('هەر پێنج بەشەکەت تەواو کرد. دەتوانیت هەر کاتێک بگەڕێیتەوە.|أكملت الأجزاء الخمسة. يمكنك العودة متى شئت.|You finished all five parts. Come back whenever you like.'))}
- C.tick(p,'شوێنەکەم لەسەر ئەم مۆبایلە بهێڵەوە. ئەگەر هەڵینەبژێریت، ناتوانین چوار ڕۆژەکە بژمێرین.|احفظ مكاني على هذا الهاتف. بدونه لا نستطيع عدّ الأيام الأربعة.|Keep my place on this phone. Without it we can’t count the four days.',keep,v=>{keep=v;C.write(KEY,v?st:null);draw()});
- C.foot(p,'ئەمە بۆ فێربوونە و جێگەی چارەسەر ناگرێتەوە. ئەم چیرۆکە تاقی نەکراوەتەوە؛ ڕێبازەکەی (چالاککردنەوەی ڕەفتاری) لە توێژینەوەکاندا یارمەتیی خەمۆکیی داوە. لە مەترسیدایت؟ ١٢٢ یان ٩١١.|هذا للتعلم ولا يغني عن العلاج. لم تُختبر هذه القصة؛ أما طريقتها (التنشيط السلوكي) فقد ساعدت في الاكتئاب في الدراسات. في خطر؟ ١٢٢ أو ٩١١.|This is for learning and doesn’t replace treatment. This story has not been tested; its method, behavioural activation, has helped depression in studies. In danger? 122 or 911.',[['NICE NG222','https://www.nice.org.uk/guidance/ng222'],['WHO Step-by-Step trial','https://mentalhealth.bmj.com/content/25/e1/e34']]);
+const qr=[["111111101100100010111111101111111","100000101011101011001101001000001","101110100101011010101010101011101","101110101101000001010000001011101","101110100110110011010000101011101","100000100110101111110010101000001","111111101010101010101010101111111","000000001001100111100001100000000","101101110111000111100100001001011","010110001001110011110011001101101","100001100000110000101111100111011","110001000101000100000010100101001","111100110110001001000010110111010","011101011010111000010000110101010","010110110110010010011110001011000","001111000111101000011111011001100","111011111111101000110111011011100","110011011000010110101111111011011","000010101000011101001100000110110","010100000110000101101001110010011","010101111111000011011101100001110","110011010011000010010111001000001","000000100110100011101001101110011","011101010110100110011001100101001","101110100111100001010011111110001","000000001110011110010011100011001","111111101101011000110001101010000","100000101101010110001101100011111","101110100111010000101111111110110","101110101001000101001010000100101","101110101110011110101110001101100","100000100111111101000001101111001","111111101111011001101101001010100"],["111111100100101001100100101111111","100000101010011010100100101000001","101110101001110100011100001011101","101110101011100101011110001011101","101110100101110100111101001011101","100000100011111011000000001000001","111111101010101010101010101111111","000000001000001000001000000000000","100000101110110101010010111001110","110001001110101101111101000011100","000110110110000101000010001010110","000101011011001110110000010111111","000110110001111010011001101100001","111011001101001011111001011100111","001010101011011000101000111101110","110110000000100100010001010111101","101001100111001001011010110110001","100100011011101100011101001001101","100100101000100110010111011101101","010011010100100100000000011011110","011100100101001101101011010111000","101111000111000010011001000110000","100000101001101100000100000011110","101101011101000100101011010111101","111011110000011110001000111111010","000000001101011111111010100010100","111111100110010110000111101010110","100000100001010000000011100011110","101110100101000111000010111111011","101110100101000111111000110110011","101110100011001101110101010110111","100000100001011000101000000110100","111111101001110111011011111100010"],["111111100000101001100100101111111","100000101000011010100100101000001","101110101011110100011100001011101","101110101001100101011110001011101","101110100110110100111101001011101","100000100011111011000000001000001","111111101010101010101010101111111","000000001001001000001000000000000","100000101111110101010010111001110","110011001010101101111101000011100","010111110100000101000010001010110","100110011111001110110000010111111","010000110111111010011001101100001","110010001101101011111001011100111","001010111010011000101000111101110","111110001000100100010001010111101","100001100110001001011010110110001","000100011011111100011101001001101","000110101100110110010111011101101","110000010100101100000000011011110","001111100011001101101011010111000","100110011111101010011001000110000","101100101000101100000100000011110","100101000101100110101011010111101","110011100001011010001000111111010","000000001001011111111010100010100","111111100110000110000111101010110","100000100101011000000011100011110","101110100111010101000010111111011","101110100110001111111000110110011","101110100011001101110101010110111","100000100000111010101000000110100","111111101000110111011011111100010"]];
+const palettes=[
+ ['#132e48','#146967','#ffcd84','#fff5dc','#316f75','#153e50'],
+ ['#481d4f','#a64056','#ffd075','#fff5ea','#943d50','#552245'],
+ ['#101538','#404785','#c1edff','#f4f5ff','#3a407b','#191e46']
+];
+function paint(c,i,topic,names,caption,invite,theme,logo){
+ const [dark,mid,sun,light,far,near]=palettes[theme];
+ const grad=c.createLinearGradient(0,0,120,1920);
+ grad.addColorStop(0,dark);grad.addColorStop(.57,mid);grad.addColorStop(.84,sun);grad.addColorStop(1,near);
+ c.fillStyle=grad;c.fillRect(0,0,1080,1920);
+ function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()}
+ function line(str,y,size,color,width=900,latin=false){
+ c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.direction=i===2||latin?'ltr':'rtl';
+ do{c.font='bold '+size+'px '+(latin||i===2?'Arial, sans-serif':'Agaii, Arial, sans-serif');size--}while(c.measureText(str).width>width&&size>25);
+ c.fillText(str,540,y,width)
+ }
+ for(let j=1;j<=70;j++)dot((j*179)%1060+10,(j*j*31)%350,1+j%3,light+'55');
+ if(logo){c.save();c.beginPath();c.arc(540,255,56,0,Math.PI*2);c.clip();c.drawImage(logo,484,199,112,112);c.restore()}
+ line('Agaii',365,54,light,880,true);
+ line(topic,490,51,sun);
+ line(caption,628,39,light);
+ names.forEach((s,j)=>line(s,names.length===2?751+j*127:805,90,light));
+ dot(540,1230,178,sun);
+ c.strokeStyle=light+'66';c.lineWidth=2;
+ for(let r of [199,224,260]){c.beginPath();c.arc(540,1230,r,Math.PI,Math.PI*2);c.stroke()}
+ function ridge(points,color){c.beginPath();c.moveTo(0,1920);for(const [x,y] of points)c.lineTo(x,y);c.lineTo(1080,1920);c.closePath();c.fillStyle=color;c.fill()}
+ ridge([[0,1100],[112,1188],[222,1120],[405,1260],[575,1190],[682,1220],[858,1060],[965,1155],[1080,1090]],far);
+ ridge([[0,1210],[130,1148],[360,1306],[520,1346],[715,1250],[800,1297],[1080,1130]],near);
+ c.fillStyle=dark;c.beginPath();c.moveTo(0,1300);c.bezierCurveTo(370,1220,670,1520,1080,1260);c.lineTo(1080,1920);c.lineTo(0,1920);c.fill();
+ const rows=qr[i],unit=Math.floor(305/(rows.length+8)),w=unit*rows.length,x=(1080-w)/2,y=1510-w/2;
+ c.fillStyle='white';c.fillRect(x-4*unit,y-4*unit,w+8*unit,w+8*unit);
+ c.fillStyle='#10182a';rows.forEach((row,r)=>[...row].forEach((b,k)=>{if(b==='1')c.fillRect(x+k*unit,y+r*unit,unit,unit)}));
+ line(invite,1710,41,light);
 }
-function session(p){
- const d=D[at],id=C.lang()+'-'+(at+1)+'abc'[part];
- add(p,'p',num(at+1)+'. '+t(d.n)+' · '+t(PART[part]),'lead');
- const total=1+d.a.length+d.b.length+1,pos=part===0?(scr===0?0:scr):part===1?1+d.a.length+scr:total-1,b=add(p,'div','','bar');b.setAttribute('role','progressbar');b.setAttribute('aria-valuemin',0);b.setAttribute('aria-valuemax',total);b.setAttribute('aria-valuenow',pos);b.setAttribute('aria-label',t('پێشکەوتن|التقدم|Progress'));add(b,'i').style.width=pos/total*100+'%';
- const nav=(fn,label,ok=true)=>{const r=add(p,'div','','row'),n=add(r,'button',t(label||'دواتر|التالي|Next'),'b go',fn);n.disabled=!ok;add(r,'button',t('گەڕانەوە|رجوع|Back'),'b',()=>{if(scr>0)scr--;else if(part>0){part--;scr=part===0?d.a.length:d.b.length-1}else at=null;draw(true)});return n};
- if(part===0&&scr===0){
-  add(p,'h2',t('ئەم چەند ڕۆژە مەزاجت چۆن بووە؟|كيف كان مزاجك هذه الأيام؟|How has your mood been these days?'));let n;const hold=add(p,'div');
-  const low=()=>{hold.replaceChildren();const v=st.mood[at],prev=st.mood.slice(0,at).filter(Boolean).pop();if(v===1||prev&&v<=prev-2)C.alert(hold,'ئەم ماوەیە زۆر قورسە دیارە. ئەمە بە چیرۆک بەتەنها چارەسەر ناکرێت. لەگەڵ پزیشک یان کەسێکی متمانەپێکراو قسە بکە. ئەگەر بیر لە مردن یان زیانگەیاندن بە خۆت دەکەیتەوە، ئێستا پەیوەندی بکە.|يبدو أن هذه الفترة صعبة جداً. لا تكفيها قصة وحدها. تحدث مع طبيب أو شخص تثق به. إن كنت تفكر بالموت أو بإيذاء نفسك فاتصل الآن.|This sounds like a very hard time. A story alone isn’t enough for it. Talk to a doctor or someone you trust. If you are thinking about dying or hurting yourself, call now.')};
-  const f=C.scale(p,'١ واتە زۆر خراپ، ٥ واتە باش|١ سيئ جداً، ٥ جيد|1 means very bad, 5 means good',5,['زۆر خراپ|سيئ جداً|Very bad','باش|جيد|Good'],st.mood[at],v=>{st.mood[at]=v;save();low();n.disabled=false});p.append(hold);low();
-  if(at&&st.pick[at-1]!=null){const c=add(p,'div','','card soft');add(c,'b',t('هەنگاوی پێشووت|خطوتك السابقة|Your last step'));add(c,'p',t(D[at-1].do[st.pick[at-1]]));add(c,'p',t('تەنانەت جارێکیش هەژمار دەکرێت. ئەگەر نەکرا، هەنگاوەکە زۆر گەورە بوو، نەک تۆ لاواز بیت.|حتى مرة واحدة تُحسب. إن لم تحدث فالخطوة كانت كبيرة، لا أنك ضعيف.|Even once counts. If it didn’t happen, the step was too big, not you too weak.'))}
-  n=nav(()=>{scr=1;draw(true)},'چیرۆکەکە دەست پێ بکە|ابدأ القصة|Start the story',!!st.mood[at]);return}
- if(window.STORY_VOICE.includes(id)&&(part===0?scr===1:scr===0)){const a=add(p,'audio');a.controls=true;a.preload='none';a.src='audio/story/'+id+'.mp3';a.setAttribute('aria-label',t('گوێ بگرە|استمع|Listen'))}
- if(part===0){p.insertAdjacentHTML('beforeend',PIC(at*3+scr-1));const c=add(p,'div','','card big');add(c,'h2',t(d.n));add(c,'p',t(d.a[scr-1]));nav(()=>{if(scr<d.a.length)scr++;else{part=1;scr=0}draw(true)})}
- else if(part===1){const c=add(p,'div','','card soft big');add(c,'h2',t(['بۆچی وایە؟|لماذا؟|Why is that?','چی بکەیت؟|ماذا تفعل؟|What can you do?'][scr]));add(c,'p',t(d.b[scr]));nav(()=>{if(scr<d.b.length-1)scr++;else{part=2;scr=0}draw(true)})}
- else{add(p,'h2',t('هەنگاوی تۆ تا بەشی داهاتوو|خطوتك حتى الجزء القادم|Your step until the next part'));let n;C.choose(p,d.do,st.pick[at]??null,k=>{st.pick[at]=k;save();n.disabled=false});add(p,'p',t(d.c),'say');n=nav(()=>{if(at===st.done){st.done++;st.last=today()}save();early=false;const k=at;at=null;draw(true);const c=document.createElement('div');c.className='card soft';c.setAttribute('role','status');c.textContent=k<4?t('ئەم بەشەت تەواو کرد. چوار ڕۆژ هەنگاوەکەت تاقی بکەوە و بگەڕێوە.|أكملت هذا الجزء. جرّب خطوتك أربعة أيام ثم عد.|You finished this part. Try your step for four days, then come back.'):t('گەیشتیتە کۆتایی. پلانەکەت لە شوێنێک دابنێ کە بیبینیت.|وصلت إلى النهاية. ضع خطتك حيث تراها.|You reached the end. Put your plan where you can see it.');$('app').querySelector('h1').after(c)},'تەواو|انتهيت|Finish',st.pick[at]!=null)}
-}
-/* ?script=1 lists every line with its file name, for the person who records the voice */
-function script(p){add(p,'h1',t('دەقی تۆمارکردن|نص التسجيل|Recording script'));add(p,'p',t('هەر بەشێک یەک فایلی MP3. بە هێمنی بخوێنەرەوە و لە نێوان بڕگەکاندا دوو چرکە بوەستە.|ملف MP3 لكل جزء. اقرأ بهدوء وتوقف ثانيتين بين الفقرات.|One MP3 file for each part. Read calmly and pause two seconds between paragraphs.'));D.forEach((d,k)=>['a','b'].forEach(x=>{const c=add(p,'div','','card');const h=add(c,'h2',C.lang()+'-'+(k+1)+x+'.mp3');h.dir='ltr';add(c,'b',num(k+1)+'. '+t(d.n));d[x].forEach(s=>add(c,'p',t(s)))}))}
-function draw(m){const p=$('app');p.replaceChildren();if(new URLSearchParams(location.search).get('script'))script(p);else if(at===null)hub(p);else session(p);if(m)C.show()}
-C.start(NAME,()=>draw(false));
+window.storyCard=(box,i,topic,names)=>{
+ const t=s=>s.split('|')[i];
+ let theme=0,version=0,file=null,url='';
+ const elem=(tag,parent,label)=>{const e=document.createElement(tag);if(label)e.textContent=label;parent.append(e);return e};
+ const holder=elem('div',box);holder.className='story23';
+ const view=elem('img',holder);view.alt='';
+ const controls=elem('div',holder),label=elem('label',controls),show=elem('input',label);show.type='checkbox';show.checked=true;
+ label.append(t('ئەنجامەکەم پیشان بدە|إظهار نتيجتي|Show my result'));
+ const note=elem('small',controls,t('وەڵام و خاڵەکانت لە وێنەکەدا نین. کۆدەکە ڕاهێنانەکە دەکاتەوە.|لا تتضمن الصورة إجاباتك أو درجاتك. يفتح الرمز التمرين.|The image leaves out answers and scores. The code opens the activity.'));
+ const choices=elem('div',controls);choices.className='themes23';
+ const buttons=['چیا|جبال|Mountain','ئێوارە|غروب|Sunset','شەو|ليل|Night'].map((s,j)=>{
+ const b=elem('button',choices,t(s));b.style.setProperty('--swatch',palettes[j][1]);b.onclick=()=>{theme=j;build()};return b
+ });
+ const save=elem('a',controls,t('داگرتنی وێنە|تنزيل الصورة|Download PNG'));save.download='Agaii-story.png';
+ const share=elem('button',controls,t('هاوبەشکردن|مشاركة|Share image'));
+ const status=elem('small',controls);status.setAttribute('role','status');
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+ const logo=new Image();logo.src='bloom.svg';
+ const ready=Promise.all([document.fonts.load('bold 54px Agaii').catch(()=>null),logo.decode().catch(()=>null)]);
+ function clear(){if(url)URL.revokeObjectURL(url);url='';file=null;save.hidden=share.hidden=true;view.hidden=true;view.removeAttribute('src');save.removeAttribute('href')}
+ const observer=new MutationObserver(()=>{if(!box.isConnected){version++;clear();observer.disconnect()}});
+ observer.observe(document.getElementById('panel'),{childList:true,subtree:true});
+ async function build(){
+ const v=++version;clear();status.textContent='';
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===theme)));
+ try{
+ await ready;if(v!==version)return;
+ const title=show.checked?t('ئەنجامەکەم|نتيجتي|My result'):t('چوار بارودۆخ|أربعة مواقف|Four everyday situations');
+ const lines=show.checked?names:[t('خۆت بناسە|اكتشف نفسك|Discover Yourself')];
+ const invite=t('کۆدەکە بسکێنە و تاقی بکەرەوە|امسح الرمز وجرّب بنفسك|Scan to try it yourself');
+ paint(canvas.getContext('2d'),i,topic,lines,title,invite,theme,logo.naturalWidth?logo:null);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(v!==version)return;
+ view.alt=[topic,title,...lines,invite].join(' · ');url=URL.createObjectURL(blob);
+ view.src=save.href=url;view.hidden=save.hidden=false;
+ if(navigator.share&&navigator.canShare&&typeof File==='function'){
+ file=new File([blob],save.download,{type:'image/png'});
+ try{share.hidden=!navigator.canShare({files:[file]})}catch{share.hidden=true}
+ }
+ status.textContent=t('ئەگەر پێویست بوو پەنجە لەسەر وێنەکە بگرە بۆ پاشەکەوتکردن.|يمكنك الضغط مطولاً على الصورة لحفظها.|You can also press and hold the image to save it.')
+ }catch{status.textContent=t('وێنەکە دروست نەبوو. ڕەنگێکی تر تاقی بکەرەوە.|تعذّر إنشاء الصورة. جرّب لوناً آخر.|Image unavailable. Try another theme.')}
+ }
+ share.onclick=async()=>{if(!file)return;try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')status.textContent=t('تکایە وێنەکە دابگرە.|نزّل الصورة أولاً.|Download the image to share it instead.')}};
+ show.onchange=build;build()
+};
 })();
