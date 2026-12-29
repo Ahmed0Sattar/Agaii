@@ -42,9 +42,9 @@ const groups=[
   [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە و سترۆپ|لغز يومي وستروب|Daily puzzle & Stroop sprint'],
   [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','٨ ڕاهێنانی مێشک|٨ تدريبات للذاكرة والتركيز|8 focused brain drills'],
   [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، فێڵی بینین و بڕیار|دماغ ثلاثي الأبعاد وخدع بصرية|3D brain, illusions & choice']]],
- ['پۆدکاست و دەنگی ئارام|البودكاست والصوتيات الهادئة|Podcasts & Calm Audio',[
-  [media+'#podcast','ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio','١٠ ئەڵقە و ڕاهێنانی دەنگی|١٠ حلقات وجلسات صوتية|10 episodes & guided sessions'],
-  [media+'#relax','تێکەڵکەری دەنگی ئارام|مازج الأصوات الهادئة|Calm Sound Mixer','٤ چینی دەنگ بەبێ ئینتەرنێت|٤ طبقات صوتية بلا إنترنت|4 offline ambient layers']]],
+ ['ڤیدیۆ-پۆدکاست و دەنگی ستۆدیۆ|البودكاست المرئي وصوتيات الاستوديو|Visual Video Podcasts & Studio Audio',[
+  [media+'#podcast','ستۆدیۆی ڤیدیۆ-پۆدکاست|استوديو البودكاست المرئي|Visual Video Podcast Studio','١٨ ئەڵقەی ڤیدیۆیی بۆ هەموو بابەتەکان (بێ دەنگی ڕۆبۆتی)|١٨ حلقة مرئية لكل المواضيع (بلا صوت روبوتي)|18 HD visual video episodes across all topics'],
+  [media+'#relax','تێکەڵکەری دەنگی ستۆدیۆ|مازج الاستوديو الصوتي|5-Layer Studio Sound Mixer','٥ چینی دەنگی گەرمی ستۆدیۆ بەبێ ئینتەرنێت|٥ طبقات استوديو دافئة بلا إنترنت|5 offline mastered acoustic soundscape layers']]],
  ['کۆرس و خوێندن|الدورات والدراسة|Courses & Study',[
   [page('start'),'کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?','ڕێنیشاندەری یەک خولەک|دليل الدقيقة|A one-minute guide'],
   [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],

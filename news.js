@@ -105,30 +105,46 @@ function setStatus(msg){
   if(el)el.textContent=msg;
 }
 
-// Soft Web Audio chime for audio briefing transitions
+// Warm studio harmonic bell chime for calm visual briefing transitions (zero robotic TTS)
 let audioCtx=null;
 function playChime(){
   try{
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!audioCtx)audioCtx=new Ctx();
     if(audioCtx.state==='suspended')audioCtx.resume();
-    const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),g=audioCtx.createGain();
-    osc.type='sine';osc.frequency.setValueAtTime(528,now);osc.frequency.exponentialRampToValueAtTime(660,now+.22);
-    g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.07,now+.03);g.gain.exponentialRampToValueAtTime(.001,now+.35);
-    osc.connect(g);g.connect(audioCtx.destination);
-    osc.start(now);osc.stop(now+.38);
+    const now=audioCtx.currentTime;
+    [528,792].forEach((hz,idx)=>{
+      const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(hz,now);
+      g.gain.setValueAtTime(.0005,now);
+      g.gain.linearRampToValueAtTime(idx?0.025:0.065,now+.04);
+      g.gain.exponentialRampToValueAtTime(.0005,now+(idx?1.0:1.7));
+      osc.connect(g);g.connect(audioCtx.destination);
+      osc.start(now);osc.stop(now+1.8);
+    });
   }catch{}
 }
 
-// Built-in Audio News Briefing Engine (Web Speech API)
+// Calm Visual Auto-Briefing Player (Timed spotlight + studio chime, zero robotic voice)
 const RATES=[0.85,1,1.25];
-let rateIdx=1,audioQueue=[],audioIdx=0,audioPlaying=false,audioPaused=false;
+let rateIdx=1,audioQueue=[],audioIdx=0,audioPlaying=false,audioPaused=false,briefTimer=null;
 
 function stopAudio(){
   audioPlaying=false;audioPaused=false;
-  try{window.speechSynthesis?.cancel()}catch{}
+  clearTimeout(briefTimer);briefTimer=null;
   $('nwAudioBar').hidden=true;
   $('nwAudioBar').classList.remove('paused');
+}
+function scheduleNextBrief(){
+  clearTimeout(briefTimer);
+  if(!audioPlaying||audioPaused)return;
+  const ms=Math.round(12000/RATES[rateIdx]);
+  briefTimer=setTimeout(()=>{
+    if(!audioPlaying||audioPaused)return;
+    audioIdx++;
+    if(audioIdx<audioQueue.length)speakCurrent();
+    else stopAudio();
+  },ms);
 }
 function speakCurrent(){
   if(!audioPlaying||audioIdx>=audioQueue.length){stopAudio();return}
@@ -136,30 +152,12 @@ function speakCurrent(){
   $('nwAudioBar').hidden=false;
   $('nwAudioBar').classList.toggle('paused',audioPaused);
   $('nwAudioTitle').textContent=t(item.title);
-  $('nwAudioMeta').textContent=t('هەواڵی |خبر |Story ')+digits(audioIdx+1)+' / '+digits(audioQueue.length)+' · '+item.source;
+  $('nwAudioMeta').textContent=t('هەواڵی |خبر |Story ')+digits(audioIdx+1)+' / '+digits(audioQueue.length)+' · '+t(item.apply);
   $('nwAudioPlay').textContent=audioPaused?t('▶ بەردەوامبوون|▶ متابعة|▶ Resume'):t('⏸ وەستان|⏸ إيقاف مؤقت|⏸ Pause');
   $('nwAudioNext').textContent=t('⏭ هەواڵی دواتر|⏭ الخبر التالي|⏭ Next');
   $('nwAudioRate').textContent=RATES[rateIdx]+'×';
-
-  if(!('speechSynthesis' in window)){
-    setStatus(t('ئەم وێبگەڕە خوێندنەوەی دەنگی نییە — دەتوانیت کورتەی ٦٠ چرکەیی بخوێنیتەوە.|هذا المتصفح لا يدعم القراءة الصوتية.|Speech synthesis is not available in this browser.'));
-    return;
-  }
-  try{window.speechSynthesis.cancel()}catch{}
   playChime();
-  const text=t(item.title)+'. '+t(item.found)+' '+t(item.apply);
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=langIdx===2?'en-US':langIdx===1?'ar-SA':'ckb';
-  u.rate=RATES[rateIdx];
-  u.onend=()=>{
-    if(audioPlaying&&!audioPaused){
-      audioIdx++;
-      if(audioIdx<audioQueue.length)speakCurrent();
-      else stopAudio();
-    }
-  };
-  u.onerror=()=>{};
-  try{window.speechSynthesis.speak(u)}catch{}
+  scheduleNextBrief();
 }
 
 function startAudioBriefing(){
@@ -681,7 +679,7 @@ $('nwRemindBtn').onclick=()=>window.agaiiRemindCenter?.open({lang:curLang()});
 $('nwAudioPlay').onclick=()=>{
   if(!audioPlaying)return;
   audioPaused=!audioPaused;
-  try{if(audioPaused)window.speechSynthesis?.pause();else window.speechSynthesis?.resume()}catch{}
+  if(audioPaused)clearTimeout(briefTimer);else scheduleNextBrief();
   $('nwAudioBar').classList.toggle('paused',audioPaused);
   $('nwAudioPlay').textContent=audioPaused?t('▶ بەردەوامبوون|▶ متابعة|▶ Resume'):t('⏸ وەستان|⏸ إيقاف مؤقت|⏸ Pause');
 };

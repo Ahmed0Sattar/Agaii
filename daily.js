@@ -47,13 +47,13 @@ box=>{
  add(box,'button',t('هەنگاوێکی تر پیشان بدە|اقترح خطوة أخرى|Suggest another'),'plain',()=>{turn++;draw();$('heading').focus({preventScroll:true})});
 },
 box=>{
- const [id,title,text,audio]=at(stories,day);
+ const [id,title,text,epNum]=at(stories,day);
  const top=add(box,'div','','storyTop');top.append(topicArt(id));const words=add(top,'div');
  add(words,'small',t('چیرۆکی ئەمڕۆ|قصة اليوم|Today’s story'));heading(words,t(title));
- if(audio){
- const a=add(box,'audio');a.controls=true;a.preload='none';a.src=audio;a.dir='ltr';a.setAttribute('aria-label',title.split('|')[0]);
- const note=add(box,'small',t('دەنگی دەستکرد بە سۆرانی|صوت اصطناعي بالسورانية|AI narration in Sorani'));
- a.onerror=()=>{a.hidden=true;note.textContent=t('دەنگ بەردەست نییە. دەقەکە بخوێنەوە.|الصوت غير متاح. يمكنك قراءة النص.|Audio unavailable. You can read the story.')}
+ if(Number.isInteger(epNum)){
+ const mPage=['media.html','ar-media.html','en-media.html'][i];
+ const watch=add(box,'a','🎬 '+t('بینینی ڤیدیۆی ئەم چیرۆکە لە ستۆدیۆ|شاهد فيديو هذه القصة في الاستوديو|Watch the visual video for this story'),'plain');
+ watch.href=mPage+'#episode-'+epNum;
  }
  add(box,'p',text[i],'story');
  next(box,t('پرسیاری ئەمڕۆ|سؤال اليوم|Today’s question'));

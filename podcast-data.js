@@ -1,244 +1,511 @@
-// Agaii Podcast Studio — 4 Series, 10 Complete Trilingual Episodes
-// Audio: 3 Sorani MP3s, 3 English MP3s, 4 Interactive Guided Audio Sessions (Web Audio + Ambient Beds)
-window.agaiiPodcasts={
-  series:[
-    {id:'all',name:'هەموو|الكل|All'},
-    {id:'mp3',name:'🎧 دەنگی MP3|🎧 ملفات MP3|🎧 Recorded Audio'},
-    {id:'boundaries',name:'پەیوەندی و سنوور|العلاقات والحدود|Boundaries'},
-    {id:'calm',name:'ئارامی و پڕبیری|الهدوء والتفكير|Calm & Mind'},
-    {id:'sleep',name:'خەو و شەو|النوم والليل|Sleep'},
-    {id:'study',name:'سەرنج و خوێندن|التركيز والدراسة|Focus & Study'}
+// Agaii Visual Video & Podcast Studio — 6 Series, 18 All-Topic Trilingual Visual Episodes
+// Covers every major psychology & psychiatry topic in Sorani Kurdish (ckb), Arabic (ar), and English (en).
+// Zero robotic TTS: paired with Studio Acoustic Soundscapes & 60fps 16:9 HD Visual Video Cinema Engine.
+window.agaiiPodcasts = {
+  series: [
+    { id: 'all', name: 'هەموو (١٨)|الكل (١٨)|All Topics (18)' },
+    { id: 'anxiety', name: '🌊 نیگەرانی و پانیک|🌊 القلق والهلع|🌊 Anxiety & Panic' },
+    { id: 'mood', name: '🌅 خەمۆکی و سوتان|🌅 الاكتئاب والاحتراق|🌅 Mood & Burnout' },
+    { id: 'sleep', name: '🌙 خەو و شەو|🌙 النوم والليل|🌙 Sleep & Night' },
+    { id: 'clinical', name: '🧭 وەسواس، تروما و شەرم|🧭 الوسواس والصدمة والخجل|🧭 OCD, Trauma & Social' },
+    { id: 'relations', name: '💬 پەیوەندی و خێزان|💬 العلاقات والأسرة|💬 Relations & Family' },
+    { id: 'brain', name: '⚡ مێشک، ADHD و دەرمان|⚡ الدماغ وADHD والطب النفسي|⚡ Brain, Study & Psychiatry' }
   ],
-  episodes:[
+  episodes: [
     {
-      id:'ep-1',series:'boundaries',art:5,duration:'0:35',audio:'sorani0.mp3',audioLang:'ckb',
-      title:'پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes',
-      summary:'چۆن پێش بەڵێن‌دان کەمێک کات وەربگریت و بە ڕێزەوە سنوورێکی تەندروست دابنێیت.|كيف تطلب مهلة قصيرة قبل أن توافق وتضع حدوداً لطيفة وواضحة.|How to buy a short pause before agreeing and set respectful boundaries without guilt.',
-      script:[
-        'هاوڕێیەکت پێت دەڵێت، ئەمشەو دەتوانیت یارمەتیم بدەیت؟ هێشتا بیرت لە کارەکانی خۆت نەکردووەتەوە، کە دەڵێیت بەڵێ. جارێکی تر، کەمێک کات بە خۆت بدە. بڵێ، با سەیری بەرنامەکەم بکەم، تا کاتژمێر شەش وەڵامت دەدەمەوە. ئەگەر ئەمشەو نەتتوانی، دەتوانیت بڵێیت، ئەمشەو کاتم نییە، بەڵام سبەی نیو کاتژمێرم هەیە. ئەگەر سبەیش کاتت نییە، پێویست ناکات بەڵێن بدەیت.',
-        'يسألك صديق إن كنت تستطيع مساعدته الليلة. تقول نعم قبل أن تتذكر التزاماتك. في المرة القادمة، امنح نفسك وقتاً. قل له «دعني أراجع جدولي وأرد عليك بحلول السادسة». إذا لم تستطع الليلة، يمكنك أن تقول «لست متفرغاً الليلة، لكن لدي نصف ساعة غداً». وإن لم يكن لديك وقت غداً أيضاً، فلا داعي لأن تعده بذلك.',
-        'A friend asks for help tonight. You say yes before you’ve thought about your own plans. Next time, give yourself a moment. Try “Let me check my schedule. I’ll get back to you by six.” If tonight won’t work, you could say “I can’t tonight, but I have half an hour tomorrow.” If tomorrow is full too, you can leave out that offer.'
+      id: 'ep-1', series: 'anxiety', visual: 'horizon', palette: ['#072636', '#0e4d5e', '#5be3d4'], soundPreset: 'rainChords', durationSec: 120, duration: '2:00',
+      topics: 'anxiety overthinking reframe cbt message نیگەرانی لێکدانەوە بیرکردنەوە قلق تفكير',
+      title: 'نامەیەکی بێ وەڵام — کامێراکەت چی دەبینی؟|رسالة بلا رد — ماذا ترى الكاميرا؟|An Unanswered Message — Camera vs. Anxious Mind',
+      summary: 'چۆن لە ٣٠ چرکەدا ڕووداوی ڕاستی جیابکەیتەوە لەو چیرۆکە ترسناکەی مێشکی نیگەران دروستی دەکات.|كيف تفصل الحقيقة الموضوعية عن القصة التي يؤلّفها الذهن القلق خلال لحظات.|Separate what a video camera could actually record from the worst-case story an anxious brain writes.',
+      scenes: [
+        ['0:00', 'بێدەنگیی شاشە|صمت الشاشة|The Silent Screen',
+          'بەیانی نامەیەکت نارد و شەش کاتژمێرە وەڵام نەهاتووە.|أرسلت رسالة صباحاً ومضت ست ساعات بلا رد.|You sent a message this morning. Six hours later, the screen is still blank.',
+          'مێشک حەزی لە بێدەنگی نییە — یەکسەر دەڵێت: «لێم تووڕەیە».|الدماغ يكره الفراغ — فيهمس فوراً: «لا بد أنه غاضب مني».|Anxious brains hate silence — and rush to whisper: “They must be angry with me.”'],
+        ['0:30', 'تاقیکردنەوەی کامێرا|اختبار الكاميرا|The Camera Check',
+          'چیرۆکەکە بە چاوی کامێرایەک بڵێرەوە: تەنها ئەوەی دەبینرێت.|اروِ القصة بعين كاميرا محايدة: فقط ما يمكن تسجيله.|Retell the story like a neutral camera: only what could actually be filmed.',
+          '«نامەم نارد. هێشتا وەڵام نەهاتووەتەوە.» هیچ تووڕەیییەک لەسەر شاشە نییە.|«أرسلت رسالة. لم يصل رد بعد.» لا يوجد غضب ظاهر على الشاشة.|“I sent a text. No reply has arrived yet.” A camera cannot film anger on a blank screen.'],
+        ['1:00', 'سێ ئەگەری ئاسایی|ثلاثة احتمالات عادية|Three Ordinary Possibilities',
+          '١) سەرقاڵی کار یان خوێندنە. ٢) مۆبایلەکەی شەحنی نەماوە. ٣) ماندووە و دەیەوێت دواتر بە ئارامی وەڵام بداتەوە.|١) مشغول جداً. ٢) هاتفه بلا شحن. ٣) متعب ويريد الرد بهدوء لاحقاً.|1) Busy at work. 2) Dead battery. 3) Tired and saving energy to reply warmly later.',
+          'مێشک پێویستی بە دوو ئەگەری سادە هەیە بۆ ئەوەی فشار دابەزێت.|إضافة احتمالين عاديين يخفض التوتر فوراً.|Offering two ordinary explanations lowers emotional tension immediately.'],
+        ['1:30', 'بۆشایییەکە بە کراوەیی بهێڵەرەوە|اترك التفسير مفتوحاً|Leave the Space Open',
+          'پێویست ناکات تا دەپرسیت، بڕیار بدەیت.|لست مضطراً لحسم القصة قبل أن تسأل وتعرف الحقيقة.|You don’t have to decide the ending before you have real facts.',
+          'هەناسەیەکی هێمن بدە و بگەڕێوە بۆ کاری ئێستات.|خذ نفساً هادئاً وعد لحاضرك بسلام.|Take one slow breath and return your attention to the present moment.']
       ],
-      segments:[
-        ['0:00','بۆچی یەکسەر دەڵێین بەڵێ؟|لماذا نوافق فوراً؟|Why we say yes on autopilot','زۆرجار لە ترسی ئەوەی کەسەکە دڵگران نەبێت، پێش سەیرکردنی وزە و کاتی خۆمان بەڵێن دەدەین.|كثيراً ما نوافق خوفاً من إحراج الآخر قبل التحقق من وقتنا وطاقتنا.|Out of habit or fear of disappointing someone, we commit before checking our actual energy.'],
-        ['0:12','ڕستەی کڕینی کات|عبارة كسب الوقت|The pause phrase','«با سەیری بەرنامەکەم بکەم، تا شەش وەڵامت دەدەمەوە» کاتت پێ دەدات بەبێ ڕەتکردنەوەی توند.|«دعني أراجع جدولي وأرد عليك» تمنحك مهلة هادئة دون رفض قاسٍ.|“Let me check my schedule and get back to you” creates breathing room without sounding cold.'],
-        ['0:24','بژاردەی ڕوون و بەڕێز|بديل واضح ولطيف|A respectful alternative','ئەگەر کاتت نەبوو، تەنها ئەوە پێشکەش بکە کە بەڕاستی لە تواناتدایە.|إن لم يتسع وقتك، اعرض فقط ما تستطيع الالتزام به فعلاً.|Offer only the time you genuinely have — or politely leave out the extra promise.']
+      takeaways: [
+        'جیاکردنەوەی «ڕووداو» لە «لێکدانەوە» نیوەی فشاری نیگەرانی دادەبەزێنێت.|فصل «الحدث» عن «التفسير» يخفض نصف حدة القلق فوراً.|Separating facts from interpretations rapidly cuts anxiety intensity.',
+        'بێدەنگیی کەسانی تر زیاتر پەیوەندی بە ڕۆژی ئەوانەوە هەیە نەک تۆ.|صمت الآخرين يتعلق بيومهم أكثر مما يتعلق بك.|Someone else’s silence usually reflects their day, not your worth.',
+        'پێش کاردانەوە، هەمیشە دوو ئەگەری ئاسایی بنووسە.|اكتب احتمالين عاديين دائماً قبل أن تتصرف بدافع القلق.|Always name two ordinary explanations before reacting.'
       ],
-      takeaways:[
-        'داواکردنی کات بۆ بیرکردنەوە ڕەتکردنەوە نییە، ڕێزگرتنە لە خۆت و بەرامبەریش.|طلب مهلة للتفكير ليس رفضاً، بل احترام لوقتك وللآخر.|Asking for time to think is not rejection — it respects both your time and theirs.',
-        'سنوورێکی ڕوون زۆر باشترە لە بەڵێنێک کە بە ماندوویی یان تووڕەییەوە جێبەجێ دەکرێت.|حدٌّ واضح أفضل من وعد تنفذه بإرهاق أو ضيق.|A clear boundary beats a resentful yes.',
-        'ئەگەر سبەیش کاتت نییە، پێویست ناکات بە زۆر بەدیل پێشکەش بکەیت.|إذا كان الغد ممتلئاً أيضاً فلا يلزم تقديم بديل.|If tomorrow is full too, you do not have to over-promise.'
-      ],
-      action:{href:'say.html',label:'دەربڕینە ئامادەکان لە «چی بڵێم؟»|عبارات جاهزة في «ماذا أقول؟»|Ready scripts in “What should I say?”'},
-      quote:'«با سەیری بەرنامەکەم بکەم، تا شەش وەڵامت دەدەمەوە.»|«دعني أراجع جدولي وأرد عليك بحلول السادسة.»|“Let me check my schedule. I’ll get back to you by six.”',
-      recall:['چۆن کات بۆ بیرکردنەوە داوا دەکەیت؟|كيف تطلب مهلة للتفكير؟|How could you ask for time to think?','با بەرنامەکەم ببینم، تا شەش وەڵامت دەدەمەوە.|دعني أراجع جدولي وأرد عليك بحلول السادسة.|Let me check my schedule. I’ll get back to you by six.']
+      action: { href: 'thought.html', label: 'تاقیکردنەوەی بیرێک (CBT)|فحص فكرة (CBT)|Test a Thought (3-Min CBT)' },
+      quote: '«ئەمڕۆ کامێراکەت تەنها چی دەبینی؟»|«ماذا كانت الكاميرا سترى فعلاً اليوم؟»|“What would a neutral camera actually have recorded today?”',
+      recall: ['ڕووداوی ڕاستی کامێراکە کامەیە؟|ما الحقيقة التي تسجلها الكاميرا هنا؟|What is the camera-only fact?', 'نامەم نارد و هێشتا وەڵام نەهاتووەتەوە.|أرسلت رسالة ولم يصل رد بعد.|I sent a message and have no reply yet.']
     },
     {
-      id:'ep-2',series:'boundaries',art:1,duration:'0:32',audio:'sorani1.mp3',audioLang:'ckb',
-      title:'سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?',
-      summary:'چۆن بە زیادکردنی دوو وردەکاریی بچووک، پەیوەندی و سوپاسگوزاریت قووڵتر بکەیت.|كيف تعمّق الامتنان والعلاقات بإضافة تفصيلين صغيرين لكلمة شكراً.|How adding two concrete details turns a quick “thanks” into genuine connection.',
-      script:[
-        'ئەمڕۆ کێ کارێکی بچووکی بۆ کردی؟ ڕەنگە هاوڕێیەکت لە وانەدا شوێنێکی بۆ گرتبیت. دەتوانیت تەنها بڵێیت سوپاس. بەڵام ئەم جارە دوو شت زیاد بکە. چی کرد؟ چ سوودێکی بۆ تۆ هەبوو؟ بۆ نموونە، سوپاس کە شوێنت بۆ گرتم. کاتێک درەنگ گەیشتم، زوو دانیشتم و توانیم گوێ لە وانەکە بگرم. ئێستا نۆرەی تۆیە. دەتەوێت سوپاسی کێ بکەیت؟',
-        'من قدّم لك خدمة صغيرة اليوم؟ ربما حجز لك صديق مقعداً في المحاضرة. يمكنك أن تكتفي بكلمة شكراً. جرّب هذه المرة إضافة شيئين. ماذا فعل؟ وكيف أفادك؟ مثلاً «شكراً لأنك حجزت لي مقعداً. وصلت متأخراً واستطعت أن أجلس فوراً وأتابع المحاضرة». الآن دورك. من تريد أن تشكر؟',
-        'Who did something small for you today? Maybe a friend saved you a seat in class. You could simply say thanks. This time, add two details. What did they do? How did it help? “Thanks for saving me a seat. I arrived late and could sit down straight away and follow the lecture.” Your turn. Who would you like to thank?'
+      id: 'ep-2', series: 'anxiety', visual: 'ripples', palette: ['#0a2538', '#154d63', '#7de2d1'], soundPreset: 'oceanLullaby', durationSec: 150, duration: '2:30',
+      topics: 'panic attack heart racing breathing adrenaline پانیک هێرشی پانیک دڵەکوتە هلع خفقان',
+      title: 'لە ناو هێرشی پانیکدا — بۆچی شەپۆلەکە هەمیشە دادەبەزێت؟|داخل نوبة الهلع — لماذا تنخفض الموجة تلقائياً؟|Inside a Panic Attack — Why the Adrenaline Wave Always Falls',
+      summary: 'تێگەیشتنی زانستی لە دڵەکوتە و هەناسەبڕکێ و ڕێگەی سەلامەت بۆ تێپەڕاندنی شەپۆلەکە بێ ترس لە ترس.|فهم بيولوجيا الخفقان وضيق النفس، وكيف تعبر الموجة بأمان دون خوف من الهلع.|Understand the biology of adrenaline surges and ride out a panic wave safely without feeding fear of fear.',
+      scenes: [
+        ['0:00', 'زەنگی ئاگادارکردنەوەی هەڵە|إنذار حريق كاذب|A False Fire Alarm',
+          'دڵت خێرا لێ دەدات، سەرت دەسووڕێتەوە و هەست دەکەیت هەوات کەمە.|يتسارع نبضك، تشعر بدوار وضيق نفس مفاجئ.|Your heart pounds, dizziness hits, and your chest feels tight.',
+          'ئەمە مەترسیی دڵ نییە — زەنگی پاراستنی جەستەیە کە بە هەڵە لێی داوە.|هذه ليست سكتة قلبية — بل جهاز الإنذار الطبيعي في جسمك انطلق بالخطأ.|This isn’t your heart failing — it’s your body’s smoke alarm firing without a fire.'],
+        ['0:38', 'یاسای فیزیای ئەدرینالین|فيزياء الأدرينالين|The Physics of Adrenaline',
+          'هێرشی پانیک ناتوانێت بە بێکۆتایی بەرز بێتەوە — لە چەند خولەکێکدا دەگاتە لووتکە.|لا تستطيع نوبة الهلع الصعود للأبد — فهي تبلغ ذروتها خلال دقائق.|A panic surge cannot climb forever — it naturally peaks within minutes.',
+          'سیستەمی هێورکەرەوەی جەستەت بە شێوەیەکی خۆکار برێک دەگرێت و دایدەبەزێنێت.|الجهاز العصبي اللاودي يضغط المكابح تلقائياً ويبدأ بتهدئة النبض.|Your parasympathetic brake automatically kicks in and brings your pulse back down.'],
+        ['1:15', 'شەپۆلسواری لە جیاتی شەڕکردن|ركوب الموجة لا مقاومتها|Surfing Instead of Fighting',
+          'شەڕکردن لەگەڵ ترسەکە ئەدرینالینی زیاتر دەڕێژێت.|مقاومة الأعراض بشدة ترسل إشارة خطر جديدة فتزيد الأدرينالين.|Fighting the sensation tells your brain “I really am in danger,” releasing more adrenaline.',
+          'قاچەکانت بە زەوییەوە جێگیر بکە، شانت دابەزێنە و بڵێ: «ئەمە ناخۆشە، بەڵام مەترسیدار نییە».|ثبّت قدميك، أنزل كتفيك، وقل: «هذا مزعج لكنه غير خطير وسيمرّ».|Plant your feet, drop your shoulders, and say: “Uncomfortable, not dangerous — it will pass.”'],
+        ['1:52', 'درێژکردنی هەناسەدانەوە|إطالة الزفير|Lengthen the Exhale',
+          '٤ چرکە بە نەرمی هەناسە بکێشە… و ٦ چرکە بە هێواشی بیدەرەوە.|شهيق لطيف لـ ٤ ثوانٍ… وزفير بطيء لـ ٦ ثوانٍ.|Breathe in gently for 4 seconds… and let a slow exhale flow out for 6.',
+          'هەر هەناسەدانەوەیەکی درێژ بە مێشکت دەڵێت: مەترسی کۆتایی هات.|كل زفير أطول يخبر قلبك وعقلك: الخطر انتهى.|Every longer exhale signals your nervous system that the coast is clear.']
       ],
-      segments:[
-        ['0:00','جیاوازیی سوپاسی گشتی و ورد|الفرق بين الشكر العام والدقيق|Generic vs specific thanks','وشەی سوپاس جوانە، بەڵام وردەکاری نیشان دەدات کە بەڕاستی هەوڵەکەیت بینیوە.|كلمة شكراً جميلة، لكن التفاصيل تُشعر الآخر بأنك لاحظت جهده فعلاً.|Specific gratitude shows the other person their effort was truly noticed.'],
-        ['0:12','یاسای دوو وردەکاری|قاعدة التفصيلين|The two-detail habit','١) بە دیاریکراوی چی کرد؟ ٢) چۆن ڕۆژەکەی بۆ تۆ ئاسانتر کرد؟|١) ماذا فعل بالضبط؟ ٢) كيف سهّل ذلك يومك؟|1) What exact action did they take? 2) How did it help your day?'],
-        ['0:24','نۆرەی تۆیە ئەمڕۆ|دورك اليوم|Your turn today','یەک نامەی کورت بۆ کەسێکی نزیک بنێرە و هەردوو وردەکارییەکە بنووسە.|أرسل رسالة قصيرة لشخص قريب تذكر فيها التفصيلين.|Text one person today using both details.']
+      takeaways: [
+        'پانیک زۆر ترسناک دەردەکەوێت، بەڵام شەپۆلێکی کاتییە و تێدەپەڕێت.|نوبة الهلع مخيفة الإحساس، لكنها موجة أدرينالين مؤقتة تنتهي تلقائياً.|Panic feels terrifying, yet it is a temporary adrenaline wave that always resolves.',
+        'بورانەوە لە پانیکدا زۆر دەگمەنە چونکە پەستانی خوێن کەمێک بەرز دەبێتەوە.|الإغماء أثناء الهلع نادر جداً لأن ضغط الدم يرتفع قليلاً لا ينخفض.|Fainting is rare during panic because blood pressure rises slightly.',
+        'ئەگەر بۆ یەکەم جار ئازاری سنگت هەیە، پشکنینی پزیشکیی گشتی دڵنیات دەکاتەوە.|لألم الصدر لأول مرة، الفحص الطبي العام يمنحك طمأنينة كاملة.|For first-time chest pain, a standard medical checkup provides safe peace of mind.'
       ],
-      takeaways:[
-        'سوپاسگوزاریی ورد هەستی بەهاداربوون لە هەردوولا زیاد دەکات.|الشكر المحدّد يعزّز الشعور بالتقدير لدى الطرفين.|Specific appreciation strengthens warmth for both giver and receiver.',
-        'مەرج نییە کارەکە گەورە بێت — گرتنی شوێنێک یان ناردنی لینکێک بەسە.|لا يشترط أن يكون الفعل كبيراً؛ التفاصيل الصغيرة تصنع فرقاً.|It does not take a grand gesture — small daily kindnesses matter most.',
-        'پێشبینی دەکەیت چ نامەیەک ئەمڕۆ کەسێک دڵخۆش بکات؟|أي رسالة قصيرة قد تُسعد شخصاً اليوم؟|Notice who saved you stress or time this week.'
-      ],
-      action:{href:'daily.html',label:'پێنج خولەکی سوپاسگوزاری لە «ئەمڕۆ»|خمس دقائق امتنان في «اليوم»|Try today’s reflection in Daily'},
-      quote:'«دوو شت زیاد بکە: چی کرد، و چ سوودێکی بۆ تۆ هەبوو؟»|«أضف شيئين: ماذا فعل؟ وكيف أفادك؟»|“Add two details: what they did, and how it helped you.”',
-      recall:['کام دوو وردەکاری زیاد دەکەیت؟|ما التفصيلان اللذان تضيفهما؟|Which two details can you add?','چی کرد و چۆن یارمەتیت دا.|ماذا فعل وكيف ساعدك.|What they did and how it helped you.']
+      action: { href: 'panic-course.html', label: 'کۆرسی پانیک (٨ وانە)|دورة الهلع (٨ دروس)|Open Panic Course (8 Lessons)' },
+      quote: '«ئەمە شەپۆلێکی ئەدرینالینە — ناخۆشە، بەڵام مەترسیدار نییە، و تێدەپەڕێت.»|«هذه موجة أدرينالين — مزعجة لكنها غير خطيرة، وستمرّ.»|“This is an adrenaline wave — uncomfortable, not dangerous, and it will pass.”',
+      recall: ['بۆچی هێرشی پانیک هەمیشە دادەبەزێت؟|لماذا تنخفض نوبة الهلع دائماً؟|Why does a panic attack always subside?', 'چونکە سیستەمی پاراسیمپاتیک بە شێوەیەکی خۆکار برێک لە ئەدرینالین دەگرێت.|لأن الجهاز اللاودي يكبح الأدرينالين تلقائياً بعد الذروة.|Your parasympathetic system automatically brakes adrenaline after the peak.']
     },
     {
-      id:'ep-3',series:'study',art:2,duration:'0:30',audio:'sorani2.mp3',audioLang:'ckb',
-      title:'تەنها یەک دێڕ|سطر واحد فقط|Just one line',
-      summary:'چۆن ترسی پەڕەی سپی و دواخستنی کار بشکێنیت بە نووسینی یەک دێڕی سادە.|كيف تكسر رهبة الصفحة البيضاء والتسويف بكتابة سطر واحد بسيط.|Break procrastination and blank-page paralysis with one honest, imperfect sentence.',
-      script:[
-        'دەتەوێت ڕاپۆرتێک بنووسیت، بەڵام هەر سەیری پەڕە سپییەکە دەکەیت. با کارەکە بچووک بکەینەوە. ئەگەر هاوڕێیەکت بپرسێت، ڕاپۆرتەکەت لەسەر چییە، چی پێ دەڵێیت؟ هەمان وەڵام بنووسە. بۆ نموونە، دەمەوێت بزانم قوتابیان لە کاتی پشوودا چی دەکەن. ئێستا یەک دێڕت هەیە. دەتوانیت دواتر بیگۆڕیت. ئەگەر ئامادەیت، پرسیارێکی تر لە ژێری بنووسە.',
-        'تريد كتابة تقرير وتظل تحدّق في الصفحة البيضاء. لنصغّر المهمة. لو سألك صديق عن موضوع تقريرك، ماذا ستقول؟ اكتب إجابتك كما هي. مثلاً «أريد أن أعرف ماذا يفعل الطلاب في الاستراحة». أصبح لديك سطر يمكنك تعديله لاحقاً. إن كنت مستعداً، اكتب تحته سؤالاً آخر.',
-        'You want to write a report, but you keep staring at a blank page. Let’s make the task smaller. If a friend asked what your report was about, what would you say? Write that answer down. “I want to know what students do during breaks.” Now you have one line. You can edit it later. If you’re ready, add another question underneath.'
+      id: 'ep-3', series: 'anxiety', visual: 'horizon', palette: ['#10253a', '#1c5368', '#f0b86e'], soundPreset: 'warmPad', durationSec: 150, duration: '2:30',
+      topics: 'gad worry anxiety what if uncertainty نیگەرانی دڵەڕاوکێ ئەی ئەگەر قلق معمم',
+      title: 'شکاندنی بازنەی «ئەی ئەگەر؟» لە نیگەرانیی گشتیدا|كسر حلقة «ماذا لو؟» في القلق المعمّم|Breaking the “What If?” Loop of Generalized Anxiety',
+      summary: 'چۆن جیاوازی بکەیت لە نێوان کێشەی چارەسەرکراو و خەمی خەیاڵی، و مێشکت لە ئامادەباشیی بەردەوام ئازاد بکەیت.|كيف تميّز بين قلق قابل للحل وقلق افتراضي، وتمنح ذهنك راحة من التأهّب الدائم.|Distinguish solvable problems from hypothetical worries and step off the endless “what if” treadmill.',
+      scenes: [
+        ['0:00', 'مێشکێک کە هەرگیز ناکوژێتەوە|عقل لا يتوقف عن التخطيط|A Mind That Never Clocks Off',
+          'هەر کە کێشەیەک تەواو دەبێت، مێشکت یەکسەر پرسیارێکی نوێی «ئەی ئەگەر؟» دەهێنێت.|ما إن ينتهي قلق حتى يفتح الدماغ ملف «ماذا لو؟» جديداً.|The moment one worry settles, your mind opens a brand-new “What if?” tab.',
+          'مێشک وا دەزانێت نیگەرانی دەتپارێزێت — بەڵام تەنها ماندووت دەکات.|يظن الدماغ أن القلق يحميك — لكنه في الحقيقة يستنزف طاقتك.|Your brain mistakes worrying for protecting you — when it mostly drains your energy.'],
+        ['0:38', 'دوو سەبەتەی نیگەرانی|سلّتا القلق|The Two Worry Baskets',
+          'پرسیار بکە: ئایا دەتوانم ئەمڕۆ هەنگاوێکی کرداری بۆ ئەمە بنێم؟|اسأل نفسك: هل يمكنني اتخاذ خطوة عملية اليوم تجاه هذا الأمر؟|Ask: Is there one concrete step I can take about this today?',
+          'ئەگەر بەڵێ → هەنگاوەکە بنووسە. ئەگەر نەخێر (خەمی خەیاڵییە) → بیخە سەبەتەی «کاتژمێری نیگەرانی».|إن كان نعم → اكتب الخطوة. وإن كان افتراضياً → ضعه في «نافذة القلق».|If yes → write the step. If hypothetical → place it in your scheduled Worry Window.'],
+        ['1:15', 'یاسای ١٥ خولەک|قاعدة ١٥ دقيقة|The 15-Minute Worry Window',
+          'کاتژمێرێکی دیاریکراو لە ڕۆژدا دابنێ (بۆ نموونە ٥ی عەسر) تەنها بۆ پێداچوونەوەی خەمەکان.|حدّد ١٥ دقيقة يومياً (مثلاً الخامسة عصراً) لمراجعة قائمة مخاوفك.|Pick one daily 15-minute slot (say 5 PM) to review parked worries.',
+          'کاتێک خەمەکە لە دەرەوەی ئەو کاتە دێت، بڵێ: «تۆمارم کرد، کاتژمێر ٥ سەیرت دەکەم».|حين تأتي الفكرة خارج وقتها قل: «سجّلتك، وسأراجعك الساعة الخامسة».|When worry knocks early, say: “Noted — I’ll check in with you at 5 PM.”'],
+        ['1:52', 'قەبووڵکردنی کەمێک نادڵنیایی|تقبّل بعض عدم اليقين|Making Peace With Uncertainty',
+          'هیچ کەس ١٠٠٪ دڵنیاییی لە داهاتوو نییە — بەڵام توانای مامەڵەکردنت هەیە.|لا أحد يملك يقيناً بنسبة ١٠٠٪ — لكنك تملك القدرة على التكيّف حين يحدث الأمر.|Nobody gets 100% certainty — what you actually have is the resilience to handle life as it comes.']
       ],
-      segments:[
-        ['0:00','تەڵەی کەماڵگەرایی|فخ المثالية|The perfectionism freeze','پەڕەی سپی قورسە چونکە مێشک چاوەڕێی ڕستەیەکی تەواو و بێهەڵە دەکات.|تثقل الصفحة البيضاء حين ينتظر الدماغ جملة مثالية من البداية.|Blank pages freeze us when we demand a polished first draft immediately.'],
-        ['0:11','تاقیکردنەوەی هاوڕێ|اختبار الصديق|The friend test','بڵێ ئەگەر هاوڕێم پرسیی «ئەمە لەسەر چییە؟»، چی پێ دەڵێم؟|تخيّل صديقاً يسألك «عمّ يتحدث هذا؟» واكتب جوابك البسيط.|Ask: “If a friend asked what this is about, how would I say it casually?”'],
-        ['0:21','چاککردنەوە دواترە|التحسين يأتي لاحقاً|Edit later, start now','نووسینی دێڕێکی سادە دەستپێک دروست دەکات؛ دەتوانیت دواتر جوانتری بکەیت.|كتابة سطر بسيط تبدأ الحركة؛ ويمكنك تحسينه لاحقاً.|Momentum turns one rough sentence into progress you can shape later.']
+      takeaways: [
+        'نیگەرانی کێشە چارەسەر ناکات؛ پلانی بچووکی کرداری چارەسەری دەکات.|القلق لا يحل المشكلة؛ الخطوة الصغيرة الواضحة هي التي تحلها.|Worry rehearses danger; small concrete planning solves problems.',
+        'ڕێژەیەکی زۆری پێشبینییە ترسناکەکان هەرگیز ڕوونادەن — لە دەفتەری نیگەرانیدا تاقی بکەرەوە.|معظم التوقعات المخيفة لا تقع أبداً — اختبرها في دفتر القلق.|Test your anxious predictions in the Worry Journal and see how rarely worst cases happen.',
+        'دواخستنی خەم بۆ کاتێکی دیاریکراو کۆنترۆڵ دەگەڕێنێتەوە دەستی خۆت.|تأجيل القلق إلى وقت محدد يعيد القيادة إلى يدك.|Scheduling worry returns control from autopilot back to you.'
       ],
-      takeaways:[
-        'کارێک بچووک بکەرەوە تا بەقەد ٢ خولەک بێت.|صغّر الخطوة الأولى حتى تبدو سهلة في دقيقتين.|Shrink the starting step until it feels effortless.',
-        'یەکەم دێڕ بۆ تێگەیشتنی خۆتە، نەک بۆ نمرەی کۆتایی.|السطر الأول لفهمك أنت لا للتقييم النهائي.|First drafts are for clarity, not perfection.',
-        'کاتێک دەست پێ دەکەیت، مێشک خۆی بیرۆکەی دووەم دەهێنێت.|بعد البدء يصبح إيجاد الفكرة التالية أسهل بكثير.|Starting unlocks the second idea automatically.'
-      ],
-      action:{href:'study.html',label:'ناوەندی خوێندکاران و پلانی تاقیکردنەوە|مركز الطلبة وخطة الامتحانات|Open Study & Exam Planner'},
-      quote:'«ئێستا یەک دێڕت هەیە. دەتوانیت دواتر بیگۆڕیت.»|«أصبح لديك سطر يمكنك تعديله لاحقاً.»|“Now you have one line. You can edit it later.”',
-      recall:['بۆ یەکەم دێڕ چی دەنووسیت؟|ماذا تكتب في السطر الأول؟|What could go on the first line?','ئەو وەڵامەی بە هاوڕێیەکەتی دەدەیت، بە وشەی خۆت.|إجابتك لصديقك بكلماتك أنت.|Your answer to your friend, in your own words.']
+      action: { href: 'anxiety-course.html', label: 'کۆرسی نیگەرانی و دەفتەری خەم|دورة القلق ودفتر التوقعات|Open Worry & Anxiety Course' },
+      quote: '«پێویستت بە دڵنیایی ١٠٠٪ نییە — متمانەت بە توانای خۆگونجانت هەبێت.»|«لا تحتاج يقيناً مطلقاً — ثق بقدرتك على التعامل مع الغد حين يأتي.»|“You don’t need 100% certainty — trust your ability to meet tomorrow when it arrives.”',
+      recall: ['کێشەی خەیاڵی دەخرێتە کوێ؟|أين نضع القلق الافتراضي غير القابل للحل اليوم؟|Where do hypothetical worries go?', 'دەخرێتە ناو «کاتی دیاریکراوی ١٥ خولەکیی نیگەرانی».|في «نافذة القلق» المحددة بـ ١٥ دقيقة يومياً.|Into your scheduled 15-minute daytime Worry Window.']
     },
     {
-      id:'ep-4',series:'calm',art:0,duration:'0:29',audio:'listen0.mp3',audioLang:'en',
-      title:'نامەیەکی بێ وەڵام|رسالة بلا رد|An unanswered message',
-      summary:'جیاکردنەوەی ئەوەی «کامێرا دەیبینێت» لەو چیرۆکەی مێشکی نیگەران دروستی دەکات.|كيف تفصل ما «تراه الكاميرا» عن القصة التي يؤلّفها الذهن القلق.|Separate what a camera could actually record from the anxious story your brain writes.',
-      script:[
-        'بەیانی نامەیەکت نارد. شەش کاتژمێر تێپەڕی و هێشتا وەڵامێک نەهاتووە. لە دڵی خۆتدا دەڵێیت «هاوڕێکەم لێم تووڕەیە». دوو جار چیرۆکەکە بگێڕەوە. جارێکیان تەنها ئەوە بڵێ کە کامێرایەک دەیتوانی تۆماری بکات. «نامەم نارد. هێشتا وەڵامم نەهاتووەتەوە.» ئێستا ئەوەی خەیاڵت کردووە زیادی بکە. «هاوڕێکەم لێم تووڕەیە.» جیاوازییەکە دەبیستیت؟ لەوانەیە سەرقاڵ بێت. لەوانەشە کێشەیەک هەبێت. دەتوانیت تا دەپرسی، بڕیار نەدەیت. ئەمڕۆ کامێراکەت چی دەبینی؟',
-        'أرسلت رسالة صباحاً. بعد ست ساعات لا ردّ. تفكّر أن صديقك غاضب منك. جرّب أن تروي القصة مرتين. أولاً، صِف فقط ما تستطيع كاميرا تسجيله. أرسلت رسالة ولم يصل رد بعد. الآن أضف ما تخيلته. صديقي غاضب مني. هل تسمع الفرق؟ ربما هو مشغول، وربما حدث شيء. يمكنك ترك الأمر مفتوحاً حتى تسأل. ماذا كانت كاميرتك سترى اليوم؟',
-        'You sent a message this morning. Six hours later, the screen is still blank. You think, my friend is angry with me. Try telling the story twice. First, say only what a camera could record. I sent a message. I have no reply yet. Now add what you imagined. My friend is angry. Can you hear the difference? Maybe your friend is busy. Maybe something is wrong. You can leave that part open until you ask. What would your camera have seen today?'
+      id: 'ep-4', series: 'mood', visual: 'sunrise', palette: ['#1d1c2e', '#4c3a57', '#f3b772'], soundPreset: 'warmPad', durationSec: 150, duration: '2:30',
+      topics: 'burnout rest guilt stress glass of water پشوو سوتانی دەروونی ماندوو احتراق راحة ذنب',
+      title: 'پەرداخە ئاوەکە و پشوو بێ تاوانباری|كوب الماء والراحة بلا ذنب|Resting Without Guilt — The Glass of Water',
+      summary: 'چیرۆکی «پەرداخە ئاوەکە» بۆ ئەو کەسانەی بەردەوام ماندوون و هەست بە تاوانباری دەکەن کاتێک پشوو دەدەن.|قصة «كوب الماء» لمن يشعرون بالإرهاق والذنب كلما حاولوا أخذ استراحة.|The Glass of Water metaphor — why putting the load down regularly prevents emotional burnout.',
+      scenes: [
+        ['0:00', 'پەرداخە ئاوە سووکەکە|كوب الماء الخفيف|The Light Glass of Water',
+          'پەرداخێک ئاو بە دەستەوە بگرە. بۆ خولەکێک هیچ قورس نییە.|امسك كوب ماء بيدك. لدقيقة واحدة يبدو خفيفاً جداً.|Hold a glass of water in your hand. For one minute, it feels effortless.',
+          'بۆ کاتژمێرێک قۆڵت ئازاری دێت. بۆ ڕۆژێکی تەواو دەستت سڕ دەبێت.|لساعة كاملة يؤلمك ذراعك. ليوم كامل تتخدّر يدك تماماً.|For an hour, your arm aches. For an entire day, your arm goes numb.'],
+        ['0:38', 'کێشەکە قورسایییەکە نییە — ماوەکەیە|ليست المشكلة الوزن — بل المدة|Not the Weight — How Long You Hold It',
+          'کێشی پەرداخەکە نەگۆڕاوە، بەڵام چەند زیاتر هەڵیبگریت، قورستر دەبێت.|وزن الكوب لم يتغيّر، لكن طول حمله هو ما أنهكك.|The weight of the glass never changed — only how long you refused to put it down.',
+          'خەم و بەرپرسیارێتییەکانی ڕۆژانەش ڕێک وان.|الهموم والمسؤوليات اليومية تعمل بالطريقة نفسها تماماً.|Daily stress and responsibility work the exact same way.'],
+        ['1:15', 'تەڵەی تاوانباری لە کاتی پشوودا|فخ الذنب أثناء الراحة|The Guilt Trap',
+          'دەنگی ناوەوە دەڵێت: «هێشتا هەموو کارەکان تەواو نەبوون، بۆیە مافی پشووت نییە».|يهمس الناقد الداخلي: «لم تنهِ كل المهام بعد، لا تستحق الراحة».|An inner voice whispers: “Not everything is finished yet — you haven’t earned rest.”',
+          'بەڵام پشوو پاداشت نییە دوای تەواوبوونی ژیان — پشوو سووتەمەنیی بەردەوامبوونە.|لكن الراحة ليست جائزة مؤجلة — إنها الوقود الذي يجعلك قادراً على الاستمرار.|Rest isn’t a prize at the finish line — it’s the fuel that keeps you able to walk.'],
+        ['1:52', 'پەرداخەکە دابنێ|ضع الكوب جانباً|Set the Glass Down',
+          'ئەمشەو بۆ ٣٠ خولەک پەرداخەکە لەسەر مێز دابنێ بێ نامەی کار.|ضع الكوب على الطاولة لـ ٣٠ دقيقة الليلة دون رسائل عمل أو لوم.|For 30 minutes tonight, set the glass on the table with zero guilt.',
+          'سبەی بە دەستێکی بەهێزتر و مێشکێکی ڕوونترەوە هەڵیدەگریتەوە.|غداً سترفعه بيد أقوى وعقل أصفى.|Tomorrow you will pick it up again with steadier hands.']
       ],
-      segments:[
-        ['0:00','ڕووداوەکە (Seen)|المشهد الواقعي|The bare event','نامەیەک نێردراوە و وەڵام هێشتا نەهاتووە — تەنها ئەمەیە.|أُرسلت رسالة ولم يصل رد بعد — هذه الحقيقة فقط.|A message was sent and no reply has arrived yet.'],
-        ['0:10','تاقیکردنەوەی کامێرا|اختبار الكاميرا|The camera check','ئایا کامێرایەک دەتوانێت تووڕەیی لەسەر شاشەیەکی بەتاڵ تۆمار بکات؟|هل يمكن لكاميرا تسجيل الغضب من شاشة صامتة؟|Could a video camera prove someone is angry from a blank screen?'],
-        ['0:20','هێشتنەوەی بۆشایی|ترك السؤال مفتوحاً|Leaving room for facts','گریمانەکە بە کراوەیی بهێڵەرەوە تا لە کەسەکە دەپرسیت.|اترك التفسير مفتوحاً حتى تسأل وتعرف السبب.|Leave the explanation open until you have real evidence.']
+      takeaways: [
+        'پشوو بەشێکە لە بەرهەمداری، نەک دژەکەی.|الراحة جزء من الإنجاز لا نقيضه.|Rest is part of good work, not the opposite of it.',
+        'دانانی پەرداخەکە بۆ ١٥–٣٠ خولەک ڕێگری لە سوتانی دەروونی دەکات.|إنزال الحمل لـ ١٥–٣٠ دقيقة يومياً يمنع الاحتراق النفسي.|Putting the weight down daily prevents long-term burnout.',
+        'پێویست ناکات هەموو کێشەکان تەواو ببن پێش ئەوەی هەناسەیەک بدەیت.|لا تنتظر انتهاء كل المشكلات لتمنح نفسك لحظة هدوء.|You don’t have to solve everything before taking a breath.'
       ],
-      takeaways:[
-        'مێشک حەزی لە بێدەنگی نییە، بۆیە خێرا چیرۆکێک دادەنێت.|الدماغ يكره الفراغ فيملؤه بافتراضات سريعة.|Anxious brains hate silence and rush to fill it with worst-case guesses.',
-        'ڕووداو بە یەک ڕستەی سادە جیابکەرەوە لە لێکدانەوە.|افصل الحدث عن التفسير بجملة موضوعية واحدة.|Writing the camera-only version cuts emotional intensity rapidly.',
-        'لێکدانەوەی بەدیل بەلایەنی کەمەوە دوو ئەگەری ئاسایی بدۆزەرەوە.|ابحث عن تفسيرين عاديين بديلين على الأقل.|Brainstorm two ordinary reasons (busy, tired, low battery) before reacting.'
-      ],
-      action:{href:'thought.html',label:'تاقیکردنەوەی بیرێک بە ٤ هەنگاو (CBT)|فحص فكرة مقلقة (CBT)|Check your own thought in CBT Tool'},
-      quote:'«ئەمڕۆ کامێراکەت تەنها چی دەبینی؟»|«ماذا كانت كاميرتك سترى اليوم؟»|“What would a camera have actually seen today?”',
-      recall:['لە چیرۆکەکەدا ڕووداوی ڕاستی کامەیە؟|ما الحقيقة التي تسجلها الكاميرا هنا؟|What is the camera-only fact in this story?','نامەم نارد و هێشتا وەڵامم نەهاتووەتەوە.|أرسلت رسالة ولم يصل رد بعد.|I sent a message and have no reply yet.']
+      action: { href: 'ckb-stress.html', label: 'ڕێبەری فشاری دەروونی|دليل الضغط النفسي|Read Stress & Burnout Guide' },
+      quote: '«پەرداخەکە دابنێ — سبەی بە هێزێکی نوێتر هەڵیدەگریتەوە.»|«ضع الكوب جانباً الآن — غداً ستحمله بقوة أكبر.»|“Set the glass down tonight — tomorrow you’ll lift it with fresher strength.”',
+      recall: ['پەرداخە ئاوەکە بۆچی قورس دەبێت؟|لماذا يثقل كوب الماء بمرور الوقت؟|Why does the glass grow heavy?', 'لەبەر ماوەی هەڵگرتنی بەبێ پشوو.|بسبب مدة حمله المتواصلة بلا استراحة.|Because of how long you hold it without putting it down.']
     },
     {
-      id:'ep-5',series:'boundaries',art:3,duration:'0:25',audio:'listen1.mp3',audioLang:'en',
-      title:'گوێ بگرم یان یارمەتیت بدەم؟|أستمع أم أساعد؟|Listen or help?',
-      summary:'تەنها یەک پرسیار پێش ئامۆژگاریدان کە پەیوەندی و هاوڕێیەتیت دەگۆڕێت.|سؤال واحد قبل تقديم النصيحة قد يغيّر عمق الحوار كله.|One simple question before offering advice that transforms how heard your friends feel.',
-      script:[
-        'هاوڕێیەکت دەڵێت «ئەمڕۆ ڕۆژێکی زۆر ناخۆشم هەبوو». تۆش هەر ئێستا سێ چارەسەرت لە مێشکدایە. پێش ئەوەی یەکەمیان پێشنیار بکەیت، بپرسە «حەز دەکەیت گوێت لێ بگرم یان پێکەوە بیر لە چارەسەرێک بکەینەوە؟» ئەگەر وتی «تەنها گوێم لێ بگرە»، مۆبایلەکەت دابنێ و کاتی پێ بدە. دواتر یەکێک لەو شتانەی بیستووتە بە زمانی خۆت بڵێرەوە. «وا تێگەیشتم هەستت کردووە پشتگوێ خراویت. ڕاست تێگەیشتووم؟» با دوا قسە هی هاوڕێکەت بێت.',
-        'يقول صديق إن يومه كان سيئاً. لديك بالفعل ثلاث أفكار لحل المشكلة. قبل طرح أول فكرة اسأل، هل تحب أن أستمع إليك أم نفكر بحلّ معاً؟ إن طلب أن تستمع فقط، ضع هاتفك جانباً وامنحه وقتاً. ثم أعد بصياغتك شيئاً سمعته. يبدو أنك شعرت بأنهم استبعدوك. هل فهمتك جيداً؟ اترك له الكلمة الأخيرة.',
-        'A friend says, I had a terrible day. You already have three ideas for fixing it. Before you offer the first one, try a question. Would you like me to listen, or shall we think of a solution together? If your friend says, just listen, put the phone aside. Give them time. Then try saying back one thing you heard. It sounds like you felt left out. Did I get that right? Give your friend the last word.'
+      id: 'ep-5', series: 'mood', visual: 'sunrise', palette: ['#162635', '#2a5163', '#f4c078'], soundPreset: 'warmPad', durationSec: 150, duration: '2:30',
+      topics: 'depression low mood motivation behavioral activation sad خەمۆکی دڵتەنگی وزە اكتئاب حزن',
+      title: 'کردار پێش هاندەر دێت — هەنگاوی نەرم لە خەمۆکیدا|الفعل يسبق الحافز — خطوات لطيفة من الاكتئاب|Action Before Motivation — Gentle Steps Out of Low Mood',
+      summary: 'بۆچی لە خەمۆکیدا چاوەڕوانی «حەزکردن» کار ناکات، و چۆن یەک هەنگاوی ٢ خولەکی ڕێڕەوەکە دەگۆڕێت.|لماذا لا ينجح انتظار «الشعور بالرغبة» في الاكتئاب، وكيف تغيّر خطوة من دقيقتين المسار.|Why waiting to feel motivated keeps low mood stuck — and how one gentle 2-minute step restarts momentum.',
+      scenes: [
+        ['0:00', 'کێشەی پاتریی بەتاڵ|مشكلة البطارية الفارغة|The Empty Battery Feeling',
+          'لە خەمۆکیدا کارە سادەکانیش (وەک دەم و چاو شوشتن یان وەڵامدانەوەی نامە) وەک شاخێک دەردەکەون.|في الاكتئاب تبدو أبسط المهام كجبل ثقيل بلا طاقة.|In depression, even tiny tasks feel like climbing a mountain.',
+          'ئەمە تەمبەڵی نییە — سیستەمی وزە و پاداشت لە مێشکدا کەم بووەتەوە.|هذا ليس كسلاً — بل انخفاض مؤقت في دوائر الطاقة والمكافأة في الدماغ.|This is not laziness — your brain’s energy and reward circuits are running low.'],
+        ['0:38', 'یاسای چالاککردنی ڕەفتاری|قاعدة التفعيل السلوكي|Behavioral Activation',
+          'زۆربەمان چاوەڕێین سەرەتا حەزمان هەبێت ئینجا کار بکەین.|ننتظر عادةً أن نشعر بالرغبة أولاً ثم نتحرك.|Normally we wait for motivation first, then act.',
+          'بەڵام لە خەمۆکیدا ئاراستەکە پێچەوانەیە: سەرەتا هەنگاوێکی بچووک دەنێیت، پاشان کەمێک وزە دێت.|في الاكتئاب ينعكس الأمر: الخطوة الصغيرة هي التي تولّد الطاقة بعدها.|In low mood, it works in reverse: a tiny gentle action sparks energy afterward.'],
+        ['1:15', 'یاسای ٢ خولەک|قاعدة الدقيقتين|The Two-Minute Rule',
+          'پێویست ناکات هەموو ژوورەکە پاک بکەیتەوە — تەنها پەردەکان لابدە و پەرداخێک ئاو بخۆرەوە.|لا تنظف البيت كله — فقط افتح الستارة واشرب كوب ماء.|Don’t clean the whole room — just open the curtains and drink a glass of water.',
+          'تەنها ٢ خولەک پیاسە بۆ بەر دەرگا یان نامەیەکی کورت بۆ کەسێکی ئازیز.|دقيقتان من الهواء الطلق أو رسالة قصيرة لشخص يطمئنك.|Step onto the balcony for 2 minutes or send one brief check-in text.'],
+        ['1:52', 'نەرمبە لەگەڵ خۆت|كن رفيقاً بنفسك|Be Gentle With Yourself',
+          'هەر ڕۆژێک تەنها یەک هەنگاوی بچووک سەرکەوتنە.|خطوة واحدة لطيفة اليوم تُعدّ إنجازاً حقيقياً.|One small gentle step today is a real victory.',
+          'ئەگەر خەمۆکی زیاتر لە دوو هەفتەیە بەردەوامە، قسەکردن لەگەڵ پزیشک هەنگاوێکی ئازایانەیە.|إذا استمر الانخفاض أكثر من أسبوعين، استشارة طبيب مختص خطوة شجاعة ومفيدة.|If low mood lasts over two weeks, reaching out to a doctor or therapist is a strong, helpful step.']
       ],
-      segments:[
-        ['0:00','تەڵەی چارەسەرکردنی خێرا|فخ التسرّع بالحلول|The fixer reflex','زۆرجار لە خۆشەویستییەوە پەلە دەکەین بۆ چارەسەر، بەڵام کەسەکە تەنها دەیەوێت هەستی تێگەیشتنی هەبێت.|نسرع لتقديم النصيحة بدافع المحبة بينما يحتاج الآخر أولاً لأن يُسمَع.|We rush to fix things out of love, when the other person first wants to feel heard.'],
-        ['0:09','پرسیارە زێڕینەکە|السؤال الذهبي|The magic question','«حەز دەکەیت گوێت لێ بگرم یان پێکەوە بیر لە چارەسەر بکەینەوە؟»|«هل تريد أن أستمع إليك أم نفكر معاً في حل؟»|“Do you want me to just listen, or brainstorm solutions together?”'],
-        ['0:18','دەنگدانەوەی هەست|عكس الشعور|Reflect back one line','مۆبایل دابنێ و یەک دێڕ لەوەی بیستووتە دووبارە بکەرەوە بۆ دڵنیابوون.|ضع الهاتف جانباً وأعد صياغة ما سمعته للتأكد من فهمك.|Put the phone face down and echo back one detail you understood.']
+      takeaways: [
+        'خەمۆکی کێشەی تەندروستییە نەک لاوازیی کەسایەتی یان ئیمان.|الاكتئاب حالة صحية قابلة للعلاج، وليس ضعفاً في الإرادة.|Depression is a treatable health condition, never a personal failure.',
+        'کارەکە هێندە بچووک بکەرەوە کە لە ٢ خولەکدا بکرێت.|صغّر الخطوة حتى تستغرق دقيقتين فقط.|Shrink the step until it takes just 2 minutes.',
+        'کرداری بچووکی بەردەوام مێشک دووبارە بە ژیان دەبەستێتەوە.|الحركة اللطيفة المتكررة تعيد تنشيط دوائر الأمل تدريجياً.|Small repeated actions gradually rekindle brain reward circuits.'
       ],
-      takeaways:[
-        'هەڵبژاردن لە نێوان گوێگرتن و چارەسەر ڕێز لە دۆخی بەرامبەر دەگرێت.|تخيير الصديق بين الاستماع والحل يقلّل التوتر.|Asking first ensures your support actually matches their need.',
-        'دانانی مۆبایل لە تەنیشتەوە لە دە قسەی جوان بەهێزترە.|ترك الهاتف جانباً أقوى من عشرات النصائح.|Putting your phone away signals genuine care more than words.',
-        'پرسیاری «ڕاست تێگەیشتم؟» دڵنیایی دەدات.|عبارة «هل فهمتك جيداً؟» تبني ثقة عميقة.|Checking “Did I get that right?” closes emotional distance.'
-      ],
-      action:{href:'conversations.html',label:'ڕاهێنانی گفتوگۆ لە ٩ چیرۆکدا|تدريب الحوار في ٩ قصص|Practice in Conversation Simulator'},
-      quote:'«حەز دەکەیت گوێت لێ بگرم یان پێکەوە بیر لە چارەسەر بکەینەوە؟»|«هل تحب أن أستمع إليك أم نفكر معاً في حل؟»|“Would you like me to listen, or solve it together?”',
-      recall:['دوای وتنی «تەنها گوێم لێ بگرە»، چ کارێک بکەیت؟|ماذا تفعل بعد سماع «استمع لي فقط»؟|What should you do when they say “just listen”?','مۆبایل دابنێ و یەک شت لەوەی بیستووتە بڵێرەوە.|ضع الهاتف جانباً وأعد صياغة نقطة سمعتها.|Put the phone aside and reflect back one thing you heard.']
+      action: { href: 'depression-course.html', label: 'کۆرسی نەرمی خەمۆکی (٩ وانە)|دورة الاكتئاب اللطيفة (٩ دروس)|Open Gentle Depression Course' },
+      quote: '«پێویست ناکات هەموو شتێک ئەمڕۆ چاک بکەیت — یەک هەنگاوی ٢ خولەکی بەسە.»|«لا يلزم أن تصلح كل شيء اليوم — خطوة من دقيقتين تكفي.»|“You don’t have to fix everything today — one 2-minute step is enough.”',
+      recall: ['لە خەمۆکیدا کامیان پێش ئەوی تر دێت؟|في الاكتئاب أيهما يسبق الآخر؟|In depression, which comes first?', 'هەنگاوی بچووکی کرداری پێش گەڕانەوەی حەز و وزە دێت.|الخطوة الصغيرة تأتي أولاً، ويتبعها الحافز تدريجياً.|Small gentle action comes first; motivation follows afterward.']
     },
     {
-      id:'ep-6',series:'study',art:2,duration:'0:23',audio:'listen2.mp3',audioLang:'en',
-      title:'یەکەم هەنگاوی خوێندن|أول خطوة للدراسة|Starting to study',
-      summary:'بەکارهێنانی بیرهێنانەوەی چالاک لە ٥ خولەکدا کاتێک لە ترسی تاقیکردنەوە سەرنجت دەڕوات.|استخدام الاسترجاع النشط خلال ٥ دقائق حين يشتّت القلق تركيزك.|Use 5-minute active recall when exam anxiety pulls your attention away from the page.',
-      script:[
-        'دادەنیشیت بۆ خوێندن. پەڕەکە کراوەتەوە، بەڵام بیرت لە هۆڵی تاقیکردنەوەیە. «ئەگەر دەرنەچم چی؟» کاغەزێک بهێنە و پرسیارێک بنووسە کە بتوانیت لە پێنج خولەکی داهاتوودا وەڵامی بدەیتەوە. «یەکەم بیرۆکەی ئەم پەڕەیە چییە؟» بڕگەیەک بخوێنەوە. کتێبەکە دابخە و بە زمانی خۆت ڕوونی بکەرەوە. کتێبەکە دووبارە بکەرەوە. چیت لەبیر چوو؟ ئێستا دەزانیت لە کوێوە دەست پێ بکەیت.',
-        'تجلس للدراسة والصفحة مفتوحة، لكن ذهنك في قاعة الامتحان. ماذا لو رسبت؟ خذ ورقة واكتب سؤالاً تستطيع الإجابة عنه خلال خمس دقائق. ما أول فكرة في هذه الصفحة؟ اقرأ فقرة، وأغلق الكتاب واشرحها بكلماتك. افتح الكتاب من جديد. ما الذي فاتك؟ الآن لديك نقطة محدّدة تبدأ منها.',
-        'You sit down to study. The page is open, but your mind is already at the exam. What if I fail? Take a piece of paper. Write a question you can answer in the next five minutes. What is the first idea on this page? Read one paragraph. Close the book and explain it in your own words. Open the book again. What did you miss? Now you have a specific place to start.'
+      id: 'ep-6', series: 'mood', visual: 'lanterns', palette: ['#171f33', '#2d3f5e', '#f2b880'], soundPreset: 'forestDrift', durationSec: 150, duration: '2:30',
+      topics: 'grief loss loneliness sadness connection شین لەدەستدان تەنهایی حزن فقدان وحدة',
+      title: 'هەڵگرتنی شین و تەنهایی بێ پەلەکردن|حمل الحزن والوحدة دون استعجال|Carrying Grief & Healing Loneliness Gently',
+      summary: 'چۆن ژیان بە دەوری شین و لەدەستداندا دووبارە گەورە دەبێتەوە، و چۆن یەک پەیوەندیی گەرم تەنهایی دەشکێنێت.|كيف تنمو الحياة من جديد حول الفقد، وكيف يخفف تواصل دافئ واحد ثقل الوحدة.|How life gradually grows around grief, and why one small genuine connection buffers deep loneliness.',
+      scenes: [
+        ['0:00', 'شین خشتەی کاتی نییە|الحزن ليس له جدول زمني|Grief Has No Deadline',
+          'زۆر کەس پێت دەڵێن «بەسە، بەهێز بە» — بەڵام شین نیشانەی خۆشەویستییە.|قد يطلب الناس منك أن تتجاوز بسرعة — لكن الحزن هو الوجه الآخر للمحبة.|People may urge you to “move on” — yet grief is simply love with nowhere familiar to land.',
+          'بە شەپۆل دێت و دەڕوات؛ ڕۆژێک هێمنترە و ڕۆژێک قورستر.|يأتي الحزن على هيئة موجات؛ يوم أهدأ ويوم أثقل.|It arrives in waves — some days gentler, some days heavier.'],
+        ['0:38', 'ژیان بە دەوری ئازارەکەدا گەورە دەبێت|الحياة تنمو حول الألم|Growing Around Grief',
+          'ئازاری لەدەستدان ڕەنگە هەمیشە بە تەواوی ون نەبێت، بەڵام ژیانت بە دەوریدا فراوانتر دەبێت.|قد لا يختفي الفقد كلياً، لكن مساحتك للحياة والدفء تكبر حوله تدريجياً.|The loss may never vanish completely, yet over time your life grows larger around it.',
+          'پێکەنین لە ساتێکدا مانای لەبیرکردنی ئازیزەکەت نییە.|الابتسامة في لحظة دافئة لا تعني نسيان من فقدت.|Feeling a moment of warmth never means forgetting someone you love.'],
+        ['1:15', 'بێدەنگیی تەنهایی|ثقل الوحدة الصامتة|When Loneliness Feels Heavy',
+          'تەنهایی دەکرێت تەنانەت لە ناو قەرەباڵغیشدا ڕووبدات کاتێک هەست دەکەیت کەس لێت تێناگات.|قد تشعر بالوحدة حتى وسط الناس حين يغيب الإنصات الصادق.|Loneliness can happen even in a crowded room when you don’t feel truly understood.',
+          'تەنها یەک پەیوەندیی ڕاستگۆیانەی ١٠ خولەکی دەرمانی هەستی دابڕانە.|محادثة صادقة واحدة لمدة ١٠ دقائق تصنع فرقاً حقيقياً لصحة الدماغ.|One honest 10-minute conversation measurably lifts the weight of isolation.'],
+        ['1:52', 'یەک چرای گەرم ئەمڕۆ|فانوس دافئ واحد اليوم|One Warm Lantern Today',
+          'نامەیەکی سادە بنێرە: «ئەمڕۆ بیرم کەوتیتەوە، چۆنیت؟»|أرسل رسالة بسيطة اليوم: «خطرت ببالي اليوم، كيف حالك؟»|Send one small lantern text today: “You crossed my mind today — how are you?”',
+          'ئەگەر قورسە، دەتوانیت تەنها لە لای کەسێکی ئازیز دابنیشیت بێ قسەی زۆر.|وإن كان الكلام ثقيلاً، يكفي الجلوس بهدوء بجانب شخص ترتاح له.|And when words feel heavy, simply sitting quietly beside someone safe is enough.']
       ],
-      segments:[
-        ['0:00','سەرنج بگێڕەوە بۆ ئێستا|إعادة التركيز إلى الآن|Pull back from exam day','لە هۆڵی تاقیکردنەوەوە وەرە سەر یەک بڕگەی ٥ خولەکی.|عد من قاعة الامتحان إلى فقرة واحدة لخمس دقائق.|Zoom out of “What if I fail?” into one 5-minute question.'],
-        ['0:08','بخوێنەوە و دابخە|اقرأ ثم أغلق|Read, close, explain','بڕگەیەک بخوێنەوە، کتێبەکە دابخە و بە زمانی خۆت ڕوونی بکەرەوە.|اقرأ فقرة ثم أغلق الكتاب واشرحها بكلماتك.|Close the book and teach that paragraph aloud in your own words.'],
-        ['0:16','دۆزینەوەی بۆشایی|اكتشاف الفجوة|Check what you missed','دووبارە کتێبەکە بکەرەوە — ئێستا ڕێک دەزانیت چی ماوە بیخوێنیت.|افتح الكتاب لتعرف بدقة ما غاب عنك.|Reopen the page — now you know exactly what to focus on next.']
+      takeaways: [
+        'شین وەڵامێکی سروشتییە و پێویستی بە کات و میهرەبانی هەیە.|الحزن استجابة طبيعية للفقد تحتاج وقتاً ورحمة لا استعجالاً.|Grief is natural and asks for patience, not rushing.',
+        'کوالیتیی پەیوەندییەکی گەرم لە سەد پەیوەندیی ڕووکەش بەهێزترە.|علاقة دافئة صادقة واحدة أغنى من مئة تواصل سطحي.|One warm, genuine connection matters more than a hundred shallow ones.',
+        'ڕێگە بە خۆت بدە هەم شین بگێڕیت و هەم ساتی ئارامیت هەبێت.|اسمح لنفسك أن تحزن وأن تستريح دون شعور بالتقصير.|Allow yourself both moments of sorrow and moments of rest.'
       ],
-      takeaways:[
-        'خوێندنەوەی بێ‌ئاگا وەهمی فێربوون دروست دەکات؛ خۆتاقیکردنەوە فێربوونی ڕاستەقینەیە.|إعادة القراءة السلبية توهمك بالفهم؛ أما الاسترجاع النشط فيثبّت المعلومات.|Active recall beats passive rereading every time.',
-        'پرسیارێکی ٥ خولەکی ترس لە تاقیکردنەوە کەم دەکات.|سؤال لخمس دقائق يكسر رهبة الامتحان.|A single 5-minute question quiets overwhelm.',
-        'هەر جارێک شتێکت لەبیر دەچێت و سەیری دەکەیتەوە، ڕێگای مێشکت بەهێزتر دەبێت.|كل محاولة استرجاع تقوّي مسار الذاكرة.|Checking what you missed trains recall faster than highlighting.'
-      ],
-      action:{href:'gym.html',label:'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Train in Memory & Focus Gym'},
-      quote:'«بڕگەیەک بخوێنەوە، کتێبەکە دابخە و بە زمانی خۆت ڕوونی بکەرەوە.»|«اقرأ فقرة، أغلق الكتاب واشرحها بكلماتك.»|“Read one paragraph, close the book, and explain it in your own words.”',
-      recall:['دوای خوێندنەوەی بڕگەیەک، باشترین هەنگاو چییە؟|ما أفضل خطوة بعد قراءة فقرة؟|What is the strongest step right after reading a paragraph?','داخستنی کتێب و ڕوونکردنەوەی بە زمانی خۆت.|إغلاق الكتاب وشرح الفكرة بكلماتك.|Closing the book and explaining it in your own words.']
+      action: { href: 'ckb-grief.html', label: 'ڕێبەری شین و لەدەستدان|دليل الحزن بعد الفقد|Read Grief & Support Guide' },
+      quote: '«پێکەنین لە ساتێکدا مانای لەبیرکردنی ئازیزەکەت نییە.»|«لحظة دفء جديدة لا تعني نسيان من تحب.»|“A moment of warmth never means forgetting someone you love.”',
+      recall: ['چۆن یەک هەنگاوی بچووک تەنهایی دەشکێنێت؟|ما أبسط خطوة لكسر الوحدة اليوم؟|What small step softens loneliness today?', 'ناردنی نامەیەکی کورتی ڕاستگۆیانە بۆ یەک کەسی نزیک.|إرسال رسالة صادقة قصيرة لشخص قريب.|Sending one brief, genuine check-in message to someone you care about.']
     },
     {
-      id:'ep-7',series:'sleep',art:6,duration:'3:00',audio:null,audioLang:'guided',
-      title:'بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM',
-      summary:'دانیشتنێکی ڕێنماییکراو بە دەنگی ئارام و زەنگی گەرم بۆ هێورکردنەوەی مێشک لە شەودا.|جلسة صوتية إرشادية هادئة لتهدئة الأفكار المتسارعة ليلاً.|A guided audio wind-down session with soft ambient sound & chimes to park 2 AM worries.',
-      script:[
-        'کاتژمێر دووی شەوە و مێشکت لەسەر شتێکی کۆن یان خەمی سبەی ناوەستێت. مێشک لە تاریکیدا هەوڵ دەدات کێشەکان چارەسەر بکات، بەڵام ماندووە و هەموو شتێک گەورەتر دەبینێت. کاغەزێک یان تێبینیی مۆبایل بکەرەوە و بە سێ وشە خەمەکە بنووسە. بە خۆت بڵێ: ئەمەم تۆمار کرد؛ بەیانی کاتژمێر ١٠ بۆ ١٥ خولەک بیری لێ دەکەمەوە. ئێستا کاتی چارەسەر نییە، کاتی پشوودانە.',
-        'الساعة الثانية فجراً وعقلك لا يتوقف عن إعادة الماضي أو القلق بشأن الغد. الدماغ المتعب يضخّم المشكلات ليلاً. افتح ورقة أو ملاحظة قصيرة واكتب ما يقلقك في ثلاث كلمات فقط، ثم قل لنفسك: «سجّلت هذا الأمر؛ سأفكر فيه غداً العاشرة لمدة ١٥ دقيقة». الآن وقت الراحة لا الحلول.',
-        'It is 2 AM and your mind keeps replaying old scenes or worrying about tomorrow. A tired brain magnifies problems in the dark. Jot the worry down in three words on paper and tell yourself: “It’s safely written down; I will give it 15 minutes tomorrow at 10 AM.” Night is for rest, not solving.'
+      id: 'ep-7', series: 'sleep', visual: 'night', palette: ['#0c1222', '#1d2742', '#f0a85b'], soundPreset: 'rainChords', durationSec: 180, duration: '3:00',
+      topics: 'sleep overthinking 2am night insomnia worry خەو نیوەشەو بێخەوی نوم أرق تفكير ليلي',
+      title: 'بیرکردنەوەی زۆر لە نیوەشەودا — پارککردنی بیرەکان|كثرة التفكير منتصف الليل — إيداع الأفكار للصباح|Overthinking at 2 AM — Parking Thoughts Until Morning',
+      summary: 'بۆچی کێشەکان لە تاریکیدا ١٠ هێندە گەورەتر دەردەکەون و چۆن لە ٣ خولەکدا مێشکت بۆ خەو ئارام بکەیتەوە.|لماذا تتضخم المشكلات ليلاً، وكيف تهدّئ عقلك في ٣ دقائق وتستعيد نومك.|Why problems feel 10× heavier in the dark, and a 3-minute calm protocol to park worries until daylight.',
+      scenes: [
+        ['0:00', 'بۆچی کاتژمێر ٢ی شەو قورسترە؟|لماذا تبدو الثانية فجراً أثقل؟|Why 2 AM Magnifies Everything',
+          'لە نیوەشەودا بەشی لۆژیکیی مێشکت ماندووە و تەنها ناوەندی ترس بێدارە.|في منتصف الليل ينام المنطق ويظل مركز التهديد مستيقظاً.|At 2 AM your logical prefrontal cortex is exhausted while threat circuits stay alert.',
+          'بۆیە هیچ کێشەیەکی گەورە لە تاریکیدا بە ڕاستی چارەسەر ناکرێت.|لذلك نادراً ما تُحلّ أي مشكلة كبرى في الظلام.|That’s why real breakthroughs almost never happen while tossing in the dark.'],
+        ['0:45', 'ناونانی خەمەکە بە ٣ وشە|تسمية القلق بثلاث كلمات|Name It in Three Words',
+          'لە جیاتی سووڕانەوەی بیرەکە، بە ٣ وشە لەسەر کاغەز یان پەناگەی شەو بینووسە.|بدل تدوير القلق في رأسك، اكتبه بثلاث كلمات فقط على ورقة أو في ملاذ الليل.|Instead of rehearsing it, jot the worry down in just three words.',
+          'نووسین بە مێشکت دەڵێت: «پاشەکەوت کرا، پێویست ناکات بێدار بمێنیتەوە تا لەبیرت نەچێت».|الكتابة تطمئن دماغك: «الأمر محفوظ، لا داعي للبقاء مستيقظاً لتتذكره».|Writing signals your brain: “It’s safely stored — you don’t need to stay awake guarding it.”'],
+        ['1:30', 'سپاردن بۆ کاتژمێر ١٠ی بەیانی|تأجيلها للعاشرة صباحاً|Park It for 10 AM',
+          'بە نەرمی بە خۆت بڵێ: «بەیانی کاتژمێر ١٠ بۆ ١٥ خولەک بیری لێ دەکەمەوە».|قل لنفسك بهدوء: «سأفكر فيه غداً الساعة العاشرة لـ ١٥ دقيقة».|Tell yourself calmly: “I’ll give this 15 clear minutes at 10 AM tomorrow.”',
+          'ئێستا کاتی چارەسەر نییە — کاتی پشوودانی جەستەیە.|الآن ليس وقت الحلول — الآن وقت الراحة فقط.|Night is for restoring your body, not solving tomorrow’s puzzles.'],
+        ['2:15', 'هەناسەی ٤-٧-٨ و تاریکیی گەرم|تنفس ٤-٧-٨ وهدوء الليل|4-7-8 Breath & Warm Dark',
+          '٤ چرکە هەناسە هەڵمژە، ٧ چرکە ڕایبگرە، ٨ چرکە بە هێواشی دەری بدە.|شهيق ٤ ثوانٍ، حبس لطيف ٧ ثوانٍ، وزفير بطيء ٨ ثوانٍ.|Inhale 4 seconds, hold gently for 7, exhale slowly for 8.',
+          'چاوانت قورس دەبن و شەو بە ئارامی دەتباتە ناو خەو.|تثقل الجفون بهدوء ويعود الجسد إلى سكينة النوم.|Let your eyelids grow heavy and drift back toward sleep.']
       ],
-      segments:[
-        ['0:00','ناونانی خەمەکە بە ٣ وشە|تسمية القلق بثلاث كلمات|Name it in 3 words','مێشک لە تاریکیدا کێشەکان گەورەتر دەکات. ناونانیان لە ٣ وشەدا قەبارەیان بچووک دەکاتەوە.|الدماغ المتعب يضخّم المشكلات. اكتبها بثلاث كلمات فقط لتصغّر حجمها.|Tired brains amplify threats at night. Label the worry briefly in 3 words to step back.'],
-        ['1:00','سپاردن بۆ سبەی|تأجيل الحل إلى الصباح|Park it for 10 AM','لە دڵی خۆتدا بڵێ: «ئەمەم هەڵگرت بۆ بەیانی کاتژمێر ١٠ بۆ ١٥ خولەک. ئێستا کاتی پشووە.»|قل لنفسك: «سأفكر فيه غداً العاشرة لـ ١٥ دقيقة. الآن وقت النوم.»|Tell yourself: “It is safely parked until 10 AM tomorrow. Night is strictly for rest.”'],
-        ['2:00','ڕێکخستنی هەناسە|إبطاء التنفس|Slow the exhale','٤ چرکە هەناسە هەڵمژە، ٦ چرکە بە هێواشی دەری بدە. با جەستەت تێبگات کە لە ئاماندای.|شهيق لـ ٤ ثوانٍ وزفير بطيء لـ ٦ ثوانٍ ليرسل جسدك إشارة أمان للدماغ.|Inhale gently for 4 seconds, exhale for 6. Let longer exhales lower your pulse.']
+      takeaways: [
+        'یاسای زێڕین: دوای ١١ی شەو بڕیاری گەورەی ژیان مەدە.|القاعدة الذهبية: لا تتخذ قرارات مصيرية بعد الحادية عشرة ليلاً.|Golden rule: never treat 2 AM anxious drafts as final life decisions.',
+        'کاغەز و قەڵەم لە تەنیشت جێگا مێشک لە دووبارەکردنەوە ئازاد دەکات.|تدوين الفكرة يوقف تكرارها في الذاكرة العاملة.|Parking worries in writing frees working memory for sleep.',
+        'ئەگەر ٢٠ خولەک خەوت لێ نەکەوت، لە جێگا هەستە و لە ڕووناکیی کزدا پشوو بدە.|إذا طال الأرق ٢٠ دقيقة، انهض بهدوء في إضاءة خافتة حتى يعود النعاس.|If awake over 20 minutes, step out briefly in dim light until drowsiness returns.'
       ],
-      takeaways:[
-        'هیچ کێشەیەکی گەورە لە کاتژمێر ٢ی شەودا بە ڕاستی چارەسەر ناکرێت.|نادراً ما تُحلّ المشكلات الكبرى في الثانية فجراً.|Almost no major problem looks the same in daylight as it does at 2 AM.',
-        'کاغەز و قەڵەم لە تەنیشت جێگا دەبێتە پاشەکەوتی مێشک.|ورقة بجانب السرير تطمئن الدماغ بأنه لن ينسى.|Writing worries down tells the brain it does not need to keep looping them.',
-        'کاتی دیاریکراوی نیگەرانی (Worry Window) لە ڕۆژدا دڵنیایی دەدات.|تخصيص ١٥ دقيقة نهاراً يفرغ ضغط الليل.|A 15-minute daytime worry slot frees your nights.'
-      ],
-      action:{href:'program.html',label:'بەرنامەی ٧ شەو بۆ خەوێکی باشتر|برنامج ٧ ليالٍ لنوم أهدأ|7-Night Sleep Programme'},
-      quote:'«ئێستا کاتی چارەسەر نییە، کاتی پشوودانە.»|«الآن وقت الراحة لا الحلول.»|“Night is for rest, not solving.”',
-      recall:['کەی باشترین کاتە بۆ بیرکردنەوە لە خەمەکان؟|متى يكون أفضل وقت لمراجعة ما يقلقك؟|When is the best time to review a worry?','لە ڕۆژدا و لە کاتێکی دیاریکراودا (١٥ خولەک)، نەک لە جێگای خەودا.|نهاراً في وقت محدد (١٥ دقيقة)، لا على السرير.|During the daytime in a scheduled 15-minute window, not in bed.']
+      action: { href: 'night.html', label: 'کردنەوەی پەناگەی شەو (خەو)|افتح ملاذ الليل|Enter Night Sanctuary' },
+      quote: '«ئێستا کاتی چارەسەر نییە — کاتی پشوودانە.»|«الآن وقت الراحة لا وقت الحلول.»|“Night is for rest, not solving.”',
+      recall: ['باشترین کات بۆ پێداچوونەوەی خەمێک کەیە؟|متى تراجع ما يقلقك؟|When should you review a 2 AM worry?', 'لە ڕۆژدا و لە ١٥ خولەکی دیاریکراودا، نەک لە جێگای خەودا.|نهاراً في ١٥ دقيقة محددة، لا في السرير.|In daylight during a 15-minute slot, never in bed.']
     },
     {
-      id:'ep-8',series:'calm',art:3,duration:'3:00',audio:null,audioLang:'guided',
-      title:'ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment',
-      summary:'تێگەیشتن لە «کاریگەریی تیشکی سەرنج» (Spotlight Effect) و ڕزگاربوون لە چاودێریی خەیاڵی.|فهم «تأثير الأضواء» والتحرر من القلق المفرط تجاه آراء الناس.|Guided reflection on the Spotlight Effect — stepping out of imaginary public judgment.',
-      script:[
-        'لە کۆمەڵگاکەماندا زۆرجار بڕیارەکانمان بە پرسیاری «خەڵک چی دەڵێن؟» گرێ دەدەین. بەڵام لە دەروونناسیدا دیاردەیەک هەیە بە ناوی کاریگەریی تیشکی سەرنج (Spotlight Effect): ئێمە وا دەزانین چاوی هەمووان لەسەر هەڵە بچووکەکانمانە، لە کاتێکدا زۆربەی خەڵک سەرقاڵی خەم و ژیانی خۆیانن. پێش ئەوەی بەهۆی ترسی حوکمی خەڵک لە هەنگاوێکی باش پاشگەز ببیتەوە، بپرسە: دوای ساڵێک، بۆچوونی کێ بەڕاستی گرنگە؟',
-        'في مجتمعنا نربط قراراتنا أحياناً بسؤال «ماذا سيقول الناس؟». لكن علم النفس يوضح «تأثير الأضواء»: نظن أن الجميع يراقبون تفاصيلنا الصغيرة، بينما أغلب الناس منشغلون بحياتهم وهمومهم. قبل أن تتراجع عن خطوة نافعة بسبب الخوف من الحكم، اسأل نفسك: بعد سنة، رأي من يهمني فعلاً؟',
-        'It is easy to let “What will people say?” run our choices. Psychology calls this the Spotlight Effect: we feel everyone is watching our small flaws, when most people are busy with their own worries. Before holding back from a healthy choice, ask yourself: a year from now, whose opinion truly matters?'
+      id: 'ep-8', series: 'sleep', visual: 'night', palette: ['#110d0b', '#271b14', '#f2aa5c'], soundPreset: 'oceanLullaby', durationSec: 180, duration: '3:00',
+      topics: 'bedtime wind down insomnia sleep muscle relaxation خەو پشوودان بێخەوی نوم استرخاء',
+      title: 'ئامادەکاریی پێش خەو — شلکردنەوەی جەستە و مێشک|التهيؤ لنوم عميق — إرخاء الجسد والذهن|Bedtime Wind-Down — Releasing Jaw, Shoulders & Breath',
+      summary: 'دانیشتنێکی بینراوی گەرم بێ تیشکی شین بۆ شلکردنەوەی گرژیی جەستە و ئامادەکردنی سیستەمی دەمار بۆ خەوی قووڵ.|جلسة بصرية دافئة بلا ضوء أزرق لإرخاء توتر الجسد وتهيئة الدماغ لنوم عميق.|A warm, zero-blue-light visual wind-down releasing hidden physical tension before deep sleep.',
+      scenes: [
+        ['0:00', 'شلکردنەوەی شەویلگە و ڕوومەت|إرخاء الفك والجبهة|Unclench Jaw & Brow',
+          'زۆرجار بێ ئاگاداری، ددانەکانمان توند دەکەین و ناوچەوانمان گرژ دەکەین.|كثيراً ما نشدّ أسناننا وجبهتنا ليلاً دون أن ننتبه.|Without noticing, we carry the day’s stress in our jaw and forehead.',
+          'شەویلگەت شل بکە، زمانت لە سقفی دەم جیا بکەرەوە و چاوانت نەرم بکە.|أرخِ فكّك، أنزل لسانك عن سقف الفم، وأرح جفنيك.|Unclench your jaw, let your tongue rest softly, and smooth your brow.'],
+        ['0:45', 'دابەزاندنی شانەکان|إنزال الكتفين|Drop the Shoulders',
+          'هەردوو شانت بە هێواشی لە گوێکانت دوور بخەرەوە.|أنزل كتفيك برفق بعيداً عن أذنيك.|Let both shoulders melt down away from your ears.',
+          'هەست بە قورسایی و گەرمیی قۆڵ و دەستەکانت بکە لەسەر جێگاکە.|اشعر بثقل ذراعيك ودفئهما فوق السرير.|Feel the calm weight of your arms resting fully supported on the mattress.'],
+        ['1:30', 'ڕیتمی هێواشی هەناسە|إيقاع التنفس البطيء|Slow Evening Breath',
+          'لەگەڵ خولگەی ڕووناکییەکەدا ٤ چرکە هەناسە بکێشە و ٦ چرکە بیدەرەوە.|مع هالة الضوء الدافئ: شهيق ٤ ثوانٍ وزفير ٦ ثوانٍ.|Follow the warm halo: inhale gently for 4 seconds, exhale softly for 6.',
+          'با هەر هەناسەدانەوەیەک کەمێک لە ماندوویی ڕۆژەکەت بتوێنێتەوە.|دع كل زفير يذيب جزءاً من تعب اليوم.|Let each exhale dissolve another layer of the day’s tension.'],
+        ['2:15', 'کۆتاییی ئارامی ڕۆژ|ختام هادئ لليوم|Today Is Complete',
+          'ئەمڕۆت تەواو بوو؛ هیچ کارێکی تر لەسەر شانت نەماوە بۆ ئەمشەو.|لقد انتهى يومك؛ لا توجد أي مهمة مطلوبة منك الليلة.|Today is complete; nothing more is asked of you tonight.',
+          'بە ئارامی بخەوە — جەستەت دەزانێت چۆن خۆی نوێ بکاتەوە.|نم بسلام — جسدك يعرف كيف يرمّم نفسه أثناء النوم.|Rest safely — your body knows how to restore itself overnight.']
       ],
-      segments:[
-        ['0:00','تیشکەکە هێندە گەورە نییە|الأضواء ليست مسلّطة كما نظن|The spotlight illusion','ئایا لەبیرتە هەفتەی ڕابردوو هاوڕێیەکت چ جلێکی لەبەر بوو؟ خەڵکیش هێندە بە وردی سەیری تۆ ناکەن.|هل تذكر تفاصيل أخطاء الآخرين الأسبوع الماضي؟ الناس كذلك منشغلون بأنفسهم.|Try remembering an awkward moment of a stranger last week — people notice far less than we fear.'],
-        ['1:00','دوای ساڵێک کێ گرنگە؟|بعد سنة رأي من يهمك؟|The one-year lens','تەنها بۆچوونی چەند کەسێکی دڵسۆز و متمانەپێکراو لە درێژخایەندا گرنگە.|رأي القلة الصادقة التي تتمنى لك الخير هو ما يستحق وزنه.|In a year, only the perspective of a few people who genuinely care about you truly counts.'],
-        ['2:00','یەک هەنگاوی بچووکی ئازایانە|خطوة صغيرة واثقة|One small brave step','ئەمڕۆ شتێکی بچووک و باش بکە بێ داواکردنی ڕازیبوونی هەمووان.|اتخذ اليوم خطوة صغيرة نافعة دون انتظار رضا الجميع.|Take one healthy step today without waiting for universal approval.']
+      takeaways: [
+        'شلکردنەوەی جەستە خێراتر لە قسەکردن لەگەڵ بیرەکان مێشک هێور دەکاتەوە.|إرخاء العضلات يهدّئ الدماغ أسرع من مجادلة الأفكار.|Softening the body calms the mind faster than arguing with thoughts.',
+        'ڕووناکیی گەرم و کز لە کاتژمێری پێش خەو مێلاتۆنین دەپارێزێت.|الإضاءة الدافئة الخافتة قبل النوم تحمي إفراز الميلاتونين.|Warm dim light in the hour before bed protects natural melatonin.',
+        'هەمان ڕیتمی ٥ خولەکی هەموو شەوێک دەبێتە سویچی سروشتیی خەو.|تكرار الروتين الهادئ نفسه كل ليلة يدرب الدماغ على النوم السريع.|Repeating the same calm cue nightly trains faster sleep onset.'
       ],
-      takeaways:[
-        'خەڵک زۆربەی کات بیر لە ژیان و خەمی خۆیان دەکەنەوە.|أغلب الناس منشغلون بحياتهم الخاصة أكثر مما نتصور.|People are largely focused on their own inner worlds, not yours.',
-        'ڕازیبوونی هەمووان مەحاڵە؛ ئامانجت ڕاستگۆیی بێت لەگەڵ خۆت.|إرضاء الجميع مستحيل؛ اختر الصدق مع نفسك.|Trying to please everyone quietly costs you your own peace.',
-        'پرسیاری «ئایا دوای ساڵێک ئەمە گرنگە؟» ترسەکە دادەبەزێنێت.|سؤال «هل سيهم هذا بعد سنة؟» يخفف التوتر فوراً.|The one-year test instantly shrinks social anxiety.'
-      ],
-      action:{href:'thought.html',label:'پشکنینی ترسی قسەی خەڵک لە CBT|فحص فكرة الخوف من الناس|Reframe social worry in CBT Tool'},
-      quote:'«دوای ساڵێک، بۆچوونی کێ بەڕاستی گرنگە؟»|«بعد سنة، رأي من يهمني فعلاً؟»|“A year from now, whose opinion truly matters?”',
-      recall:['کاریگەریی تیشکی سەرنج چییە؟|ما هو تأثير الأضواء؟|What is the Spotlight Effect?','ئەو هەستەی کە وا دەزانین خەڵک زۆر زیاتر لە ڕاستی سەرنجی هەڵەکانمان دەدەن.|شعورنا بأن الناس يلاحظون أخطاءنا أكثر بكثير من الواقع.|Overestimating how closely others notice our small flaws.']
+      action: { href: 'sleep-course.html', label: 'کۆرسی خەو (١٠ وانە)|دورة النوم (١٠ دروس)|Open Sleep Course (10 Lessons)' },
+      quote: '«ئەمڕۆت تەواو بوو؛ هیچ کارێکت نەماوە بۆ ئەمشەو.»|«لقد انتهى يومك؛ لا مهمة مطلوبة منك الليلة.»|“Today is complete; nothing more is required of you tonight.”',
+      recall: ['لە کوێی جەستەدا گرژی پێش خەو دەشاردرێتەوە؟|أين يختبئ التوتر الجسدي قبل النوم؟|Where does bedtime tension hide?', 'لە شەویلگە، زمان و شانەکاندا.|في الفك واللسان والكتفين.|In the jaw, tongue, and shoulders.']
     },
     {
-      id:'ep-9',series:'sleep',art:6,duration:'5:00',audio:null,audioLang:'guided',
-      title:'ئامادەکاریی ٥ خولەک بۆ خەو|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down',
-      summary:'دانیشتنێکی ئارامی ٥ خولەکی بۆ شلکردنەوەی جەستە و خۆئامادەکردن بۆ خەوێکی قووڵ.|جلسة هادئة من ٥ دقائق لإرخاء الجسد وتهيئة الدماغ لنوم عميق.|A calming 5-minute guided body release to signal safety and deep rest to your nervous system.',
-      script:[
-        'چاوەکانت بە نەرمی دابخە یان سەیری شوێنێکی تاریک بکە. شەویلگەت شل بکە — زۆرجار بێ ئەوەی بزانین ددانەکانمان توند دەکەین. ئێستا شانەکانت بەرەو خوارەوە شل بکە. هەناسەیەک بە لووت بکێشە بۆ ٤ چرکە و بە هێواشی بۆ ٦ چرکە بیدەرەوە. لەگەڵ هەر هەناسەدەرکردنێکدا، قورسایی ڕۆژەکەت بسپێرە بە جێگاکە. ئەمڕۆت تەواو بوو؛ هیچ کارێکت نەماوە بۆ ئەمشەو.',
-        'أغمض عينيك برفق. أرخِ فكّك ولسانك — غالباً ما نشدّ أسناننا دون أن نشعر. أنزل كتفيك للأسفل. خذ شهيقاً هادئاً لأربع ثوانٍ وزفيراً بطيئاً لست ثوانٍ. مع كل زفير، اترك ثقل اليوم للسرير. لقد انتهى يومك؛ لا توجد مهمة مطلوبة منك الليلة.',
-        'Softly close your eyes. Unclench your jaw — we often hold tension there without realizing. Drop your shoulders away from your ears. Inhale gently for 4 seconds, exhale slowly for 6 seconds. With each exhale, let the weight of the day sink into the mattress. Today is done; nothing else is required of you tonight.'
+      id: 'ep-9', series: 'clinical', visual: 'ripples', palette: ['#0f2035', '#214563', '#80d8ff'], soundPreset: 'forestDrift', durationSec: 150, duration: '2:30',
+      topics: 'ocd intrusive thoughts checking reassurance erp wudu وەسواس گومان پشکنین وسواس قهري',
+      title: 'بۆچی پشکنینی دووبارە وەسواس بەهێزتر دەکات؟|لماذا يغذّي الفحص والتطمين حلقة الوسواس القهري؟|Why Checking Feeds OCD — Stepping Out of the Doubt Loop',
+      summary: 'تێگەیشتن لە بیرە ناخوازراوەکان و هۆکاری ئەوەی بۆچی کرداری ناچاری تەنها ئارامییەکی کاتی دەدات.|فهم الأفكار الوسواسية ولماذا يمنح الطقس القهري راحة لحظية فقط ثم يضاعف الشك.|Why intrusive thoughts don’t reflect your character — and how pausing the checking ritual weakens OCD.',
+      scenes: [
+        ['0:00', 'بیرێکی ناخوازراو مانای تۆ نییە|الفكرة المزعجة لا تعبّر عنك|An Intrusive Thought Isn’t You',
+          'نزیکەی هەموو مرۆڤەکان بیرۆکەی سەیر و ناخوازراویان بە مێشکدا تێدەپەڕێت.|تمرّ بأذهان أغلب البشر أفكار عشوائية غريبة وغير مرغوبة.|Almost everyone gets strange, unwanted pop-up thoughts.',
+          'وەسواس کاتێک دروست دەبێت کە مێشک ئەو بیرە بە «مەترسیی گەورە» هەژمار دەکات.|يبدأ الوسواس حين يتعامل الدماغ مع تلك الفكرة العابرة كإنذار خطر حقيقي.|OCD begins when your alarm system treats a random pop-up thought like an emergency.'],
+        ['0:38', 'تەڵەی ئارامیی کاتی|فخ الراحة المؤقتة|The Short-Relief Trap',
+          'کاتێک قوفڵەکە جارێکی تر دەپشکنیت یان پرسیاری دڵنیایی دەکەیت، بۆ ٥ خولەک ئارام دەبیت.|عندما تعيد الفحص أو الوضوء أو طلب التطمين تشعر براحة لخمس دقائق.|Checking the lock again or asking for reassurance brings 5 minutes of relief.',
+          'بەڵام ئەو پشکنینە بە مێشکت دەڵێت: «بەڕاستی مەترسی هەبوو، جاری داهاتووش گومان بکە».|لكن الطقس يعلّم دماغك: «كان الخطر حقيقياً، عليك أن تشك مجدداً».|Yet that ritual teaches your brain: “The threat was real — sound the alarm louder next time.”'],
+        ['1:15', 'وەستاندنی کردارەکە بۆ ٥ خولەک|تأجيل الطقس لـ ٥ دقائق|Delaying the Ritual by 5 Minutes',
+          'لە چارەسەری ERP دا بە هێواشی مێشک فێر دەکرێت بێ پشکنین بەرگەی گومان بگرێت.|في علاج التعرض ومنع الاستجابة (ERP) ندرّب الدماغ تدريجياً على احتمال الشك بلا فحص.|In Exposure & Response Prevention (ERP), you gently practice leaving the doubt unanswered.',
+          'بە خۆت بڵێ: «ئەمە دەنگی وەسواسە، بۆ ٥ خولەک ناچم بیپشکنم و دەچمە سەر کارەکەم».|قل: «هذا ضجيج الوسواس، سأؤجّل الفحص ٥ دقائق وأعود ليومي».|Say: “That’s OCD noise — I’ll wait 5 minutes without checking and return to my day.”'],
+        ['1:52', 'ئازادی لە دوای شەپۆلەکە|الحرية بعد هدوء الموجة|Freedom After the Peak',
+          'دڵەڕاوکێکە بێ ئەوەی پشکنین بکەیت خۆی دادەبەزێت.|ينخفض القلق من تلقاء نفسه دون تنفيذ الطقس القهري.|Notice how the discomfort rises — and then falls all on its own without the ritual.',
+          'هەر جارێک وەڵامی وەسواس نادەیتەوە، ڕێگای ئازادیی مێشکت بەهێزتر دەبێت.|كل مرة لا تستجيب فيها للطقس، يضعف الوسواس وتقوى حريتك.|Every unperformed ritual rewires your brain toward calm freedom.']
       ],
-      segments:[
-        ['0:00','شلکردنەوەی شەویلگە و ڕوومەت|إرخاء الفك والوجه|Release jaw & brow','شەویلگەت شل بکە، زمانت لە سقفی دەم جیا بکەرەوە و چاوانت هێمن بکە.|أرخِ فكّك وأنزل لسانك عن سقف الفم وأرخِ الجفنين.|Unclench your jaw, let your tongue rest softly, and smooth your brow.'],
-        ['1:40','دابەزاندنی شانەکان|إنزال الكتفين|Drop the shoulders','هەردوو شانت لە گوێکانت دوور بخەرەوە و با قورسایی قۆڵەکانت لەسەر جێگا بحەسێتەوە.|أنزل كتفيك بعيداً عن أذنيك ودع ذراعيك تثقلان فوق السرير.|Lower your shoulders away from your ears and feel your arms heavy and supported.'],
-        ['3:20','هەناسەی ٤-٦ و کۆتایی ڕۆژ|تنفّس ٤-٦ ونهاية اليوم|4-6 breathing & close','بە ٤ چرکە هەڵمژە و بە ٦ دەری بدە. ئەمڕۆت تەواو بوو؛ هیچ کارێکت نەماوە.|شهيق ٤ وزفير ٦. لقد انتهى اليوم ولا مهمة مطلوبة منك الليلة.|Inhale 4, exhale 6. Today is complete — nothing more is asked of you tonight.']
+      takeaways: [
+        'بوونی بیری ناخوازراو مانای ئەوە نییە تۆ کەسێکی خراپیت یان جێبەجێی دەکەیت.|وجود فكرة وسواسية لا يعني أبداً أنك تريدها أو ستفعلها.|Having an intrusive thought never reflects your morals or intentions.',
+        'داواکردنی دڵنیایی بەردەوام لە خێزان بەشێکە لە بازنەی وەسواس.|طلب التطمين المتكرر من العائلة يغذّي الوسواس تماماً كالفحص.|Repeatedly asking family for reassurance feeds OCD just like checking.',
+        'ERP بە هەنگاوی بچووک کاریگەرترین چارەسەری زانستییە بۆ وەسواس.|التعرض ومنع الاستجابة (ERP) هو العلاج الذهبي الأنجع علمياً للوسواس.|Gradual ERP is the gold-standard evidence-based treatment for OCD.'
       ],
-      takeaways:[
-        'شلکردنەوەی جەستە خێراتر لە شەڕکردن لەگەڵ بیرەکان مێشک ئارام دەکات.|إرخاء الجسد يهدئ الدماغ أسرع من محاربة الأفكار.|Softening physical tension calms the mind faster than arguing with thoughts.',
-        'درێژکردنی هەناسەدەرکردن پەیامی سەلامەتی دەنێرێت بۆ سیستەمی دەماری.|الزفير الأطول ينشّط جهاز التهدئة في الجسم.|A longer exhale activates your parasympathetic calming response.',
-        'دووبارەکردنەوەی ئەم ٥ خولەکە هەموو شەوێک دەبێتە نیشانەی خەو.|تكرارها كل ليلة يحوّلها لإشارة نوم طبيعية.|Repeating the same 5-minute cue trains your brain to wind down faster.'
-      ],
-      action:{href:'media.html#relax',label:'تێکەڵکەری دەنگی باران و خەو|مازج أصوات المطر والنوم|Open Ambient Sleep Mixer'},
-      quote:'«ئەمڕۆت تەواو بوو؛ هیچ کارێکت نەماوە بۆ ئەمشەو.»|«لقد انتهى يومك؛ لا توجد مهمة مطلوبة منك الليلة.»|“Today is done; nothing else is required of you tonight.”',
-      recall:['لە کوێی جەستەماندا گرژی دەشاردرێتەوە پێش خەو؟|أين يختبئ التوتر في الجسد قبل النوم؟|Where do we often hide tension before bed?','لە شەویلگە، زمان و شانەکاندا.|في الفك والكتفين.|In the jaw, tongue, and shoulders.']
+      action: { href: 'ocd-course.html', label: 'کۆرسی وەسواس (٩ وانە)|دورة الوسواس القهري (٩ دروس)|Open OCD Course (9 Lessons)' },
+      quote: '«پێویست ناکات وەڵامی هەموو گومانێک بدەیتەوە تا ئارام ببیت.»|«لا تحتاج للإجابة على كل شك لتشعر بالأمان.»|“You don’t have to answer every doubt for your mind to settle.”',
+      recall: ['بۆچی پشکنینی دووبارە وەسواس بەهێز دەکات؟|لماذا يقوّي الفحص المتكرر الوسواس؟|Why does checking strengthen OCD?', 'چونکە مێشک فێر دەکات بیرە ناخوازراوەکە مەترسیی ڕاستەقینەیە.|لأنه يعلّم الدماغ أن الفكرة الوسواسية كانت خطراً حقيقياً.|It trains your brain to treat intrusive thoughts as genuine danger.']
     },
     {
-      id:'ep-10',series:'calm',art:4,duration:'3:30',audio:null,audioLang:'guided',
-      title:'پەرداخە ئاوەکە و پشوو بێ تاوانباری|الكوب والراحة بلا ذنب|Resting Without Guilt',
-      summary:'چیرۆکی «پەرداخە ئاوەکە» بۆ ئەو کەسانەی بەردەوام هەست بە ماندووێتی دەروونی دەکەن.|قصة «كوب الماء» لمن يشعرون بالإرهاق النفسي والذنب عند أخذ استراحة.|The Glass of Water metaphor — letting go of burnout and learning to put the weight down.',
-      script:[
-        'پەرداخێک ئاو بە دەستەوە بگرە. بۆ خولەکێک سووکە. بۆ کاتژمێرێک، دەستت دێتە ئێش. کێشی پەرداخەکە نەگۆڕاوە، بەڵام ماوەکە گۆڕاوە. هەندێک نیگەرانی و بەرپرسیارێتی وەک ئەو پەرداخەیە. پێویست ناکات فڕێی بدەیت و وازی لێ بهێنیت. تەنها ناوەناوە دایبنێ تا دەستت هێزی بۆ بگەڕێتەوە. ئەمشەو کام پەرداخ دەتوانیت بۆ نیو کاتژمێر دابنێیت؟',
-        'أمسك كوب ماء. لدقيقة واحدة يبدو خفيفاً. بعد ساعة تتعب يدك. لم يتغيّر وزن الكوب، بل تغيّرت المدة. بعض الهموم والمسؤوليات تشبه هذا الكوب. لا يلزم أن ترميها تماماً، بل ضعها جانباً بين حين وآخر كي تستعيد قوتك. أي كوب يمكنك وضعه جانباً نصف ساعة هذا المساء؟',
-        'Hold a glass of water. For a minute it feels light. After an hour your arm aches. The glass weighs the same, but the time has changed. Some worries and duties are like that glass. You do not have to throw them away forever. Just put them down now and then so your arm can recover. Which glass can you put down for thirty minutes tonight?'
+      id: 'ep-10', series: 'clinical', visual: 'lanterns', palette: ['#112536', '#21485e', '#f5c27b'], soundPreset: 'warmPad', durationSec: 150, duration: '2:30',
+      topics: 'social anxiety shyness spotlight effect judgment شەرم ترس لە خەڵک قسەی خەڵک رهاب اجتماعي خجل',
+      title: 'ترس لە قسەی خەڵک و «کاریگەریی تیشکی شانۆ»|الخوف من كلام الناس وتأثير بقعة الضوء|Fear of Judgment & The Spotlight Effect',
+      summary: 'چۆن لە هەستی چاودێریی خەیاڵیی خەڵک ڕزگارت بێت و لە کۆبوونەوەکاندا ئارامتر و ڕاستگۆتر بیت.|كيف تتحرر من وهم مراقبة الجميع لك، وتستعيد هدوءك وثقتك في اللقاءات الاجتماعية.|Step out of the imaginary spotlight and feel steadier, warmer, and more yourself around others.',
+      scenes: [
+        ['0:00', 'ڕووناکیی خەیاڵی لەسەر تۆ|الكشّاف الخيالي|The Imaginary Spotlight',
+          'کە دەچیتە ژوورێک، وا هەست دەکەیت چاوی هەمووان لەسەر دەنگ و جلوبەرگ و هەڵەی تۆیە.|حين تدخل مجلساً تشعر أن كل العيون تراقب صوتك وحركتك.|Walking into a room, it feels like a bright spotlight is locked on every word and gesture.',
+          'زانستی دەروونناسی ئەمە ناو دەنێت «کاریگەریی تیشکی شانۆ» (Spotlight Effect).|يسمّي علم النفس هذا الوهم «تأثير بقعة الضوء».|Psychology calls this illusion the Spotlight Effect.'],
+        ['0:38', 'ڕاستیی تاقیکردنەوەکان|حقيقة التجارب العلمية|What Experiments Actually Found',
+          'خەڵک کەمتر لە نیوەی ئەوەی تۆ لێی دەترسیت سەرنجی شڵەژانت دەدەن.|الناس يلاحظون أقل من نصف ما تتخيّل من ارتباكك أو أخطائك.|Studies prove people notice less than half the awkwardness we fear they see.',
+          'چونکە زۆربەی ئەوانیش سەرقاڵی خەم و تیشکی شانۆی خۆیانن!|لأن أغلبهم مشغولون تماماً بهمومهم وبقعة الضوء الخاصة بهم!|Why? Because everyone else is busy worrying about their own spotlight!'],
+        ['1:15', 'سەرنج لە خۆتەوە بگوێزەرەوە بۆ دەرەوە|حوّل الانتباه للخارج|Flip the Spotlight Outward',
+          'لە جیاتی پرسیاری «من چۆن دەردەکەوم؟»، سەرنج بدە ڕەنگی ژوورەکە و قسەی بەرامبەر.|بدل سؤال «كيف أبدو الآن؟»، استمع بفضول لحديث الشخص أمامك.|Trade “How do I look right now?” for curiosity about the person in front of you.',
+          'پرسیارێکی سادە بکە — خەڵک حەزیان لە کەسێکی گوێگرە نەک بێهەڵە.|اطرح سؤالاً لطيفاً واحداً — الناس يحبون المستمع الدافئ لا الشخص المثالي.|Ask one gentle question — people warm to kind listeners, not flawless performers.'],
+        ['1:52', 'تاقیکردنەوەی ساڵێک|اختبار السنة الواحدة|The One-Year Lens',
+          'پێش ئەوەی لە ترسی قسەی خەڵک پاشگەز ببیتەوە، بپرسە: دوای ساڵێک، بۆچوونی کێ بەڕاستی گرنگە؟|قبل التراجع خوفاً من الحكم اسأل: بعد سنة، رأي من يهمني حقاً؟|Before shrinking back, ask: one year from now, whose opinion truly matters?',
+          'ئەمڕۆ یەک هەنگاوی بچووکی بوێرانە بنێ بێ چاوەڕوانیی ڕازیبوونی هەمووان.|اتخذ اليوم خطوة شجاعة صغيرة دون انتظار رضا الجميع.|Take one small brave step today without needing everyone’s applause.']
       ],
-      segments:[
-        ['0:00','کێشە و ماوە|الوزن والمدة|Weight vs duration','کێشی کار و خەمەکان تەنها هۆکاری ماندووێتی نییە؛ ماوەی هەڵگرتنەکەیانە.|ليس ثقل الهمّ وحده ما يتعبك، بل طول مدة حمله دون استراحة.|Often it isn’t how big the problem is — it’s how long you’ve held it without a break.'],
-        ['1:10','دانان جیاوازە لە فڕێدان|الوضع المؤقت غير التخلّي|Setting down ≠ giving up','پشوودان بە مانای بێبەرپرسیارێتی نییە؛ بە مانای گەڕاندنەوەی هێزە بۆ سبەی.|الراحة لا تعني الإهمال، بل استعادة القوة للاستمرار غداً.|Putting something down for an hour is maintenance, not failure.'],
-        ['2:20','نیو کاتژمێری ئازادی|نصف ساعة لك|Your 30-minute pause','ئەمشەو بۆ ٣٠ خولەک پەرداخەکە دابنێ: پیاسەیەک، چایەک یان بێدەنگی.|اختر نصف ساعة هذا المساء بلا مهام: شاي دافئ أو مشي قصير أو هدوء.|Pick one 30-minute window tonight to set your glass down completely.']
+      takeaways: [
+        'زۆربەی خەڵک سەرقاڵی ژیانی خۆیانن نەک پشکنینی هەڵەی بچووکی تۆ.|أغلب الناس مشغولون بأنفسهم لا بمراقبة تفاصيلك.|Most people are absorbed in their own lives, not grading yours.',
+        'نیشانەی کەمێک شەرمنی زۆرجار وەک ڕاستگۆیی دەبینرێت نەک لاوازی.|التوتر الخفيف يُرى غالباً كصدق وتواضع لا كضعف.|Mild nervousness usually reads as sincerity, never weakness.',
+        'هەنگاوی بچووکی پلەبەندی متمانەی کۆمەڵایەتی دروست دەکات.|التجارب الاجتماعية الصغيرة المتدرجة تبني ثقة حقيقية.|Small gradual social steps build lasting confidence.'
       ],
-      takeaways:[
-        'ماوەی هەڵگرتن لە کێشی کێشەکە قورسترە.|طول مدة التحمّل أشدّ إنهاكاً من حجم المشكلة نفسه.|Duration hurts more than weight when you never pause.',
-        'پشوو هەڵگرتن تەنها بۆ ئەو کاتەیە کە هەموو شت تەواو بوو؟ نا — پشوو بەشێکە لە کارکردن.|الراحة ليست جائزة بعد الإنهاك، بل جزء من الاستمرار.|Rest is part of the work, not a reward reserved for collapse.',
-        'نیو کاتژمێری بێ‌مۆبایل و بێ‌خەم وزەت بۆ دەگەڕێنێتەوە.|٣٠ دقيقة دون ضغط تعيد شحن ذهنك.|Even 30 guilt-free minutes restores clarity and patience.'
+      action: { href: 'social-course.html', label: 'کۆرسی ترس لە خەڵک و هەنگاوی بوێری|دورة القلق الاجتماعي|Open Social Anxiety Course' },
+      quote: '«دوای ساڵێک، بۆچوونی کێ بەڕاستی گرنگە؟»|«بعد سنة من الآن، رأي من يهمني فعلاً؟»|“A year from now, whose opinion truly matters?”',
+      recall: ['چۆن لە کۆبوونەوەدا سەرنج دەگۆڕیت؟|كيف تحوّل انتباهك في اللقاءات؟|How do you shift focus in a social setting?', 'لە چاودێریکردنی خۆتەوە بەرەو گوێگرتن و پرسیارێکی سادە لە بەرامبەر.|من مراقبة نفسك إلى الفضول وطرح سؤال بسيط على الشخص الآخر.|From self-monitoring outward to curiosity and one simple question.']
+    },
+    {
+      id: 'ep-11', series: 'clinical', visual: 'horizon', palette: ['#0c222e', '#1a4957', '#8ce0c5'], soundPreset: 'oceanLullaby', durationSec: 150, duration: '2:30',
+      topics: 'trauma ptsd grounding flashbacks safety nervous system تروما ڕووداوی ترسناک سەلامەتی صدمة أمان',
+      title: 'جێگیرکردنی خۆت دوای تروما — «ئێستا لە ئاماندام»|التجذير بعد الصدمة — «أنا في أمان الآن»|Grounding After Trauma — Teaching Your Nervous System Safety',
+      summary: 'چۆن مێشک دوای ڕووداوێکی قورس لە ئامادەباشیدا دەمێنێتەوە، و ڕاهێنانی ٥-٤-٣-٢-١ بۆ گەڕانەوە بۆ ساتی ئێستا.|كيف يبقى الجهاز العصبي في حالة تأهب بعد الصدمة، وكيف يعيدك تمرين الحواس الخمس إلى اللحظة الآمنة.|Understand trauma triggers and use sensory grounding to bring your nervous system safely back to the present.',
+      scenes: [
+        ['0:00', 'کاتی یادەوەری و کاتی ئێستا|زمن الذاكرة وزمن الحاضر|Past Memory vs. Present Moment',
+          'دوای ڕووداوێکی ترسناک، دەنگێک یان بۆنێک دەتوانێت وا لە جەستە بکات هەست بکات مەترسییەکە ئێستا ڕوودەدات.|بعد صدمة قاسية قد يعيد صوت أو رائحة تشغيل استجابة الخطر كأنها تحدث الآن.|After trauma, a sound or sight can make your body react as though past danger is happening right now.',
+          'ئەمە لاوازی نییە — مێشکت هەوڵ دەدات بە توندی بتپارێزێت.|هذا ليس ضعفاً — بل دماغك يحاول حمايتك بشدة زائدة.|This isn’t weakness — it’s an overprotective survival system trying to keep you safe.'],
+        ['0:38', 'جیاکردنەوەی «ئەوسا» لە «ئێستا»|فصل «الماضي» عن «الآن»|Separating Then From Now',
+          'چاوت بکەرەوە، سەیری دەوروبەرت بکە و ڕێکەوتی ئەمڕۆ و شوێنەکەت بڵێ.|افتح عينيك، انظر حولك، واذكر بصوت هادئ تاريخ اليوم والمكان الذي أنت فيه.|Keep your eyes open, look around the room, and name today’s date and where you are.',
+          'بە خۆت بڵێ: «ئەوە ڕابردوو بوو؛ ئەمڕۆ لەم ژوورەدا سەلامەتم».|قل لنفسك: «ذلك كان في الماضي؛ أنا اليوم هنا وفي أمان».|Tell yourself: “That was then. Right here, right now, I am safe.”'],
+        ['1:15', 'گەڕانەوە بە ٥ هەستەکە|العودة عبر الحواس الخمس|Sensory 5-4-3-2-1 Grounding',
+          '٥ شت ناو بنێ کە دەیبینیت. ٤ شت کە هەستی پێ دەکەیت (وەک کورسی یان پێڵاو).|سمِّ ٥ أشياء تراها، و٤ أشياء تلمسها (الكرسي، الأرض تحت قدميك).|Name 5 things you see and 4 physical textures you can touch right now.',
+          '٣ دەنگ ببیستە، ٢ بۆن یان هەوا هەست پێ بکە، ١ پەرداخ ئاوی سارد بخۆرەوە.|٣ أصوات تسمعها، ٢ مما تشمّه، وشفة ماء بارد تعيدك للحاضر.|Notice 3 sounds, 2 scents, and 1 cool sip of water to anchor in the present.'],
+        ['1:52', 'چاکبوونەوە بە هێمنی و لەگەڵ پسپۆڕ|التعافي الآمن مع مختص|Safe Healing With Support',
+          'پێویست ناکات بە تەنها هەموو یادەوەرییەکان هەڵبگریت.|لا يجب أن تحمل ثقل الماضي وحدك.|You never have to carry heavy memories alone.',
+          'چارەسەری تایبەت بە تروما (وەک TF-CBT و EMDR) یارمەتیی مێشک دەدات بە سەلامەتی بیپێچێتەوە.|العلاجات المختصة بالصدمة مثل TF-CBT وEMDR تساعد الدماغ على الشفاء بأمان.|Trauma-focused therapies like TF-CBT and EMDR help the brain file past danger away safely.']
       ],
-      action:{href:'visit.html',label:'ئەگەر ماندووێتی بەردەوامە: ئامادەکاری بۆ پزیشک|إن طال الإرهاق: التحضير لزيارة الطبيب|Prepare for a doctor check-in'},
-      quote:'«پێویست ناکات فڕێی بدەیت — تەنها ناوەناوە دایبنێ.»|«لا يلزم أن ترميها؛ فقط ضعها جانباً بين حين وآخر.»|“You don’t have to throw it away — just set it down now and then.”',
-      recall:['بۆچی پەرداخێکی سووک دوای کاتژمێرێک قورس دەبێت؟|لماذا يثقل الكوب الخفيف بعد ساعة؟|Why does a light glass eventually hurt your arm?','چونکە کێشەکە نەگۆڕاوە، بەڵام ماوەی هەڵگرتنەکە درێژ بووەتەوە.|لأن المدة طالت دون راحة.|Because the weight stays the same while the duration builds up without rest.']
+      takeaways: [
+        'کاردانەوەی جەستە دوای تروما نیشانەی هەوڵی مانەوەیە، نەک شکان.|استجابات الصدمة هي آلية بقاء وحماية وليست عيباً فيك.|Trauma responses are protective survival reflexes, not personal brokenness.',
+        'گەڕانەوە بۆ هەستە جەستەییەکان (بینین و بەرکەوتن) فلاشباک دەبڕێت.|العودة للحواس الجسدية توقف استرجاع الذكرى وتعيدك للحاضر.|Physical sensory grounding interrupts flashbacks quickly.',
+        'هەر کات پێویستت بوو دوگمەی «ئێستا باش نیم» (SOS) لەسەر هەموو پەڕەیەک بەردەستە.|زر التهدئة الفورية (SOS) متاح في كل صفحة متى احتجته.|The SOS Calm button is always one tap away on every Agaii page.'
+      ],
+      action: { href: 'ckb-trauma.html', label: 'ڕێبەری تروما و سەلامەتی|دليل الصدمة والتعافي|Read Trauma & Recovery Guide' },
+      quote: '«ئەوە ڕابردوو بوو — ئەمڕۆ و لێرەدا لە ئاماندام.»|«ذلك كان في الماضي — أنا هنا والآن في أمان.»|“That was then — right here, right now, I am safe.”',
+      recall: ['ئامانجی ڕاهێنانی ٥-٤-٣-٢-١ چییە؟|ما هدف تمرين الحواس ٥-٤-٣-٢-١؟|What is the goal of 5-4-3-2-1 grounding?', 'گێڕانەوەی سیستەمی دەمار لە یادەوەریی ڕابردووەوە بۆ ساتی ئێستا و سەلامەت.|إعادة الجهاز العصبي من ذكرى الماضي إلى الحاضر الآمن.|Guiding your nervous system back from past memory into present safety.']
+    },
+    {
+      id: 'ep-12', series: 'relations', visual: 'lanterns', palette: ['#0a333d', '#155c66', '#f2b86d'], soundPreset: 'warmPad', durationSec: 120, duration: '2:00',
+      topics: 'boundaries saying no friends respect guilt سنوور بەڵێ نەخێر پەیوەندی حدود علاقات',
+      title: 'پێش ئەوەی بڵێیت بەڵێ — سنووری بەڕێز بێ تاوانباری|قبل أن تقول نعم — حدود واضحة بلا ذنب|Before You Say Yes — Respectful Boundaries Without Guilt',
+      summary: 'چۆن کەمێک کات بۆ بیرکردنەوە بکڕیت و بە نەرمی سنوورێکی ڕوون و بەڕێز دابنێیت.|كيف تطلب مهلة قصيرة قبل الالتزام وتضع حدوداً لطيفة وواضحة دون شعور بالذنب.|Buy yourself a calm pause before committing and set kind, honest boundaries without resentment.',
+      scenes: [
+        ['0:00', 'بەڵێن‌دانی خۆکار|الموافقة التلقائية|Saying Yes on Autopilot',
+          'هاوڕێیەک دەپرسێت: «ئەمشەو دەتوانیت یارمەتیم بدەیت؟» پێش بیرکردنەوە لە کاتی خۆت دەڵێیت «بەڵێ».|يسألك صديق: «هل تساعدني الليلة؟» فتقول نعم قبل مراجعة وقتك وطاقتك.|A friend asks for help tonight, and you say yes before checking your own energy.',
+          'دواتر بە ماندوویی و دڵتەنگییەوە جێبەجێی دەکەیت.|ثم تنفّذه بإرهاق وضيق داخلي.|Later you carry it out feeling drained and quietly resentful.'],
+        ['0:30', 'ڕستەی کڕینی کات|عبارة كسب الوقت|The Pause Phrase',
+          'لە جیاتی وەڵامی خێرا، بڵێ: «با سەیری بەرنامەکەم بکەم، تا شەش وەڵامت دەدەمەوە».|بدل الرد الفوري قل: «دعني أراجع جدولي وأرد عليك بحلول السادسة».|Try: “Let me check my schedule and get back to you by six.”',
+          'داواکردنی کات بۆ بیرکردنەوە ڕەتکردنەوە نییە — ڕێزگرتنە لە هەردوولا.|طلب مهلة للتفكير ليس رفضاً — بل احترام لوقتك ووقته.|Asking for a moment isn’t cold — it respects both your time and theirs.'],
+        ['1:00', 'بژاردەی ڕاستگۆیانە|بديل واقعي وصادق|Offer Only What Is Real',
+          'ئەگەر ئەمشەو نەتتوانی، بڵێ: «ئەمشەو کاتم نییە، بەڵام سبەی نیو کاتژمێرم هەیە».|إن لم تستطع الليلة قل: «لست متفرغاً الليلة، لكن لدي نصف ساعة غداً».|If tonight won’t work: “I can’t tonight, but I have half an hour tomorrow.”',
+          'ئەگەر سبەیش کاتت نییە، بە نەرمی بڵێ «ببورە ئەم هەفتەیە ناتوانم» و بەڵێنی زیادە مەدە.|وإن كان الغد ممتلئاً أيضاً، اعتذر بلطف دون تقديم وعد يرهقك.|If tomorrow is full too, politely leave out the extra promise.'],
+        ['1:30', 'سنوور پەیوەندی دەپارێزێت|الحدود تحمي العلاقات|Boundaries Protect Warmth',
+          '«نەخێر»ێکی ڕوون و بەڕێز زۆر لە «بەڵێ»یەکی بە تووڕەیی باشترە.|كلمة «لا» الواضحة واللطيفة أفضل بكثير من «نعم» مليئة بالإرهاق.|A warm, honest “no” preserves friendship far better than a resentful “yes.”']
+      ],
+      takeaways: [
+        'داواکردنی کات پێش وەڵامدانەوە بڕیاری دروستت پێ دەدات.|طلب مهلة قصيرة يحميك من الوعود المتسرعة.|Buying a short pause prevents autopilot over-commitment.',
+        'سنووری ڕوون ڕێز و متمانە زیاد دەکات.|الحدود الواضحة والمهذبة تبني احتراماً أعمق.|Clear, respectful boundaries deepen trust.',
+        'لە پەڕەی «چی بڵێم؟» دەیان ڕستەی ئامادە هەیە.|ستجد عشرات العبارات الجاهزة في أداة «ماذا أقول؟».|Find ready-to-use polite scripts in “What should I say?”.'
+      ],
+      action: { href: 'say.html', label: 'ڕستە ئامادەکان لە «چی بڵێم؟»|عبارات جاهزة في «ماذا أقول؟»|Open “What Should I Say?”' },
+      quote: '«با سەیری بەرنامەکەم بکەم، تا کاتژمێر شەش وەڵامت دەدەمەوە.»|«دعني أراجع جدولي وأرد عليك بحلول السادسة.»|“Let me check my schedule — I’ll get back to you by six.”',
+      recall: ['ڕستەی کڕینی کات کامەیە؟|ما عبارة كسب الوقت قبل الالتزام؟|What is the pause phrase?', 'با سەیری بەرنامەکەم بکەم و دواتر وەڵامت بدەمەوە.|دعني أراجع جدولي وأرد عليك لاحقاً.|Let me check my schedule and get back to you.']
+    },
+    {
+      id: 'ep-13', series: 'relations', visual: 'lanterns', palette: ['#122b3e', '#245873', '#ffbe76'], soundPreset: 'forestDrift', durationSec: 120, duration: '2:00',
+      topics: 'listening empathy friendship couples communication advice گوێگرتن هاوڕێ گفتوگۆ استماع حوار',
+      title: 'گوێ بگرم یان یارمەتیت بدەم؟ — پرسیارە زێڕینەکە|أستمع أم أساعد؟ — السؤال الذهبي|Listen or Help? — One Question That Transforms Conversations',
+      summary: 'تەنها یەک پرسیار پێش ئامۆژگاریدان کە هاوڕێ و هاوسەرەکەت هەست بە تێگەیشتن و ئاسوودەییی قووڵ دەکەن.|سؤال واحد قبل تقديم النصيحة يجعل من تحب يشعر بأنه مسموع ومفهوم فعلاً.|One simple question before offering advice that transforms how deeply heard your loved ones feel.',
+      scenes: [
+        ['0:00', 'پەلەکردن بۆ چارەسەر|التسرّع بالحلول|The Fixer Reflex',
+          'هاوڕێیەک دەڵێت «ئەمڕۆ ڕۆژێکی زۆر ناخۆشم هەبوو» و تۆ یەکسەر سێ ئامۆژگاری دەدەیت.|يقول صديق «كان يومي صعباً» فتطرح فوراً ثلاث نصائح لحل المشكلة.|A friend shares a hard day, and out of care you immediately launch into three solutions.',
+          'بەڵام زۆرجار کەسەکە پێش چارەسەر تەنها دەیەوێت هەست بکات کەسێک گوێی لێ دەگرێت.|لكنه غالباً يحتاج أولاً أن يشعر بأن هناك من يسمعه بقلب مفتوح.|Yet most people need to feel heard first before they’re ready to problem-solve.'],
+        ['0:30', 'پرسیارە زێڕینەکە|السؤال الذهبي|The Golden Question',
+          'پێش ئامۆژگاری، بپرسە: «حەز دەکەیت تەنها گوێت لێ بگرم، یان پێکەوە بیر لە چارەسەر بکەینەوە؟»|قبل النصيحة اسأل: «هل تحب أن أستمع إليك فقط، أم نفكّر في حل معاً؟»|Ask first: “Would you like me to just listen right now, or brainstorm solutions together?”'],
+        ['1:00', 'مۆبایلەکە دابنێ|ضع الهاتف جانباً|Put the Phone Face Down',
+          'ئەگەر وتی «تەنها گوێم لێ بگرە»، مۆبایلەکەت دابنێ و بە چاو و دڵەوە ئامادە بە.|إن قال «استمع لي فقط»، ضع هاتفك جانباً وامنحه انتباهك الكامل.|If they say “just listen,” set your phone face down and give your full presence.'],
+        ['1:30', 'دەنگدانەوەی یەک دێڕ|عكس الشعور بجملة|Reflect Back One Line',
+          'لە کۆتاییدا یەک دێڕ بڵێرەوە: «وا تێگەیشتم هەستت کردووە پشتگوێ خراویت — ڕاست تێگەیشتووم؟»|ثم أعد بصياغتك: «يبدو أنك شعرت بالتجاهل اليوم — هل فهمتك جيداً؟»|Echo back one detail: “It sounds like you felt overlooked — did I get that right?”']
+      ],
+      takeaways: [
+        'پرسیارکردن پێش ئامۆژگاری هەستکردن بە ڕێز و هاوسۆزی دووهێندە دەکات.|سؤال الطرف الآخر أولاً يضاعف شعوره بالاحترام والدعم.|Asking whether they want listening or advice doubles emotional warmth.',
+        'دانانی مۆبایل لە تەنیشتەوە لە دە قسەی جوان بەهێزترە.|إبعاد الهاتف أثناء الحديث أبلغ من عشرات الكلمات.|Putting your phone away communicates care louder than words.',
+        'پرسیاری «ڕاست تێگەیشتم؟» مەودای نێوان دوو کەس دادەخات.|سؤال «هل فهمتك جيداً؟» يبني ثقة عميقة فوراً.|Checking “Did I get that right?” builds instant closeness.'
+      ],
+      action: { href: 'conversations.html', label: 'ڕاهێنانی گفتوگۆ|تدريب الحوار الهادئ|Practice in Conversation Studio' },
+      quote: '«حەز دەکەیت گوێت لێ بگرم یان پێکەوە بیر لە چارەسەر بکەینەوە؟»|«هل تحب أن أستمع إليك أم نفكّر معاً في حل؟»|“Would you like me to just listen, or think of a solution together?”',
+      recall: ['دوای وتنی «تەنها گوێم لێ بگرە» چی دەکەیت؟|ماذا تفعل بعد سماع «استمع فقط»؟|What do you do when they say “just listen”?', 'مۆبایل دابنێ و یەک دێڕ لەوەی بیستووتە دووبارە بکەرەوە.|ضع الهاتف جانباً وأعد صياغة ما سمعته للتأكد من فهمك.|Put the phone aside and reflect back one thing you heard.']
+    },
+    {
+      id: 'ep-14', series: 'relations', visual: 'sunrise', palette: ['#0f3038', '#1d5b61', '#ffd082'], soundPreset: 'warmPad', durationSec: 120, duration: '2:00',
+      topics: 'gratitude thanks relationships appreciation kindness سوپاسگوزاری پەیوەندی امتنان شكر',
+      title: 'سوپاس بۆ چی؟ — یاسای دوو وردەکاری|شكراً على ماذا؟ — قاعدة التفصيلين|Thanks for What? — The Two-Detail Gratitude Habit',
+      summary: 'چۆن زیادکردنی تەنها دوو وردەکاریی بچووک وشەیەکی سادەی «سوپاس» دەکاتە ساتی گەرمی پەیوەندی.|كيف تحوّل كلمة «شكراً» العابرة إلى لحظة دفء حقيقية بإضافة تفصيلين فقط.|How adding two tiny concrete details turns a passing “thanks” into lasting warmth.',
+      scenes: [
+        ['0:00', 'سوپاسی خێرا و تێپەڕ|الشكر العابر|The Passing “Thanks”',
+          'زۆرجار کەسێک کارێکی جوانمان بۆ دەکات و بە پەلە دەڵێین «دەستخۆش» و دەڕۆین.|كثيراً ما نكتفي بكلمة «شكراً» سريعة عندما يساعدنا أحدهم.|Someone does something thoughtful, and in a rush we just toss out a quick “thanks.”'],
+        ['0:30', 'وردەکاریی یەکەم: چی کرد؟|التفصيل الأول: ماذا فعل بالضبط؟|Detail 1: Name the Exact Action',
+          'ئاماژە بە کارە دیاریکراوەکە بکە: «سوپاس کە لە وانەدا شوێنت بۆ گرتم».|اذكر الفعل المحدد: «شكراً لأنك حجزت لي مقعداً في المحاضرة».|Name specifically what they did: “Thanks for saving me a seat in class.”'],
+        ['1:00', 'وردەکاریی دووەم: چ سوودێکی هەبوو؟|التفصيل الثاني: كيف أفادك؟|Detail 2: Share How It Helped',
+          'بڵێ چۆن ڕۆژەکەی بۆ ئاسان کردیت: «کە درەنگ گەیشتم، یەکسەر دانیشتم و شڵەژانم نەما».|أضف الأثر: «وصلت متأخراً فجلست فوراً وهدأ توتري».|Add the impact: “I arrived late, sat right down, and my stress melted away.”'],
+        ['1:30', 'نۆرەی تۆیە ئەمڕۆ|دورك اليوم|Your Turn Today',
+          'ئەمڕۆ کێ کارێکی بچووکی بۆ کردوویت؟ یەک نامەی دوو-وردەکاریی بۆ بنێرە.|من قدّم لك معروفاً صغيراً هذا الأسبوع؟ أرسل له رسالة بالتفصيلين اليوم.|Who made your week a little lighter? Send them one two-detail message today.']
+      ],
+      takeaways: [
+        'وردەکاری نیشان دەدات کە بەڕاستی هەوڵی کەسەکەت بینیوە.|التفاصيل تُشعر الآخر بأنك لاحظت جهده حقاً.|Specificity proves you genuinely noticed their effort.',
+        'سوپاسگوزاریی ورد میزاجی هەردوو لا بەرز دەکاتەوە.|الامتنان الدقيق يرفع دفء العلاقة والمزاج لدى الطرفين.|Detailed gratitude lifts mood for both giver and receiver.',
+        'ئەمشەو لە «پرسیاری ئەمڕۆ» یان «ئەمڕۆ»دا تاقی بکەرەوە.|جرّبها الليلة مع شخص قريب عبر «سؤال اليوم».|Try pairing it with a warm prompt from Question of the Day.'
+      ],
+      action: { href: 'question.html', label: 'پرسیاری ئەمڕۆ بۆ هاوسەر و خێزان|سؤال اليوم للعائلة والأصدقاء|Open Question of the Day' },
+      quote: '«دوو شت زیاد بکە: بە دیاریکراوی چی کرد، و چۆن ڕۆژەکەتی ئاسانتر کرد؟»|«أضف شيئين: ماذا فعل بالضبط، وكيف سهّل يومك؟»|“Add two details: what they did, and how it made your day lighter.”',
+      recall: ['دوو وردەکارییەکەی سوپاسگوزاری کامانەن؟|ما التفصيلان في قاعدة الشكر؟|What are the two gratitude details?', '١) بە وردی چی کرد، ٢) چۆن یارمەتیت دا.|١) ماذا فعل بالضبط، ٢) كيف أفادك.|1) What exact action they took, 2) How it helped you.']
+    },
+    {
+      id: 'ep-15', series: 'relations', visual: 'lanterns', palette: ['#1b2b34', '#2d5752', '#f0b875'], soundPreset: 'forestDrift', durationSec: 150, duration: '2:30',
+      topics: 'parenting children family shouting boundaries calm پەروەردە منداڵ خێزان هاوار تربية أطفال عائلة',
+      title: 'پەروەردەی هێمن بێ هاوارکردن و سنووری خێزانی|التربية الهادئة بلا صراخ وحدود الأسرة|Calm Parenting & Family Boundaries Without Shouting',
+      summary: 'زانستی مێشکی منداڵ: بۆچی هێمنیی تۆ لە کاتی تووڕەییی منداڵدا باشترین مامۆستایە، و چۆن دوای هەڵچوون چاکسازی بکەیت.|علم أعصاب الطفل: لماذا يعلّم الهدوء الحازم أكثر من الصراخ، وكيف نُرمّم العلاقة بعد الغضب.|Developmental neuroscience on why calm firmness teaches self-control better than yelling — plus how to repair.',
+      scenes: [
+        ['0:00', 'مێشکی منداڵ هێشتا لە گەشەدایە|دماغ الطفل ما زال ينمو|A Growing Brain Needs Your Calm',
+          'بەشی کۆنترۆڵی هەست لە مێشکی منداڵدا هێشتا بە تەواوی دروست نەبووە.|القشرة المسؤولة عن ضبط الانفعال لدى الطفل لم تكتمل بعد.|A child’s emotion-regulation cortex is still under construction.',
+          'کە گەورەکان هاوار دەکەن، مێشکی منداڵ دەچێتە دۆخی ترسەوە نەک فێربوون.|عندما نصرخ ينغلق مركز التعلّم لدى الطفل ويدخل وضع الخوف.|When adults yell, a child’s brain switches to fear mode — not learning mode.'],
+        ['0:38', 'پشووی ١٠ چرکەییی دایک و باوک|توقّف الوالد ١٠ ثوانٍ|The Parent’s 10-Second Pause',
+          'پێش قسەکردن، دە چرکە هەناسە بدە و دەنگت نزمتر بکەرەوە.|قبل الرد خذ نفساً ١٠ ثوانٍ واخفض نبرة صوتك قليلاً.|Before reacting, take 10 slow seconds and lower your voice one notch.',
+          'وەرە ئاستی چاوی منداڵەکە — ئەمە یەکسەر هەستی سەلامەتی دەدات.|انزل لمستوى نظره — فهذا يخفض التوتر ويزيد الإنصات فوراً.|Kneel to eye level — calm posture lowers tension faster than louder words.'],
+        ['1:15', 'قبووڵکردنی هەست + سنووری ڕوون|تفهّم الشعور مع حدّ واضح|Validate Feeling + Hold Boundary',
+          '«دەزانم تووڕەیت کە کاتی یاری تەواو بوو، بەڵام کاتی خەوە.»|«أعلم أنك غاضب لانتهاء اللعب، لكن حان وقت النوم الآن.»|“I know you’re upset that playtime ended — and it’s bedtime now.”',
+          'هێمنیی توند باشترین ویژدان و خۆکۆنترۆڵکردن دروست دەکات.|الحزم الهادئ يبني انضباطاً ذاتياً يدوم حتى في غيابك.|Calm firmness builds internal self-discipline that lasts even when you aren’t watching.'],
+        ['1:52', 'جوانیی داوای لێبووردن|جمال الاعتذار والترميم|The Power of Repair',
+          'هەموو دایک و باوکێک هەندێک جار ماندوون و هەڵدەچن.|كل والد إنسان وقد ينفعل أحياناً من التعب.|Every parent loses patience sometimes.',
+          'بڵێ: «ببورە هاوارم کرد، دەبوو بە هێمنی پێت بڵێم» — ئەمە گەورەترین وانەی بەرپرسیارێتییە.|قل: «آسف لأنني صرخت، كان عليّ أن أتحدث بهدوء» — هذا أروع درس في المسؤولية.|Saying “I’m sorry I yelled; I want to talk calmly” models priceless emotional maturity.']
+      ],
+      takeaways: [
+        'تووڕەییی تۆ ئاگرەکە گەورەتر دەکات؛ هێمنیی تۆ ئارامییەکەت دەگوازێتەوە بۆ منداڵ.|هدوؤك ينتقل للطفل عبر «التنظيم المشترك» للأعصاب.|Your calm nervous system co-regulates your child’s storm.',
+        'سنوورێکی ڕوون بێ سزای جەستەیی متمانە و گوێڕایەڵیی ڕاستەقینە دەهێنێت.|الحدود الواضحة بلا ضرب ولا إهانة تبني احتراماً حقيقياً.|Clear boundaries without shouting or hitting build lasting respect.',
+        'چاککردنەوە دوای تووڕەیی پەیوەندیی خێزان بەهێزتر دەکات.|الترميم بعد الخطأ يقوّي الرابط الأسري.|Repairing after a hard moment strengthens family trust.'
+      ],
+      action: { href: 'ckb-parenting.html', label: 'ڕێبەری پەروەردەی منداڵ|دليل تربية الأطفال|Read Parenting Guide' },
+      quote: '«بە نەرمی هەستەکە ببینە، و بە هێمنی سنوورەکە ڕابگرە.»|«تفهّم الشعور بلطف، وتمسّك بالحدّ بهدوء.»|“Validate the feeling softly, and hold the boundary calmly.”',
+      recall: ['دوای هەڵچوون بەرامبەر منداڵ، باشترین هەنگاو چییە؟|ما أجمل خطوة بعد لحظة غضب مع الطفل؟|What helps most after losing your temper with a child?', 'داوای لێبووردنی هێمن و پیشاندانی شێوازی قسەکردنی دروست.|الاعتذار الهادئ وإصلاح الموقف لتعليمه المسؤولية.|A calm apology and repair, modeling healthy accountability.']
+    },
+    {
+      id: 'ep-16', series: 'brain', visual: 'geometry', palette: ['#0a2136', '#164566', '#56e0d0'], soundPreset: 'focusPulse', durationSec: 150, duration: '2:30',
+      topics: 'study exams poli 12 procrastination active recall خوێندن تاقیکردنەوە پۆلی ١٢ دراسة امتحانات تسويف',
+      title: 'تەنها یەک دێڕ و بیرهێنانەوەی چالاک — شکاندنی ترسی خوێندن|سطر واحد والاسترجاع النشط — كسر رهبة الدراسة|Just One Line & Active Recall — Breaking Study Freeze',
+      summary: 'دوو باشترین تەکنیکی زانستی فێربوون بۆ قوتابیانی پۆلی ١٢ و زانکۆ: شکاندنی دواخستن و دووهێندەکردنی بیرەوەری.|أقوى تقنيتين في علم النفس التربوي للطلبة: كسر التسويف ومضاعفة الحفظ للامتحان.|Two evidence-backed study tools for students: beating blank-page freeze and doubling exam retention.',
+      scenes: [
+        ['0:00', 'ترسی پەڕەی سپی و هۆڵی تاقیکردنەوە|رهبة الصفحة البيضاء والامتحان|Blank-Page & Exam Freeze',
+          'دادەنیشیت بۆ خوێندن، بەڵام مێشکت دەچێتە هۆڵی تاقیکردنەوە: «ئەگەر دەرنەچم چی؟»|تجلس للدراسة لكن ذهنك يقفز ليوم الامتحان: «ماذا لو رسبت؟»|You open the book, yet your mind jumps straight to exam day: “What if I fail?”',
+          'داواکردنی تەواوکاری لە خولەکی یەکەمدا مێشک قوفڵ دەکات.|طلب المثالية من الدقيقة الأولى يشلّ القدرة على البدء.|Demanding perfection in minute one locks your brain in place.'],
+        ['0:38', 'تەکنیکی «تەنها یەک دێڕ»|تقنية «سطر واحد فقط»|The “Just One Line” Start',
+          'ئەگەر هاوڕێیەک بپرسێت «ئەم بابەتە لەسەر چییە؟»، وەڵامە سادەکەت بە یەک دێڕ بنووسە.|لو سألك صديق «عمّ تتحدث هذه الصفحة؟» اكتب إجابتك البسيطة في سطر واحد.|Imagine a friend asking what this page is about — write one rough line as your start.',
+          'دەتوانیت دواتر جوانتری بکەیت؛ گرنگترین شت جووڵاندنی یەکەمە.|يمكنك تحسينه لاحقاً؛ الأهم هو كسر الجمود الآن.|You can polish later; starting unlocks momentum immediately.'],
+        ['1:15', 'بخوێنەوە، دابخە، ڕوونی بکەرەوە|اقرأ، أغلق، اشرح|Read, Close, Explain',
+          'تەنها بڕگەیەک بۆ ٥ خولەک بخوێنەوە، پاشان کتێبەکە دابخە و بە وشەی خۆت بڵێرەوە.|اقرأ فقرة لـ ٥ دقائق، ثم أغلق الكتاب واشرح الفكرة بكلماتك أنت.|Read one paragraph for 5 minutes, shut the book, and explain it in your own words.',
+          'کتێبەکە بکەرەوە و سەیر بکە چیت لەبیر چوو — ئەمە بیرەوەری دووهێندە دەکات.|افتح الكتاب لتكتشف ما فاتك — هذه الطريقة تضاعف الحفظ مقارنة بإعادة القراءة.|Reopen to see what you missed — active recall doubles retention over re-reading.'],
+        ['1:52', 'خەو بەشێکە لە خوێندن|النوم جزء من المذاكرة|Sleep Locks Memory In',
+          'شەونخوونی پێش تاقیکردنەوە ٤٠٪ی بیرکەوتنەوە دەسڕێتەوە.|السهر ليلة الامتحان يضعف الاسترجاع بشكل كبير.|Pulling an all-nighter wipes out up to 40% of recall.',
+          '٢٥ خولەک خوێندن + ٥ خولەک پشوو + ٧ کاتژمێر خەو نمرەی بەرزتر دەهێنێت.|جلسات ٢٥ دقيقة + ٥ دقائق راحة + نوم كافٍ تمنحك أعلى تركيز.|Spaced 25-minute blocks plus full sleep beat marathon cramming every time.']
+      ],
+      takeaways: [
+        'دەستپێکردن بە یەک دێڕ یان ٥ خولەک دواخستن دەشکێنێت.|البدء بسطر واحد أو ٥ دقائق يكسر التسويف فوراً.|Starting with one line or 5 minutes breaks procrastination fast.',
+        'داخستنی کتێب و تاقیکردنەوەی خۆت زۆر لە دووبارە خوێندنەوە بەهێزترە.|الاسترجاع النشط يتفوّق على التظليل وإعادة القراءة بأضعاف.|Active recall vastly outperforms passive highlighting.',
+        'ناوەندی خوێندن و فلاشکارتی پۆلی ١٢ لە ئاگاییدا بەردەستە.|استفد من مركز الدراسة والبطاقات المتباعدة في ئاگایی.|Use Agaii’s Study Centre & spaced flashcards for daily prep.'
+      ],
+      action: { href: 'study.html', label: 'ناوەندی خوێندن و پۆلی ١٢|مركز الدراسة والامتحانات|Open Study & Exam Centre' },
+      quote: '«بڕگەیەک بخوێنەوە، کتێبەکە دابخە و بە وشەی خۆت ڕوونی بکەرەوە.»|«اقرأ فقرة، أغلق الكتاب، واشرحها بكلماتك.»|“Read one paragraph, close the book, and teach it in your own words.”',
+      recall: ['باشترین کار ڕاستەوخۆ دوای خوێندنەوەی بڕگەیەک چییە؟|ما أفضل خطوة بعد قراءة فقرة؟|What is the best step right after reading a paragraph?', 'داخستنی کتێب و گێڕانەوەی بە وشەی خۆت.|إغلاق الكتاب وشرحها بكلماتك أنت.|Closing the book and recalling it in your own words.']
+    },
+    {
+      id: 'ep-17', series: 'brain', visual: 'neural', palette: ['#0c1b33', '#1c3b63', '#6ce5e8'], soundPreset: 'focusPulse', durationSec: 150, duration: '2:30',
+      topics: 'adhd focus executive function time blindness dopamine memory سەرنج بیرەوەری تەرکیز تركيز انتباه',
+      title: 'تێگەیشتن لە ADHD و «کوێریی کات» — کارکردن لەگەڵ مێشکتدا|فهم ADHD و«عمى الوقت» — العمل مع دماغك لا ضده|Understanding ADHD & Time Blindness — Working With Your Brain',
+      summary: 'بۆچی ADHD تەمبەڵی نییە، و چۆن تایمەری بینراو و دابەشکردنی کار بۆ هەنگاوی ١٠ خولەکی ژیانت ئاسان دەکەن.|لماذا ADHD ليس كسلاً، وكيف تساعد المؤقتات المرئية وتقسيم المهام لـ ١٠ دقائق في استعادة التركيز.|Why ADHD reflects executive regulation — not laziness — and practical visual tools that unlock steady focus.',
+      scenes: [
+        ['0:00', 'دەستپێکردن قورسترین بەشە|البدء هو أصعب جزء|Starting Is the Hardest Wall',
+          'دەتەوێت کارەکە بکەیت، دەزانیت گرنگە، بەڵام هەست دەکەیت بزوێنەرەکە هەڵناگیرسێت.|تريد إنجاز المهمة وتعرف أهميتها، لكنك تشعر بأن المحرّك عالق.|You know a task matters and want to do it, yet your mental starter motor won’t catch.',
+          'لە ADHD دا ئەمە نەبوونی ئیرادە نییە — جیاوازیی ڕێکخستنی دۆپامین و فەرمانە جێبەجێکارەکانە.|في ADHD هذا ليس كسلاً — بل اختلاف في تنظيم الانتباه والدوبامين.|In ADHD, that’s executive regulation and dopamine timing — never a character flaw.'],
+        ['0:38', 'کوێریی کات: «ئێستا» و «دواتر»|عمى الوقت: «الآن» و«لاحقاً»|Time Blindness: “Now” vs. “Not Now”',
+          'مێشکی ADHD کات بە دوو سەبەتە دەبینێت: ئێستا، یان هەرگیز.|يرى دماغ ADHD الوقت في خانتين فقط: «الآن» أو «ليس الآن».|An ADHD brain often experiences time as just two buckets: “Right now” and “Not now.”',
+          'چارەسەر: کات بخەرە بەر چاوت بە تایمەرێکی بینراو و تەنها ٣ کاری سەرەکی بۆ ئەمڕۆ.|الحل: اجعل الوقت مرئياً بمؤقت أمامك واكتفِ بـ ٣ أولويات فقط اليوم.|Solution: make time visible with a countdown timer and cap today’s list at 3 items.'],
+        ['1:15', 'یاسای ١٠ خولەک و هاوڕێیەتیی کار|قاعدة ١٠ دقائق والعمل مع رفيق|10-Minute Micro-Starts & Body Doubling',
+          'بە خۆت بڵێ «تەنها ١٠ خولەک دەیکەم، پاشان دەتوانم بوەستم».|قل لنفسك: «سأعمل ١٠ دقائق فقط ثم لي حرية التوقف».|Promise yourself just 10 minutes — lowering the entry wall lets momentum take over.',
+          'کارکردن لە تەنیشت کەسێکی تر یان لەگەڵ دەنگی قاوەییی ئاگایی سەرنج جێگیر دەکات.|العمل بجانب شخص آخر أو مع الضوضاء البنية يثبّت التركيز.|Working beside someone (body doubling) or with smooth brown noise steadies focus.'],
+        ['1:52', 'پشتگیریی پزیشکی و ڕاهێنانی مێشک|الدعم الطبي وتدريب الانتباه|Clinical Care & Brain Training',
+          'ئەگەر نیشانەکان لە منداڵییەوە هەن و کار یان خوێندنتان قورس کردووە، پشکنینی پزیشک زۆر سوودی هەیە.|إذا أثرت الأعراض على دراستك أو عملك منذ الصغر، فالتقييم الطبي يفتح أبواباً كبيرة للمساعدة.|If lifelong attention challenges disrupt work or study, a medical evaluation can be life-changing.',
+          'هەروەها دەتوانیت ڕۆژانە ٣ خولەک لە یاریگەی 3Dدا سەرنجت چالاک بکەیت.|كما يمكنك تنشيط تركيزك ٣ دقائق يومياً في ألعاب 3D.|You can also sharpen attention switching in 3 minutes inside the 3D Mind Arena.']
+      ],
+      takeaways: [
+        'تیشکی چڕی لەسەر یاری یان حەز (Hyperfocus) دژ بە ADHD نییە — بەشێکە لێی.|التركيز المفرط على الهوايات لا ينفي ADHD بل هو جزء شائع منه.|Hyperfocus on exciting topics doesn’t rule out ADHD — it’s a hallmark of it.',
+        'سیستەمی دەرەکی (تایمەر و لیستی ٣ کار) زۆر لە پشتبەستن بە بیرەوەری باشترە.|الأدوات المرئية الخارجية أنجح بكثير من الاعتماد على التذكّر.|External visual cues beat relying on willpower or memory.',
+        'دەنگی قاوەیی (Brown Noise) لە تێکەڵکەری ئاگاییدا سەرقاڵیی مێشک هێور دەکاتەوە.|الضوضاء البنية في مازج ئاگایی تهدئ ضجيج التشتت.|Smooth brown noise in Agaii’s Sound Mixer softens mental static.'
+      ],
+      action: { href: 'ckb-adhd.html', label: 'ڕێبەری ADHD و سەرنج|دليل ADHD والتركيز|Read ADHD Guide' },
+      quote: '«بە خۆت مەڵێ تەمبەڵ — ئامرازێکی بینراو دابنێ کە لەگەڵ مێشکتدا بگونجێت.»|«لا تصف نفسك بالكسل — صمّم بيئة مرئية تناسب طريقة عمل دماغك.»|“Stop calling yourself lazy — build visual cues that fit how your brain actually works.”',
+      recall: ['باشترین چارەسەر بۆ «کوێریی کات» چییە؟|ما أفضل أداة لتجاوز «عمى الوقت»؟|What best helps with time blindness?', 'بەکارهێنانی تایمەری بینراو و سنووردارکردنی کارەکان بۆ ٣ کاری سەرەکی.|استخدام مؤقت مرئي وتحديد ٣ أولويات يومية فقط.|A visible countdown timer and a cap of 3 daily priorities.']
+    },
+    {
+      id: 'ep-18', series: 'brain', visual: 'compass', palette: ['#0b2633', '#165261', '#f0b86e'], soundPreset: 'warmPad', durationSec: 150, duration: '2:30',
+      topics: 'psychiatry doctor visit antidepressants medication stigma self-esteem پزیشک کلینیک دەرمان دژەخەمۆکی طبيب نفسي أدوية اكتئاب',
+      title: 'یەکەم سەردانی پزیشکی دەروونی و ڕاستیی دەرمانەکان|أول زيارة للطبيب النفسي وحقيقة الأدوية|Your First Psychiatry Visit & Antidepressant Truths',
+      summary: 'لە یەکەم دیداردا بە ڕاستی چی ڕوودەدات؟ چۆن خۆت ئامادە بکەیت؟ و ڕاستکردنەوەی باوترین هەڵەکان دەربارەی دەرمانی دەروونی.|ماذا يحدث فعلاً في أول موعد نفسي؟ كيف تستعد له؟ وتصحيح أبرز الشائعات حول الأدوية النفسية.|What really happens at a first psychiatry appointment, how to prepare calmly, and the facts on medication.',
+      scenes: [
+        ['0:00', 'چی لە یەکەم سەرداندا ڕوودەدات؟|ماذا يحدث في أول موعد؟|What Happens at Visit One',
+          'زۆر کەس لە ترسی حوکم و نەزانین سەردانی پزیشک دوادەخەن.|يؤجّل كثيرون زيارة المختص خوفاً من المجهول أو وصمة المجتمع.|Many people delay care out of fear of the unknown or stigma.',
+          'لە ڕاستیدا یەکەم سەردان تەنها گفتوگۆیەکی هێمن و نهێنییە بۆ تێگەیشتن لە خەو، میزاج و ژیانت.|في الواقع الجلسة الأولى حوار هادئ وسرّي لفهم نومك ومزاجك وما يثقل يومك.|In reality, visit one is simply a calm, confidential conversation about your sleep, mood, and daily life.'],
+        ['0:38', 'ئامادەکردنی پەڕەی سەردان|تحضير ورقة الموعد|Bring a 1-Page Summary',
+          'لە کلینیکدا هەندێک جار نیشانە گرنگەکانمان لەبیر دەچێت.|قد ننسى تفاصيل مهمة بسبب التوتر داخل العيادة.|Appointment nerves make it easy to forget key details.',
+          'پێش چوون، لە ئامرازی «ئامادەکاری بۆ پزیشک» نیشانە و پرسیارەکانت بە کوردی و ئینگلیزیی پزیشکی ئامادە بکە.|جهّز ملخص أعراضك وأسئلتك بلغتك وبالإنجليزية الطبية عبر أداة التحضير.|Prepare your symptoms and 2–3 questions ahead of time in Agaii’s bilingual Doctor Visit Prep Builder.'],
+        ['1:15', 'ڕاستیی دەرمانە دژەخەمۆکییەکان|حقيقة مضادات الاكتئاب|Facts About Antidepressants',
+          'دەرمانەکانی SSRI ئالوودەکەر نین و کەسایەتیت ناگۆڕن؛ ٢ تا ٤ هەفتەیان دەوێت تا کار بکەن.|مضادات الاكتئاب ليست إدمانية ولا تغيّر شخصيتك؛ وتحتاج ٢–٤ أسابيع ليظهر أثرها.|Modern antidepressants aren’t addictive and don’t change who you are; they gently build effect over 2–4 weeks.',
+          'هەرگیز بەبێ پرسی پزیشک لەناکاو وازیان لێ مەهێنە — بە هێواشی و بە پلان کەم دەکرێنەوە.|لا توقف الدواء فجأة أبداً — يُخفّف تدريجياً وبأمان مع طبيبك.|Never stop abruptly without your doctor — gradual clinician-guided tapering keeps you comfortable.'],
+        ['1:52', 'داواکردنی یارمەتی هێزە نەک لاوازی|طلب المساعدة قوة لا ضعف|Seeking Care Is Strength',
+          'وەک چۆن بۆ چاو یان دڵ دەچیتە لای پزیشک، چاودێریی مێشک و دەروون مافی سروشتیی تۆیە.|كما نراجع الطبيب للقلب أو العين، رعاية صحتك النفسية حق طبيعي وخطوة واعية.|Just like caring for your eyes or heart, tending your mind is smart, ordinary healthcare.',
+          'بەهادان بە خۆت لەوەوە دەست پێ دەکات کە ئازارەکانت بە جیدی وەربگریت.|احترامك لنفسك يبدأ بأن تأخذ صحتك النفسية بجدية ورحمة.|Self-respect begins with taking your wellbeing seriously.']
+      ],
+      takeaways: [
+        'یەکەم سەردان گفتوگۆیەکی نهێنی و بێ حوکمە؛ هەموو بڕیارێک بە ڕەزامەندیی تۆ دەبێت.|الموعد الأول سري وهادئ، وخطة العلاج تُبنى بمشاركتك وموافقتك.|First visits are private and collaborative — decisions are made with you.',
+        'پشکنینی خوێن (غودە، ڤیتامین D و B12 و ئاسن) زۆرجار بەشێکی گرنگە.|فحوصات الغدة الدرقية والفيتامينات والحديد خطوة ذكية ومكمّلة.|Basic labs (thyroid, vitamin D, B12, iron) often complement mental health assessment.',
+        'دەتوانیت پسپۆڕە متمانەپێکراوەکانی کوردستان و ئامرازی ئامادەکاری لە ئاگاییدا ببینیت.|استخدم أداة التحضير للطبيب ودليل المختصين داخل ئاگایی.|Use Agaii’s Doctor Prep Builder and Kurdistan specialist directory.'
+      ],
+      action: { href: 'visit.html', label: 'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Open Doctor Visit Prep' },
+      quote: '«داواکردنی یارمەتیی پزیشکی نیشانەی هۆشیاری و هێزە، نەک لاوازی.»|«طلب الرعاية النفسية دليل وعي وقوة، وليس ضعفاً.»|“Seeking professional support is a sign of awareness and strength, never weakness.”',
+      recall: ['بۆچی باشترە پێش سەردانی پزیشک پەڕەی نیشانەکان ئامادە بکەیت؟|لماذا يفيد تحضير ورقة الأعراض قبل الموعد؟|Why bring a prepared summary to your doctor visit?', 'بۆ ئەوەی شڵەژان هیچ نیشانە یان پرسیارێکی گرنگت لێ لەبیر نەباتەوە.|حتى لا يُنسيك التوتر أي عرض أو سؤال مهم داخل العيادة.|So appointment nerves don’t cause you to forget key symptoms or questions.']
     }
   ]
 };

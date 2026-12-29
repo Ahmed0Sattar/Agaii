@@ -259,18 +259,26 @@ function installSearch(page){
  ])add(2,lang+'-'+id+'.html',label,id+' '+extra)
  add(1,page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','dictionary words terms زاراوە')
  ;[
-  'پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes',
-  'سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?',
-  'تەنها یەک دێڕ|سطر واحد فقط|Just one line',
-  'نامەیەکی بێ وەڵام|رسالة بلا رد|An unanswered message',
-  'گوێ بگرم یان یارمەتیت بدەم؟|أستمع أم أساعد؟|Listen or help?',
-  'یەکەم هەنگاوی خوێندن|أول خطوة للدراسة|Starting to study',
+  'نامەیەکی بێ وەڵام|رسالة بلا رد|An Unanswered Message',
+  'لە ناو هێرشی پانیکدا|داخل نوبة الهلع|Inside a Panic Attack',
+  'شکاندنی بازنەی ئەی ئەگەر؟|كسر حلقة ماذا لو؟|Breaking the What-If Loop',
+  'پەرداخە ئاوەکە و پشوو بێ تاوانباری|الكوب والراحة بلا ذنب|Resting Without Guilt',
+  'کردار پێش هاندەر (خەمۆکی)|الفعل يسبق الحافز (اكتئاب)|Action Before Motivation',
+  'هەڵگرتنی شین و تەنهایی|حمل الحزن والوحدة|Carrying Grief & Loneliness',
   'بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM',
-  'ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment',
-  'ئامادەکاریی ٥ خولەک بۆ خەو|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down',
-  'پەرداخە ئاوەکە و پشوو بێ تاوانباری|الكوب والراحة بلا ذنب|Resting Without Guilt'
+  'ئامادەکاریی پێش خەو|التهيؤ لنوم عميق|Bedtime Wind-Down',
+  'بۆچی پشکنین وەسواس بەهێز دەکات؟|لماذا يغذّي الفحص الوسواس؟|Why Checking Feeds OCD',
+  'ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of Judgment',
+  'جێگیرکردنی خۆت دوای تروما|التجذير بعد الصدمة|Grounding After Trauma',
+  'پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before You Say Yes',
+  'گوێ بگرم یان یارمەتیت بدەم؟|أستمع أم أساعد؟|Listen or Help?',
+  'سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for What?',
+  'پەروەردەی هێمن بێ هاوار|التربية الهادئة بلا صراخ|Calm Parenting',
+  'تەنها یەک دێڕ و بیرهێنانەوەی چالاک|سطر واحد والاسترجاع النشط|Study Freeze & Active Recall',
+  'تێگەیشتن لە ADHD و کوێریی کات|فهم ADHD وعمى الوقت|Understanding ADHD',
+  'یەکەم سەردانی پزیشکی دەروونی و دەرمان|أول زيارة للطبيب النفسي|First Psychiatry Visit & Meds'
  ].forEach((name,j)=>
-  add(4,media+'#episode-'+(j+1),name,names.podcast+' podcast audio'))
+  add(4,media+'#episode-'+(j+1),name,names.podcast+' podcast video visual ڤیدیۆ فيديو'))
  // Preserve the Sorani guide's original keywords and full-text matches.
  const originalEntries=!i&&typeof entries!=='undefined'?entries:[];
  const aliases={sleep:'xew khaw xaw',depression:'xamoki khamoki خه‌موکی زۆر دڵتەنگم دڵتەنگ حزين حزن sad hopeless i feel very sad',anxiety:'nigarani nigerani worry زۆر بیر دەکەمەوە أفكر كثيرا قلق i worry too much overthinking',stress:'stress stres فشار ضغط',

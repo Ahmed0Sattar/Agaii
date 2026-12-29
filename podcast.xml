@@ -1,97 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"
-     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
-     xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>پۆدکاستی ئاگایی · Agaii Psychology Podcast</title>
+    <title>ستۆدیۆی ڤیدیۆ-پۆدکاستی ئاگایی · Agaii Visual Video Podcast Studio</title>
     <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
     <atom:link href="https://ahmed0sattar.github.io/Agaii/podcast.xml" rel="self" type="application/rss+xml"/>
     <language>ckb</language>
-    <description>ئەڵقەی کورت و کرداری دەربارەی دەروونناسی، سنووردانان، پەیوەندی و ئارامیی دەروونی بە کوردیی سۆرانی و ئینگلیزی. Short practical Sorani Kurdish &amp; English psychology episodes from Agaii.</description>
-    <itunes:author>Agaii · Ahmed Sattar</itunes:author>
-    <itunes:summary>Short practical psychology and mental wellbeing episodes in Sorani Kurdish and English from Agaii.</itunes:summary>
-    <itunes:explicit>false</itunes:explicit>
-    <itunes:type>episodic</itunes:type>
-    <itunes:category text="Health &amp; Fitness">
-      <itunes:category text="Mental Health"/>
-    </itunes:category>
-    <itunes:image href="https://ahmed0sattar.github.io/Agaii/icon512.png"/>
+    <description>١٨ ئەڵقەی ڤیدیۆ-پۆدکاستی بینراو بۆ هەموو بابەتەکانی دەروونناسی و دەروونپزیشکی بە کوردیی سۆرانی، عەرەبی و ئینگلیزی — بێ هیچ دەنگێکی ڕۆبۆتی. 18 visual video psychology and psychiatry episodes in Sorani Kurdish, Arabic, and English.</description>
     <image>
       <url>https://ahmed0sattar.github.io/Agaii/icon512.png</url>
-      <title>پۆدکاستی ئاگایی · Agaii Psychology Podcast</title>
+      <title>Agaii Visual Video Podcast Studio</title>
       <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
     </image>
-
-    <item>
-      <title>01 · پێش ئەوەی بڵێیت بەڵێ — Before you say yes (Sorani)</title>
-      <guid isPermaLink="false">agaii-ep-01-before-yes</guid>
-      <pubDate>Tue, 22 Dec 2026 09:00:00 +0300</pubDate>
-      <link>https://ahmed0sattar.github.io/Agaii/media.html#episode-1</link>
-      <description>چۆن پێش بەڵێن‌دان کەمێک کات بۆ بیرکردنەوە داوا بکەیت و بە ڕێزەوە سنوور دابنێیت.</description>
-      <enclosure url="https://ahmed0sattar.github.io/Agaii/sorani0.mp3" length="420719" type="audio/mpeg"/>
-      <itunes:episode>1</itunes:episode>
-      <itunes:duration>00:35</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-
-    <item>
-      <title>02 · سوپاس بۆ چی؟ — Thanks for what? (Sorani)</title>
-      <guid isPermaLink="false">agaii-ep-02-thanks-for-what</guid>
-      <pubDate>Wed, 23 Dec 2026 09:00:00 +0300</pubDate>
-      <link>https://ahmed0sattar.github.io/Agaii/media.html#episode-2</link>
-      <description>چۆن بە زیادکردنی دوو وردەکاریی بچووک، سوپاسگوزارییەکی قووڵتر و پەیوەندییەکی گەرمتر دروست بکەیت.</description>
-      <enclosure url="https://ahmed0sattar.github.io/Agaii/sorani1.mp3" length="384670" type="audio/mpeg"/>
-      <itunes:episode>2</itunes:episode>
-      <itunes:duration>00:32</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-
-    <item>
-      <title>03 · تەنها یەک دێڕ — Just one line (Sorani)</title>
-      <guid isPermaLink="false">agaii-ep-03-just-one-line</guid>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
-      <link>https://ahmed0sattar.github.io/Agaii/media.html#episode-3</link>
-      <description>چۆن بە نووسینی تەنها یەک دێڕی سادە، ترسی دەستپێکردن و دواخستن بشکێنیت.</description>
-      <enclosure url="https://ahmed0sattar.github.io/Agaii/sorani2.mp3" length="360847" type="audio/mpeg"/>
-      <itunes:episode>3</itunes:episode>
-      <itunes:duration>00:30</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-
-    <item>
-      <title>04 · نامەیەکی بێ وەڵام — An unanswered message (English)</title>
-      <guid isPermaLink="false">agaii-ep-04-unanswered-message</guid>
-      <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
-      <link>https://ahmed0sattar.github.io/Agaii/media.html#episode-4</link>
-      <description>Separating what a video camera could actually record from the anxious story your mind writes.</description>
-      <enclosure url="https://ahmed0sattar.github.io/Agaii/listen0.mp3" length="285824" type="audio/mpeg"/>
-      <itunes:episode>4</itunes:episode>
-      <itunes:duration>00:29</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-
-    <item>
-      <title>05 · گوێ بگرم یان یارمەتیت بدەم؟ — Listen or help? (English)</title>
-      <guid isPermaLink="false">agaii-ep-05-listen-or-help</guid>
-      <pubDate>Sat, 26 Dec 2026 09:00:00 +0300</pubDate>
-      <link>https://ahmed0sattar.github.io/Agaii/media.html#episode-5</link>
-      <description>One simple question before offering advice that transforms how heard your friends feel.</description>
-      <enclosure url="https://ahmed0sattar.github.io/Agaii/listen1.mp3" length="248207" type="audio/mpeg"/>
-      <itunes:episode>5</itunes:episode>
-      <itunes:duration>00:25</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-
-    <item>
-      <title>06 · یەکەم هەنگاوی خوێندن — Starting to study (English)</title>
-      <guid isPermaLink="false">agaii-ep-06-starting-to-study</guid>
-      <pubDate>Sun, 27 Dec 2026 09:00:00 +0300</pubDate>
-      <link>https://ahmed0sattar.github.io/Agaii/media.html#episode-6</link>
-      <description>Using 5-minute active recall when exam anxiety pulls your attention away from the page.</description>
-      <enclosure url="https://ahmed0sattar.github.io/Agaii/listen2.mp3" length="227832" type="audio/mpeg"/>
-      <itunes:episode>6</itunes:episode>
-      <itunes:duration>00:23</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
+    <item><title>01 · نامەیەکی بێ وەڵام — An Unanswered Message</title><guid isPermaLink="false">agaii-vis-01</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-1</link><description>Separate what a neutral camera could record from the anxious story your mind writes.</description></item>
+    <item><title>02 · لە ناو هێرشی پانیکدا — Inside a Panic Attack</title><guid isPermaLink="false">agaii-vis-02</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-2</link><description>Why adrenaline surges always peak and fall, and how 4-6 exhales calm your nervous system.</description></item>
+    <item><title>03 · شکاندنی بازنەی ئەی ئەگەر؟ — Breaking the What-If Loop</title><guid isPermaLink="false">agaii-vis-03</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-3</link><description>Distinguish solvable problems from hypothetical worries with a 15-minute Worry Window.</description></item>
+    <item><title>04 · پەرداخە ئاوەکە و پشوو بێ تاوانباری — Resting Without Guilt</title><guid isPermaLink="false">agaii-vis-04</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-4</link><description>The Glass of Water metaphor for preventing burnout and resting without guilt.</description></item>
+    <item><title>05 · کردار پێش هاندەر دێت — Action Before Motivation (Depression)</title><guid isPermaLink="false">agaii-vis-05</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-5</link><description>Gentle 2-minute Behavioral Activation steps when low mood drains your energy.</description></item>
+    <item><title>06 · هەڵگرتنی شین و تەنهایی — Carrying Grief &amp; Healing Loneliness</title><guid isPermaLink="false">agaii-vis-06</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-6</link><description>How life gradually grows around grief and why one warm daily conversation buffers loneliness.</description></item>
+    <item><title>07 · بیرکردنەوەی زۆر لە نیوەشەودا — Overthinking at 2 AM</title><guid isPermaLink="false">agaii-vis-07</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-7</link><description>Why 2 AM magnifies worries and how parking thoughts until morning restores calm sleep.</description></item>
+    <item><title>08 · ئامادەکاریی پێش خەو — Bedtime Wind-Down</title><guid isPermaLink="false">agaii-vis-08</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-8</link><description>A warm zero-blue-light visual wind-down releasing jaw, shoulder, and breath tension.</description></item>
+    <item><title>09 · بۆچی پشکنینی دووبارە وەسواس بەهێزتر دەکات؟ — Why Checking Feeds OCD</title><guid isPermaLink="false">agaii-vis-09</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-9</link><description>How Exposure &amp; Response Prevention breaks the checking and reassurance loop.</description></item>
+    <item><title>10 · ترس لە قسەی خەڵک — Fear of Judgment &amp; Spotlight Effect</title><guid isPermaLink="false">agaii-vis-10</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-10</link><description>Stepping out of the imaginary spotlight and feeling steadier around others.</description></item>
+    <item><title>11 · جێگیرکردنی خۆت دوای تروما — Grounding After Trauma</title><guid isPermaLink="false">agaii-vis-11</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-11</link><description>Teaching your nervous system present safety with 5-4-3-2-1 sensory grounding.</description></item>
+    <item><title>12 · پێش ئەوەی بڵێیت بەڵێ — Before You Say Yes</title><guid isPermaLink="false">agaii-vis-12</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-12</link><description>Buying a short pause before agreeing and setting respectful boundaries without guilt.</description></item>
+    <item><title>13 · گوێ بگرم یان یارمەتیت بدەم؟ — Listen or Help?</title><guid isPermaLink="false">agaii-vis-13</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-13</link><description>One simple question before offering advice that deepens every close relationship.</description></item>
+    <item><title>14 · سوپاس بۆ چی؟ — Thanks for What?</title><guid isPermaLink="false">agaii-vis-14</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-14</link><description>The two-detail gratitude habit that turns a quick thanks into lasting warmth.</description></item>
+    <item><title>15 · پەروەردەی هێمن بێ هاوارکردن — Calm Parenting &amp; Family Boundaries</title><guid isPermaLink="false">agaii-vis-15</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-15</link><description>Why calm firmness teaches children self-control better than shouting, plus how to repair.</description></item>
+    <item><title>16 · تەنها یەک دێڕ و بیرهێنانەوەی چالاک — Study Freeze &amp; Active Recall</title><guid isPermaLink="false">agaii-vis-16</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-16</link><description>Breaking procrastination and doubling exam retention for Poli 12 and university students.</description></item>
+    <item><title>17 · تێگەیشتن لە ADHD و کوێریی کات — Adult ADHD &amp; Time Blindness</title><guid isPermaLink="false">agaii-vis-17</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-17</link><description>Why ADHD is executive regulation—not laziness—and visual tools that unlock steady focus.</description></item>
+    <item><title>18 · یەکەم سەردانی پزیشکی دەروونی و دەرمان — First Psychiatry Visit &amp; Meds</title><guid isPermaLink="false">agaii-vis-18</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-18</link><description>What really happens at a first psychiatry visit and evidence-based facts about antidepressants.</description></item>
   </channel>
 </rss>

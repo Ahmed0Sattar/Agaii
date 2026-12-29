@@ -1,52 +1,36 @@
 (()=>{
 const episodes=[
-["پێش ئەوەی بڵێیت بەڵێ","relations","A friend asks for help tonight. You say yes before you’ve thought about your own plans. Next time, give yourself a moment. Try “Let me check my schedule. I’ll get back to you by six.” If tonight won’t work, you could say “I can’t tonight, but I have half an hour tomorrow.” If tomorrow is full too, you can leave out that offer.","هاوڕێیەکت پێت دەڵێت، ئەمشەو دەتوانیت یارمەتیم بدەیت؟ هێشتا بیرت لە کارەکانی خۆت نەکردووەتەوە، کە دەڵێیت بەڵێ. جارێکی تر، کەمێک کات بە خۆت بدە. بڵێ، با سەیری بەرنامەکەم بکەم، تا کاتژمێر شەش وەڵامت دەدەمەوە. ئەگەر ئەمشەو نەتتوانی، دەتوانیت بڵێیت، ئەمشەو کاتم نییە، بەڵام سبەی نیو کاتژمێرم هەیە. ئەگەر سبەیش کاتت نییە، پێویست ناکات بەڵێن بدەیت."],
-["سوپاس بۆ چی؟","daily","Who did something small for you today? Maybe a friend saved you a seat in class. You could simply say thanks. This time, add two details. What did they do? How did it help? “Thanks for saving me a seat. I arrived late and could sit down straight away and follow the lecture.” Your turn. Who would you like to thank?","ئەمڕۆ کێ کارێکی بچووکی بۆ کردی؟ ڕەنگە هاوڕێیەکت لە وانەدا شوێنێکی بۆ گرتبیت. دەتوانیت تەنها بڵێیت سوپاس. بەڵام ئەم جارە دوو شت زیاد بکە. چی کرد؟ چ سوودێکی بۆ تۆ هەبوو؟ بۆ نموونە، سوپاس کە شوێنت بۆ گرتم. کاتێک درەنگ گەیشتم، زوو دانیشتم و توانیم گوێ لە وانەکە بگرم. ئێستا نۆرەی تۆیە. دەتەوێت سوپاسی کێ بکەیت؟"],
-["تەنها یەک دێڕ","problem-solving","You want to write a report, but you keep staring at a blank page. Let’s make the task smaller. If a friend asked what your report was about, what would you say? Write that answer down. “I want to know what students do during breaks.” Now you have one line. You can edit it later. If you’re ready, add another question underneath.","دەتەوێت ڕاپۆرتێک بنووسیت، بەڵام هەر سەیری پەڕە سپییەکە دەکەیت. با کارەکە بچووک بکەینەوە. ئەگەر هاوڕێیەکت بپرسێت، ڕاپۆرتەکەت لەسەر چییە، چی پێ دەڵێیت؟ هەمان وەڵام بنووسە. بۆ نموونە، دەمەوێت بزانم قوتابیان لە کاتی پشوودا چی دەکەن. ئێستا یەک دێڕت هەیە. دەتوانیت دواتر بیگۆڕیت. ئەگەر ئامادەیت، پرسیارێکی تر لە ژێری بنووسە."]
-]
-const el=id=>document.getElementById(id),audio=el('listenAudio'),ku=el('speakKU'),speech=window.speechSynthesis;
-let voice,playing,current=-1;
-function stopKu(){
- if(playing){playing=null;speech.cancel()}
- ku.textContent='گوێگرتن بە سۆرانی'
-}
-window.stopEpisode=()=>{audio.pause(); stopKu()};
-function voices(){
- voice=speech?.getVoices().find(v=>v.localService&&/^ckb\b/i.test(v.lang));
- ku.hidden=!voice
-}
-voices();speech?.addEventListener('voiceschanged',voices);
-ku.onclick=()=>{
- if(playing)return stopKu();
- audio.pause();
- const u=new SpeechSynthesisUtterance(episodes[current][3]);
- u.voice=voice;u.lang=voice.lang;playing=u;ku.textContent='وەستان';
- u.onend=u.onerror=()=>{if(playing===u)stopKu()};
- speech.speak(u)
-};
-audio.onplay=stopKu;
-window.addEventListener('pagehide',window.stopEpisode);
+[1,"نامەیەکی بێ وەڵام","reframe","2:00","Separate what a neutral camera could record from the anxious story your brain writes.","بەیانی نامەیەکت نارد و شەش کاتژمێرە وەڵام نەهاتووە. چیرۆکەکە بە چاوی کامێرایەک بڵێرەوە: تەنها ئەوەی دەبینرێت، نەک ئەوەی مێشکی نیگەران خەیاڵی دەکات."],
+[2,"لە ناو هێرشی پانیکدا","panic","2:30","Understand why an adrenaline panic wave always peaks and falls — and how slow 4-6 exhales calm your nervous system.","دڵت خێرا لێ دەدات و هەست دەکەیت هەوات کەمە؛ ئەمە زەنگی ئاگادارکردنەوەی هەڵەی جەستەیە و سیستەمی پاراسیمپاتیک بە شێوەیەکی خۆکار دایدەبەزێنێت."],
+[5,"کردار پێش هاندەر دێت (خەمۆکی)","depression","2:30","Why waiting to feel motivated keeps low mood stuck — and how one gentle 2-minute step restarts momentum.","لە خەمۆکیدا چاوەڕوانی حەزکردن کار ناکات؛ سەرەتا هەنگاوێکی بچووکی ٢ خولەکی دەنێیت و وزە دواتر دێت."],
+[7,"بیرکردنەوەی زۆر لە نیوەشەودا","insomnia","3:00","Why 2 AM magnifies problems 10x and how parking thoughts for 10 AM restores deep sleep.","لە نیوەشەودا بەشی لۆژیکیی مێشک ماندووە؛ بیرەکەت بە سێ وشە بنووسە و بیسپێرە بە بەیانی کاتژمێر ١٠."],
+[12,"پێش ئەوەی بڵێیت بەڵێ","relations","2:00","Buy a calm pause before agreeing and set respectful boundaries without guilt.","پێش بەڵێن‌دان کەمێک کات بۆ خۆت بکڕە: «با سەیری بەرنامەکەم بکەم، تا شەش وەڵامت دەدەمەوە.»"],
+[18,"یەکەم سەردانی پزیشک و دەرمان","antidepressants","2:30","What really happens at a first psychiatry appointment and clear facts about antidepressant medication.","یەکەم سەردانی پزیشکی دەروونی گفتوگۆیەکی هێمن و نهێنییە؛ دەرمانەکان ئالوودەکەر نین و بە پلان لەگەڵ پزیشک بەکاردێن."]
+];
+const el=id=>document.getElementById(id);
+let current=-1;
+window.stopEpisode=()=>{};
 function pick(i){
  if(i===current)return;
- window.stopEpisode();current=i;
- const [title,id,en,ckb]=episodes[i];
+ current=i;
+ const [epNum,title,id,dur,en,ckb]=episodes[i];
  el('epTitle').textContent=title;
- el('episode').textContent='ئەڵقەی '+ '١٢٣'[i];
+ el('episode').textContent='🎬 ڤیدیۆی ئەڵقەی '+String(epNum).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' · '+dur;
+ if(el('epWatch'))el('epWatch').href='media.html#episode-'+epNum;
  el('epMore').href='#'+id;
  el('sorani').textContent=ckb;el('english').textContent=en;
- audio.src='sorani'+i+'.mp3';
- [...el('tracks').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ [...el('tracks').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
 }
-episodes.forEach(([title],i)=>{
+episodes.forEach(([,title,,dur],i)=>{
  const b=document.createElement('button');
- b.innerHTML='<span aria-hidden="true">▷</span>'+title+'<small dir="ltr">'+['0:35','0:32','0:30'][i]+'</small>';
- b.onclick=()=>{pick(i);audio.play().catch(()=>{})};el('tracks').append(b)
+ b.innerHTML='<span aria-hidden="true">🎬</span>'+title+'<small dir="ltr">'+dur+'</small>';
+ b.onclick=()=>pick(i);el('tracks').append(b);
 });
 pick(0);
 el('toggleText').onclick=e=>{
  const t=el('transcript');t.hidden=!t.hidden;
  e.currentTarget.setAttribute('aria-expanded',!t.hidden);
- e.currentTarget.textContent=t.hidden?'دەقی ئەڵقە':'داخستنی دەق'
+ e.currentTarget.textContent=t.hidden?'دەقی ئەڵقە':'داخستنی دەق';
 };
 const faq=[
  ['چۆن گوێ لە هاوڕێکەم بگرم؟','هاوڕێ گوێ یارمەتی friend listen relations','پێش ئامۆژگاری، بپرسە «دەتەوێت گوێت لێ بگرم یان پێکەوە بیر بکەینەوە؟» ئەوەی بیستووتە بە زمانی خۆت بڵێرەوە و بپرسە ئایا ڕاست تێگەیشتوویت.','relations'],

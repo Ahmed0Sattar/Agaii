@@ -30,18 +30,26 @@ const CHALLENGES=[
   {href:page('arcade'),name:'پەیوەندیی مێشکی ئەمڕۆ|لغز الروابط اليومي|Daily Mind Connections',sub:'مەتەڵێکی نوێ هەموو بەیانییەک|لغز جديد كل صباح|A fresh puzzle every morning'}
 ];
 
-// Rotating daily Podcast Studio picks (all 10 episodes)
+// Rotating daily Visual Video Podcast picks (all 18 all-topic episodes)
 const PODCASTS=[
-  {ep:1,dur:'0:35',title:'پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before you say yes'},
-  {ep:2,dur:'0:32',title:'سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for what?'},
-  {ep:3,dur:'0:30',title:'تەنها یەک دێڕ|سطر واحد فقط|Just one line'},
-  {ep:4,dur:'0:29',title:'نامەیەکی بێ وەڵام|رسالة بلا رد|An unanswered message'},
-  {ep:5,dur:'0:25',title:'گوێ بگرم یان یارمەتیت بدەم؟|أستمع أم أساعد؟|Listen or help?'},
-  {ep:6,dur:'0:23',title:'یەکەم هەنگاوی خوێندن|أول خطوة للدراسة|Starting to study'},
+  {ep:1,dur:'2:00',title:'نامەیەکی بێ وەڵام|رسالة بلا رد|An Unanswered Message'},
+  {ep:2,dur:'2:30',title:'لە ناو هێرشی پانیکدا|داخل نوبة الهلع|Inside a Panic Attack'},
+  {ep:3,dur:'2:30',title:'شکاندنی بازنەی ئەی ئەگەر؟|كسر حلقة ماذا لو؟|Breaking the What-If Loop'},
+  {ep:4,dur:'2:30',title:'پشوو بێ تاوانباری|الراحة بلا ذنب|Resting Without Guilt'},
+  {ep:5,dur:'2:30',title:'کردار پێش هاندەر (خەمۆکی)|الفعل يسبق الحافز (اكتئاب)|Action Before Motivation'},
+  {ep:6,dur:'2:30',title:'هەڵگرتنی شین و تەنهایی|حمل الحزن والوحدة|Carrying Grief & Loneliness'},
   {ep:7,dur:'3:00',title:'بیرکردنەوەی زۆر لە نیوەشەودا|كثرة التفكير منتصف الليل|Overthinking at 2 AM'},
-  {ep:8,dur:'3:00',title:'ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of people’s judgment'},
-  {ep:9,dur:'5:00',title:'ئامادەکاریی ٥ خولەک بۆ خەو|٥ دقائق للتهيؤ لنوم هادئ|5-Minute Bedtime Wind-Down'},
-  {ep:10,dur:'3:30',title:'پشوو بێ تاوانباری|الراحة بلا ذنب|Resting Without Guilt'}
+  {ep:8,dur:'3:00',title:'ئامادەکاریی پێش خەو|التهيؤ لنوم عميق|Bedtime Wind-Down'},
+  {ep:9,dur:'2:30',title:'بۆچی پشکنین وەسواس بەهێز دەکات؟|لماذا يغذّي الفحص الوسواس؟|Why Checking Feeds OCD'},
+  {ep:10,dur:'2:30',title:'ترس لە قسەی خەڵک|الخوف من كلام الناس|Fear of Judgment'},
+  {ep:11,dur:'2:30',title:'جێگیرکردنی خۆت دوای تروما|التجذير بعد الصدمة|Grounding After Trauma'},
+  {ep:12,dur:'2:00',title:'پێش ئەوەی بڵێیت بەڵێ|قبل أن تقول نعم|Before You Say Yes'},
+  {ep:13,dur:'2:00',title:'گوێ بگرم یان یارمەتیت بدەم؟|أستمع أم أساعد؟|Listen or Help?'},
+  {ep:14,dur:'2:00',title:'سوپاس بۆ چی؟|شكراً على ماذا؟|Thanks for What?'},
+  {ep:15,dur:'2:30',title:'پەروەردەی هێمن بێ هاوار|التربية الهادئة بلا صراخ|Calm Parenting'},
+  {ep:16,dur:'2:30',title:'شکاندنی ترسی خوێندن|كسر رهبة الدراسة|Study Freeze & Active Recall'},
+  {ep:17,dur:'2:30',title:'تێگەیشتن لە ADHD|فهم ADHD وعمى الوقت|Understanding ADHD'},
+  {ep:18,dur:'2:30',title:'یەکەم سەردانی پزیشک و دەرمان|أول زيارة للطبيب النفسي|First Psychiatry Visit & Meds'}
 ];
 
 // 1-tap mood pulse suggestions
