@@ -31,3 +31,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 - Directory (`data/directory.js`): never invent a person, address or phone. `verified` is only for entries confirmed by phone or in person. Entries with `[VERIFY` in the name stay hidden.
 - Medicine page: generic names only, no doses. Faith page: keep `draft:true` until both a clinician and a religious scholar have checked it, and keep the two perspectives on separate cards.
 - The safety bar (urgent help and quick exit) in `seal.js` stays on every page except `card.html`.
+- Every tool has an entry in `data/guide.js` (what it is for, how to use it, what to watch for). It feeds `guide.html` and the Guide button. A new page needs a new entry; a changed page needs its entry checked.

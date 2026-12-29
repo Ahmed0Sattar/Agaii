@@ -53,6 +53,7 @@ function directory(){
  const sections=[
   ['یارمەتی و چاودێری|الدعم والرعاية|Help and care',[
    [home+(i?'#support':'#help'),t('ئێستا یارمەتیم دەوێت|أحتاج مساعدة الآن|I need help now')],
+   [page('guide'),t('ئامانج و ڕێنمایی ئاگایی|هدف ئاگایی ودليل الاستعمال|The aim of Agaii and how to use it')],
    [page('feelings'),t('ڕاستی هەستەکەم چییە؟|شنو حقيقة إحساسي؟|What am I really feeling?')],
    [page('hard'),t('ئەو شتانەی ناتوانین باسیان بکەین|أشياء ما نگدر نحچي بيها|Things we cannot talk about')],
    [page('teach'),t('چۆن بە خێزانەکەم بڵێم؟|شلون أشرح لأهلي؟|Explain it to my family')],
@@ -263,6 +264,7 @@ function installSearch(page){
  ['story','چیرۆکی هیوا|قصة هيوا|Hiwa’s story','story program energy depression behavioural activation چیرۆک وزە خەمۆکی قصة طاقة اكتئاب'],
  ['check','خۆپشکنینی مەزاج و نیگەرانی|فحص المزاج والقلق|Mood and anxiety self-check','phq gad test score self check پشکنین تاقیکردنەوە خەمۆکی نیگەرانی فحص اختبار اكتئاب قلق'],
  ['treat','دەرمانە دەروونییەکان و چارەسەر|الأدوية النفسية والعلاج|Psychiatric medicines and treatment','addiction medicine side effects therapy family دەرمان ئالوودە خێزان دواء إدمان عائلة'],
+ ['guide','ئامانج و ڕێنمایی ئاگایی|هدف ئاگایی ودليل الاستعمال|The aim of Agaii and how to use it','aim mission guide how to use help ئامانج ڕێنمایی چۆن بەکاربهێنم هدف دليل شلون أستعمل'],
  ['feelings','ڕاستی هەستەکەم چییە؟|شنو حقيقة إحساسي؟|What am I really feeling?','feeling word dictionary دڵم تەنگە تاقەتم نییە مێشکم ناوەستێت ضايج مخنوگ إحساس numb empty'],
  ['hard','ئەو شتانەی ناتوانین باسیان بکەین|أشياء ما نگدر نحچي بيها|Things we cannot talk about','shame secret marriage pressure divorce infertility intrusive thoughts money شەرم نهێنی تەڵاق عيب سر طلاق خەڵک چی دەڵێن'],
  ['family','خێزانی کوردی|العائلة الكوردية|Kurdish family simulator','family simulator scenes marriage failure guests خێزان عائلة ضيوف زواج'],

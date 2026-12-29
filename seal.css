@@ -19,3 +19,8 @@ html.has53{scroll-padding-top:calc(48px + var(--head,0px))}
 .ok53{position:fixed;z-index:95;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:12px 18px;border-radius:16px;background:#0b4f49;color:#fff;font:700 1rem/1.7 Agaii,Tahoma,Arial,sans-serif;text-align:center}
 @media(max-width:970px){.has53 body:has(.intro)>header{position:relative;top:0}}
 @media print{.bar53,.ok53{display:none!important}}
+.bar53{gap:4px}.bar53 .guide53{display:inline-flex;align-items:center;gap:7px;padding:4px 8px}.guide53 i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #fff;font:700 14px/1 Arial,sans-serif}
+@media(max-width:480px){.bar53{padding-inline:6px}.bar53 button{padding-inline:8px;font-size:.95rem}}@media(max-width:359px){.guide53 span{display:none}.bar53 .guide53{min-width:44px;justify-content:center}}
+.help54{max-height:86vh;overflow:auto}.help54 ol{margin:8px 0;padding-inline-start:1.5em}.help54 li{margin-block:6px}.help54 .note54{padding:10px 14px;border-radius:14px;background:var(--wash,#edf5ef);color:inherit}
+.help54:is(:lang(ckb),:lang(ar)) ol{list-style:arabic-indic}
+@media(max-width:380px){.bar53 button{padding-inline:6px;font-size:.9rem}}

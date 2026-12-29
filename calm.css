@@ -1,6 +1,6 @@
 /* The quieter home page (calm.js). One colour means one thing:
    green-teal = go, amber = remember, lavender = night and rest, red = emergencies only. */
-.simple:not([data-view=home]) :is(.for50,.need50,.more50,.foot53){display:none!important}
+.simple:not([data-view=home]) :is(.for50,.need50,.more50,.foot53,.aim54){display:none!important}
 html.simple{--c1:#e3f1ea;--k1:#0b6256;--c2:#e9e6f6;--k2:#51458c;--c3:#fbead2;--k3:#7d4a10;--c4:#f8e6df;--k4:#86472f;--c5:#e1eef4;--k5:#22586f;--sun:#e3f1ea}
 html.simple[data-time=morning]{--sky:#fcebdc;--sun:#fdf0e2}
 html.simple[data-time=day]{--sky:#e1f0ea;--sun:#e9f4ee}
@@ -90,3 +90,5 @@ html.simple.calm50 main .intro.calm32 h1{margin-bottom:6px!important}
 .foot53 a{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:700;font-size:.98rem;text-decoration:none}
 .foot53 a:hover{text-decoration:underline}.foot53 a:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
 @media(min-width:900px){.doors51{grid-template-columns:1fr 1fr;align-items:start}.links51{grid-template-columns:1fr}}
+.aim54{display:grid;gap:4px;margin-block:18px;padding:18px 20px;border-radius:22px;background:var(--c1);color:var(--ink);text-decoration:none;line-height:1.7}
+.aim54 b{font-size:1.12rem}.aim54 i{font-style:normal;font-weight:700;color:var(--k1)}.aim54:hover i{text-decoration:underline}.aim54:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
