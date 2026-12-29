@@ -20,11 +20,16 @@ const page=p=>p+'.html?lang='+lang;
 const media=['media.html','ar-media.html','en-media.html'][i];
 const HUB_KEY='agaii.hub.v1';
 
-// Rotating daily 3D / Brain Challenges (6 advanced experiences)
+// Rotating daily 3D / Brain Challenges 
 const CHALLENGES=[
-  {href:page('arena')+'&game=matrix3d#daily',name:'تەحەدای ڕۆژانەی کوبی 3D|تحدّي مكعب الذاكرة اليومي 3D|Daily 3D Cube Matrix Seed',sub:'هەمان ڕیزبەندی بۆ هەموو کەسێک ئەمڕۆ · هاوڕێیەک بانگهێشت بکە|نفس التسلسل للجميع اليوم · تحدَّ صديقاً|Same daily seed for everyone · Challenge a friend'},
-  {href:page('arena')+'&game=tunnel3d#daily',name:'تەحەدای ڕۆژانەی تونێلی 3D|تحدّي نفق التركيز اليومي 3D|Daily 3D Focus Tunnel Seed',sub:'بڕیاردانی خێرا و سترۆپی ٣ ڕەهەندی بە سیدی ئەمڕۆ|تركيز سريع وتجاهل المشتتات بتحدّي اليوم|Fast Stroop gates & rule shifts · Today’s seed'},
-  {href:page('arena')+'#zen3d',name:'متاهەی هاوسەنگیی 3D|متاهة التوازن ثلاثية الأبعاد|3D Mind Labyrinth',sub:'کۆکردنەوەی کریستاڵ بە هێمنی|اجمع البلورات بهدوء وتوازن|Calm balance through 5 levels'},
+  {href:page('arena')+'&game=matrix3d#daily',name:'کوبی بیرەوەری · 3D|مكعب الذاكرة · 3D|Memory cube · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'&game=tunnel3d#daily',name:'تونێلی سەرنج · 3D|نفق التركيز · 3D|Focus tunnel · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'&game=birds3d#daily',name:'باڵندەی ناوەڕاست · 3D|طائر الوسط · 3D|Middle bird · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'&game=sort3d#daily',name:'گۆڕینی یاسا · 3D|تبديل القاعدة · 3D|Rule switch · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'&game=nback3d#daily',name:'ستوونەکانی بیرەوەری · 3D|أعمدة الذاكرة · 3D|Memory pillars · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'&game=garden3d#daily',name:'باخچەکە · 3D|الحديقة · 3D|Garden · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'&game=twist3d#daily',name:'سووڕاندنی شێوە · 3D|تدوير الشكل · 3D|Twist · 3D',sub:'هەمان یاری بۆ هەموو کەسێک ئەمڕۆ|نفس اللعبة للجميع اليوم|The same game for everyone today'},
+  {href:page('arena')+'#zen3d',name:'تۆپی هاوسەنگی · 3D|كرة التوازن · 3D|Labyrinth · 3D',sub:'١٠ تەختە، بێ کاتژمێر|عشرة ألواح بلا مؤقّت|Ten boards, no timer'},
   {href:page('palace'),name:'کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|3D Memory Palace',sub:'١٠ ژوور و ١٠٠ وێستگە بۆ بیرەوەری|١٠ غرف و١٠٠ محطة للذاكرة|10 rooms, 100 stations in 3D'},
   {href:page('focuslab'),name:'تاقیگەی مێشک|مختبر العقل|Mind Lab',sub:'٣ ڕاهێنانی پێشکەوتووی سەرنج|٣ ألعاب نفسية متقدمة|3 advanced focus & switching drills'},
   {href:page('arcade'),name:'پەیوەندیی مێشکی ئەمڕۆ|لغز الروابط اليومي|Daily Mind Connections',sub:'مەتەڵێکی نوێ هەموو بەیانییەک|لغز جديد كل صباح|A fresh puzzle every morning'}

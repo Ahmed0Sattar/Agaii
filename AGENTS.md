@@ -14,3 +14,5 @@ People may open this site on the worst day of their life. Safety comes before ne
 10. Any place that asks for worries or feelings shows the emergency numbers next to it.
 11. After changing `remind.js`, `sw.js` or `push-worker/`, run `node tests/push.mjs`. Never put a key or token in a file.
 12. `news-feed.json` updates itself every day. Keep the `SKIP` list, use journals and official bodies only (no press-release sites), and never give an old story a new date.
+
+- Labyrinth boards are in `arena-levels.js`. After changing one, run `node tests/labyrinth.mjs`; it proves every board can be finished.

@@ -420,7 +420,7 @@ function renderExplain(j=0){
 /* ==================== Legacy Game Hash Redirect ==================== */
 function renderMoved(){
   stopAll();
-  studio.innerHTML='<div class="arc-banner"><h2>🎮 '+t('یارییە سادە کۆنەکان گۆڕدران بە یاریگەی ٣ ڕەهەندی|تم استبدال الألعاب البسيطة بألعاب العقل ثلاثية الأبعاد|Simple games have been upgraded to the 3D Arena')+'</h2><p>'+t('ئێستا سێ یاریی پێشکەوتووی 3D (کوبی بیرەوەری، تونێلی سەرنج و تۆپی هاوسەنگی) لەگەڵ کۆشکی بیرەوەری لە بەردەستدایە.|استمتع الآن بثلاث ألعاب 3D متقدّمة (مكعب الذاكرة، نفق التركيز، ومتاهة التوازن).|Play 3 zero-dependency offline WebGL games — 3D Cube Matrix, Focus Tunnel Runner, and Mind Labyrinth.')+'</p><a href="arena.html?lang='+root.lang+'">'+t('کردنەوەی یاریگەی ٣ ڕەهەندی ←|افتح ألعاب 3D ←|Open 3D Mind Arena →')+'</a></div>';
+  studio.innerHTML='<div class="arc-banner"><h2>🎮 '+t('یارییە سادە کۆنەکان گۆڕدران بە یاریگەی ٣ ڕەهەندی|تم استبدال الألعاب البسيطة بألعاب العقل ثلاثية الأبعاد|Simple games have been upgraded to the 3D Arena')+'</h2><p>'+t('ئێستا هەشت یاریی 3D بۆ سەرنج و بیرەوەری هەیە، لەگەڵ کۆشکی بیرەوەری.|ثماني ألعاب ثلاثية الأبعاد للتركيز والذاكرة، إضافة إلى قصر الذاكرة.|Eight 3D games for focus and memory, plus the Memory Palace. They work offline.')+'</p><a href="arena.html?lang='+root.lang+'">'+t('کردنەوەی یاریگەی ٣ ڕەهەندی ←|افتح ألعاب 3D ←|Open 3D Mind Arena →')+'</a></div>';
 }
 
 /* ==================== Router ==================== */
