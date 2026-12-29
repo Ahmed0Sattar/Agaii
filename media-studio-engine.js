@@ -72,6 +72,9 @@ class StudioAudio {
   constructor() {
     this.ctx = null;
     this.master = null;
+    this.comp = null;
+    this.voiceGain = null;
+    this.voiceMap = new WeakMap();
     this.reverb = null;
     this.dry = null;
     this.wet = null;
@@ -83,6 +86,8 @@ class StudioAudio {
     this.chordStep = 0;
     this.activePreset = 'off';
     this.volume = 0.35;
+    this.voiceVol = 1.0;
+    this.ducked = false;
     this.mixer = null;
   }
 
@@ -107,7 +112,10 @@ class StudioAudio {
     eq.Q.value = 0.5;
 
     const master = ctx.createGain();
-    master.gain.value = this.volume;
+    master.gain.value = this.volume * (this.ducked ? 0.24 : 1);
+
+    const voiceGain = ctx.createGain();
+    voiceGain.gain.value = this.voiceVol;
 
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 128;
@@ -126,6 +134,7 @@ class StudioAudio {
     wet.connect(eq);
     eq.connect(master);
     master.connect(comp);
+    voiceGain.connect(comp);
     comp.connect(analyser);
     analyser.connect(ctx.destination);
 
@@ -135,7 +144,9 @@ class StudioAudio {
     } catch {}
 
     this.ctx = ctx;
+    this.comp = comp;
     this.master = master;
+    this.voiceGain = voiceGain;
     this.reverb = reverb;
     this.dry = dry;
     this.wet = wet;
@@ -143,10 +154,34 @@ class StudioAudio {
     return ctx;
   }
 
+  connectVoice(audioEl) {
+    const ctx = this.ensureCtx();
+    if (!ctx || !audioEl || this.voiceMap.has(audioEl)) return;
+    try {
+      const src = ctx.createMediaElementSource(audioEl);
+      src.connect(this.voiceGain);
+      this.voiceMap.set(audioEl, src);
+    } catch {}
+  }
+
+  setVoiceVolume(v01) {
+    this.voiceVol = Math.max(0, Math.min(1.25, v01));
+    if (this.voiceGain && this.ctx) {
+      this.voiceGain.gain.setTargetAtTime(this.voiceVol, this.ctx.currentTime, 0.05);
+    }
+  }
+
+  setDucking(isDucked) {
+    this.ducked = !!isDucked;
+    if (this.master && this.ctx) {
+      this.master.gain.setTargetAtTime(this.volume * (this.ducked ? 0.24 : 1), this.ctx.currentTime, 0.14);
+    }
+  }
+
   setVolume(v01) {
     this.volume = Math.max(0, Math.min(1, v01));
     if (this.master && this.ctx) {
-      this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
+      this.master.gain.setTargetAtTime(this.volume * (this.ducked ? 0.24 : 1), this.ctx.currentTime, 0.08);
     }
   }
 

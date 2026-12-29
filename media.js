@@ -21,8 +21,8 @@ try{
   if(v){root.dataset.palette=v;root.classList.toggle('dark',v==='midnight'||v==='dark')}
 }catch{}
 
-$('heading').textContent=t('ستۆدیۆی ڤیدیۆ-پۆدکاست و دەنگی سروشتی|استوديو البودكاست المرئي والأصوات الهادئة|Agaii Visual Video & Podcast Studio');
-$('notice').textContent=t('١٨ ئەڵقەی ڤیدیۆی بینراو بۆ هەموو بابەتەکانی دەروونناسی و دەروونپزیشکی — بێ هیچ دەنگێکی ڕۆبۆتی، بە مۆسیقای ستۆدیۆی گەرم و ژێرنووسی زیندوو.|١٨ حلقة بودكاست مرئي تغطي كل مواضيع علم النفس والطب النفسي — بلا أي صوت روبوتي، بموسيقى استوديو دافئة وترجمة حية.|18 visual video psychology & psychiatry episodes covering every core topic — zero robotic voice, studio-mastered acoustics & synced captions.');
+$('heading').textContent=t('ستۆدیۆی ڤیدیۆ-پۆدکاستی کوردی و دەنگی سروشتی|استوديو البودكاست الكردي المرئي والأصوات الهادئة|Agaii Kurdish Visual Video & Podcast Studio');
+$('notice').textContent=t('١٨ ئەڵقەی ڤیدیۆی بینراو بە دەنگی ستۆدیۆیی کوردیی سۆرانی بۆ هەموو بابەتەکانی دەروونناسی و دەروونپزیشکی — بێ هیچ دەنگێکی ڕۆبۆتی، بە مۆسیقای نەرمی پاشبنەما و ژێرنووسی زیندوو.|١٨ حلقة بودكاست مرئي بتعليق صوتي كردي سوراني بجودة استوديو — بلا أي صوت روبوتي، مع موسيقى خلفية ناعمة وترجمة حية.|18 visual video psychology & psychiatry episodes with studio Sorani Kurdish voiceovers — zero robotic voice, auto-ducked ambient acoustics & synced captions.');
 $('return').href=$('back').href=home;
 $('return').textContent=t('گەڕانەوە بۆ ئاگایی|العودة إلى الدليل|Back to Agaii');
 
@@ -54,7 +54,7 @@ function persistPod(){
 function clearPodStorage(){try{localStorage.removeItem(POD_KEY)}catch{}}
 
 let timer=null,rafId=0,sleepTimer=null,activeObs=null,halt=()=>{};
-let activeFilter='all',searchTerm='',autoNext=true,captionsOn=true,soundChoice='auto',soundVol=42,speedIdx=1;
+let activeFilter='all',searchTerm='',autoNext=true,captionsOn=true,voiceOn=true,soundChoice='auto',soundVol=42,speedIdx=1;
 const SPEEDS=[0.85,1,1.25];
 
 function stopAll(){
@@ -62,6 +62,7 @@ function stopAll(){
   clearTimeout(sleepTimer);sleepTimer=null;
   cancelAnimationFrame(rafId);rafId=0;
   if(activeObs){try{activeObs.disconnect()}catch{}activeObs=null}
+  audioEng?.setDucking?.(false);
   audioEng?.stopSoundscape?.();
   audioEng?.stopMixer?.();
   halt();halt=()=>{};
@@ -151,9 +152,65 @@ function renderPodcast(idx=0){
   idx=Math.max(0,Math.min(eps.length-1,idx));
   const ep=eps[idx];
   const seriesObj=data.series.find(s=>s.id===ep.series);
-  const dur=ep.durationSec||150;
+  let dur=ep.durationSec||65;
   let elapsed=Number.isFinite(podState.pos[idx])&&podState.pos[idx]<dur-4?podState.pos[idx]:0;
-  let playing=false,lastTs=0,visTime=0,lastSceneIdx=0,canvasVisible=true,exporting=false;
+  let playing=false,lastTs=0,visTime=0,lastSceneIdx=0,canvasVisible=true,exporting=false,voiceFailed=false;
+
+  // Real studio Sorani Kurdish voiceover audio track (loaded as local Blob for instant, sample-accurate seeking & offline reliability)
+  let voiceEl=null,voiceBlobUrl='',voiceAc=null,pendingSeek=null,voiceReady=false;
+  if(ep.audio){
+    voiceEl=new Audio();
+    voiceEl.preload='auto';
+    voiceEl.preservesPitch=true;
+    voiceEl.playbackRate=SPEEDS[speedIdx];
+    const applyLoaded=()=>{
+      if(!voiceEl)return;
+      voiceReady=true;
+      if(Number.isFinite(voiceEl.duration)&&voiceEl.duration>5){
+        dur=voiceEl.duration;
+        scrub.max=String(dur);
+        const totEl=$('podDur');
+        if(totEl)totEl.textContent=fmtClock(dur);
+      }
+      if(pendingSeek!==null){
+        const target=Math.max(0,Math.min(dur-0.2,pendingSeek));
+        pendingSeek=null;
+        try{voiceEl.currentTime=target}catch{}
+      }
+      if(playing&&voiceOn&&voiceEl.paused&&!voiceFailed){
+        syncVoicePlayback();
+      }
+    };
+    voiceEl.addEventListener('loadedmetadata',applyLoaded);
+    voiceEl.addEventListener('canplay',applyLoaded);
+    voiceEl.addEventListener('error',()=>{
+      voiceFailed=true;
+      audioEng?.setDucking?.(false);
+    });
+    voiceEl.addEventListener('ended',()=>{
+      if(!playing)return;
+      finishEpisode();
+    });
+    voiceAc=new AbortController();
+    fetch(ep.audio,{signal:voiceAc.signal})
+      .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+      .then(blob=>{
+        if(!voiceEl)return;
+        voiceBlobUrl=URL.createObjectURL(blob);
+        voiceEl.src=voiceBlobUrl;
+        voiceEl.load();
+      })
+      .catch(err=>{
+        if(err&&err.name==='AbortError')return;
+        if(voiceEl&&!voiceEl.src){voiceEl.src=ep.audio;voiceEl.load()}
+      });
+    halt=()=>{
+      try{voiceAc?.abort()}catch{}
+      try{voiceEl?.pause();voiceEl?.removeAttribute('src');voiceEl?.load()}catch{}
+      if(voiceBlobUrl){try{URL.revokeObjectURL(voiceBlobUrl)}catch{}voiceBlobUrl=''}
+      voiceEl=null;voiceAc=null;
+    };
+  }
 
   $('coverBox').innerHTML=
     '<div class="pod-cinema" id="podCinema">'+
@@ -161,8 +218,8 @@ function renderPodcast(idx=0){
       '<button type="button" class="pod-big-play" id="podBigPlay" aria-label="'+t('لێدانی ڤیدیۆ|تشغيل الفيديو|Play visual episode')+'">▶</button>'+
       '<div class="pod-scrub-bar">'+
         '<span class="pod-time" id="podCur" dir="ltr">'+fmtClock(elapsed)+'</span>'+
-        '<input type="range" id="podScrub" min="0" max="'+dur+'" step="0.5" value="'+elapsed+'" aria-label="'+t('کاتی ڤیدیۆ|شريط التقدم|Video timeline')+'">'+
-        '<span class="pod-time" dir="ltr">'+ep.duration+'</span>'+
+        '<input type="range" id="podScrub" min="0" max="'+dur+'" step="0.25" value="'+elapsed+'" aria-label="'+t('کاتی ڤیدیۆ|شريط التقدم|Video timeline')+'">'+
+        '<span class="pod-time" id="podDur" dir="ltr">'+ep.duration+'</span>'+
       '</div>'+
     '</div>';
 
@@ -179,7 +236,8 @@ function renderPodcast(idx=0){
 
   $('side').innerHTML=
     '<div class="pod-badge-row">'+
-      '<span class="pod-chip live">🎬 '+t('ڤیدیۆی بینراو · HD|فيديو مرئي · HD|HD Visual Video')+'</span>'+
+      '<span class="pod-chip live">🎙 '+t(ep.voiceLabel||'دەنگی کوردی|صوت كردي|Kurdish Voice')+'</span>'+
+      '<span class="pod-chip">🎬 '+t('ڤیدیۆی HD|فيديو HD|HD Video')+'</span>'+
       '<span class="pod-chip">'+t(seriesObj?.name||'')+'</span>'+
       '<span class="pod-chip" dir="ltr">'+ep.duration+'</span>'+
       '<span class="pod-chip" dir="ltr">'+digits(podState.done.length)+' / '+digits(eps.length)+' ✓</span>'+
@@ -214,7 +272,19 @@ function renderPodcast(idx=0){
     renderQueue();
   };
 
+  function sceneStartSec(k){
+    if(Array.isArray(ep.sceneStarts)&&Number.isFinite(ep.sceneStarts[k]))return ep.sceneStarts[k];
+    return (k/ep.scenes.length)*dur;
+  }
+
   function currentSceneIndex(){
+    if(Array.isArray(ep.sceneStarts)&&ep.sceneStarts.length===ep.scenes.length){
+      let found=0;
+      for(let k=0;k<ep.sceneStarts.length;k++){
+        if(elapsed>=ep.sceneStarts[k]-0.2)found=k;
+      }
+      return found;
+    }
     const pct=Math.min(0.999,Math.max(0,elapsed/dur));
     return Math.min(ep.scenes.length-1,Math.floor(pct*ep.scenes.length));
   }
@@ -227,49 +297,115 @@ function renderPodcast(idx=0){
     return soundChoice==='auto'?(ep.soundPreset||'warmPad'):soundChoice;
   }
 
+  function seekTo(sec){
+    elapsed=Math.max(0,Math.min(dur-0.2,sec));
+    scrub.value=elapsed;
+    $('podCur').textContent=fmtClock(elapsed);
+    if(voiceEl&&!voiceFailed){
+      if(voiceReady&&voiceEl.readyState>=1){
+        pendingSeek=null;
+        try{voiceEl.currentTime=elapsed}catch{}
+      }else{
+        pendingSeek=elapsed;
+      }
+    }
+    const sc=currentSceneIndex();
+    lastSceneIdx=sc;highlightScene(sc);
+  }
+
+  function finishEpisode(){
+    elapsed=dur;
+    setPlaying(false);
+    podState.pos[idx]=0;markDone();
+    scrub.value=dur;
+    $('podCur').textContent=fmtClock(dur);
+    statusEl.textContent=t('✓ ئەڵقەکە تەواو بوو!|✓ اكتملت الحلقة!|✓ Episode completed!');
+    if(autoNext&&idx+1<eps.length){setTimeout(()=>{location.hash='episode-'+(idx+2)},1200)}
+  }
+
+  function syncVoicePlayback(){
+    if(!voiceEl||voiceFailed){
+      audioEng?.setDucking?.(false);
+      return;
+    }
+    if(playing&&voiceOn){
+      audioEng?.connectVoice?.(voiceEl);
+      audioEng?.setVoiceVolume?.(1.0);
+      audioEng?.setDucking?.(true);
+      voiceEl.playbackRate=SPEEDS[speedIdx];
+      if(!voiceReady||!voiceEl.src){
+        pendingSeek=elapsed;
+        return;
+      }
+      if(Math.abs((voiceEl.currentTime||0)-elapsed)>0.8){
+        try{voiceEl.currentTime=Math.min(elapsed,Math.max(0,(voiceEl.duration||dur)-0.25))}catch{}
+      }
+      voiceEl.play().catch(err=>{
+        if(err&&err.name==='AbortError')return;
+        if(err&&err.name==='NotAllowedError'){audioEng?.setDucking?.(false);return}
+        voiceFailed=true;
+        audioEng?.setDucking?.(false);
+        statusEl.textContent=t('دەنگی کوردی ئامادە نەبوو (ئۆفلاین) — ڤیدیۆ و مۆسیقای ستۆدیۆ بەردەوامە.|الصوت الكردي غير متوفر حالياً — يستمر الفيديو والموسيقى.|Kurdish voice unavailable offline — playing visual video & studio sound.');
+      });
+    }else{
+      try{voiceEl.pause()}catch{}
+      audioEng?.setDucking?.(false);
+    }
+  }
+
   function setPlaying(next){
     playing=next;
     bigPlay.hidden=playing;
-    playBtn.textContent=playing?('⏸ '+t('ڕاگرتن|إيقاف|Pause')):('▶ '+t('لێدانی ڤیدیۆ|تشغيل|Play Video'));
+    playBtn.textContent=playing?('⏸ '+t('ڕاگرتن|إيقاف|Pause')):('▶ '+t('لێدان|تشغيل|Play'));
     if(playing){
+      if(elapsed>=dur-0.5)seekTo(0);
       const preset=activeSoundPreset();
       if(preset!=='off')audioEng?.startSoundscape(preset,soundVol/100);
-      audioEng?.playChime(528);
+      syncVoicePlayback();
+      if(!voiceOn||voiceFailed)audioEng?.playChime(528);
       lastTs=performance.now();
     }else{
+      if(voiceEl){try{voiceEl.pause()}catch{}}
+      audioEng?.setDucking?.(false);
       audioEng?.stopSoundscape();
     }
   }
 
-  // Click chapters to jump directly to scene timestamp
+  // Click chapters to jump directly to spoken scene timestamp
   $('podChs').querySelectorAll('.pod-ch').forEach((btn,k)=>{
     btn.onclick=()=>{
-      elapsed=(k/ep.scenes.length)*dur;
-      scrub.value=elapsed;
-      $('podCur').textContent=fmtClock(elapsed);
-      lastSceneIdx=k;highlightScene(k);
-      if(playing)audioEng?.playChime(528+k*33);
-      else setPlaying(true);
+      seekTo(sceneStartSec(k));
+      if(!playing)setPlaying(true);
+      else if(!voiceOn||voiceFailed)audioEng?.playChime(528+k*33);
     };
   });
 
   bigPlay.onclick=()=>setPlaying(!playing);
   canvas.onclick=()=>setPlaying(!playing);
-  scrub.oninput=()=>{
-    elapsed=Number(scrub.value);
-    $('podCur').textContent=fmtClock(elapsed);
-    const sc=currentSceneIndex();
-    lastSceneIdx=sc;highlightScene(sc);
-  };
+  scrub.oninput=()=>{seekTo(Number(scrub.value))};
 
-  // Studio Control Toolbar (Zero robotic speech!)
+  // Studio Control Toolbar (Kurdish Voiceover + Ambient Acoustics)
   const bar=document.createElement('div');bar.className='pod-bar';
   bar.setAttribute('role','toolbar');bar.setAttribute('aria-label',t('کۆنترۆڵی ڤیدیۆ-پۆدکاست|أدوات البودكاست المرئي|Visual podcast controls'));
 
-  const back10=mkBtn('-10s',()=>{elapsed=Math.max(0,elapsed-10);scrub.value=elapsed;$('podCur').textContent=fmtClock(elapsed)});
-  const playBtn=mkBtn('▶ '+t('لێدانی ڤیدیۆ|تشغيل|Play Video'),()=>setPlaying(!playing),'go');
-  const fwd10=mkBtn('+10s',()=>{elapsed=Math.min(dur-1,elapsed+10);scrub.value=elapsed;$('podCur').textContent=fmtClock(elapsed)});
-  const spBtn=mkBtn(SPEEDS[speedIdx]+'×',()=>{speedIdx=(speedIdx+1)%SPEEDS.length;spBtn.textContent=SPEEDS[speedIdx]+'×'});
+  const back10=mkBtn('-10s',()=>seekTo(elapsed-10));
+  const playBtn=mkBtn('▶ '+t('لێدان|تشغيل|Play'),()=>setPlaying(!playing),'go');
+  const fwd10=mkBtn('+10s',()=>seekTo(elapsed+10));
+  const spBtn=mkBtn(SPEEDS[speedIdx]+'×',()=>{
+    speedIdx=(speedIdx+1)%SPEEDS.length;
+    spBtn.textContent=SPEEDS[speedIdx]+'×';
+    if(voiceEl)voiceEl.playbackRate=SPEEDS[speedIdx];
+  });
+
+  const voiceBtn=mkBtn('🎙 '+t('دەنگی کوردی|صوت كردي|Kurdish Voice'),()=>{
+    voiceOn=!voiceOn;
+    voiceBtn.setAttribute('aria-pressed',String(voiceOn));
+    syncVoicePlayback();
+    statusEl.textContent=voiceOn
+      ?t('🎙 دەنگی ستۆدیۆیی کوردی چالاکە (مۆسیقا خۆکارانە نزم دەبێتەوە).|🎙 التعليق الصوتي الكردي مفعّل (تهدأ الموسيقى تلقائياً).|🎙 Studio Sorani Kurdish voiceover ON (background music auto-ducks).')
+      :t('🎹 تەنها مۆسیقای ستۆدیۆ و ڤیدیۆی بینراو.|🎹 موسيقى الاستوديو والفيديو المرئي فقط.|🎹 Studio soundscape & visuals only (voice muted).');
+  });
+  voiceBtn.setAttribute('aria-pressed',String(voiceOn));
 
   const ccBtn=mkBtn('CC',()=>{captionsOn=!captionsOn;ccBtn.setAttribute('aria-pressed',String(captionsOn))});
   ccBtn.setAttribute('aria-pressed',String(captionsOn));
@@ -288,7 +424,7 @@ function renderPodcast(idx=0){
     const wasPlaying=playing;
     if(!playing)setPlaying(true);
     clipBtn.disabled=true;
-    statusEl.textContent=t('🎬 لە تۆمارکردنی کلیپی ٨ چرکەیی HD دایە…|🎬 جارٍ تسجيل مقطع فيديو HD (٨ ثوانٍ)…|🎬 Recording 8-second HD WebM clip with studio sound…');
+    statusEl.textContent=t('🎬 لە تۆمارکردنی کلیپی ٨ چرکەیی HD بە دەنگی کوردییەوە دایە…|🎬 جارٍ تسجيل مقطع فيديو HD (٨ ثوانٍ) بالصوت الكردي…|🎬 Recording 8-second HD WebM clip with Kurdish voiceover…');
     const ok=await videoEng.exportClipWebm(canvas,'agaii-visual-'+ep.id+'.webm',8000);
     clipBtn.disabled=false;exporting=false;
     if(!wasPlaying)setPlaying(false);
@@ -315,11 +451,11 @@ function renderPodcast(idx=0){
   qBtn.setAttribute('aria-pressed',String(autoNext));
 
   const rss=document.createElement('a');rss.className='pod-pill';rss.href='podcast.xml';rss.target='_blank';rss.rel='noopener noreferrer';rss.textContent='RSS';
-  bar.append(back10,playBtn,fwd10,spBtn,ccBtn,fsBtn,clipBtn,slBtn,qBtn,rss);
+  bar.append(back10,playBtn,fwd10,spBtn,voiceBtn,ccBtn,fsBtn,clipBtn,slBtn,qBtn,rss);
 
   const bedRow=document.createElement('div');bedRow.className='pod-bed-row';
   bedRow.innerHTML=
-    '<label for="bedSel">🎹 '+t('مۆسیقای ستۆدیۆ:|موسيقى الاستوديو:|Studio soundscape:')+'</label>'+
+    '<label for="bedSel">🎹 '+t('مۆسیقای پاشبنەما:|موسيقى الخلفية:|Background music:')+'</label>'+
     '<select id="bedSel">'+
       '<option value="auto">'+t('گونجاو لەگەڵ بابەت|تلقائي حسب الموضوع|Auto match topic')+'</option>'+
       '<option value="warmPad">'+t('پیانۆی گەرمی ستۆدیۆ|بيانو استوديو دافئ|Warm Felt Piano')+'</option>'+
@@ -327,9 +463,9 @@ function renderPodcast(idx=0){
       '<option value="oceanLullaby">'+t('شەپۆلی دەریا و ئارامی|أمواج البحر الهادئة|Ocean Lullaby')+'</option>'+
       '<option value="forestDrift">'+t('شنەی دارستان|نسيم الغابة|Forest Breeze')+'</option>'+
       '<option value="focusPulse">'+t('ڕیتمی سەرنج|إيقاع التركيز|Focus Pulse')+'</option>'+
-      '<option value="off">'+t('تەنها ڤیدیۆی بێدەنگ|فيديو صامت فقط|Silent visuals')+'</option>'+
+      '<option value="off">'+t('تەنها دەنگی کوردی بێ مۆسیقا|الصوت الكردي فقط بلا موسيقى|Kurdish voice only (no music)')+'</option>'+
     '</select>'+
-    '<input type="range" id="bedVol" min="0" max="80" value="'+soundVol+'" aria-label="'+t('بەرزیی دەنگی ستۆدیۆ|مستوى صوت الاستوديو|Studio audio volume')+'">';
+    '<input type="range" id="bedVol" min="0" max="80" value="'+soundVol+'" aria-label="'+t('بەرزیی مۆسیقای پاشبنەما|مستوى موسيقى الخلفية|Background music volume')+'">';
 
   $('playerBox').append(bar,bedRow,statusEl);
   $('bedSel').value=soundChoice;
@@ -362,7 +498,7 @@ function renderPodcast(idx=0){
     activeObs.observe(canvas);
   }
 
-  // 60fps Visual Video Animation Loop
+  // 60fps Visual Video Animation Loop (locked to real Kurdish voiceover clock when active)
   let lastPersistSec=-1;
   function tick(now){
     rafId=requestAnimationFrame(tick);
@@ -372,13 +508,13 @@ function renderPodcast(idx=0){
     visTime+=dt*(playing?1:0.25);
 
     if(playing){
-      elapsed+=dt*SPEEDS[speedIdx];
+      if(voiceOn&&voiceEl&&!voiceFailed&&voiceReady&&pendingSeek===null&&!voiceEl.seeking&&voiceEl.readyState>=2&&!voiceEl.paused&&Number.isFinite(voiceEl.currentTime)){
+        elapsed=voiceEl.currentTime;
+      }else{
+        elapsed+=dt*SPEEDS[speedIdx];
+      }
       if(elapsed>=dur){
-        elapsed=dur;
-        setPlaying(false);
-        podState.pos[idx]=0;markDone();
-        statusEl.textContent=t('✓ ئەڵقە بینراوەکە تەواو بوو!|✓ اكتملت الحلقة المرئية!|✓ Visual episode completed!');
-        if(autoNext&&idx+1<eps.length){setTimeout(()=>{location.hash='episode-'+(idx+2)},1200)}
+        finishEpisode();
       }else if(keepProgress&&Math.floor(elapsed)-lastPersistSec>=3){
         lastPersistSec=Math.floor(elapsed);
         podState.pos[idx]=lastPersistSec;persistPod();
@@ -390,18 +526,18 @@ function renderPodcast(idx=0){
     const scIdx=currentSceneIndex();
     if(scIdx!==lastSceneIdx){
       lastSceneIdx=scIdx;highlightScene(scIdx);
-      if(playing)audioEng?.playChime(528+scIdx*33);
+      if(playing&&(!voiceOn||voiceFailed))audioEng?.playChime(528+scIdx*33);
     }
     const sc=ep.scenes[scIdx];
     videoEng.renderFrame(canvas,{
       theme:ep.visual,
       palette:ep.palette,
       time:visTime,
-      progress:elapsed/dur,
+      progress:Math.min(1,elapsed/Math.max(1,dur)),
       playing,
       captionsOn,
       isRtl:n!==2,
-      badge:'🎬 '+t('دیمەنی |مشهد |Scene ')+digits(scIdx+1)+' / '+digits(ep.scenes.length)+' · '+t(seriesObj?.name||''),
+      badge:(voiceOn&&!voiceFailed?'🎙 ':'🎬 ')+t('دیمەنی |مشهد |Scene ')+digits(scIdx+1)+' / '+digits(ep.scenes.length)+' · '+t(seriesObj?.name||''),
       title:t(ep.title),
       sceneTitle:sc[0]+' · '+t(sc[1]),
       caption1:t(sc[2]),
