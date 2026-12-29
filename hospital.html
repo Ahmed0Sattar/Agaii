@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Agaii · Virtual psychiatric hospital</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:960px;padding:0 16px 36px;margin:auto;background:#f3f6f2;color:#163e3c;font:17px/1.65 system-ui,sans-serif}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{padding:14px 0}
+a{color:#07625d;text-underline-offset:4px;padding:8px 0}
+#home{font-size:1.4rem;font-weight:850;text-decoration:none}
+button{border:1px solid #bccfc8;border-radius:14px;background:white;font:inherit;text-align:start;padding:12px 16px;color:inherit;cursor:pointer;min-height:44px}
+button:hover{border-color:#08665f;background:#edf9f5}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b45b00;outline-offset:2px}
+nav button,.link{background:none;border:0;padding:6px 10px}
+.link{text-decoration:underline}
+[aria-pressed=true],.go,.go:hover{background:#08635b;color:white}
+.hero{background:#123f40;color:white;padding:clamp(20px,4vw,38px);border-radius:26px;display:flex;align-items:center;gap:18px}
+.hero>div{flex:1}
+.hero svg{width:30%;max-width:216px}
+h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.25;outline:none}
+h1,h2,p{margin:6px 0 12px}
+h2{font-size:1.23rem}
+.hero b,.hero small{color:#ffda95}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.room{display:flex;align-items:center;gap:14px;font-weight:700;padding:18px}
+.room span{background:#d7eee6;color:#07534b;display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:15px;font-weight:800}
+.room:first-child span{background:#ffe2cd;color:#87391c}
+.room i{margin-inline-start:auto;font-style:normal}
+article{max-width:720px;margin:auto}
+.panel,details{padding:20px;background:white;border-radius:18px;margin:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+.option{display:block;width:100%;margin-bottom:9px}
+.panel{border-inline-start:5px solid #d39b42}
+small,footer{font-size:.94rem;color:#496460}
+footer{border-top:1px solid #c9d9d2;padding:14px 0;margin-top:20px}
+footer small{width:100%}
+#help{color:#923520;font-weight:700}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:8px}.room{padding:12px}.hero svg{display:none}body{padding-inline:12px}nav{gap:0}nav button{padding-inline:8px}}
+</style>
+</head>
+<body>
+<header><a id="home" href="./">Agaii</a><nav></nav></header>
+<main></main><footer></footer>
+<template id="building">
+<svg viewBox="0 0 216 172" aria-hidden="true">
+<circle cx="149" cy="63" r="60" fill="#23615c"/><circle cx="177" cy="28" r="16" fill="#ffda95"/>
+<path d="M20 154V75H196V154" fill="#82c7b2"/><path d="M64 154V30H152V154" fill="#e4f4e9"/>
+<path stroke="#f5bd6a" stroke-width="7" d="M108 40v26M95 53h26"/>
+<path stroke="#16625e" stroke-width="12" stroke-dasharray="12 9" d="M76 83h65M76 105h65M30 94h28M30 116h28M160 94h29M160 116h29"/>
+<path fill="#174a49" d="M90 154v-30h36v30"/><path stroke="#ffda95" stroke-width="3" d="M108 124v30M4 155h208"/>
+</svg></template>
+<script>
+'use strict';
+// Department, vignette, interview prompt, reply, choices, best choice, teaching point, NICE guidance.
+const rooms=[
+['فریاکەوتنی دەروونی|طوارئ الطب النفسي|Psychiatric emergency',
+'دانا، ٢٦ ساڵ. «دەترسم ئەمشەو زیان بە خۆم بگەیەنم.»|دانا، ٢٦ سنة. «أخاف أأذي نفسي الليلة.»|Dana, 26. “I’m afraid I might hurt myself tonight.”',
+'ئێستا بیری خۆکوشتن دەکەیتەوە؟ نیازی ئەنجامدانیت هەیە؟|هسه تفكّر بالانتحار؟ عندك نيّة تنفّذ؟|Are you thinking about suicide now? Do you intend to act?',
+'بەڵێ، ناتوانم بە تەنها خۆم بپارێزم.|إي، ما أگدر أبقى بأمان وحدي.|Yes. I can’t keep myself safe alone.',
+['کاتێک بۆ هەفتەی داهاتوو دابنێ|موعد الأسبوع الجاي|Book a visit next week','لەگەڵی بمێنەوە و تیمی فریاکەوتن بانگ بکە|ابقَ وياه واطلب فريق الطوارئ فوراً|Stay with Dana and call the emergency team now','تەنها ڕاهێنانی هەناسە|تمرين تنفّس فقط|Offer breathing practice alone'],1,
+'نیازی ئێستا و نەتوانینی پاراستنی خۆی پێویستیان بە یارمەتیی دەستبەجێ هەیە. سەرپەرشتیار ئاگادار بکەرەوە.|وجود نيّة حالية وعدم القدرة على البقاء بأمان يتطلبان تدخلاً فورياً. بلّغ المشرف.|Current intent and inability to stay safe require immediate help. Alert the supervising clinician and arrange urgent assessment.','ng222'],
+['کلینیکی دەرەکی|العيادة الخارجية|Outpatient clinic',
+'ڕۆژ، ٣١ ساڵ. «ئەم مانگە وزەم نییە.»|روج، ٣١ سنة. «هالشهر ما عندي طاقة.»|Roj, 31. “I’ve had no energy this month.”',
+'پێشتر بە خەوی کەم وزەی زۆرت هەبووە؟|مرّت عليك فترة تنام قليل وعندك طاقة زايدة؟|Have you ever needed very little sleep yet felt unusually energetic?',
+'بەڵێ، هەفتەیەک زۆر قسەم دەکرد و پارەی زۆرم خەرج کرد.|إي، أسبوع كامل چنت أحچي هواية وأصرف أكثر من المعتاد.|Yes. For a week I spoke constantly and spent far more than usual.',
+['تەنها خەمۆکی دڵنیا بکەرەوە|أكّد الاكتئاب أحادي القطب|Confirm unipolar depression','مێژووی پێشوو پشتگوێ بخە|تجاهل النوبة السابقة|Ignore the earlier episode','بەرزبوونەوەی مەزاج و سەلامەتی هەڵبسەنگێنە|قيّم ارتفاع المزاج والسلامة|Explore mood elevation and safety'],2,
+'ئەو ماوەیە هۆکارێکە بۆ هەڵسەنگاندنی دووجەمسەری. لە کاریگەری، دەرمان و ماددەکان بپرسە.|الفترة السابقة تستدعي تقييم احتمال ثنائي القطب. اسأل عن تأثيرها والأدوية والمواد.|The earlier episode warrants assessment for bipolar disorder. Clarify impairment, medicines and substance use before drawing conclusions.','ng222'],
+['بەشی ناوخۆ|جناح الرقود|Inpatient ward',
+'ئازاد، ٣٨ ساڵ، بە دەنگی بەرز قسە دەکات و هاتوچۆ دەکات.|آزاد، ٣٨ سنة، يرفع صوته ويمشي ذهاباً وإياباً.|Azad, 38, is pacing and raising his voice.',
+'چی لێرە بێزارت دەکات؟|شنو مضايقك هنا؟|What’s making this difficult for you?',
+'هەمووان دەورم دەدەن و پێکەوە قسە دەکەن.|الكل محاوطيني ويحچون بنفس الوقت.|Everyone’s crowding me and talking at once.',
+['یەک کەس بە ئارامی قسە بکات و بۆشایی بدات|شخص واحد يحچي بهدوء ويترك مسافة|Give space and use one calm speaker','هەمووان پێکەوە بپرسن|الكل يسأل بنفس الوقت|Have everyone ask questions','نزیکتر بوەستە|اقترب أكثر|Stand closer'],0,
+'بۆشایی کەسی بپارێزە، هەرا کەم بکەرەوە و سەلامەتیی تیم و نەخۆش هەڵبسەنگێنە.|احترم المسافة الشخصية وقلّل الضوضاء وقيّم سلامة المريض والفريق.|Respect personal space, reduce noise and monitor safety. One staff member can listen while colleagues remain available.','ng10'],
+['منداڵان و هەرزەکاران|الأطفال والمراهقون|Child and adolescent care',
+'هێلین، ١٥ ساڵ، لە ڕۆژانی پێشکەشکردنی وانە ناچێتە قوتابخانە.|هيلين، ١٥ سنة، تغيب أيام العروض الصفية.|Helin, 15, misses school on presentation days.',
+'کاتێک لە پۆل قسە دەکەیت چی ڕوودەدات؟|شنو يصير من تحچين بالصف؟|What happens when you speak in class?',
+'هاوپۆلەکانم گاڵتەم پێ دەکەن و ڤیدیۆم بڵاو دەکەنەوە.|زملائي يستهزئون بي وينشرون فيديوهاتي.|Classmates mock me and share videos of me.',
+['تەنها بە شەرم دابنێ|اعتبره مجرد خجل|Assume ordinary shyness','لە شوێنی تایبەت لە سەلامەتی و ئازاردان بپرسە|اسألها على انفراد عن الأمان والتنمر|Explore safety and bullying in private','داوای پێشکەشکردنی دەستبەجێ بکە|اطلب عرضاً فورياً|Insist on presenting immediately'],1,
+'سنووری نهێنی ڕوون بکەرەوە. لەگەڵ سەرپەرشتیار ڕێکاری پاراستنی منداڵ جێبەجێ بکە.|وضّح حدود السرية واتبع إجراءات حماية الطفل مع المشرف.|Explain confidentiality limits and follow local safeguarding procedures with your supervisor. Real harassment changes the assessment.','cg159'],
+['دەروونپزیشکی بەساڵاچووان|طب نفس كبار السن|Older adult care',
+'کەریم، ٧٦ ساڵ، دوای نەشتەرگەری سەرلێشێواوە.|كريم، ٧٦ سنة، مشوّش بعد العملية.|Karim, 76, seems confused after surgery.',
+'ئەم گۆڕانە کەی دەستی پێکرد؟|شوكت بدا التغيّر؟|When did the change start?',
+'کچەکەی دەڵێت دوێنێ ئاسایی بوو. ئەمڕۆ سەرنجی دەگۆڕێت.|بنته تگول أمس كان طبيعي واليوم انتباهه يتغيّر.|His daughter says he was himself yesterday. His attention fluctuates today.',
+['چاوەڕێی مانگێک بکە|انتظر شهر|Wait a month','بە پیری ئاسایی دابنێ|اعتبره شي طبيعي بالعمر|Assume normal ageing','هەڵسەنگاندنی پزیشکیی خێرا بۆ دێلیریۆم|تقييم طبي عاجل لاحتمال الهذيان|Seek urgent medical assessment for possible delirium'],2,
+'دەستپێکی خێرا و گۆڕانی سەرنج گرنگن. هۆکاری جەستەیی و دەرمانەکان بپشکنن.|البداية المفاجئة وتقلّب الانتباه مهمّان. راجع الأسباب الجسدية والأدوية.|Rapid onset and fluctuating attention are key clues. The clinical team should look for underlying illness and medication effects.','cg103'],
+['دەرمانناسی دەروونی|الأدوية النفسية|Psychopharmacology',
+'ناز، ٣٤ ساڵ. «دەمەوێت دەرمانی دژەخەمۆکی بوەستێنم.»|ناز، ٣٤ سنة. «أريد أوقف مضاد الاكتئاب.»|Naz, 34. “I want to stop my antidepressant.”',
+'جارێک ژەمێکت لەبیر چووە؟ چی ڕوویدا؟|مرّة نسيتي جرعة؟ شنو صار؟|Have you ever missed a dose? What happened?',
+'دوای لەبیرچوونی دوو ژەم سەرم سووڕا.|نسيت جرعتين وحسّيت بدوخة.|I felt dizzy after missing two doses.',
+['لەگەڵ پزیشک پلانی کەمکردنەوە دابنێ|ناقش خطة تدريجية ويا الطبيب|Discuss a gradual plan with the prescriber','ئەمڕۆ لەناکاو بیوەستێنە|أوقفه فجأة اليوم|Stop abruptly today','بە دڵنیایی بڵێ خەمۆکی گەڕاوەتەوە|أكّد رجوع الاكتئاب|Assume definite relapse'],0,
+'سەرگێژە لەوانەیە لە وەستاندنی دەرمان بێت. پلان بە پێی دەرمان و نیشانەکان دەگۆڕێت.|الدوخة ممكن تكون من أعراض الانسحاب. الخطة تعتمد على الدواء والأعراض.|Dizziness can occur with withdrawal. Review the medicine and symptoms with the prescriber and agree on monitoring.','ng222'],
+['چارەسەری دەروونی|العلاج النفسي|Psychotherapy',
+'سۆران، ٢٧ ساڵ، لە کۆبوونەوەدا بێدەنگە.|سوران، ٢٧ سنة، يسكت بالاجتماعات.|Soran, 27, stays silent in meetings.',
+'ئەگەر قسە بکەیت پێت وایە چی دەبێت؟|شنو تتوقع يصير إذا تحچي؟|What do you expect if you speak?',
+'پێم وایە هەمووان پێم پێدەکەنن.|أتوقع الكل يضحكون عليّ.|I expect everyone to laugh.',
+['بەڵێن بدە کەس پێناکەنێت|اضمن له محد يضحك|Guarantee nobody will laugh','بە ڕەزامەندیی ئەو تاقیکردنەوەیەکی بچووک دابنێ|اتفق وياه على تجربة صغيرة برضاه|Agree on a small experiment with consent','هەمیشە دوور بکەوێتەوە|تجنّب الاجتماعات دائماً|Avoid all meetings'],1,
+'ئەگەر شوێنەکە سەلامەتە و ڕازییە، پرسیارێکی کورت بکات. پێشبینی و ئەنجام بەراورد بکەن.|إذا المكان آمن وهو موافق، يجرّب سؤال قصير. قارنوا التوقّع بالنتيجة.|If the setting is safe and Soran agrees, try asking one short question. Compare the prediction with what actually happened.','cg159'],
+['تاقیکردنەوەی OSCE|محطة OSCE|OSCE station',
+'دیلان، ٢٢ ساڵ. «دەنگێک دەبیستم کە کەسی تر نایبیستێت.»|ديلان، ٢٢ سنة. «أسمع صوت محد غيري يسمعه.»|Dilan, 22. “I hear a voice nobody else hears.”',
+'دەنگەکە چی دەڵێت؟ هەست بە مەترسی دەکەیت؟|شنو يگول الصوت؟ تحس بخطر؟|What does the voice say? Do you feel unsafe?',
+'کاری ڕۆژانەم باس دەکات. فەرمانم پێ ناکات، بەڵام دەترسم.|يعلّق على شغلي اليومي. ما يأمرني، بس خايف.|It comments on my day. It gives no commands, but I’m frightened.',
+['دەستنیشانکردنی یەکلاکردووە ڕابگەیەنە|أعلن تشخيص نهائي|Announce a definitive diagnosis','چونکە فەرمان نییە چاوپۆشی بکە|تجاهله لأن ماكو أوامر|Dismiss it because there are no commands','ناڕەحەتییەکەی بپەسەندە و هەڵسەنگاندنی خێرا ڕێک بخە|اعترف بخوفه ورتّب تقييماً سريعاً|Acknowledge distress and arrange prompt assessment'],2,
+'بۆ تاقیکەرەوە باس بکە کە چی بیستووە، مەترسی و کاریگەرییەکە چییە. لەگەڵ سەرپەرشتیار هۆکاری جەستەیی و ماددەکان بپشکنە.|لخّص للممتحن التجربة والخطر وتأثيرها. راجع الأسباب الجسدية والمواد مع المشرف.|Tell the examiner what Dilan hears, the impact and safety concerns. Review physical causes and substances with a supervisor and seek specialist assessment without delay.','cg178']
+];
+const languages=['ckb','ar','en'],main=document.querySelector('main'),nav=document.querySelector('nav'),footer=document.querySelector('footer');
+let lang=Math.max(0,languages.indexOf(new URLSearchParams(location.search).get('lang')));
+let room=-1,reply=false,choice=-1;
+const completed=new Set();
+const t=s=>s.split('|')[lang];
+const title='نەخۆشخانەی خەیاڵیی دەروونی|المستشفى النفسي الافتراضي|Virtual psychiatric hospital';
+function el(parent,tag,text='',cls=''){
+ const n=document.createElement(tag);n.textContent=text;n.className=cls;parent.append(n);return n;
+}
+function button(parent,label,action,cls){
+ const n=el(parent,'button',label,cls);n.onclick=action;return n;
+}
+function enter(j){room=j;choice=-1;reply=false;draw()}
+function draw(focus=true){
+ const home=['./','ar.html','en.html'][lang],code=languages[lang];
+ document.documentElement.lang=code;document.documentElement.dir=lang===2?'ltr':'rtl';
+ document.title=t(title)+' · Agaii';
+ document.querySelector('#home').href=home;
+ nav.replaceChildren();main.replaceChildren();footer.replaceChildren();
+ ['کوردی','عربي','English'].forEach((s,j)=>{
+  const b=button(nav,s,()=>{lang=j;history.replaceState(null,'','?lang='+languages[j]);draw()});
+  b.lang=languages[j];b.setAttribute('aria-pressed',String(lang===j));
+ });
+ const progress=t('بەشی تەواوکراو|الأقسام المكتملة|Completed')+' · '+completed.size+t(' لە | من | of ')+rooms.length;
+ if(room<0){
+  const hero=el(main,'div','','hero'),intro=el(hero,'div');
+  el(intro,'b',progress);el(intro,'h1',t(title));
+  el(intro,'p',t('بەشێک هەڵبژێرە، پرسیار بکە و هەنگاوی داهاتوو دیاری بکە. حاڵەتەکان خەیاڵین و باسی خۆکوشتنیان تێدایە.|اختار قسماً، اسأل المريض وحدّد الخطوة التالية. الحالات خيالية وتتضمن الحديث عن الانتحار.|Choose a department, ask a question and decide what to do next. These fictional cases include discussion of suicide.'));
+  hero.append(document.querySelector('#building').content.cloneNode(true));
+  const grid=el(main,'div','','grid');
+  rooms.forEach(([label],j)=>{
+   const b=button(grid,'',()=>enter(j),'room');
+   el(b,'span',completed.has(j)?'✓':'0'+(j+1));el(b,'b',t(label));el(b,'i',lang===2?'→':'←');
+  });
+  if(completed.size)button(main,t('دەستپێکردنەوە|ابدأ من جديد|Reset round'),()=>{completed.clear();enter(-1)},'link');
+ }else{
+  const [label,story,q,a,options,best,why,ref]=rooms[room];
+  const part=el(main,'article'),bar=el(part,'div','','row');
+  button(bar,t('هەموو بەشەکان|كل الأقسام|All departments'),()=>enter(-1),'link');
+  el(bar,'small',progress);
+  const hero=el(part,'div','','hero'),v=el(hero,'div');
+  el(v,'h1',t(label));el(v,'p',t(story));
+  if(!reply){
+   el(part,'h2',t('لە نەخۆش بپرسە|اسأل المريض|Ask the patient'));
+   button(part,t(q),()=>{reply=true;draw()},'go ask');
+  }else{
+   const d=el(part,'div','','panel');el(d,'b',t(q));el(d,'p',t(a));
+   if(choice<0){
+    el(part,'h2',t('ئێستا چی دەکەیت؟|شنو خطوتك الجاية؟|What would you do next?'));
+    options.forEach((s,j)=>button(part,t(s),()=>{choice=j;completed.add(room);draw()},'option'));
+   }else{
+    el(part,'small',t('هەڵبژاردنت|اختيارك|Your choice')+' · '+t(options[choice]));
+    el(part,'h2',t(choice===best?'هەڵبژاردنی گونجاو|اختيار مناسب|Good decision':'دووبارە بیر بکەرەوە|راجع اختيارك|Reconsider your choice'));
+    el(part,'b',t(options[best]),'best');el(part,'p',t(why),'why');
+    const link=el(part,'a','NICE '+ref.toUpperCase()+' ↗');link.href='https://www.nice.org.uk/guidance/'+ref+'/chapter/Recommendations';link.target='_blank';link.rel='noopener noreferrer';
+    const controls=el(part,'div','','row');
+    button(controls,t('دووبارە|إعادة|Retry'),()=>enter(room),'link retry');
+    const next=rooms.findIndex((_,j)=>!completed.has(j));
+    button(controls,t(next<0?'کۆتایی|إنهاء الجولة|Finish round':'بەشی داهاتوو|القسم التالي|Next department'),()=>enter(next),'go next');
+   }
+  }
+ }
+ el(footer,'small',t('تەنها بۆ فێربوونە. پشکنینی کلینیکیی سەربەخۆ نەکراوە. بە نوێکردنەوەی پەڕەکە پێشکەوتنت دەسڕێتەوە.|للتدريب فقط. لم تتم مراجعة المحتوى سريرياً بشكل مستقل. تحديث الصفحة يمسح التقدّم.|For training only. Independent clinical review is pending. Reloading clears progress.'));
+ el(footer,'a',t('چاوپێکەوتنەکان|مقابلات المرضى|Practise full interviews')).href='patients.html?lang='+code;
+ el(footer,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Urgent help')).href=home+(lang?'#support':'#help');
+ if(focus){const h=main.querySelector('h1');h.tabIndex=-1;h.focus();scrollTo(0,0)}
+}
+draw(false);
+</script>
+</body></html>
