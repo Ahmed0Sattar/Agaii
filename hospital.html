@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="same-origin"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><meta name="apple-mobile-web-app-title" content="Agaii"><link rel="icon" href="favicon.svg"><meta name="description" content="هەشت بەشی نەخۆشخانەی خەیاڵیی دەروونی بۆ ڕاهێنانی قوتابیان، بە کوردی، عەرەبی و ئینگلیزی."><script defer src="count.js"></script>
 <title>Agaii · Virtual psychiatric hospital</title>
 <style>
 *{box-sizing:border-box}
@@ -38,7 +38,8 @@ details p{margin:10px 0 0}
 .panel{border-inline-start:5px solid #d39b42}
 small,footer{font-size:.94rem;color:#496460}
 footer{border-top:1px solid #c9d9d2;padding:14px 0;margin-top:20px}
-footer small{width:100%}
+footer small,footer p{width:100%}
+footer p{margin:0;font-weight:700;color:#923520}
 #help{color:#923520;font-weight:700}
 @media(max-width:650px){.grid{grid-template-columns:1fr;gap:8px}.room{padding:12px}.hero svg{display:none}body{padding-inline:12px}nav{gap:0}nav button{padding-inline:8px}}
 </style>
@@ -63,13 +64,13 @@ const rooms=[
 'ئێستا بیری خۆکوشتن دەکەیتەوە؟ نیازی ئەنجامدانیت هەیە؟|هسه تفكّر بالانتحار؟ عندك نيّة تنفّذ؟|Are you thinking about suicide now? Do you intend to act?',
 'بەڵێ، ناتوانم بە تەنها خۆم بپارێزم.|إي، ما أگدر أبقى بأمان وحدي.|Yes. I can’t keep myself safe alone.',
 ['کاتێک بۆ هەفتەی داهاتوو دابنێ|موعد الأسبوع الجاي|Book a visit next week','لەگەڵی بمێنەوە و تیمی فریاکەوتن بانگ بکە|ابقَ وياه واطلب فريق الطوارئ فوراً|Stay with Dana and call the emergency team now','تەنها ڕاهێنانی هەناسە|تمرين تنفّس فقط|Offer breathing practice alone'],1,
-'نیازی ئێستا و نەتوانینی پاراستنی خۆی پێویستیان بە یارمەتیی دەستبەجێ هەیە. سەرپەرشتیار ئاگادار بکەرەوە.|وجود نيّة حالية وعدم القدرة على البقاء بأمان يتطلبان تدخلاً فورياً. بلّغ المشرف.|Current intent and inability to stay safe require immediate help. Alert the supervising clinician and arrange urgent assessment.','ng222'],
+'نیازی ئێستا و نەتوانینی پاراستنی خۆی پێویستیان بە یارمەتیی دەستبەجێ هەیە. سەرپەرشتیار ئاگادار بکەرەوە.|وجود نيّة حالية وعدم القدرة على البقاء بأمان يتطلبان تدخلاً فورياً. بلّغ المشرف.|Current intent and inability to stay safe require immediate help. Alert the supervising clinician and arrange urgent assessment.','ng225'],
 ['کلینیکی دەرەکی|العيادة الخارجية|Outpatient clinic',
 'ڕۆژ، ٣١ ساڵ. «ئەم مانگە وزەم نییە.»|روج، ٣١ سنة. «هالشهر ما عندي طاقة.»|Roj, 31. “I’ve had no energy this month.”',
 'پێشتر بە خەوی کەم وزەی زۆرت هەبووە؟|مرّت عليك فترة تنام قليل وعندك طاقة زايدة؟|Have you ever needed very little sleep yet felt unusually energetic?',
 'بەڵێ، هەفتەیەک زۆر قسەم دەکرد و پارەی زۆرم خەرج کرد.|إي، أسبوع كامل چنت أحچي هواية وأصرف أكثر من المعتاد.|Yes. For a week I spoke constantly and spent far more than usual.',
 ['تەنها خەمۆکی دڵنیا بکەرەوە|أكّد الاكتئاب أحادي القطب|Confirm unipolar depression','مێژووی پێشوو پشتگوێ بخە|تجاهل النوبة السابقة|Ignore the earlier episode','بەرزبوونەوەی مەزاج و سەلامەتی هەڵبسەنگێنە|قيّم ارتفاع المزاج والسلامة|Explore mood elevation and safety'],2,
-'ئەو ماوەیە هۆکارێکە بۆ هەڵسەنگاندنی دووجەمسەری. لە کاریگەری، دەرمان و ماددەکان بپرسە.|الفترة السابقة تستدعي تقييم احتمال ثنائي القطب. اسأل عن تأثيرها والأدوية والمواد.|The earlier episode warrants assessment for bipolar disorder. Clarify impairment, medicines and substance use before drawing conclusions.','ng222'],
+'ئەو ماوەیە هۆکارێکە بۆ هەڵسەنگاندنی دووجەمسەری. لە کاریگەری، دەرمان و ماددەکان بپرسە.|الفترة السابقة تستدعي تقييم احتمال ثنائي القطب. اسأل عن تأثيرها والأدوية والمواد.|The earlier episode warrants assessment for bipolar disorder. Clarify impairment, medicines and substance use before drawing conclusions.','cg185'],
 ['بەشی ناوخۆ|جناح الرقود|Inpatient ward',
 'ئازاد، ٣٨ ساڵ، بە دەنگی بەرز قسە دەکات و هاتوچۆ دەکات.|آزاد، ٣٨ سنة، يرفع صوته ويمشي ذهاباً وإياباً.|Azad, 38, is pacing and raising his voice.',
 'چی لێرە بێزارت دەکات؟|شنو مضايقك هنا؟|What’s making this difficult for you?',
@@ -169,6 +170,7 @@ function draw(focus=true){
    }
   }
  }
+ el(footer,'p',t('ئەگەر خۆت بیر لە مردن یان زیانگەیاندن بە خۆت دەکەیتەوە، ئێستا پەیوەندی بکە: ١٢٢ لە کوردستان، ٩١١ لە شوێنەکانی تری عێراق.|إذا كنت أنت تفكر في الموت أو إيذاء نفسك فاتصل الآن: ١٢٢ في كوردستان، ٩١١ في باقي العراق.|If you yourself are thinking about death or self-harm, call now: 122 in Kurdistan, 911 in the rest of Iraq.'));
  el(footer,'small',t('تەنها بۆ فێربوونە. پشکنینی کلینیکیی سەربەخۆ نەکراوە. بە نوێکردنەوەی پەڕەکە پێشکەوتنت دەسڕێتەوە.|للتدريب فقط. لم تتم مراجعة المحتوى سريرياً بشكل مستقل. تحديث الصفحة يمسح التقدّم.|For training only. Independent clinical review is pending. Reloading clears progress.'));
  el(footer,'a',t('چاوپێکەوتنەکان|مقابلات المرضى|Practise full interviews')).href='patients.html?lang='+code;
  el(footer,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Urgent help')).href=home+(lang?'#support':'#help');
