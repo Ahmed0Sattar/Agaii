@@ -48,7 +48,7 @@ const data=`1 say ignoring messages ignored ghosting reply texting تجاهل ا
 3 day procrastination delay studying تسويف تأجيل دواخستن
 بۆچی خوێندن دوا دەخەم؟|لماذا أؤجل الدراسة؟|Why do I put off studying?
 «هەموو کتێبەکە بخوێنەوە» ئەرکێکی گەورەیە. ڕەنگە خۆت لە هەستی سەختیی دەستپێکردن بدزیتەوە.|«ادرس الكتاب كله» مهمة ضخمة. قد تكون تتجنب صعوبة البداية.|“Study the whole book” is a huge task. You might be putting off the discomfort of starting.
-پێنج خولەک دابنێ. یەک بڕگە بخوێنەوە و بە وشەی خۆت ڕوونی بکەوە.|اضبط خمس دقائق. اقرأ فقرة واشرحها بكلماتك.|Set five minutes. Read one paragraph and explain it in your own words.
+پێنج خولەک دابنێ. یەک بڕگە بخوێنەوە و بە وشەی خۆت ڕوونی بکەرەوە.|اضبط خمس دقائق. اقرأ فقرة واشرحها بكلماتك.|Set five minutes. Read one paragraph and explain it in your own words.
 
 3 discover comparison social media مقارنة بەراورد
 بۆچی خۆم بە خەڵکی تر بەراورد دەکەم؟|لماذا أقارن نفسي بالآخرين؟|Why do I compare myself to others?

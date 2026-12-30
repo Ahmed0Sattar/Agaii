@@ -197,7 +197,7 @@ function render(){
  document.querySelectorAll('nav button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>{i=k;history.replaceState(null,'','?lang='+langs[k]);render()}});
  $('home').href=['./','ar.html','en.html'][i];$('well').href='paths.html?lang='+langs[i];$('well').textContent=t('ڕێگای فێربوونم|مسارات التعلّم|My learning paths');
  $('title').textContent=document.title=t('ڕاهێنانی گفتوگۆ|تدريب على الحوار|Conversation practice');
- $('intro').textContent=t('وەڵامێک هەڵبژێرە و ڕێگایەکی تر تاقی بکەوە. چیرۆکەکان خەیاڵین. هەڵبژاردنەکانت پاشەکەوت ناکرێن.|اختر ردّاً ثم جرّب مساراً آخر. القصص خيالية ولا تُحفظ اختياراتك.|Choose a reply and try another route. These are fictional conversations. Your choices aren’t saved.');
+ $('intro').textContent=t('وەڵامێک هەڵبژێرە و ڕێگایەکی تر تاقی بکەرەوە. چیرۆکەکان خەیاڵین. هەڵبژاردنەکانت پاشەکەوت ناکرێن.|اختر ردّاً ثم جرّب مساراً آخر. القصص خيالية ولا تُحفظ اختياراتك.|Choose a reply and try another route. These are fictional conversations. Your choices aren’t saved.');
  $('paths').replaceChildren();box.replaceChildren();$('summary').replaceChildren();
  scenes.forEach((s,k)=>{let b=add($('paths'),'button',s[0],()=>select(k));b.setAttribute('aria-pressed',j===k);if(window.topicArt)b.prepend(window.topicArt(['esteem','stress','relations','relations','money','family','parenting','interview','memory'][k]))});
  const s=scenes[j],a=picks[0],b=picks[1],depth=picks.length;

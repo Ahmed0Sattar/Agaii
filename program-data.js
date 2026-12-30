@@ -33,7 +33,7 @@ anxiety:{icon:'🍃',name:'١٠ ڕۆژ بۆ هێمنیی زیاتر|١٠ أيا�
 anger:{icon:'🔥',name:'٧ ڕۆژ بۆ هێمنکردنەوەی تووڕەیی|٧ أيام لتهدئة الغضب|7 days to calm your anger',
  short:'وەستان، قسەکردن و چاککردنەوە|توقّف، تحدّث، أصلح|Pause, talk and repair',
  rate:'ئەم ڕۆژانە چەند دەتوانیت کاتێک تووڕەیت خۆت بگریت؟|كم تستطيع ضبط نفسك عند الغضب هذه الأيام؟|How well can you hold back when you are angry these days?',
- care:'ئەگەر لەوانەیە زیان بە کەسێک بگەیەنیت، هەر ئێستا لێی دوور بکەوە و داوای یارمەتی بکە. ئەگەر لێدان یان هەڕەشە هەیە، ئەم بەرنامەیە بەس نییە.|إذا كنت قد تؤذي شخصاً، فابتعد عنه الآن واطلب المساعدة. وإن كان هناك ضرب أو تهديد فهذا البرنامج لا يكفي.|If you might hurt someone, move away now and get help. If there is hitting or threats, this programme is not enough.',
+ care:'ئەگەر لەوانەیە زیان بە کەسێک بگەیەنیت، هەر ئێستا لێی دوور بکەوەرەوە و داوای یارمەتی بکە. ئەگەر لێدان یان هەڕەشە هەیە، ئەم بەرنامەیە بەس نییە.|إذا كنت قد تؤذي شخصاً، فابتعد عنه الآن واطلب المساعدة. وإن كان هناك ضرب أو تهديد فهذا البرنامج لا يكفي.|If you might hurt someone, move away now and get help. If there is hitting or threats, this programme is not enough.',
  read:'anger',
  days:[
  ['نیشانەی یەکەم|العلامة الأولى|The first sign','بیر لە دوایین تووڕەبوونت بکەرەوە. یەکەم شت لە لەشتدا چی بوو: مشت، شەویلگە، گەرمی؟ بینووسە.|تذكّر آخر مرة غضبت فيها. ما أول ما شعرت به في جسمك: القبضة، الفك، الحرارة؟ اكتبه.|Think of the last time you got angry. What did your body do first: fists, jaw, heat? Write it down.','هەرچی زووتر بیبینیت، وەستان ئاسانترە.|كلما لاحظته أبكر كان التوقّف أسهل.|The earlier you notice it, the easier it is to stop.'],

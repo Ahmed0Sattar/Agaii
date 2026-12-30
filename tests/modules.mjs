@@ -12,4 +12,7 @@ for(const f of fs.readdirSync(new URL('data/',root)).filter(x=>x.endsWith('.js')
  if(window.GUIDE)for(const h of fs.readdirSync(root).filter(x=>x.endsWith('.html')&&!/^(ckb|ar|en)-/.test(x)))if(!window.GUIDE.t[h.slice(0,-5)]&&!['index','ar','en','404','card','founder','stats','guide','focuslab'].includes(h.slice(0,-5)))fail(f,'no guide for',h);
  console.log(f,window.MOD?.items?.length??'');
 }
+// Kurdish commands that read as another word (rules in AGENTS.md)
+{const w='\u0600-\u06ff';const wrong=[new RegExp(`(?<![${w}])(?<!ڕێک )(ب|مە)(کەوە|دەوە)(?![${w}])`),/دووری? بخەوە/,/دوور بکەوە(?!رەوە)/,/(?<!بە |بە)تەنها مەمێنەوە/,/بە بەتەنها/];
+ for(const d of ['','data/'])for(const f of fs.readdirSync(new URL('./'+d,root)).filter(x=>/\.(js|html)$/.test(x))){const s=fs.readFileSync(new URL(d+f,root),'utf8');for(const r of wrong){const m=s.match(r);if(m)fail(d+f,'wrong command:',s.slice(Math.max(0,m.index-25),m.index+20).replace(/\s+/g,' '))}}}
 console.log(bad?bad+' problems':'All module texts are complete.');process.exit(bad?1:0);

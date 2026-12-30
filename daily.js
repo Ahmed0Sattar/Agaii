@@ -131,7 +131,7 @@ function draw(){
  const names=['هەست|المزاج|Mood','هەنگاو|خطوة|Step','چیرۆک|قصة|Story','پرسیار|سؤال|Question','تەواو|تم|Done'];
  $('steps').replaceChildren();names.forEach((s,j)=>{const li=add($('steps'),'li',t(s),j<step?'past':'');if(j===step)li.setAttribute('aria-current','step')});
  box.replaceChildren();views[step](box);
- const safe=$('safe');safe.replaceChildren(t('ئەگەر هەست دەکەیت ناتوانیت خۆت بپارێزیت، بە تەنها مەمێنەوە. |إن شعرت أنك لا تستطيع الحفاظ على سلامتك، فلا تبقَ وحدك. |If you feel you can’t keep yourself safe, don’t stay alone. '));
+ const safe=$('safe');safe.replaceChildren(t('ئەگەر هەست دەکەیت ناتوانیت خۆت بپارێزیت، بەتەنها مەمێنەوە. |إن شعرت أنك لا تستطيع الحفاظ على سلامتك، فلا تبقَ وحدك. |If you feel you can’t keep yourself safe, don’t stay alone. '));
  add(safe,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Get urgent help')).href=['./#help','ar.html#support','en.html#support'][i]
 }
 function tick(){

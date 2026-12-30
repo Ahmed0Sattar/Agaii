@@ -38,7 +38,7 @@ const phrases=`فشاری خێزان بۆ هاوسەرگیری|ضغط الأهل
 وەڵامی ڕەخنە|الرد على النقد|Respond to criticism
 دەمەوێت باشتر تێبگەم. دەکرێت نموونەیەکم پێ بدەیت؟|أحب أفهم أكثر. ممكن تنطيني مثال؟|I’d like to understand. Could you give me an example?
 سوپاس بۆ تێبینییەکەت. پێت وایە سەرەتا چی بگۆڕم؟|شكراً على الملاحظة. برأيك شنو أول شي أغيّره؟|Thanks for pointing that out. What would you suggest I change first?
-گوێ لە ڕەخنە دەگرم. تکایە باسی کارەکەم بکە و لە سووکایەتی دوور بکەوە.|أسمع النقد، بس خلّينا نحچي عن الشغل بدون تجريح.|I’m open to feedback. Please keep it about the work and leave out personal remarks.
+گوێ لە ڕەخنە دەگرم. تکایە باسی کارەکەم بکە و لە سووکایەتی دوور بکەوەرەوە.|أسمع النقد، بس خلّينا نحچي عن الشغل بدون تجريح.|I’m open to feedback. Please keep it about the work and leave out personal remarks.
 دەکرێت یەک خاڵ بۆ باشترکردن و نموونەیەک لە ئەنجامی چاوەڕوانکراو دیاری بکەین؟|هل يمكن تحديد نقطة للتحسين ومثال على النتيجة المتوقعة؟|Could we agree on one improvement and an example of the expected result?
 
 داوای کاتی زیاتر لە مامۆستا|طلب مهلة من الأستاذ|Ask a teacher for more time

@@ -67,7 +67,7 @@ $('intro').textContent=t('ئامانجێک هەڵبژێرە. ئەگەر هەڵە
  lastReview=review;result=good;state[active]=good?(review?3:2):1;if(save)persist();refresh()
  })
  }else{
- node(lesson,'h2',result?t('هەڵبژاردەیەکی گونجاوە|اختيار مناسب|Good choice'):t('جارێکی تر تاقی بکەوە|جرّب مرة أخرى|Try again'));
+ node(lesson,'h2',result?t('هەڵبژاردەیەکی گونجاوە|اختيار مناسب|Good choice'):t('جارێکی تر تاقی بکەرەوە|جرّب مرة أخرى|Try again'));
  node(lesson,'p',t(c[4]));
  if(!result)node(lesson,'p','✓ '+t(c[lastReview?6:2]));
  node(lesson,'button',t('دواتر|التالي|Continue'),()=>{next();refresh()}).className='go';

@@ -144,7 +144,7 @@ function draw(){
  document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]+(remote?'&set='+slugs[deck]:''));draw()}});
  document.title=$('title').textContent=t('چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?');
  $('intro').textContent=deck<0?t('پێنج پرسیار. وەڵامی خۆت هەڵبژێرە و وەڵامی ئەوی تر پێشبینی بکە.|خمسة أسئلة. اختر إجابتك وخمّن إجابة الآخر.|Five questions. Pick your own answer and guess theirs.'):t(titles[deck]);
- $('privacy').textContent=t('وەڵامەکان پاشەکەوت ناکرێن. پەڕەکە نوێ بکەوە بۆ سڕینەوەیان. کۆدی کۆپیکراو لە کلیپبۆرد دەمێنێتەوە.|لا نحفظ الإجابات. إعادة التحميل تمسحها من الصفحة. قد يبقى الرمز المنسوخ في الحافظة.|Answers stay on this page until reload. Copied codes may remain on your clipboard.');
+ $('privacy').textContent=t('وەڵامەکان پاشەکەوت ناکرێن. پەڕەکە نوێ بکەرەوە بۆ سڕینەوەیان. کۆدی کۆپیکراو لە کلیپبۆرد دەمێنێتەوە.|لا نحفظ الإجابات. إعادة التحميل تمسحها من الصفحة. قد يبقى الرمز المنسوخ في الحافظة.|Answers stay on this page until reload. Copied codes may remain on your clipboard.');
  if(screen==='home'){
  titles.forEach((s,j)=>{const b=btn(p,'',()=>{deck=j;go('mode')},'pick');b.append(window.topicArt(['relations','esteem','daily'][j]),t(s))});return
  }

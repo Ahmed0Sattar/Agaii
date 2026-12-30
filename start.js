@@ -112,7 +112,7 @@ function restart(){path=['safe'];history.pushState({n:1},'');move=true;draw()}
 const practices={
  rWorry:[
  'نیگەرانییەک هەڵبژێرە. ئەمڕۆ دەتوانیت شتێکی بچووک بۆی بکەیت؟|اختار شي واحد يشغل بالك. تگدر تسوي له خطوة صغيرة اليوم؟|Pick one worry. Is there a small part you can act on today?',
- 'ئەگەر دەتوانیت کارێک بۆ نیگەرانییەکەت بکەیت، کاتێکی بۆ دابنێ. ئەگەر نا، سەرنج بدەوە بە کاری ئێستات.|إذا تگدر تسوي شي بخصوص قلقك، حدّد وقت إله. إذا ما تگدر، رجّع انتباهك للي تسويه هسه.|If you can act on a worry, choose a time for the first step. Otherwise, return your attention to what you’re doing.',
+ 'ئەگەر دەتوانیت کارێک بۆ نیگەرانییەکەت بکەیت، کاتێکی بۆ دابنێ. ئەگەر نا، سەرنج بدەرەوە بە کاری ئێستات.|إذا تگدر تسوي شي بخصوص قلقك، حدّد وقت إله. إذا ما تگدر، رجّع انتباهك للي تسويه هسه.|If you can act on a worry, choose a time for the first step. Otherwise, return your attention to what you’re doing.',
  'لەنێوان ئەوەی دەیزانیت و ئەوەی پێشبینی دەکەیت جیاوازی بکە.|فرّق بين الشي اللي تعرفه والشي اللي تتوقعه.|Name one fact and one prediction. Which one is shaping your next step?'],
  rLow:[
  'کارێکی بچووک هەڵبژێرە کە پێشتر حەزت لێبوو. بۆ دوو خولەک تاقی بکەرەوە.|اختار شي بسيط كنت تحبه وجرّبه لدقيقتين.|Pick something small you used to enjoy. Try it for two minutes.',

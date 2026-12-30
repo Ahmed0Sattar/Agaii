@@ -16,12 +16,12 @@ const cases=`بیرکردنەوەی زۆر|كثرة التفكير|Overthinking
 تووڕەم|أشعر بالغضب|I’m angry
 پێش وەڵامدانەوە وەستە. بە هێواشی تا دە بژمێرە.|توقّف قبل الرد وعدّ ببطء إلى عشرة.|Pause before responding. Count slowly to ten.
 هێشتا تووڕەم|ما زلت غاضباً|Still angry
-ئەگەر سەلامەتە کەمێک دوور بکەوە. «پێویستم بە پشوویەکە. با دواتر قسە بکەین.»|ابتعد قليلاً إن كان ذلك آمناً. «أحتاج إلى استراحة. لنتحدث لاحقاً».|Step away if safe. Try “I need a break. Let’s talk later.”
+ئەگەر سەلامەتە کەمێک دوور بکەوەرەوە. «پێویستم بە پشوویەکە. با دواتر قسە بکەین.»|ابتعد قليلاً إن كان ذلك آمناً. «أحتاج إلى استراحة. لنتحدث لاحقاً».|Step away if safe. Try “I need a break. Let’s talk later.”
 ئێستا ئارامترم|هدأت قليلاً|I’m calmer
 یەک داواکاری بکە. «دەمەوێت قسەکەم تەواو بکەم، پاشان گوێت لێ دەگرم.»|اطلب شيئاً محدداً. «أريد أن أكمل كلامي ثم أسمعك».|Make one request. “I’d like to finish my sentence, then I’ll listen.”
 
 هەست بە تەنیایی دەکەم|أشعر بالوحدة|I feel lonely
-بیر لە کەسێک یان شوێنێک بکەوە کە لەگەڵیدا ئاسوودەیت.|فكّر في شخص أو مكان تشعر معه بالراحة.|Think of a person or a place where you feel at ease.
+بیر لە کەسێک یان شوێنێک بکەرەوە کە لەگەڵیدا ئاسوودەیت.|فكّر في شخص أو مكان تشعر معه بالراحة.|Think of a person or a place where you feel at ease.
 دەتوانم نامە بنێرم|أستطيع إرسال رسالة|I can send a message
 «ئەمڕۆ بیرم لێکردیتەوە. ئەم هەفتەیە کاتت هەیە بۆ چایەک؟»|«خطرت على بالي اليوم. عندك وقت نشرب شاي هذا الأسبوع؟»|“I thought of you today. Free for tea this week?”
 ئامادە نیم قسە بکەم|لست مستعداً للكلام|I’m not ready to talk
@@ -30,14 +30,14 @@ const cases=`بیرکردنەوەی زۆر|كثرة التفكير|Overthinking
 فشاری تاقیکردنەوە|ضغط الامتحان|Exam stress
 تەنها یەک بابەت هەڵبژێرە. بە یەک پرسیار دەست پێ بکە.|اختر موضوعاً واحداً وابدأ بسؤال واحد.|Choose just one topic. Start with a single question.
 ناتوانم دەست پێ بکەم|يصعب علي البدء|I can’t get started
-پێنج خولەک دابنێ. بڕگەیەک بخوێنەوە، کتێبەکە دابخە و بە وشەی خۆت ڕوونی بکەوە.|اضبط خمس دقائق. اقرأ فقرة وأغلق الكتاب واشرحها بكلماتك.|Set five minutes. Read one paragraph, close the book and explain it in your own words.
+پێنج خولەک دابنێ. بڕگەیەک بخوێنەوە، کتێبەکە دابخە و بە وشەی خۆت ڕوونی بکەرەوە.|اضبط خمس دقائق. اقرأ فقرة وأغلق الكتاب واشرحها بكلماتك.|Set five minutes. Read one paragraph, close the book and explain it in your own words.
 هەموو شتێکم لەبیر چوو|ذهني فارغ|My mind went blank
 یەک وشەی سەرەکی لە پرسیارەکە هەڵبژێرە. یەک شت کە لەبیرتە بنووسە. ئەگەر ڕێگەپێدراوە، دواتر بگەڕێوە بۆ پرسیارەکە.|اختر كلمة مفتاحية من السؤال. اكتب شيئاً تتذكره. إن كان مسموحاً، ارجع للسؤال لاحقاً.|Pick a key word from the question. Write down one thing you remember. If allowed, come back to the question later.
 
 خەوم لێ ناکەوێت|لا أستطيع النوم|I can’t sleep
-ڕووناکی کەم بکەوە. خۆت ناچار مەکە بخەویت.|خفّف الإضاءة ولا تضغط على نفسك لتنام.|Dim the lights. Give yourself permission to rest without forcing sleep.
+ڕووناکی کەم بکەرەوە. خۆت ناچار مەکە بخەویت.|خفّف الإضاءة ولا تضغط على نفسك لتنام.|Dim the lights. Give yourself permission to rest without forcing sleep.
 بیری سبەی دەکەمەوە|أفكر في الغد|Thinking about tomorrow
-یەک ئەرکی سبەی لەسەر کاغەز بنووسە. کاغەزەکە دابنێ و مۆبایلەکەت لەلا خۆت دوور بخەوە.|اكتب مهمة واحدة للغد على ورقة. ضعها جانباً وأبعد الهاتف.|Write one thing for tomorrow on paper. Put the paper aside and set your phone down.
+یەک ئەرکی سبەی لەسەر کاغەز بنووسە. کاغەزەکە دابنێ و مۆبایلەکەت لەلا خۆت دوور بخەرەوە.|اكتب مهمة واحدة للغد على ورقة. ضعها جانباً وأبعد الهاتف.|Write one thing for tomorrow on paper. Put the paper aside and set your phone down.
 هێشتا بەخەبەرم|ما زلت مستيقظاً|Still wide awake
 ئەگەر نائارامیت، هەستە و شتێکی ئارام بکە وەک خوێندنەوەی کتێب. کە خەوت هاتەوە بگەڕێوە جێگا.|إذا شعرت بالتململ، انهض واقرأ شيئاً هادئاً. عد للفراش عندما تشعر بالنعاس.|If you’re restless, get up and read something quiet. Return to bed when you feel sleepy.
 
@@ -56,11 +56,11 @@ const cases=`بیرکردنەوەی زۆر|كثرة التفكير|Overthinking
 «ببورە قسەم پێ بڕیت. دەمەوێت گوێ بگرم. چیت دەویست بڵێیت؟»|«آسف لأنني قاطعتك. أريد أن أسمعك. ماذا كنت تريد أن تقول؟»|“I’m sorry I interrupted. I’d like to listen. What did you want to say?”
 
 فشاری کار|ضغط العمل|Work pressure
-بیر لە ئەرکەکانی ئەمڕۆ بکەوە. کامەیان کاتێکی دیاریکراوی هەیە؟|راجع مهام اليوم. أيها له موعد تسليم محدد؟|Look at today’s tasks. Which has a definite deadline?
+بیر لە ئەرکەکانی ئەمڕۆ بکەرەوە. کامەیان کاتێکی دیاریکراوی هەیە؟|راجع مهام اليوم. أيها له موعد تسليم محدد؟|Look at today’s tasks. Which has a definite deadline?
 ئەرکەکان زۆرن|المهام كثيرة|Too many tasks
 بە یەک ئەرک دەست پێ بکە. لە بەرپرسەکەت بپرسە «ئەگەر ئەمە پێش بخەم، کامەیان دوا بخەم؟»|ابدأ بمهمة. اسأل المسؤول «إذا قدّمت هذه المهمة، فأيّ مهمة أؤجّل؟»|Start with one task. Ask “If I prioritize this, which task should I move back?”
 پشووم دەوێت|أحتاج استراحة|I need a break
-شوێنی وەستانت بنووسە. ئەگەر دەتوانیت کەمێک لە کار دوور بکەوە. کە گەڕایتەوە تەنها هەنگاوی دواتر بکە.|دوّن أين توقفت. ابتعد قليلاً إن استطعت. عند العودة نفّذ الخطوة التالية فقط.|Note where you stopped. Step away briefly if you can. When you return, do just the next step.`.split('\n\n').map(s=>s.split('\n'));
+شوێنی وەستانت بنووسە. ئەگەر دەتوانیت کەمێک لە کار دوور بکەوەرەوە. کە گەڕایتەوە تەنها هەنگاوی دواتر بکە.|دوّن أين توقفت. ابتعد قليلاً إن استطعت. عند العودة نفّذ الخطوة التالية فقط.|Note where you stopped. Step away briefly if you can. When you return, do just the next step.`.split('\n\n').map(s=>s.split('\n'));
 const $=id=>document.getElementById(id),langs=['ckb','ar','en'],root=document.documentElement;
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang'))),selected=-1,branch=-1;
 const t=s=>s.split('|')[i],links=['plan senses','talk help','senses talk','talk loneliness','plan senses','sleep sleep','problem problem','podcast talk','plan relax'];
@@ -82,7 +82,7 @@ function render(){
  $('title').textContent=t('ئێستا چی بکەم؟|ماذا أفعل الآن؟|What should I do right now?');document.title=$('title').textContent+' · Agaii';
  $('sub').textContent=t('حاڵەتێک هەڵبژێرە. هەڵبژاردنەکانت پاشەکەوت ناکرێن.|اختر موقفاً. لا نحفظ اختياراتك.|Choose a situation. Your choices aren’t saved.');
  $('help').href=help;$('help').textContent=t(tools.help[1]);
- $('urgent').textContent=t('ئەگەر مەترسیی دەستبەجێ هەیە، ئێستا پەیوەندی بە فریاکەوتنی ناوچەکەتەوە بکە.|إذا كان هناك خطر فوري، اتصل بالطوارئ المحلية الآن.|If there’s immediate danger, contact local emergency services now.');
+ $('urgent').textContent=t('ئەگەر مەترسیی دەستبەجێ هەیە، ئێستا پەیوەندی بە ١٢٢ بکە (دەرەوەی کوردستان: ٩١١).|إذا كان هناك خطر فوري، اتصل الآن بـ ١٢٢ (خارج كوردستان: ٩١١).|If there’s immediate danger, call 122 now (911 outside Kurdistan).');
  $('tiles').hidden=selected>=0;$('guide').hidden=selected<0;$('result').hidden=branch<0;
  $('tiles').replaceChildren();$('options').replaceChildren();
  if(selected<0){
