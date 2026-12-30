@@ -42,4 +42,6 @@ section{margin-bottom:22px}
  }
 }
 /* Holds the place of the safety bar (seal.js), so nothing jumps while the page loads */
-@media screen{body:not(:has(>.bar53))::before{content:'';display:block;height:48px}}
+@media screen{body:not(:has(>.bar53))::before{content:'';display:block;height:52px}}
+/* The top bar's menu replaces the header and the tool row. Without JavaScript they stay. */
+@media screen and (scripting:enabled){body>header:has(#langs){display:none!important}body>header:has(>nav):not(.header),body>.toolRow{display:none!important}}

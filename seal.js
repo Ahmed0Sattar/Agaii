@@ -70,14 +70,16 @@ async function remove(){localStorage.removeItem(KEY);setOpen(false)} // offered 
 async function leave(){document.documentElement.style.visibility='hidden';try{sessionStorage.removeItem('agaii.vault.unlocked');sessionStorage.removeItem('agaii.check.now');await Promise.race([conf()?seal():null,new Promise(r=>setTimeout(r,700))])}catch{}location.replace('https://www.google.com/')}
 
 const css=document.createElement('link');css.rel='stylesheet';css.href='seal.css';document.head.append(css);
-// The safety bar: urgent help and a quick exit, at the top of every page.
+// The one bar at the top of every page: home, urgent help, menu (menu.js) and quick exit.
 if(!NOBAR.includes(page)){
  const bar=el(document.body,'div','','bar53');document.body.prepend(bar);bar.setAttribute('role','region');document.documentElement.classList.add('has53');
- const h=el(bar,'button','','help53'),g=el(bar,'button','','guide53'),x=el(bar,'button','','exit53');h.type=g.type=x.type='button';const gi=el(g,'i','?'),gt=el(g,'span');gi.setAttribute('aria-hidden','true');
- const paint=()=>{bar.setAttribute('aria-label',t('یارمەتی خێرا و دەرچوون|المساعدة العاجلة والخروج|Urgent help and exit'));h.textContent=t('یارمەتی خێرا|مساعدة عاجلة|Urgent help');gt.textContent=t('ڕێنمایی|دليل|Guide');g.setAttribute('aria-label',t('ڕێنمایی: چۆن ئەم پەڕەیە بەکاربهێنم؟|دليل: شلون أستعمل هالصفحة؟|Guide: how to use this page'));x.textContent='✕ '+t('دەرچوونی خێرا|خروج سريع|Quick exit')};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const logo=el(bar,'a','','logo55'),h=el(bar,'button','','help53'),g=el(bar,'button','','menubtn55'),x=el(bar,'button','','exit53');h.type=g.type=x.type='button';const im=el(logo,'img');im.src='app-192.png';im.alt='';im.width=im.height=30;el(logo,'b','Agaii');g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';g.setAttribute('aria-haspopup','dialog');
+ const paint=()=>{const l=lang();logo.href=['./','ar.html','en.html'][l];logo.setAttribute('aria-label',t('ئاگایی، سەرەکی|ئاگایی، الرئيسية|Agaii, home'));bar.setAttribute('aria-label',t('سەرەوەی پەڕە|أعلى الصفحة|Top bar'));h.textContent=t('یارمەتی خێرا|مساعدة عاجلة|Urgent help');g.setAttribute('aria-label',t('لیست و زمان|القائمة واللغة|Menu and language'));x.textContent='✕ '+t('دەرچوون|خروج|Exit');x.setAttribute('aria-label',t('دەرچوونی خێرا|خروج سريع|Quick exit'))};paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  x.onclick=leave;
  const load=u=>new Promise((ok,no)=>{const j=el(document.head,'script');j.src=u;j.onload=ok;j.onerror=no});
- g.onclick=async()=>{try{if(!window.GUIDE)await load('data/guide.js');if(!window.agaiiHelp)await load('pagehelp.js');window.agaiiHelp()}catch{location.href='guide.html?lang='+['ckb','ar','en'][lang()]}};
+ const guide=async()=>{try{if(!window.GUIDE)await load('data/guide.js');if(!window.agaiiHelp)await load('pagehelp.js');window.agaiiHelp()}catch{location.href='guide.html?lang='+['ckb','ar','en'][lang()]}};
+ const ask=async v=>{try{if(!window.agaiiAsk)await load('ask.js');window.agaiiAsk(v)}catch{location.href='help.html?lang='+['ckb','ar','en'][lang()]}};window.agaiiAskOpen=ask;
+ g.onclick=async()=>{try{if(!window.agaiiMenu)await load('menu.js');window.agaiiMenu({guide,ask})}catch{location.href='guide.html?lang='+['ckb','ar','en'][lang()]}};
  h.onclick=()=>{const go=()=>window.agaiiSOS.open(2);if(window.agaiiSOS)return go();const far=()=>{location.href='now.html?lang='+['ckb','ar','en'][lang()]};if(!document.querySelector('link[href="sos.css"]')){const l=el(document.head,'link');l.rel='stylesheet';l.href='sos.css'}const j=el(document.head,'script');j.src='sos.js';j.onload=()=>{document.getElementById('agaiiSosBtn')?.classList.add('gone53');window.agaiiSOS?go():far()};j.onerror=far}
 }
 /* Clear session: forgets everything typed or chosen on this visit. Notes the person chose to save are kept (and locked again, if a lock is on). */
