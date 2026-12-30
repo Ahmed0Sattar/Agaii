@@ -37,3 +37,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 - Games: each game is listed once, on the home page (`simple.js`, `groups`). Do not add cards that link one game page to another; `seal.js` adds one "All games" button. Answers in a quiz must be shown in random order.
 - Science cards (`news-data.js`): `src` must name exactly what `url` opens. No evidence grades, no journal names beside another link. Run `node tests/science.mjs`.
 - Podcast (`media.js`): one shared `Audio` element for every episode, so two voices can never overlap. Run `node tests/podcast.mjs` after changing an episode. The voices are computer-made; never write that they are human.
+- Kurdish words used here: jaw = شەویلگە (چەناگە is the chin); emergency = حاڵەتی فریاکەوتن; nightmare = خەونی ناخۆش; shake a baby = ڕاوەشاندن; lay on the side = خستنە سەر لا; missing person = بێسەروشوێن; blood thinner = شلکەرەوەی خوێن.

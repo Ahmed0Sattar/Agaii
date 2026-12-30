@@ -45,6 +45,6 @@ c('choke','هەست دەکەم دەخنکێم|أحس روحي مخنوگ / مخ�
 ['ترس یان فشارێکی زۆر|خوف أو ضغط قوي|Strong fear or stress','شوێنی قەرەباڵغ یان داخراو|مكان مزدحم أو مغلق|A crowded or closed place','ڕەبۆ، دڵ یان کەمخوێنی|ربو أو گلب أو فقر دم|Asthma, heart problems or anaemia'],'breath',
 'ئەگەر یەکەم جارتە، یان ئەم نۆرانە دووبارە دەبنەوە و خۆت لە شوێنەکان دەپارێزیت.|إذا أول مرة تصير، أو تتكرر النوبات وتتجنب الأماكن بسببها.|If this is the first time, or attacks repeat and you avoid places.')
 ]};
-window.MOD.items.find(x=>x.id==='choke').b.unshift(['warn','ئێستا پەیوەندی بکە ئەگەر: ئازار یان گوشینی سنگ هەیە، ئازار دەچێتە قۆڵ یان چەناگە، لێوەکان شین بوون، یان خەریکە لەهۆش دەچیت.|اتصل هسه إذا: أكو وجع أو عصر بالصدر، الوجع يروح للإيد أو الفك، الشفايف زرگ، أو راح يغمى عليك.|Call now if: there is chest pain or pressure, pain spreading to the arm or jaw, blue lips, or you are about to faint.']);
+window.MOD.items.find(x=>x.id==='choke').b.unshift(['warn','ئێستا پەیوەندی بکە ئەگەر: ئازار یان گوشینی سنگ هەیە، ئازار دەچێتە قۆڵ یان شەویلگە، لێوەکان شین بوون، یان خەریکە لەهۆش دەچیت.|اتصل هسه إذا: أكو وجع أو عصر بالصدر، الوجع يروح للإيد أو الفك، الشفايف زرگ، أو راح يغمى عليك.|Call now if: there is chest pain or pressure, pain spreading to the arm or jaw, blue lips, or you are about to faint.']);
 window.MOD.items[0].n='دڵم تەنگە|گلبي ضايگ|“My heart is tight” (dlm tenge)';
 })();

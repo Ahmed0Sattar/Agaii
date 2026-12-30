@@ -126,6 +126,6 @@ F plan
 C ئەگەر هەست بە بێهیوایی دەکەیت یان بیر لە کۆتاییهێنان بە ژیانت دەکەیتەوە، چاوەڕێی کۆتایی کۆرسەکە مەکە. ئێستا لەگەڵ کەسێکی متمانەپێکراو و فریاکەوتن قسە بکە.|إن شعرت باليأس أو فكّرت في إنهاء حياتك فلا تنتظر نهاية الدورة. تحدّث الآن مع شخص تثق به ومع الطوارئ.|If you feel hopeless or think about ending your life, don’t wait for the end of the course. Talk now to someone you trust and to emergency services.
 Q کام نیشانە زووە کە پێویستە ئاگاداری بیت؟|أي علامة مبكرة تنتبه إليها؟|Which early sign should you watch for?
 + دیسان دەست بە دوورکەوتنەوە دەکەم|أبدأ بالتجنّب من جديد|I start avoiding things again
-- جارێک خەوی ناخۆشم بینی|رأيت كابوساً مرة|I had one bad dream
+- جارێک خەونی ناخۆشم بینی|رأيت كابوساً مرة|I had one bad dream
 - لە پلیکانەدا دڵم خێرا بوو|تسارع قلبي على الدرج|My heart raced on the stairs
 W دوورکەوتنەوە بازنەکە دەکاتەوە، بۆیە لەوێدا زوو بگەڕێوە سەر پلیکانەکەت.|التجنّب يعيد فتح الحلقة، فعد بسرعة إلى سلّمك.|Avoidance reopens the circle, so go back to your ladder early.`]};
