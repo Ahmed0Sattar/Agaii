@@ -151,3 +151,34 @@ html.arn-lock{overflow:hidden}
  .arn-ov-actions .arn-btn{flex:1 1 40%}
 }
 @media(max-width:345px){.arn-tab b{font-size:.68rem}}
+
+/* Today's training, coach report and progress */
+.arn-work{display:flex;align-items:center;justify-content:space-between;gap:14px;background:color-mix(in srgb,var(--arn-accent) 9%,var(--arn-card));border:1px solid var(--arn-line);border-radius:18px;padding:14px 18px;margin-block:4px 14px}
+.arn-work[hidden]{display:none}
+.arn-work h2{margin:0 0 4px;font-size:1.1rem;color:var(--arn-accent)}
+.arn-work p{margin:0;color:var(--arn-ink);line-height:1.7;font-size:.95rem}
+.arn-work .arn-btn{flex:none}
+.arn-work .arn-btn.primary{background:var(--arn-accent);color:light-dark(#fff,#062322)}
+html:is([data-palette=midnight],[data-palette=dark]) .arn-work .arn-btn.primary{color:#062322}
+.arn-overlay{overflow-y:auto;align-content:safe center}
+/* On the page the card may be taller than the picture, so the picture grows with it */
+.arn-stage-wrap:not(.big) .arn-viewport:has(.arn-overlay:not([hidden])){block-size:auto;aspect-ratio:auto;max-block-size:none;display:grid;min-block-size:max(320px,min(50vw,480px))}
+.arn-stage-wrap:not(.big) .arn-viewport:has(.arn-overlay:not([hidden])) .arn-overlay{position:relative;inset:auto;overflow:visible}
+.arn-stage-wrap:not(.big) .arn-viewport:has(.arn-overlay:not([hidden])) canvas{position:absolute;inset:0}
+.arn-coach{text-align:start;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;margin-block-end:16px}
+.arn-coach[hidden]{display:none}
+.arn-coach p{margin:0 0 8px;color:#eaf6f8}
+.arn-coach p:last-child{margin:0}
+.arn-coach b{color:#7ee8de}
+.arn-cmp{margin-block:2px 10px;font-size:.9rem}
+.arn-cmp div{display:flex;align-items:center;gap:8px;min-block-size:26px;flex-wrap:nowrap}
+.arn-cmp span{flex:0 0 34%}
+.arn-cmp i{block-size:10px;border-radius:5px;background:#4ad6c8}
+.arn-cmp i.two{background:#f5be4f}
+.arn-cmp em{font-style:normal;font-weight:700;white-space:nowrap}
+.arn-prog{margin-block-start:18px}
+.arn-prog ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}
+.arn-prog li{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;align-items:center;gap:10px;min-block-size:48px;border-block-end:1px solid var(--arn-line);color:var(--arn-ink)}
+.arn-prog .bars{display:flex;align-items:flex-end;gap:3px;block-size:32px;direction:ltr}
+.arn-prog .bars i{flex:0 1 7px;border-radius:3px 3px 0 0;background:var(--arn-accent)}
+@media(max-width:560px){.arn-work{flex-direction:column;align-items:stretch}}
