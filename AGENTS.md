@@ -41,3 +41,5 @@ People may open this site on the worst day of their life. Safety comes before ne
 - More Kurdish words: tumour or cancer = شێرپەنجە (وەرەم also means tuberculosis); fever = تای بەرز or تای لەش, never تا alone; psychosis = سایکۆز; stubbornness = کەللەڕەقی; mute an account = بێدەنگکردن. Emergency lines are full sentences: «پەیوەندی بە ١٢٢ بکە», never «١٢٢» alone.
 - Kurdish commands with -ەوە: «بکەرەوە، بخەرەوە، بدەرەوە، دوور بکەوەرەوە». Never «بکەوە» (it can mean "fall"), «بخەوە» for "put back" or «بدەوە». Correct as they are: «بخەوە» (sleep) and «ڕێک بکەوە» (agree).
 - Arabic text: write names with Arabic letters only (هيمن, ريژين), never name a person «شنو» (it means "what" in Iraqi Arabic), spell «كوردستان», stroke = «جلطة دماغية». Emergency lines are full sentences: «اتصل بـ١٢٢ أو اذهب إلى المستشفى», never «١٢٢» or «طوارئ» alone.
+- Arabic names people really use: anorexia = «فقدان الشهية العصبي», bulimia = «الشره العصبي», GAD = «القلق المعمّم», mute an account = «اكتم الحساب».
+- Length of antidepressant treatment: at least 6 months after symptoms clear (NICE, and WHO since 2023). The older WHO "9 to 12 months" is out of date.
