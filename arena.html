@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="topic.css">
 <link rel="stylesheet" href="explore.css">
 <link rel="stylesheet" href="arena.css">
-<script defer src="arena-gfx.js"></script><script defer src="arena-levels.js"></script><script defer src="arena-3d.js"></script>
+<script defer src="arena-gfx.js"></script><script defer src="arena-levels.js"></script><script defer src="arena-3d.js"></script><script defer src="arena-coach.js"></script>
 <script defer src="arena.js"></script>
 <script defer src="explore.js"></script>
 <script defer src="count.js"></script></head>
@@ -32,6 +32,8 @@
     </div>
     <div class="arn-best" id="arnBest" aria-live="polite"></div>
   </section>
+
+  <section class="arn-work" id="arnWorkBox" hidden><div><h2 id="arnWorkTitle"></h2><p id="arnWorkText"></p></div><button type="button" class="arn-btn lg" id="arnWorkGo"></button></section>
 
   <div class="arn-tabs" id="arnTabs" role="tablist"></div>
 
@@ -62,9 +64,11 @@
           <h2 id="ovTitle"></h2>
           <p id="ovBody"></p>
           <div class="arn-ov-stats" id="ovStats" hidden></div>
+          <div class="arn-coach" id="ovCoach" hidden></div>
           <div class="arn-ov-actions">
             <button type="button" class="arn-btn primary lg" id="ovGo"></button>
             <button type="button" class="arn-btn lg" id="ovCalm"></button>
+            <button type="button" class="arn-btn" id="ovEasy" hidden></button>
             <button type="button" class="arn-btn" id="ovShare" hidden></button>
             <button type="button" class="arn-btn" id="ovChallenge" hidden></button>
           </div>
@@ -78,6 +82,8 @@
 
     <div class="arn-pad" id="arnPad" role="group" aria-label="Touch and keyboard controls"></div>
   </section>
+
+  <section class="arn-card arn-prog" id="arnProg" hidden><h2 id="progTitle"></h2><ul id="progList"></ul><p class="arn-hint" id="progHint"></p></section>
 
   <section class="arn-info">
     <article class="arn-card">
