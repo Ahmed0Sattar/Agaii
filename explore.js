@@ -257,7 +257,7 @@ function installSearch(page){
  ['together','چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','friends'],
  ['bonds','پەیوەندییەکان|العلاقات|Relationships','marriage couples الزواج هاوسەرگیری'],
  ['why','بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','behaviour'],
- ['firstaid','فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','first aid emergency choking burn bleeding stroke seizure fit epilepsy cpr heart attack chest pain فریاگوزاری خنکان سووتان خوێن جەڵتە فێ گەشکە دڵ سنگ إسعاف اختناق غصة حرق نزيف جلطة سكتة تشنج صرع قلب صدر'],
+ ['firstaid','فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','first aid emergency poison overdose ژەهر تسمم choking burn bleeding stroke seizure fit epilepsy cpr heart attack chest pain فریاگوزاری خنکان سووتان خوێن جەڵتە فێ گەشکە دڵ سنگ إسعاف اختناق غصة حرق نزيف جلطة سكتة تشنج صرع قلب صدر'],
  ['health','تەندروستیی خێزان|صحة العائلة|Family Health','family health medicine medicines allergy emergency card QR doctor record blood group دەرمان هەستیاری خێزان کارت پزیشک شەکرە پەستان أدوية حساسية بطاقة طوارئ عائلة'],
  ['reset','ڕێگەیەک لە ١٢ خولەکدا|١٢ دقيقة لنفسك|A 12-minute reset','sad low overthinking hopeless reset دڵتەنگ خەم بیرکردنەوە بێهیوا حزين تفكير يأس'],
  ['story','چیرۆکی هیوا|قصة هيوا|Hiwa’s story','story program energy depression behavioural activation چیرۆک وزە خەمۆکی قصة طاقة اكتئاب'],

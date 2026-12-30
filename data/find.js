@@ -65,6 +65,7 @@ window.FIND={need:[
 ["choke","کەسێک دەخنکێت|أحد يختنگ|Someone is choking","منداڵەکەم دەخنکێت,دەخنکێت,خنکا,شتێکی لە قوڕگی گیراوە,طفلي يختنگ,يختنگ,اختنگ الطفل,choking,something stuck in throat",[["n","p","firstaid","فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid"]],2],
 ["bleed","خوێنبەربوون|نزيف|Heavy bleeding","خوێنی لێ دەڕوات,خوێنبەربوون,برینی قووڵ,نزيف,ينزف,جرح عميق,bleeding,deep cut",[["n","p","firstaid","فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid"]],2],
 ["burn","سووتان بە ئاگر یان ئاوی گەرم|حرق|A burn","سووتا,سووتاوی,ئاوی گەرم ڕژا,حرق,احترگ,مي حار,burned my,burnt my,a burn,hot water on,scald",[["n","p","firstaid","فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid"]],2],
+["poison","دەرمان یان مادەیەکی زیانبەخشی خواردووە|تناول حبوب هواي أو مادة ضارة|Swallowed too much medicine or a harmful substance","حەبی زۆرم خوارد,زۆر حەبم خواردووە,پاکەتێک حەبم خوارد,حەبی خواردووە,حەبی قووت دا,پاتری قووت دا,پاککەرەوەی خواردەوە,ژەهراوی,بلع حبوب,شرب حبوب,بلع بطارية,شرب منظف,اخذت حبوب هواي,علبة حبوب,تسمم,overdose,swallowed tablets,swallowed pills,swallowed a battery,too many pills,too many tablets,whole pack of tablets,drank bleach,poison",[["n","p","firstaid#poison","فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid"]],2],
 ["collapse","لەهۆشچوون، فێ یان جەڵتە|إغماء أو تشنج أو جلطة|Collapse, seizure or stroke","لەهۆش چوو,بێهۆش,فێی لێهات,فێ,جەڵتە,سنگم ئازاری,ئازاری سنگ,اغمى,تشنج,صرع,جلطة,الم بالصدر,faint,unconscious,seizure,stroke,chest pain,collapsed,heart attack",[["n","p","firstaid","فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid"]],2]
 ],rows:[
 ["p","now","ئێستا چی بکەم؟|شسوي هسه؟|What can I do now?","بۆ ئەو کاتەی ناڕەحەتیت و هەنگاوێکی خێرات دەوێت.|لمن تكون مضايق وتريد خطوة سريعة.|For when you’re upset and want one quick step."],
@@ -158,6 +159,7 @@ window.FIND={need:[
 ["p","first-visit#medicine","ڕاستەوخۆ دەرمانم دەدەنێ؟|راح ينطوني دوا مباشرة؟|Will I be put on medication?","نا، هەمیشە نا|لا، مو دائماً|No, not always"],
 ["p","first-visit#booking","نرخ و هەڵبژاردنی پزیشکی ژن یان پیاو|الأجور واختيار طبيبة أو طبيب|Fees, and choosing a female or male clinician","لە تەلەفۆندا بپرسە|اسأل بالتلفون|Ask by phone"],
 ["p","first-visit#checklist","پێش ڕۆیشتن: ٥ خاڵ|قبل ما تروح: ٥ نقاط|Before you go: 5 points","چاپی بکە یان کۆپی|اطبعها أو انسخها|Print or copy it"],
+["p","treat#danger","نیشانەکانی مەترسی لەگەڵ دەرمان|علامات خطر مع الأدوية|Danger signs with medicines","کەی ڕاستەوخۆ بچیت بۆ نەخۆشخانە|شوكت تروح للمستشفى فوراً|When to go to hospital at once"],
 ["p","treat#addictive","ئایا دەرمانی خەمۆکی ئالوودەم دەکات؟|دوا الاكتئاب يسوي إدمان؟|Are antidepressants addictive?","ئالوودەبوون و ڕاهاتن جیاوازن|الإدمان غير التعوّد|Addiction and dependence differ"],
 ["p","treat#personality","کەسایەتیم دەگۆڕێت؟|يغير شخصيتي؟|Will it change my personality?","ئامانج کەمکردنەوەی نیشانەیە|الهدف تقليل الأعراض|The aim is fewer symptoms"],
 ["p","treat#time","بۆچی یەکسەر کار ناکات؟|ليش ما يشتغل فوراً؟|Why doesn’t it work at once?","چەند هەفتە، نەک چەند ڕۆژ|أسابيع مو أيام|Weeks, not days"],

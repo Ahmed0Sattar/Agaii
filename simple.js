@@ -64,7 +64,7 @@ const groups=[
   [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
   [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms']]],
  [CARE,'ئێستا|الآن|Right now',[
-  [page('firstaid'),'فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','خنکان، سووتان، خوێن، جەڵتە و فێ · بێ ئینتەرنێت|اختناق وحروق ونزيف وسكتة وتشنج · بلا إنترنت|Choking, burns, bleeding, stroke, seizures · works offline'],
+  [page('firstaid'),'فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','خنکان، سووتان، ژەهراویبوون، خوێن، جەڵتە و فێ · بێ ئینتەرنێت|اختناق وحروق وتسمم ونزيف وسكتة وتشنج · بلا إنترنت|Choking, burns, poisoning, bleeding, stroke, seizures · works offline'],
   [page('thought'),'بیرێک تاقی بکەرەوە|افحص فكرة|Check a thought','بیرێکی قورس لە سێ خولەکدا بپشکنە|راجع فكرة ثقيلة في ٣ دقائق|Look at a heavy thought in 3 minutes'],
   [page('night'),'پەناگەی شەو|ملاذ الليل|Night page','کاتێک خەوت لێ ناکەوێت|حين لا يأتيك النوم|When you can’t sleep']]],
  [CARE,'ڕۆژانە|يومياً|Each day',[

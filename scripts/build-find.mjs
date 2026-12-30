@@ -72,6 +72,7 @@ N('unwell', 'باش نیت|مو زين|Not feeling well', 'باش نیم,هەس�
 N('choke', 'کەسێک دەخنکێت|أحد يختنگ|Someone is choking', 'منداڵەکەم دەخنکێت,دەخنکێت,خنکا,شتێکی لە قوڕگی گیراوە,طفلي يختنگ,يختنگ,اختنگ الطفل,choking,something stuck in throat', 'n:firstaid', 2),
 N('bleed', 'خوێنبەربوون|نزيف|Heavy bleeding', 'خوێنی لێ دەڕوات,خوێنبەربوون,برینی قووڵ,نزيف,ينزف,جرح عميق,bleeding,deep cut', 'n:firstaid', 2),
 N('burn', 'سووتان بە ئاگر یان ئاوی گەرم|حرق|A burn', 'سووتا,سووتاوی,ئاوی گەرم ڕژا,حرق,احترگ,مي حار,burned my,burnt my,a burn,hot water on,scald', 'n:firstaid', 2),
+N('poison', 'دەرمان یان مادەیەکی زیانبەخشی خواردووە|تناول حبوب هواي أو مادة ضارة|Swallowed too much medicine or a harmful substance', 'حەبی زۆرم خوارد,زۆر حەبم خواردووە,پاکەتێک حەبم خوارد,حەبی خواردووە,حەبی قووت دا,پاتری قووت دا,پاککەرەوەی خواردەوە,ژەهراوی,بلع حبوب,شرب حبوب,بلع بطارية,شرب منظف,اخذت حبوب هواي,علبة حبوب,تسمم,overdose,swallowed tablets,swallowed pills,swallowed a battery,too many pills,too many tablets,whole pack of tablets,drank bleach,poison', 'n:firstaid#poison', 2),
 N('collapse', 'لەهۆشچوون، فێ یان جەڵتە|إغماء أو تشنج أو جلطة|Collapse, seizure or stroke', 'لەهۆش چوو,بێهۆش,فێی لێهات,فێ,جەڵتە,سنگم ئازاری,ئازاری سنگ,اغمى,تشنج,صرع,جلطة,الم بالصدر,faint,unconscious,seizure,stroke,chest pain,collapsed,heart attack', 'n:firstaid', 2)
 ];
 const guide = {}, mods = {}, topics = {};
