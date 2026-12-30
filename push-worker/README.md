@@ -4,6 +4,9 @@ Sends one empty "wake up" message at the time each person chose. The phone shows
 
 **What is stored:** the phone's push address and the chosen time. No names, no text, no health data. Turning reminders off deletes it.
 
+**Visitor totals:** `worker.js` also adds up daily totals for `count.js`: pages, languages, sources, device type, country, hour, first time or returning. Each is a separate number. No internet address, ID or link between them is kept. A country with fewer than 3 visits in 31 days is reported only as "other". The dashboard is `stats.html`.
+After changing `worker.js`, run the "Turn on notifications" workflow again to update the live server. People stay subscribed.
+
 ## Turn it on
 1. Cloudflare (free account): My Profile > API Tokens > Create Token > "Edit Cloudflare Workers" template, limited to one account.
 2. GitHub repo: Settings > Secrets and variables > Actions > New repository secret, named `CLOUDFLARE_API_TOKEN`.

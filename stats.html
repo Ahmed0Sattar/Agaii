@@ -1,50 +1,108 @@
 <!doctype html>
 <html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="same-origin">
-<title>ژمارەی سەردانەکان · Agaii visits</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="topic.css">
+<title>سەردانەکانی ئاگایی · Agaii visits</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="topic.css">
 <style>
-main{max-width:760px;margin:auto;padding:18px}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-.big div{background:var(--wash,#e8f4f0);border-radius:16px;padding:14px;text-align:center}
-.big b{display:block;font-size:1.7rem;line-height:1.3}
-.big small{display:block;line-height:1.5}
+main{max-width:820px;margin:auto;padding:14px 16px 60px;--bar:#1b7f70;--soft:#e8f2ee;--mute:#4b6664}
+h1{margin:.4em 0 .1em}h2{font-size:1.2rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 10px;line-height:1.7}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.pick button{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid #9cc4ba;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.pick button,.act{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid #9cc4ba;background:#fff;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .pick [aria-pressed=true]{background:#075d54;color:#fff}
-.row{position:relative;display:flex;justify-content:space-between;gap:12px;padding:9px 12px;margin:5px 0;border-radius:10px;overflow:hidden;background:rgba(7,93,84,.06)}
-.row i{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(38,154,128,.24)}
-.row>*:not(i){position:relative}
-</style><script defer src="seal.js"></script></head><body>
-<main><nav class="pick" id="langs" dir="ltr"></nav><h1 id="h"></h1><p id="note"></p><div class="pick" id="span"></div><div id="out" aria-live="polite"></div></main>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid #dfe6dd;border-radius:18px;padding:14px 16px}
+.tile b{display:block;font-size:2rem;line-height:1.25}.tile span{display:block;line-height:1.5}.tile small{display:block;color:var(--mute);line-height:1.5}
+.card{background:#fff;border:1px solid #dfe6dd;border-radius:20px;padding:16px;margin:12px 0}
+.two{display:grid;gap:12px}@media(min-width:720px){.two{grid-template-columns:1fr 1fr}.two .card{margin:0}}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid #b9c7c0;direction:ltr;margin-top:8px}
+.bars button{flex:1 1 0;min-width:0;height:100%;padding:0;margin:0;border:0;border-radius:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.bars i{display:block;width:100%;max-width:26px;min-height:0;background:var(--bar);border-radius:4px 4px 0 0;opacity:.78}
+.bars button:is(:hover,:focus-visible,[aria-pressed=true]) i{opacity:1;background:#075d54}.bars button:focus-visible{outline:2px solid #075d54;outline-offset:1px}
+.axis{display:flex;justify-content:space-between;direction:ltr;color:var(--mute);font-size:.9rem;margin-top:4px}
+.read{min-height:1.8em;font-weight:700;margin:6px 0 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:9px 0;line-height:1.5}.row b{white-space:nowrap}.row small{color:var(--mute);font-weight:400}
+.row div{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft)}.row i{display:block;height:100%;border-radius:4px;background:var(--bar)}
+.say{background:var(--soft);border-color:#c7ddd4}.say li{margin:6px 0;line-height:1.75}.say ul{margin:4px 0;padding-inline-start:1.2em}
+details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#075d54}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #dfe6dd;text-align:start}
+.self{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-weight:700;line-height:1.6;cursor:pointer}.self input{width:24px;height:24px;flex:none;margin-top:3px;accent-color:#075d54}
+</style><script defer src="seal.js"></script><script defer src="data/guide.js"></script></head><body>
+<main><nav class="pick" id="langs" dir="ltr"></nav><h1 id="h"></h1><p class="sub" id="note"></p><div class="pick" id="span"></div><div id="out"></div></main>
 <script>
 'use strict';
-const L=['ckb','ar','en'],$=id=>document.getElementById(id);let i=Math.max(0,L.indexOf(new URLSearchParams(location.search).get('lang'))),days=7,data=null,bad=false;
-const t=s=>s.split('|')[i],n=x=>i===2?x.toLocaleString('en'):String(x).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+// Visitor dashboard. It reads daily totals only; nobody can be identified. The counter is count.js, the server is push-worker/worker.js.
+const L=['ckb','ar','en'],$=id=>document.getElementById(id),q=new URLSearchParams(location.search).get('lang');let i=Math.max(0,L.indexOf(q)),days=7,data=null,bad=false,titles={};
+const t=s=>s.split('|')[i],n=x=>i===2?x.toLocaleString('en'):String(x).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]).replace('.','٫');
 const el=(p,tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;p.append(e);return e};
-const from={card:'کارتی QR|بطاقة QR|QR card',search:'گەڕان (Google و هی تر)|البحث (Google وغيره)|Search (Google and others)',social:'سۆشیال میدیا|وسائل التواصل|Social media',direct:'ڕاستەوخۆ یان لە ئەپەکەوە|مباشرة أو من التطبيق|Directly or from the app',other:'ماڵپەڕی تر|مواقع أخرى|Other websites'};
-const names={ckb:'کوردی|الكردية|Kurdish',ar:'عەرەبی|العربية|Arabic',en:'ئینگلیزی|الإنجليزية|English'};
+const FROM={card:'کارتی QR|بطاقة QR|QR card',search:'گەڕان (Google و هی تر)|البحث (Google وغيره)|Search (Google and others)',social:'سۆشیال میدیا|وسائل التواصل|Social media',direct:'ڕاستەوخۆ، ئەپ یان بەستەری نێردراو|مباشرة أو التطبيق أو رابط مرسل|Direct, app or a sent link',other:'ماڵپەڕی تر|مواقع أخرى|Other websites'};
+const NAMES={ckb:'کوردی|الكردية|Kurdish',ar:'عەرەبی|العربية|Arabic',en:'ئینگلیزی|الإنجليزية|English',phone:'مۆبایل|هاتف|Phone',tablet:'تابلێت|جهاز لوحي|Tablet',computer:'کۆمپیوتەر|حاسوب|Computer',app:'لە ئایکۆنی شاشەی سەرەکییەوە|من أيقونة الشاشة الرئيسية|From the home-screen icon',browser:'لە وێبگەڕەوە|من المتصفح|From the browser',new:'یەکەم جار|أول مرة|First time',back:'گەڕاوەتەوە|عادوا|Came back',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',telegram:'Telegram',whatsapp:'WhatsApp',snapchat:'Snapchat',youtube:'YouTube',x:'X (Twitter)',linkedin:'LinkedIn'};
+const nm=k=>{const s=NAMES[k]||FROM[k]||k;return s.includes('|')?t(s):s};
+const land=k=>{if(k==='ZZ')return t('وڵاتانی تر (کەم)|بلدان أخرى (قليلة)|Other countries (few visits)');if(k==='IQ')return t('عێراق و کوردستان|العراق وكوردستان|Iraq and Kurdistan');try{return new Intl.DisplayNames([['ckb','ar','en'][i]==='ckb'?'en':L[i]],{type:'region'}).of(k)}catch{return k}};
+const PG={index:'پەڕەی سەرەکی|الصفحة الرئيسية|Home page',guide:'ئامانج و ڕێنمایی|الهدف والدليل|Aim and guide',about:'دەربارە|حول الموقع|About'};
+const pageName=k=>PG[k]?t(PG[k]):window.GUIDE&&Object.hasOwn(GUIDE.t,k)?t(GUIDE.t[k][1]):titles[i+k]||k;
+const date=d=>new Date(d*864e5),short=d=>{const x=date(d);return n(x.getUTCDate())+'/'+n(x.getUTCMonth()+1)};
+const WD=['یەکشەممە|الأحد|Sunday','دووشەممە|الاثنين|Monday','سێشەممە|الثلاثاء|Tuesday','چوارشەممە|الأربعاء|Wednesday','پێنجشەممە|الخميس|Thursday','هەینی|الجمعة|Friday','شەممە|السبت|Saturday'];
+const hour=h=>i===2?((h%12)||12)+(h<12?' am':' pm'):n((h%12)||12)+(i?' ':'')+(h<4?t('ی شەو|ليلاً|'):h<12?t('ی بەیانی|صباحاً|'):h<17?t('ی پاش نیوەڕۆ|ظهراً|'):t('ی ئێوارە|مساءً|'));
+const sumOf=g=>Object.values(g||{}).reduce((a,b)=>a+b,0);
+function gather(from,to){const s={};for(const [d,k,c] of data.rows)if(d>from&&d<=to&&!k.startsWith('p:o-')){const a=k[0],b=k.slice(2);(s[a]??={})[b]=(s[a][b]||0)+c}return s}
+const perDay=(kind,from,to)=>{const m=new Map();for(let d=from+1;d<=to;d++)m.set(d,0);for(const [d,k,c] of data.rows)if(k.startsWith(kind+':')&&m.has(d))m.set(d,m.get(d)+c);return m};
+function bars(p,items,mid){ // items: [label, value]. Tap or hover shows the number
+ const max=Math.max(1,...items.map(x=>x[1])),b=el(p,'div',null,'bars'),r=el(p,'p',null,'read');r.setAttribute('role','status');const show=k=>{[...b.children].forEach((e,j)=>e.setAttribute('aria-pressed',j===k));r.textContent=items[k][0]+': '+n(items[k][1])+' '+t('سەردان|زيارة|visits')};
+ items.forEach(([l,v],k)=>{const e=el(b,'button');e.type='button';e.setAttribute('aria-label',l+': '+n(v));el(e,'i').style.height=v?Math.max(3,v/max*100)+'%':'0';e.onclick=()=>show(k);e.onmouseenter=()=>show(k);e.onfocus=()=>show(k)});
+ const a=document.createElement('div');a.className='axis';b.after(a);mid.forEach(x=>el(a,'span',x));show(items.reduce((m,x,k)=>x[1]>=items[m][1]?k:m,0))}
+function list(p,head,g,name,sub,max=8){const c=el(p,'section',null,'card');el(c,'h2',t(head));if(sub)el(c,'p',t(sub),'sub');const a=Object.entries(g||{}).sort((x,y)=>y[1]-x[1]),all=sumOf(g);if(!a.length){el(c,'p',t('هێشتا داتا نییە. لە سەردانەکانی داهاتووەوە کۆ دەبێتەوە.|لا توجد بيانات بعد. ستُجمع من الزيارات القادمة.|No data yet. It will build up from the next visits.'),'sub');return c}
+ const put=(q,l)=>l.forEach(([k,v])=>{const r=el(q,'div',null,'row');el(r,'bdi',name(k));const b=el(r,'b',n(v)+' ');el(b,'small',n(Math.round(v/all*100))+(i===2?'%':'٪'));el(el(r,'div'),'i').style.width=v/a[0][1]*100+'%'});put(c,a.slice(0,max));
+ if(a.length>max){const d=el(c,'details');el(d,'summary',t('هەموویان ببینە|عرض الكل|Show all')+' ('+n(a.length)+')');put(d,a.slice(max))}return c}
 // Ratings from people who chose to share them after the 12-minute reset: before and after, 1 to 5. Totals only.
-function results(o,out){const rows=Object.entries(out).map(([k,c])=>[...k.split('-'),c]).filter(r=>r.length===5&&/^(low|worry)$/.test(r[0])&&r.slice(1,4).every(x=>/^[1-5]$/.test(x)));if(!rows.length)return;
- el(o,'h2',t('ڕێگەی ١٢ خولەکی: پێش و پاش|١٢ دقيقة لنفسك: قبل وبعد|12-minute reset: before and after'));
- for(const [tr,tn] of [['low','دڵتەنگی|الحزن|Feeling low'],['worry','زۆر بیرکردنەوە|كثرة التفكير|Overthinking']])[['ناڕەحەتی (کەمتر باشترە)|الضيق (الأقل أفضل)|Distress (lower is better)'],['هەستی کۆنترۆڵ|الشعور بالسيطرة|Sense of control'],['هیوا|الأمل|Hope']].forEach(([q],j)=>{const g=rows.filter(r=>r[0]===tr&&+r[1]===j+1),m=g.reduce((a,r)=>a+r[4],0);if(!m)return;const av=x=>g.reduce((a,r)=>a+r[x]*r[4],0)/m,r=el(o,'div',null,'row');el(r,'span',t(tn)+' · '+t(q));el(r,'b',n(+av(2).toFixed(1))+' → '+n(+av(3).toFixed(1))+' ('+n(m)+')').dir='ltr'});
- el(o,'p',t('ئەمە سەلماندن نییە: گروپی بەراورد نییە، و تەنها ئەوانە دەیانژمێرین کە تەواویان کرد و ڕازی بوون. دوای نزیکەی ٢٠٠ کەس دەست بە بەراوردکردن بکە.|هذا ليس برهاناً: لا توجد مجموعة مقارنة، ونعدّ فقط من أكمل ووافق. انتظر نحو ٢٠٠ شخص قبل المقارنة.|This isn’t proof: there is no comparison group, and it only counts people who finished and agreed. Wait for about 200 people before comparing.'))}
+function results(o){const out={};for(const [d,k,c] of data.rows)if(d>data.today-days&&k.startsWith('p:o-reset-'))out[k.slice(10)]=(out[k.slice(10)]||0)+c;
+ const rows=Object.entries(out).map(([k,c])=>[...k.split('-'),c]).filter(r=>r.length===5&&/^(low|worry)$/.test(r[0])&&r.slice(1,4).every(x=>/^[1-5]$/.test(x)));if(!rows.length)return;
+ const c=el(o,'section',null,'card');el(c,'h2',t('ڕێگەی ١٢ خولەکی: پێش و پاش|١٢ دقيقة لنفسك: قبل وبعد|12-minute reset: before and after'));
+ for(const [tr,tn] of [['low','دڵتەنگی|الحزن|Feeling low'],['worry','زۆر بیرکردنەوە|كثرة التفكير|Overthinking']])['ناڕەحەتی (کەمتر باشترە)|الضيق (الأقل أفضل)|Distress (lower is better)','هەستی کۆنترۆڵ|الشعور بالسيطرة|Sense of control','هیوا|الأمل|Hope'].forEach((x,j)=>{const g=rows.filter(r=>r[0]===tr&&+r[1]===j+1),m=g.reduce((a,r)=>a+r[4],0);if(!m)return;const av=z=>g.reduce((a,r)=>a+r[z]*r[4],0)/m,r=el(c,'div',null,'row');el(r,'span',t(tn)+' · '+t(x));el(r,'b',n(+av(2).toFixed(1))+' → '+n(+av(3).toFixed(1))+' ('+n(m)+')').dir='ltr'});
+ el(c,'p',t('ئەمە سەلماندن نییە: گروپی بەراورد نییە، و تەنها ئەوانە دەیانژمێرین کە تەواویان کرد و ڕازی بوون. دوای نزیکەی ٢٠٠ کەس دەست بە بەراوردکردن بکە.|هذا ليس برهاناً: لا توجد مجموعة مقارنة، ونعدّ فقط من أكمل ووافق. انتظر نحو ٢٠٠ شخص قبل المقارنة.|This isn’t proof: there is no comparison group, and it only counts people who finished and agreed. Wait for about 200 people before comparing.'),'sub')}
+function advice(o,s,v,start){ // Plain sentences, each only when there is enough data behind it
+ const a=[],T=data.today,h=s.h||{},hs=sumOf(h),u=s.u||{},us=sumOf(u);
+ if(T-start>=14){const x=sumOf(gather(T-8,T-1).f),y=sumOf(gather(T-15,T-8).f);if(x+y>=40)a.push(x>y*1.15?t('هەفتەی ڕابردوو سەردان زیادی کرد: |الأسبوع الماضي زادت الزيارات: |Visits grew last week: ')+n(y)+(i===2?' → ':' ← ')+n(x):x<y*.85?t('هەفتەی ڕابردوو سەردان کەمی کرد: |الأسبوع الماضي قلّت الزيارات: |Visits fell last week: ')+n(y)+(i===2?' → ':' ← ')+n(x):t('سەردان جێگیرە: |الزيارات ثابتة: |Visits are steady: ')+n(x)+t(' لە هەفتەدا.| في الأسبوع.| a week.'))}
+ else a.push(t('ژمارەکان هێشتا نوێن. دوای دوو هەفتە دەتوانین هەفتەکان بەراورد بکەین.|الأرقام جديدة. بعد أسبوعين يمكن المقارنة بين الأسابيع.|The numbers are still new. After two weeks, weeks can be compared.'));
+ if(hs>=50){const best=[...Array(24)].map((_,k)=>[k,(h[k]||0)+(h[(k+1)%24]||0)]).sort((x,y)=>y[1]-x[1])[0][0];a.push(t('زۆربەی خەڵک نزیکەی کاتژمێر |أغلب الناس يأتون قرابة الساعة |Most people come around ')+hour(best)+t(' دێن. کاتژمێرێک پێشتر پۆست بکە.|. انشر قبلها بساعة.|. Post about an hour before.'))}
+ else a.push(t('بۆ زانینی باشترین کاتی پۆستکردن ٥٠ سەردان پێویستە. ئێستا: |لمعرفة أفضل وقت للنشر نحتاج ٥٠ زيارة. الآن: |To know the best time to post, 50 visits are needed. So far: ')+n(hs));
+ if(us>=30){const r=Math.round((u.back||0)/us*100);a.push(n(r)+t('٪ گەڕاونەتەوە. |٪ عادوا مرة أخرى. |% came back again. ')+(r<20?t('زۆربەیان یەک جار دێن: لینکی «ئەمڕۆ» و ئاگادارکردنەوەکان بڵاو بکەوە.|أغلبهم يأتون مرة: شارك رابط «اليوم» والتذكيرات.|Most come only once: share the “Today” link and the reminders.'):t('ئەمە نیشانەیەکی باشە.|هذه علامة جيدة.|That is a good sign.')))}
+ const top=Object.entries(s.p||{}).filter(x=>!PG[x[0]]).sort((x,y)=>y[1]-x[1])[0];if(top&&top[1]>=5)a.push(t('جگە لە پەڕەی سەرەکی، زۆرترین کرانەوە: «|بعد الرئيسية، الأكثر فتحاً: «|After the home page, the most opened is “')+pageName(top[0])+t('». ئەمە بۆ پۆستی داهاتوو باشە.|». مناسبة لمنشورك القادم.|”. A good choice for your next post.'));
+ if(v>=30&&!s.f?.search)a.push(t('هێشتا کەس لە Googleەوە نەهاتووە. بۆ ماڵپەڕی نوێ ئاساییە و چەند هەفتەیەک دەخایەنێت.|لم يأتِ أحد من Google بعد. هذا طبيعي لموقع جديد ويحتاج أسابيع.|Nobody has come from Google yet. That is normal for a new site and takes weeks.'));
+ const c=el(o,'section',null,'card say');el(c,'h2',t('ئەمە چی دەڵێت؟|ماذا تقول الأرقام؟|What this tells you'));const l=el(c,'ul');a.forEach(x=>el(l,'li',x));return a}
 function draw(){
  document.documentElement.lang=L[i];document.documentElement.dir=i===2?'ltr':'rtl';
  $('langs').replaceChildren();['کوردی','العربية','English'].forEach((x,j)=>{const b=el($('langs'),'button',x);b.setAttribute('aria-pressed',i===j);b.onclick=()=>{i=j;draw()}});
- $('h').textContent=t('ژمارەی سەردانەکان|عدد الزيارات|Visits');
- $('note').textContent=t('تەنها کۆی گشتی. کەس ناناسرێتەوە، بۆیە ناتوانرێت بزانرێت چەند کەسی جیاواز بوون. ئەم پەڕەیە بۆ هەرکەسێک کە بەستەرەکەی هەبێت کراوەیە.|مجاميع فقط. لا يمكن معرفة أي شخص، ولذلك لا نعرف عدد الأشخاص المختلفين. هذه الصفحة مفتوحة لكل من لديه الرابط.|Totals only. Nobody can be identified, so we can’t tell how many different people came. This page is open to anyone who has the link.');
- $('span').replaceChildren();for(const d of[1,7,30]){const b=el($('span'),'button',d===1?t('ئەمڕۆ|اليوم|Today'):t('ڕۆژی دوایی|يوماً الأخيرة|days').replace(/^/,i===2?'Last '+d+' ':n(d)+' '));b.setAttribute('aria-pressed',d===days);b.onclick=()=>{days=d;draw()}}
+ $('h').textContent=t('سەردانەکانی ئاگایی|زيارات ئاگایی|Agaii visitors');
+ $('note').textContent=t('تەنها کۆی گشتی؛ کەس ناناسرێتەوە. هەرکەسێک ئەم بەستەرەی هەبێت دەتوانێت بیبینێت.|مجاميع فقط، ولا يمكن معرفة أي شخص. كل من لديه الرابط يستطيع رؤيتها.|Totals only; nobody can be identified. Anyone with this link can see it.');
+ $('span').replaceChildren();for(const d of[1,7,30]){const b=el($('span'),'button',d===1?t('ئەمڕۆ|اليوم|Today'):i===2?'Last '+d+' days':(i?t('|آخر |')+n(d)+(d===7?' أيام':' يوماً'):n(d)+' ڕۆژی دوایی'));b.setAttribute('aria-pressed',d===days);b.onclick=()=>{days=d;draw()}}
+ const ref=el($('span'),'button',t('نوێکردنەوە|تحديث|Refresh'));ref.onclick=load;
  const o=$('out');o.replaceChildren();
  if(!data){el(o,'p',bad?t('ژمارەکان بەردەست نین. دواتر هەوڵ بدەرەوە.|الأرقام غير متاحة. حاول لاحقاً.|The numbers aren’t available. Try again later.'):'…');return}
- const sum={p:{},l:{},f:{}},out={};for(const [d,k,c] of data.rows)if(d>data.today-days){const g=sum[k[0]],x=k.slice(2);if(k.startsWith('p:o-reset-'))out[k.slice(10)]=(out[k.slice(10)]||0)+c;else if(g)g[x]=(g[x]||0)+c}
- const total=g=>Object.values(g).reduce((a,b)=>a+b,0),big=el(o,'div',null,'big');
- for(const [v,s] of[[total(sum.f),'سەردان|زيارة|visits'],[total(sum.p),'پەڕەی کراوە|صفحة مفتوحة|pages opened'],[Object.keys(sum.p).length,'پەڕەی جیاواز|صفحة مختلفة|different pages']]){const b=el(big,'div');el(b,'b',n(v));el(b,'small',t(s))}
- if(!total(sum.p)){el(o,'p',t('هێشتا هیچ نییە.|لا شيء بعد.|Nothing yet.'));return}
- const list=(head,g,label,max=99)=>{el(o,'h2',t(head));const a=Object.entries(g).sort((x,y)=>y[1]-x[1]).slice(0,max),top=a[0]?.[1]||1;for(const [k,c] of a){const r=el(o,'div',null,'row');el(r,'i').style.width=c/top*100+'%';label(r,k);el(r,'b',n(c))}};
- results(o,out);
- list('پەڕە زۆر کراوەکان|الصفحات الأكثر فتحاً|Most opened pages',sum.p,(r,k)=>el(r,'bdi',k==='index'?t('سەرەکی|الرئيسية|Home'):k),40);
- list('لە کوێوە هاتوون؟|من أين أتوا؟|Where they came from',sum.f,(r,k)=>el(r,'span',t(from[k]||k+'|'+k+'|'+k)));
- list('زمان|اللغة|Language',sum.l,(r,k)=>el(r,'span',t(names[k]||k+'|'+k+'|'+k)));
+ const T=data.today,s=gather(T-days,T),v=sumOf(s.f),pg=sumOf(s.p),us=sumOf(s.u),start=Math.min(T,...data.rows.map(r=>r[0])),before=start<=T-2*days?gather(T-2*days,T-days):null;
+ const all=data.rows.reduce((a,r)=>{if(r[1]==='u:new')a.k+=r[2];if(r[1].startsWith('f:'))a.v+=r[2];if(r[1].startsWith('u:'))a.s=Math.min(a.s,r[0]);return a},{k:0,v:0,s:Infinity});
+ const g=el(o,'div',null,'tiles'),diff=(x,y)=>before&&days>1?(x>=y?'▲ ':'▼ ')+n(Math.abs(x-y))+t(' لەچاو پێشوو| مقارنة بما قبلها| vs the period before'):'';
+ const tile=(x,l,m)=>{const b=el(g,'div',null,'tile');el(b,'b',x);el(b,'span',l);if(m)el(b,'small',m)};
+ tile(n(v),t('سەردان|زيارة|visits'),diff(v,sumOf(before?.f)));
+ tile(us?n(days===1?us:s.u.new||0):'–',days===1?t('مۆبایلی جیاواز|هاتف مختلف|different phones'):t('مۆبایلی نوێ|هاتف جديد|new phones'),us?t('نزیکەی کەسی جیاواز|تقريباً أشخاص مختلفون|roughly, different people'):t('لە ئەمڕۆوە دەژمێردرێت|يُحسب من الآن|counted from now on'));
+ tile(n(pg),t('پەڕەی کراوە|صفحة مفتوحة|pages opened'),v?n(+(pg/v).toFixed(1))+t(' پەڕە لە هەر سەردانێک| صفحة لكل زيارة| pages per visit'):'');
+ tile(n(all.v),t('سەردان لە سەرەتاوە|زيارة منذ البداية|visits since the start'),t('لە |منذ |since ')+short(start)+(all.k?' · '+n(all.k)+t(' مۆبایل| هاتف| phones'):''));
+ let adv=[];if(pg)adv=advice(o,s,v,start);
+ const hours=[...Array(24)].map((_,k)=>[hour(k),(s.h||{})[k]||0]),ax=[0,6,12,18,23].map(hour);
+ if(days>1){const c=el(o,'section',null,'card');el(c,'h2',t('سەردان بەپێی ڕۆژ|الزيارات حسب اليوم|Visits by day'));const d=[...perDay('f',T-days,T)];bars(c,d.map(([x,y])=>[t(WD[date(x).getUTCDay()])+' '+short(x),y]),[short(d[0][0]),short(d[Math.floor(d.length/2)][0]),short(T)]);const e=el(c,'details');el(e,'summary',t('وەک خشتە|كجدول|As a table'));const tb=el(e,'table');d.reverse().forEach(([x,y])=>{const r=el(tb,'tr');el(r,'td',t(WD[date(x).getUTCDay()])+' '+short(x));el(r,'td',n(y))})}
+ {const c=el(o,'section',null,'card');el(c,'h2',t('کەی دێن؟ (کاتی عێراق)|متى يأتون؟ (بتوقيت العراق)|When do they come? (Iraq time)'));if(sumOf(s.h))bars(c,hours,ax);else el(c,'p',t('هێشتا داتا نییە. لە سەردانەکانی داهاتووەوە کۆ دەبێتەوە.|لا توجد بيانات بعد. ستُجمع من الزيارات القادمة.|No data yet. It will build up from the next visits.'),'sub')}
+ let w=el(o,'div',null,'two');list(w,'لە کوێوە هاتوون؟|من أين أتوا؟|Where they came from',s.f,nm);list(w,'کام سۆشیال میدیا؟|أي موقع تواصل؟|Which social site?',s.r,nm);
+ w=el(o,'div',null,'two');w.style.marginTop='12px';list(w,'نوێ یان گەڕاوە؟|جديد أم عائد؟|New or returning?',s.u,nm,'هەر مۆبایلێک ڕۆژی یەک جار دەژمێردرێت.|كل هاتف يُحسب مرة في اليوم.|Each phone is counted once a day.');list(w,'وڵات|البلد|Country',s.g,land,'بەپێی ئینتەرنێتەکە. VPN دەیگۆڕێت.|حسب الإنترنت. الـ VPN يغيّره.|From the internet connection. A VPN changes it.');
+ list(o,'پەڕە زۆر کراوەکان|الصفحات الأكثر فتحاً|Most opened pages',s.p,pageName,null,10);
+ w=el(o,'div',null,'two');list(w,'ئامێر|الجهاز|Device',s.v,nm);list(w,'ئەپ یان وێبگەڕ؟|تطبيق أم متصفح؟|App or browser?',s.a,nm);
+ list(o,'زمان|اللغة|Language',s.l,nm,'بەپێی پەڕەی کراوە.|حسب الصفحات المفتوحة.|By pages opened.');results(o);
+ const c=el(o,'section',null,'card');el(c,'h2',t('بۆ تۆ|لك|For you'));
+ const lb=el(c,'label',null,'self'),cb=el(lb,'input');cb.type='checkbox';try{cb.checked=!!localStorage.getItem('agaii.nocount.v1')}catch{}el(lb,'span',t('سەردانەکانی ئەم مۆبایلە مەژمێرە|لا تحسب زيارات هذا الهاتف|Don’t count visits from this phone'));cb.onchange=()=>{try{cb.checked?localStorage.setItem('agaii.nocount.v1','1'):localStorage.removeItem('agaii.nocount.v1')}catch{cb.checked=false}};
+ el(c,'p',t('لەسەر هەر مۆبایل و وێبگەڕێکت جارێک دایبنێ، بۆ ئەوەی سەردانەکانی خۆت لەناو ژمارەکاندا نەبن. ئەوانەی پێشتر ژمێردراون نایەنە لابردن.|فعّله مرة على كل هاتف ومتصفح لك، كي لا تدخل زياراتك في الأرقام. ما حُسب سابقاً لا يُحذف.|Tick it once on each phone and browser you use, so your own visits stay out. Visits already counted can’t be removed.'),'sub');
+ const act=el(c,'div',null,'pick'),cp=el(act,'button',t('کۆپیکردنی ڕاپۆرت|نسخ التقرير|Copy a report'));cp.onclick=async()=>{const top=(h,x,f)=>{const a=Object.entries(x||{}).sort((p,q)=>q[1]-p[1]).slice(0,5);return a.length?t(h)+': '+a.map(([k,y])=>f(k)+' '+n(y)).join(i===2?', ':'، '):''};const txt=[t('ئاگایی|ئاگایی|Agaii')+' · '+short(T-days+1)+' – '+short(T),t('سەردان|الزيارات|Visits')+': '+n(v)+' · '+t('پەڕە|الصفحات|Pages')+': '+n(pg)+(s.u?.new?' · '+t('مۆبایلی نوێ|هواتف جديدة|New phones')+': '+n(s.u.new):''),top('سەرچاوە|المصدر|Sources',s.f,nm),top('پەڕەکان|الصفحات|Pages',s.p,pageName),...adv.map(x=>'• '+x)].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(txt);cp.textContent=t('✓ کۆپی کرا|✓ تم النسخ|✓ Copied')}catch{prompt('',txt)}};
+ const dl=el(act,'button',t('داگرتنی داتا (CSV)|تنزيل البيانات (CSV)|Download the data (CSV)'));dl.onclick=()=>{const KD={p:'page',l:'language',f:'source',r:'social site',u:'new or returning',v:'device',a:'app or browser',g:'country',h:'hour in Iraq'},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffdate,kind,name,count\n'+data.rows.map(([d,k,c])=>[date(d).toISOString().slice(0,10),KD[k[0]]||k[0],k.slice(2),c].join(',')).join('\n')],{type:'text/csv'}));a.download='agaii-visits.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ // Real titles for topic pages, asked for only when they are in the list
+ const miss=Object.entries(s.p||{}).sort((x,y)=>y[1]-x[1]).map(x=>x[0]).filter(k=>pageName(k)===k&&titles[i+k]===undefined&&/^[a-z0-9-]+$/.test(k)).slice(0,30),at=i;
+ if(miss.length)Promise.all(miss.map(k=>fetch(L[at]+'-'+k+'.html').then(r=>r.ok?r.text():'').then(x=>{titles[at+k]=new DOMParser().parseFromString(x,'text/html').querySelector('h1')?.textContent.trim()||''}).catch(()=>{titles[at+k]=''}))).then(()=>{if(at===i&&miss.some(k=>titles[at+k]))draw()});
 }
-draw();
-fetch('push-config.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>fetch(c.endpoint+'/totals')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;draw()}).catch(()=>{bad=true;draw()});
+function load(){fetch('push-config.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>fetch(c.endpoint+'/totals',{cache:'no-store'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;bad=false;draw()}).catch(()=>{bad=true;draw()})}
+draw();addEventListener('load',load);
 </script></body></html>

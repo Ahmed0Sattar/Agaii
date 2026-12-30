@@ -23,6 +23,11 @@ export function goodEndpoint(value) {
 
 // Page counts: only totals per day are kept ("this page was opened 12 times"). Nothing about who opened it.
 const LANGS = ['ckb', 'ar', 'en'], FROM = ['card', 'search', 'social', 'other', 'direct'];
+// Asked once, on the first page of a visit. Each answer goes into its own daily total and is never joined to a page or to another answer.
+//   u new/back (first opening today on this phone)   v kind of device   a home-screen app or browser   r which social site
+//   g country, from Cloudflare   h hour in Iraq       The internet address itself is never kept.
+const ASK = { u: ['new', 'back'], v: ['phone', 'tablet', 'computer'], a: ['app', 'browser'], r: ['instagram', 'facebook', 'tiktok', 'telegram', 'whatsapp', 'snapchat', 'youtube', 'x', 'linkedin'] };
+const FEW = 3; // a country with fewer visits than this in 31 days is reported only as "other"
 const KEEP_DAYS = 400, MAX_KEYS = 600;
 const iraqDay = now => Math.floor((now + 3 * 36e5) / 864e5);
 
@@ -34,8 +39,10 @@ export class Counter {
   async fetch(req) {
     const today = iraqDay(Date.now());
     if (req.method === 'GET') {
-      const rows = [...this.sql.exec('SELECT d, k, n FROM c WHERE d > ? ORDER BY d', today - 31)];
-      return Response.json({ today, rows: rows.map(r => [r.d, r.k, r.n]) });
+      const rows = [...this.sql.exec("SELECT d, k, n FROM c WHERE d > ? OR substr(k, 1, 2) IN ('f:', 'u:') ORDER BY d", today - 31)], land = {}, out = new Map();
+      for (const r of rows) if (r.k.startsWith('g:')) land[r.k] = (land[r.k] || 0) + r.n;
+      for (const r of rows) { const k = land[r.k] < FEW ? 'g:ZZ' : r.k, id = r.d + ' ' + k, x = out.get(id); if (x) x[2] += r.n; else out.set(id, [r.d, k, r.n]); }
+      return Response.json({ today, rows: [...out.values()] });
     }
     const keys = await req.json();
     if (!this.seen || this.seen.day !== today) {
@@ -76,8 +83,13 @@ export default {
 
     if (path === '/count') {
       if (typeof body?.p !== 'string' || !/^[a-z0-9-]{1,40}$/.test(body.p) || !LANGS.includes(body.l)) return say(400, { ok: false });
-      const keys = ['p:' + body.p, 'l:' + body.l];
-      if (FROM.includes(body.f)) keys.push('f:' + body.f); // sent only on the first page of a visit
+      const keys = body.p.startsWith('o-') ? [] : ['l:' + body.l];
+      if (FROM.includes(body.f)) { // sent only on the first page of a visit
+        keys.push('f:' + body.f, 'h:' + new Date(Date.now() + 3 * 36e5).getUTCHours());
+        for (const k in ASK) if (ASK[k].includes(body[k])) keys.push(k + ':' + body[k]);
+        if (/^[A-Z]{2}$/.test(req.cf?.country || '')) keys.push('g:' + req.cf.country);
+      }
+      keys.push('p:' + body.p);
       await counter().fetch('https://counter/', { method: 'POST', body: JSON.stringify(keys) });
       return new Response(null, { status: 204, headers });
     }
