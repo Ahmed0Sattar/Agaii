@@ -214,8 +214,8 @@ function installSearch(page){
  const names={
  academy:'ئەکادیمیا|الأكاديمية|Academy',paths:'ڕێگای فێربوون|مسارات التعلم|Learning paths',
  lab:'تاقیگە|المختبر|Psychology lab',conversations:'گفتوگۆ|تدريب الحوار|Conversations',
- games:'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena',podcast:'ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio',
- relax:'تێکەڵکەری دەنگ|مازج الأصوات|Calm Sound Mixer',media:'دەنگ و چیرۆک|صوت وقصص|Audio & stories',
+ games:'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena',podcast:'پۆدکاست|بودكاست|Podcast',
+ relax:'دەنگی ئارام|أصوات هادئة|Calm sounds',media:'دەنگ و چیرۆک|صوت وقصص|Audio & stories',
  wellness:'کات بۆ خۆم|وقت لنفسي|My wellness',doctors:'پزیشکانی هەولێر|أطباء أربيل|Erbil specialists'
  };
  for(const [id,label] of Object.entries(names)){
@@ -410,9 +410,9 @@ function update(){
  lab:[page('lab'),t('تاقیگە|المختبر|Psychology lab')],
  conversations:[page('conversations'),t('گفتوگۆ|تدريب الحوار|Conversations')],
  games:[page('arena'),t('یاریگەی ٣ ڕەهەندی|ألعاب ثلاثية الأبعاد|3D Mind Arena')],
- podcast:[media+'#podcast',t('ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio')],
+ podcast:[media+'#podcast',t('پۆدکاست|بودكاست|Podcast')],
  media:[media,t('دەنگ و چیرۆک|صوت وقصص|Audio & stories')],
- relax:[media+'#relax',t('تێکەڵکەری دەنگ|مازج الأصوات|Sound Mixer')],
+ relax:[media+'#relax',t('دەنگی ئارام|أصوات هادئة|Calm sounds')],
  wellness:[page('wellness'),t('کات بۆ خۆم|وقت لنفسي|My wellness')],
  doctors:[home+'#doctors',t('پسپۆڕانی کوردستان|مختصو كوردستان|Kurdistan directory')]};
  trigger.innerHTML=icon('all')+t('هەموو ئامرازەکان|كل الأدوات|All tools');

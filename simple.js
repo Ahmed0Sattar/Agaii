@@ -44,9 +44,9 @@ const groups=[
   [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە و سترۆپ|لغز يومي وستروب|Daily puzzle & Stroop sprint'],
   [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','٨ ڕاهێنانی مێشک|٨ تدريبات للذاكرة والتركيز|8 focused brain drills'],
   [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، فێڵی بینین و بڕیار|دماغ ثلاثي الأبعاد وخدع بصرية|3D brain, illusions & choice']]],
- ['ڤیدیۆ-پۆدکاست و دەنگی ستۆدیۆ|البودكاست المرئي وصوتيات الاستوديو|Visual Video Podcasts & Studio Audio',[
-  [media+'#podcast','ستۆدیۆی ڤیدیۆ-پۆدکاست|استوديو البودكاست المرئي|Visual Video Podcast Studio','١٨ ئەڵقەی ڤیدیۆیی بۆ هەموو بابەتەکان (بێ دەنگی ڕۆبۆتی)|١٨ حلقة مرئية لكل المواضيع (بلا صوت روبوتي)|18 HD visual video episodes across all topics'],
-  [media+'#relax','تێکەڵکەری دەنگی ستۆدیۆ|مازج الاستوديو الصوتي|5-Layer Studio Sound Mixer','٥ چینی دەنگی گەرمی ستۆدیۆ بەبێ ئینتەرنێت|٥ طبقات استوديو دافئة بلا إنترنت|5 offline mastered acoustic soundscape layers']]],
+ ['گوێگرتن|استماع|Listening',[
+  [media+'#podcast','پۆدکاست|بودكاست|Podcast','١٨ ئەڵقەی یەک خولەکی|١٨ حلقة من دقيقة|18 one-minute episodes'],
+  [media+'#relax','دەنگی ئارام|أصوات هادئة|Calm sounds','باران، دەریا و دارستان، بێ ئینتەرنێت|مطر وبحر وغابة، بلا إنترنت|Rain, sea and forest, without internet']]],
  ['کۆرس و خوێندن|الدورات والدراسة|Courses & Study',[
   [page('start'),'کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?','ڕێنیشاندەری یەک خولەک|دليل الدقيقة|A one-minute guide'],
   [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],

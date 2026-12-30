@@ -89,7 +89,7 @@ const FOCUSES=[
   {id:'cards',page:'cards',label:'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards'},
   {id:'arena',page:'arena',hash:'#daily',label:'تەحەدای ڕۆژانەی 3D|تحدّي 3D اليومي|Daily 3D Challenge'},
   {id:'night',page:'night',label:'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary (Bedtime)'},
-  {id:'podcast',page:'media',hash:'#podcast',label:'ستۆدیۆی پۆدکاست|استوديو البودكاست|Podcast Studio'},
+  {id:'podcast',page:'media',hash:'#podcast',label:'پۆدکاست|بودكاست|Podcast'},
   {id:'program',page:'program',label:'بەرنامەی کورت|برامج قصيرة|Short programmes'}
 ];
 

@@ -34,3 +34,4 @@ People may open this site on the worst day of their life. Safety comes before ne
 - Every tool has an entry in `data/guide.js` (what it is for, how to use it, what to watch for). It feeds `guide.html` and the Guide button. A new page needs a new entry; a changed page needs its entry checked.
 - One bar only: `seal.js` draws the top bar (home, urgent help, menu, exit) and hides the old header and tool row. Don't add another bar. New global links go in `menu.js`.
 - "Ask Agaii" (`ask.js`) answers from `data/find.js`, made by `node scripts/build-find.mjs`. Add everyday words there, add the sentence to `tests/find.mjs`, and run it after changing a page title. Danger words (`safety-words.js`) must always win. Never send, save or count what is typed.
+- Podcast (`media.js`): one shared `Audio` element for every episode, so two voices can never overlap. Run `node tests/podcast.mjs` after changing an episode. The voices are computer-made; never write that they are human.

@@ -226,7 +226,7 @@ function render(){
   const cards=[
     {kicker:'🌿 '+t('١ · پێنج خولەکی مێشک|١ · ٥ دقائق للذهن|1 · 5-Min Mind'),title:t('ئەمڕۆ، ٥ خولەک بۆ خۆت|اليوم، ٥ دقائق لنفسك|Today’s 5-Min Check-In'),sub:storyTitle,href:page('daily')},
     {kicker:'🎮 '+t('٢ · یاریی ئەمڕۆ|٢ · تحدّي اليوم|2 · Today’s 3D Challenge'),title:t(ch.name),sub:t(ch.sub),href:ch.href},
-    {kicker:'🎧 '+t('٣ · پۆدکاستی ئەمڕۆ|٣ · بودكاست اليوم|3 · Today’s Podcast')+' ('+digits(pod.dur)+')',title:t(pod.title),sub:t('ستۆدیۆی پۆدکاست · ئەڵقەی |استوديو البودكاست · حلقة |Podcast Studio · Episode ')+digits(pod.ep),href:media+'#episode-'+pod.ep}
+    {kicker:'🎧 '+t('٣ · پۆدکاستی ئەمڕۆ|٣ · بودكاست اليوم|3 · Today’s Podcast')+' ('+digits(pod.dur)+')',title:t(pod.title),sub:t('ئەڵقەی |الحلقة |Episode ')+digits(pod.ep),href:media+'#episode-'+pod.ep}
   ];
 
   cards.forEach((c,idx)=>{
