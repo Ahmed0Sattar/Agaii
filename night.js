@@ -271,7 +271,7 @@ function render(){
 
   const q='?lang='+LANGS[i];
   const links=[
-    ['lnkBedPod',mediaUrl()+'#episode-8','ئامادەکاریی پێش خەو (ڤیدیۆ)|التهيؤ لنوم عميق (فيديو)|Bedtime Wind-Down (Visual Video)','ئەڵقەی ٨ لە ستۆدیۆی ڤیدیۆ-پۆدکاست|الحلقة ٨ في استوديو البودكاست المرئي|Episode 8 in Visual Podcast Studio'],
+    ['lnkBedPod',mediaUrl()+'#episode-8','ئامادەکاریی پێش خەو|التهيؤ لنوم عميق|Bedtime wind-down','ئەڵقەی ٨ی پۆدکاست|الحلقة ٨ من البودكاست|Podcast episode 8'],
     ['lnkSleepCourse','sleep-course.html'+q,'کۆرسی خەو (CBT-I)|دورة النوم (CBT-I)|Sleep Course (CBT-I)','١٠ وانەی زانستی بۆ بێخەوی|١٠ دروس عملية للأرق|10 lessons for calmer nights'],
     ['lnkSleepDiary','sleep-diary.html'+q,'ڕۆژانەی خەو|يوميات النوم|Sleep Diary','بەیانیان دوو خولەک تۆماری بکە|دقيقتان كل صباح|Two minutes each morning']
   ];

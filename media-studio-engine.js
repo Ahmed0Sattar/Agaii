@@ -1,5 +1,5 @@
 // Agaii Studio-Grade Acoustic Audio & 60fps 16:9 HD Visual Video Engine
-// Zero robotic TTS — warm stereo-reverb acoustic soundscapes + felt-piano harmonics + 8 animated visual scenes + WebM video export
+// Warm stereo-reverb acoustic soundscapes + felt-piano harmonics + 8 animated visual scenes + WebM video export
 (()=>{
 'use strict';
 
@@ -541,6 +541,7 @@ window.AgaiiVisualVideo = {
     const { theme, palette, time, progress, playing, captionsOn, isRtl, badge, title, sceneTitle, caption1, caption2, reduced } = opts;
 
     drawVisualBackground(ctx, W, H, theme, palette, time, reduced);
+    if (opts.bare) return; // the page writes its own words, large enough for a phone
 
     // Cinema bottom vignette for razor-sharp subtitle legibility
     const vig = ctx.createLinearGradient(0, H * 0.38, 0, H);

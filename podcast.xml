@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
-    <title>ستۆدیۆی ڤیدیۆ-پۆدکاستی ئاگایی · Agaii Kurdish Visual Podcast Studio</title>
+    <title>پۆدکاستی ئاگایی · Agaii podcast</title>
     <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
     <atom:link href="https://ahmed0sattar.github.io/Agaii/podcast.xml" rel="self" type="application/rss+xml"/>
     <language>ckb</language>
-    <description>١٨ ئەڵقەی ڤیدیۆ-پۆدکاستی بینراو بە دەنگی ستۆدیۆیی کوردیی سۆرانی بۆ هەموو بابەتەکانی دەروونناسی و دەروونپزیشکی — بێ هیچ دەنگێکی ڕۆبۆتی. 18 studio Sorani Kurdish voiceover visual video psychology and psychiatry episodes.</description>
+    <description>١٨ ئەڵقەی یەک خولەکی لەسەر دەروونناسی بە کوردیی سۆرانی. دەنگەکان بە کۆمپیوتەر دروست کراون. 18 one-minute psychology episodes in Sorani Kurdish. The voices are computer-made.</description>
     <image>
       <url>https://ahmed0sattar.github.io/Agaii/app-512.png</url>
-      <title>Agaii Kurdish Visual Podcast Studio</title>
+      <title>Agaii podcast</title>
       <link>https://ahmed0sattar.github.io/Agaii/media.html#podcast</link>
     </image>
     <item><title>01 · نامەیەکی بێ وەڵام — کامێراکەت چی دەبینی؟ — An Unanswered Message — Camera vs. Anxious Mind</title><guid isPermaLink="false">agaii-vis-01</guid><link>https://ahmed0sattar.github.io/Agaii/media.html#episode-1</link><description>Separate what a video camera could actually record from the worst-case story an anxious brain writes.</description><enclosure url="https://ahmed0sattar.github.io/Agaii/audio/ep-01.mp3" length="764109" type="audio/mpeg"/><itunes:duration>1:04</itunes:duration></item>
