@@ -54,7 +54,18 @@ for (const bad of [{ p: '../x', l: 'en' }, { p: 'gad', l: 'fr' }, { l: 'en' }, n
 assert.equal((await call('/count', { p: 'gad', l: 'en' }, 'https://evil.com')).status, 403);
 for (let n = 0; n < 3; n++) assert.equal((await call('/count', { p: 'gad', l: 'ckb', f: n ? undefined : 'social', name: 'secret' })).status, 204);
 const totals = await (await worker.fetch(new Request('https://w.dev/totals', { headers: { Origin: 'https://ahmed0sattar.github.io' } }), env)).json();
-assert.deepEqual(totals.rows.map(r => r.slice(1)).sort(), [['f:social', 1], ['l:ckb', 3], ['p:gad', 3]]);
+assert.deepEqual(totals.rows.map(r => r.slice(1)).filter(r => !r[0].startsWith('h:')).sort(), [['f:social', 1], ['l:ckb', 3], ['p:gad', 3]]);
+assert.equal(totals.rows.filter(r => /^h:([0-9]|1[0-9]|2[0-3])$/.test(r[1])).length, 1, 'the hour is counted once a visit');
+// First page of a visit: separate totals, only known answers, rare countries hidden
+const visit = async (cc, b) => { const r = new Request('https://w.dev/count', { method: 'POST', headers: { Origin: 'https://ahmed0sattar.github.io' }, body: JSON.stringify({ p: 'index', l: 'en', ...b }) }); Object.defineProperty(r, 'cf', { value: { country: cc, city: 'Erbil' } }); return worker.fetch(r, env); };
+for (let n = 0; n < 3; n++) await visit('IQ', { f: 'social', r: 'instagram', v: 'phone', a: 'app', u: 'new' });
+await visit('SE', { f: 'direct', r: 'evil', v: '<b>', a: 5, u: 'back' });
+await visit('IQ', { v: 'phone', u: 'new' }); // not the first page: nothing extra
+await call('/count', { p: 'o-reset-low-1-4-2', l: 'en' });
+const more = Object.fromEntries((await (await worker.fetch(new Request('https://w.dev/totals', { headers: { Origin: 'https://ahmed0sattar.github.io' } }), env)).json()).rows.map(r => r.slice(1)));
+assert.equal(more['g:IQ'], 3); assert.equal(more['g:ZZ'], 1); assert.equal(more['g:SE'], undefined);
+assert.equal(more['r:instagram'], 3); assert.equal(more['v:phone'], 3); assert.equal(more['a:app'], 3); assert.equal(more['u:new'], 3); assert.equal(more['u:back'], 1);
+assert.equal(more['l:en'], 5, 'ratings are not counted as pages in a language'); assert.ok(!JSON.stringify(more).match(/evil|<b>|Erbil/));
 for (let n = 0; n < 700; n++) await call('/count', { p: 'junk-' + n, l: 'en' });
 assert.ok(lite.prepare('SELECT count(*) c FROM c').get().c <= 600, 'junk names cannot fill the store');
 
