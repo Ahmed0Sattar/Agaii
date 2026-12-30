@@ -27,7 +27,7 @@ const sources={
  sleep:['European Insomnia Guideline 2023','https://doi.org/10.1111/jsr.14035'],
  rcpsych:['Royal College of Psychiatrists','https://www.rcpsych.ac.uk/mental-health/treatments-and-wellbeing/cognitive-behavioural-therapy-(cbt)'],
  who:['WHO','https://www.who.int/en/news-room/fact-sheets/detail/Depression'],
- mhgap:['WHO mhGAP','https://www.ncbi.nlm.nih.gov/books/n/who250239/depression/'],
+ mhgap:['WHO mhGAP 2023','https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/depression'],
  watkins:['Watkins 2009','https://pmc.ncbi.nlm.nih.gov/articles/PMC3357968'],
  iocdf:['IOCDF','https://iocdf.org/faith-ocd/living-with-ocd-religious-traditions/islam-and-ocd/'],
  concordia:['Concordia University','https://www.eurekalert.org/pub_releases/2014-04/cu-tst040814.php'],
