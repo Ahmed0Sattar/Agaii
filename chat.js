@@ -77,7 +77,7 @@ const tracks={
  unsure:['نازانم|ما أدري|Not sure','پێویست ناکات هۆکارەکە بزانیت. ڕاهێنانێکی کورت هەڵبژێرە.|مو لازم تعرف السبب. اختار تمرين قصير.|You don’t need to name the cause. Pick a short exercise.']
 };
 const plans={
- exam:'تەنها یەک بابەت هەڵبژێرە. بۆ نموونە، یەک پرسیار بەبێ سەیرکردنی تێبینییەکان وەڵام بدەوە.|اختار موضوع واحد. جرّب تجاوب سؤال من ذاكرتك قبل ما تفتح الملزمة.|Choose one topic. Try answering one practice question from memory before opening your notes.',
+ exam:'تەنها یەک بابەت هەڵبژێرە. بۆ نموونە، یەک پرسیار بەبێ سەیرکردنی تێبینییەکان وەڵام بدەرەوە.|اختار موضوع واحد. جرّب تجاوب سؤال من ذاكرتك قبل ما تفتح الملزمة.|Choose one topic. Try answering one practice question from memory before opening your notes.',
  relationship:'ئەگەر سەلامەتە، ڕستەیەک لە دڵتدا تاقی بکەرەوە. «کاتت هەیە گوێم لێ بگریت؟»|إذا الوضع آمن، جرّب ببالك جملة مثل «عندك وكت تسمعني؟»|If it feels safe, rehearse one opening line. “Do you have a moment to listen?”',
  future:'یەک کار هەڵبژێرە کە لە دەستت دێت، وەک نووسینی یەک دێڕ لە سیڤییەکەت.|اختار شغلة بإيدك، مثل كتابة سطر واحد بسيرتك الذاتية.|Pick one thing you control, like updating a single line of your CV.',
  health:'پرسیارێک بۆ پزیشک لە دڵتدا ئامادە بکە. «چ گۆڕانکارییەک پێویستی بە پشکنین هەیە؟»|حضّر ببالك سؤال للطبيب. «شنو التغييرات اللي تحتاج فحص؟»|Think of one question for a clinician. “Which changes should I get checked?”'

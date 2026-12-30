@@ -181,7 +181,7 @@ function renderHelpView(panel){
     '</div>'+
     '<div class="sos-box">'+
       '<h3>'+t('فریاکەوتنی خێرا (هەرێمی کوردستان و عێراق)|أرقام الطوارئ (كوردستان والعراق)|Emergency numbers (Kurdistan & Iraq)')+'</h3>'+
-      '<p>'+t('ئەگەر مەترسیی دەستبەجێ هەیە، تەنها مەمێنەوە و ئێستا پەیوەندی بکە یان بچۆ نزیکترین نەخۆشخانە.|إذا كان هناك خطر فوري، لا تبقَ وحدك واتصل الآن أو توجّه لأقرب طوارئ.|If there is immediate danger, do not stay alone — call now or go to the nearest emergency department.')+'</p>'+
+      '<p>'+t('ئەگەر مەترسیی دەستبەجێ هەیە، بەتەنها مەمێنەوە. ئێستا پەیوەندی بکە یان بچۆ بۆ نزیکترین نەخۆشخانە.|إذا كان هناك خطر فوري، لا تبقَ وحدك واتصل الآن أو توجّه لأقرب طوارئ.|If there is immediate danger, do not stay alone — call now or go to the nearest emergency department.')+'</p>'+
       '<div class="sos-nums">'+
         '<a class="sos-call" href="tel:122"><strong>122</strong><small>'+t('فریاکەوتن (کوردستان)|الإسعاف (كوردستان)|Ambulance (Kurdistan)')+'</small></a>'+
         '<a class="sos-call" href="tel:911"><strong>911</strong><small>'+t('عێراق، دەرەوەی کوردستان|العراق خارج كوردستان|Iraq outside Kurdistan')+'</small></a>'+

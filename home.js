@@ -44,7 +44,7 @@
  'تێبینی بکە پێیەکانت چۆن بەر زەوی دەکەون.|لاحظ كيف تلامس قدماك الأرض.|Notice how your feet meet the floor.',
  'شتێک هەڵبژێرە و سێ وردەکاریی تێدا بدۆزەرەوە.|اختر شيئاً ولاحظ فيه ثلاث تفاصيل.|Pick an object and notice three small details.',
  'وەسفی ئەوە بکە کە تێبینیت کرد، بەبێ هەڵسەنگاندن.|صِف ما لاحظته من دون تقييمه.|Describe what you noticed without judging it.',
- 'بۆ دوو خولەک سەرنج بدەوە بە دەوروبەرت. چی گۆڕاوە؟|راقب محيطك لدقيقتين. ما الذي تغيّر؟|Spend two minutes noticing your surroundings again. What changed?'
+ 'بۆ دوو خولەک سەرنج بدەرەوە بە دەوروبەرت. چی گۆڕاوە؟|راقب محيطك لدقيقتين. ما الذي تغيّر؟|Spend two minutes noticing your surroundings again. What changed?'
  ],[
  'بیر لە کەسێک بکەرەوە کە دەتەوێت سوپاسی بکەیت. بۆچی؟|فكّر بشخص تود شكره. لماذا؟|Think of someone you want to thank. What did they do?',
  'پرسیارێک بۆ هاوڕێیەک ئامادە بکە کە وەڵامەکەی بەڵێ یان نەخێر نەبێت.|حضّر سؤالاً لصديق لا يُجاب عنه بنعم أو لا.|Think of a question for a friend that needs more than a yes or no.',
@@ -58,7 +58,7 @@
  'بابەتێکی سەخت بکە بە پرسیارێک.|حوّل موضوعاً صعباً إلى سؤال.|Turn a difficult topic into a question.',
  'دوو چەمک کە تێکەڵیان دەکەیت بەراورد بکە.|قارن بين مفهومين يختلطان عليك.|Compare two ideas you often mix up.',
  'وەڵامەکەت بە تێبینییەکانت بەراورد بکە. چی لەبیر چوو؟|قارن إجابتك بملاحظاتك. ماذا فاتك؟|Check your notes. What did you miss?',
- 'تێبینییەکانت دابخە و بە نموونەیەک باسی بکەوە.|أغلق ملاحظاتك واشرح الفكرة بمثال.|Close your notes and teach the idea using an example.'
+ 'تێبینییەکانت دابخە و بە نموونەیەک باسی بکەرەوە.|أغلق ملاحظاتك واشرح الفكرة بمثال.|Close your notes and teach the idea using an example.'
  ],[
  'بە وشەیەکی ورد ناوی هەستی ئێستات بنێ.|سمِّ شعورك الآن بكلمة دقيقة.|Find a precise word for how you feel right now.',
  'ئەمڕۆ چی وزەی پێ بەخشیت؟|ما الذي منحك طاقة اليوم؟|What gave you energy today?',

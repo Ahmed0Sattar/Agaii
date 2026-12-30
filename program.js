@@ -98,7 +98,7 @@ function draw(){
  const id=location.hash.slice(1),g=Object.hasOwn(P,id)?P[id]:null,r=g&&all[id];
  document.title=(g?t(g.name):$('title').textContent)+' | '+(i===2?'Agaii':'ئاگایی');
  if(!g)hub();else if(!r)intro(id);else if(r.done>=g.days.length)finish(id);else if(r.done&&r.last===today()&&!early)rest(id);else step(id);
- const s=$('safe');s.replaceChildren(t('ئەم بەرنامانە بۆ فێربوونن و جێگەی چارەسەر ناگرنەوە. ئەگەر ناتوانیت خۆت بپارێزیت، بە تەنها مەمێنەوە. |هذه البرامج للتعلّم ولا تغني عن العلاج. إن كنت لا تستطيع الحفاظ على سلامتك فلا تبقَ وحدك. |These programmes are for learning and don’t replace treatment. If you can’t keep yourself safe, don’t stay alone. '));
+ const s=$('safe');s.replaceChildren(t('ئەم بەرنامانە بۆ فێربوونن و جێگەی چارەسەر ناگرنەوە. ئەگەر ناتوانیت خۆت بپارێزیت، بەتەنها مەمێنەوە. |هذه البرامج للتعلّم ولا تغني عن العلاج. إن كنت لا تستطيع الحفاظ على سلامتك فلا تبقَ وحدك. |These programmes are for learning and don’t replace treatment. If you can’t keep yourself safe, don’t stay alone. '));
  add(s,'a',t('یارمەتیی خێرا|مساعدة عاجلة|Get urgent help')).href=['./#help','ar.html#support','en.html#support'][i];
  if(move){move=false;show()}
 }

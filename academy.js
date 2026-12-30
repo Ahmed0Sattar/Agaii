@@ -16,7 +16,7 @@ const lessons=`بێ سەیرکردن|من دون النظر|Recall before lookin
 دوای ماوەیەک دووبارە زانیارییەکە لە بیرەوە دەردەهێنیت.|بعد فاصل تحاول استرجاع الفكرة من جديد.|A gap gives you another chance to retrieve the idea later.
 
 ڕاستکردنەوە|تصحيح الأخطاء|Use feedback
-کاتێک هەڵە دەکەیت، وەڵامەکەت بە سەرچاوەکە بەراورد بکە. جیاوازییەکە بڵێ و دواتر دووبارە تاقی بکەوە.|قارن إجابتك بالمصدر. حدّد الفرق ثم اختبر نفسك لاحقاً.|Compare your answer with the source. Name the difference and test yourself again later.
+کاتێک هەڵە دەکەیت، وەڵامەکەت بە سەرچاوەکە بەراورد بکە. جیاوازییەکە بڵێ و دواتر دووبارە تاقی بکەرەوە.|قارن إجابتك بالمصدر. حدّد الفرق ثم اختبر نفسك لاحقاً.|Compare your answer with the source. Name the difference and test yourself again later.
 دوو زاراوەت تێکەڵ کرد. چی دەکەیت؟|خلطت بين مصطلحين. ماذا تفعل؟|You confused two terms. What comes next?
 بۆ هەر یەک نموونەیەک بنووسە و بپشکنە|اكتب مثالاً لكل منهما وتحقّق منه|Write and check an example of each
 تەنها نمرەکە تۆمار بکە|سجّل الدرجة فقط|Record only the score
@@ -191,7 +191,7 @@ function render(){
  }else if(stage==='quiz'){
  item('h2',t(l[2]));
  for(const good of [flip,!flip])item('button',t(l[good?3:4]),()=>{if(good){if(!done[idx])done[idx]=Date.now();if(save)write();show('correct')}else{wrong=true;render();$('feedback').focus()}});
- if(wrong){let msg=item('p',t('جارێکی تر تاقی بکەوە|حاول مجدداً|Try again')+' · '+t(l[5]));msg.id='feedback';msg.tabIndex=-1}
+ if(wrong){let msg=item('p',t('جارێکی تر تاقی بکەرەوە|حاول مجدداً|Try again')+' · '+t(l[5]));msg.id='feedback';msg.tabIndex=-1}
  item('button',t('گەڕانەوە بۆ وانە|العودة للدرس|Review lesson'),()=>show('read'))
  }else{
  item('h2','✓ '+t(l[0]));item('p',t(l[5]));
