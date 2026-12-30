@@ -8,7 +8,7 @@ note:'بۆ تێگەیشتنە، نەک دەستنیشانکردن. نیشانە�
 src:[['WHO · Depression','https://www.who.int/news-room/fact-sheets/detail/depression'],['NHS · Every Mind Matters','https://www.nhs.uk/every-mind-matters/']],
 groups:[['heavy','دڵتەنگی|ضيق|Heaviness'],['tired','ماندوویی|تعب|Tiredness'],['mind','بیرکردنەوە|تفكير|Thoughts'],['anger','تووڕەیی|عصبية|Anger'],['body','جەستە|الجسم|Body']],
 items:[
-c('heavy','دڵم تەنگە|دلم تنگە (گلبي ضايق)|“My heart is tight”','دڵتەنگی، قورسی، تەنیایی|ضيق، ثقل، وحدة|Sadness, heaviness, loneliness','heavy',
+c('heavy','دڵم تەنگە|گلبي ضايق (بالكردي: دلم تنگه)|“My heart is tight”','دڵتەنگی، قورسی، تەنیایی|ضيق، ثقل، وحدة|Sadness, heaviness, loneliness','heavy',
 'وەک ئەوەی شتێکی قورس لەسەر دڵت بێت. دەکرێت خەم بێت، تەنیایی بێت، یان زۆر شت پێکەوە کۆ بووبنەوە. هەندێک جار گریان دێت و هەندێک جار نایەت.\n'.concat(SOFT.split('|')[0])+'|كأن شي ثگيل على گلبك. ممكن حزن، ممكن وحدة، وممكن هواي أشياء اجتمعت سوه. مرات يجي البچي ومرات لا.\n'+SOFT.split('|')[1]+'|As if something heavy sits on your heart. It may be sadness, loneliness, or many things piled up. Sometimes tears come, sometimes they don’t.\n'+SOFT.split('|')[2],
 ['لەدەستدانی کەسێک یان دووری لە خۆشەویستان|فقدان شخص أو البعد عن الأحباب|Losing someone, or being far from loved ones','ناکۆکی لە ماڵ یان قسەیەک کە لە دڵتدا ماوە|مشكلة بالبيت أو كلمة بقت بگلبك|Conflict at home, or words that stayed with you','پارە، کار یان خوێندن|الفلوس أو الشغل أو الدراسة|Money, work or study','کەمخەوی یان نەخۆشییەکی جەستەیی|قلة النوم أو مرض بالجسم|Poor sleep or a physical illness'],'sense',
 'ئەگەر زۆربەی ڕۆژەکان، دوو هەفتە یان زیاتر بەردەوام بوو، یان کار و خێزانت لێ تێک دا.|إذا ظل أغلب الأيام أسبوعين أو أكثر، أو خرّب شغلك وعائلتك.|If it lasts most days for two weeks or more, or disrupts work or family.'),
