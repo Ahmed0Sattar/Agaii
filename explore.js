@@ -364,7 +364,7 @@ function installSearch(page){
   if(at<0)return;
   e.preventDefault();options[(at+(e.key==='ArrowDown'?1:-1)+options.length)%options.length].focus()
  };
- launch.onclick=()=>{active=0;input.value='';draw();dlg.showModal();input.focus()};
+ launch.onclick=()=>{if(window.agaiiAskOpen){window.agaiiAskOpen();return}active=0;input.value='';draw();dlg.showModal();input.focus()};
  dlg.onclose=()=>{input.value='';list.replaceChildren()};
 }
 function dashboard(page){
@@ -449,6 +449,9 @@ function open(editing){
  sheet.showModal();sheet.scrollTop=0
 }
 update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
-for(const href of ['vault.css','sos.css','remind.css']){if(!document.querySelector('link[href="'+href+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}}
-for(const src of ['seal.js','vault.js','sos.js','remind.js','reviews.js']){if(!document.querySelector('script[src="'+src+'"]')){const s=document.createElement('script');s.defer=true;s.src=src;document.head.append(s)}}
+const need=(tag,at,url)=>{if(document.querySelector(tag+'['+at+'="'+url+'"]'))return;const e=document.createElement(tag);if(tag==='link')e.rel='stylesheet';else e.defer=true;e[at]=url;document.head.append(e)};
+for(const x of ['vault.css','sos.css'])need('link','href',x);for(const x of ['seal.js','vault.js','sos.js'])need('script','src',x);
+// Reminders and reviewer names can wait until the page is ready
+const later=()=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{need('link','href','remind.css');need('script','src','remind.js');need('script','src','reviews.js')});
+if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
 })();

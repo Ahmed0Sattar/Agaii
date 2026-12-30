@@ -92,3 +92,14 @@ html.simple.calm50 main .intro.calm32 h1{margin-bottom:6px!important}
 @media(min-width:900px){.doors51{grid-template-columns:1fr 1fr;align-items:start}.links51{grid-template-columns:1fr}}
 .aim54{display:grid;gap:4px;margin-block:18px;padding:18px 20px;border-radius:22px;background:var(--c1);color:var(--ink);text-decoration:none;line-height:1.7}
 .aim54 b{font-size:1.12rem}.aim54 i{font-style:normal;font-weight:700;color:var(--k1)}.aim54:hover i{text-decoration:underline}.aim54:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+/* Four doors on one screen: two by two on a phone, and the open one takes the full width */
+@media(max-width:899px){
+.doors51{grid-template-columns:1fr 1fr;gap:10px}.door51[open]{grid-column:1/-1}
+.door51:not([open])>summary{display:grid;grid-template-columns:auto 1fr;gap:8px;align-content:start;height:100%;box-sizing:border-box;padding:11px 13px}
+.door51:not([open]) .i50{width:34px;height:34px;border-radius:12px}.door51:not([open]) .x50{grid-column:1/-1}.door51:not([open]) .x50 small{display:none}.door51:not([open])>summary::after{grid-row:1;grid-column:2;justify-self:end}
+}
+.find31{border:2px solid var(--primary)!important}
+@media(max-width:700px){html.simple .need50{margin-block:12px}html.simple .need50 h2{margin-bottom:8px}.slogan53{margin-bottom:12px!important}html.simple.calm50 main .intro.calm32{padding-block:14px}.door51:not([open]) .x50 b{font-size:1.02rem;line-height:1.5}}
+@media(max-width:700px){html.simple.calm50 main .intro.calm32{padding-bottom:18px!important;min-height:0!important}}
+@media(min-width:971px){.simple.calm50 .header .help-link{display:none}}

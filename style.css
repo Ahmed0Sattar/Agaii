@@ -276,4 +276,6 @@ footer>a:last-child{margin-inline-start:auto;color:var(--primary);text-decoratio
 
 .article .readTopic{display:inline-flex;margin-inline-start:1em;align-items:center;min-height:44px;color:var(--primary);font-weight:bold}
 /* Holds the place of the safety bar (seal.js), so nothing jumps while the page loads */
-@media screen{body:not(:has(>.bar53))::before{content:'';display:block;height:48px}}
+@media screen{body:not(:has(>.bar53))::before{content:'';display:block;height:52px}}
+/* The top bar's menu replaces the header and the tool row. Without JavaScript they stay. */
+@media screen and (scripting:enabled){body>header:has(#langs){display:none!important}@media(max-width:970px){html.simple body:has(.intro)>header{display:none!important}}}

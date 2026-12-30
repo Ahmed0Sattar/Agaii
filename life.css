@@ -26,3 +26,5 @@ h2{font-size:1.26rem;outline:none}.scene,.reply{padding:17px;border-radius:17px;
 summary{cursor:pointer;font-weight:bold}details p{margin-top:10px;border-top:1px solid #dce7e1;padding-top:8px}
 footer{text-align:center;padding-bottom:32px;overflow-wrap:anywhere}footer button{background:transparent}
 @media(max-width:500px){.banner svg{width:130%;inset-inline-start:-15%}.banner div{padding:15px}.row select{flex-basis:100%}section{gap:12px}.choice{padding:12px}nav{gap:4px}}
+.banner{overflow:hidden}html{overflow-x:clip}
+main,main>*,section>*,.row>*{min-width:0;max-width:100%;box-sizing:border-box}h2{overflow-wrap:anywhere}
