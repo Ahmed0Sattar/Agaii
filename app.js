@@ -29,7 +29,7 @@ const words = {
   breathe:'breathing relaxation ئارامی هەناسە ڕاهێنان', ground:'grounding 54321 پێنج هەست',screen:'screening GAD-2 PHQ-2 GAD2 PHQ2 anxiety depression پشکنین',quiz:'quiz myth fact یاری',
   depression:'depression depressive mood دڵتەنگی خه‌موکی خەم',
   anxiety:'anxiety panic worry نیگه‌رانی ترس دڵەڕاوکێ سترێس',
-  bipolar:'bipolar mania hypomania دوو جەمسەری',
+  bipolar:'bipolar mania hypomania دووجەمسەری',
   trauma:'trauma PTSD post traumatic stress تروما تراوما',
   psychosis:'psychosis schizophrenia شیزۆفرینیا',
   daily:'daily sleep self care selfcare چاودێری خۆت خەوتن',
