@@ -199,7 +199,7 @@ window.FIND={need:[
 ["p","family#body","دایکێک ڕەخنە لە کێش یان ڕووخسار دەگرێت|أم تنتقد الوزن أو الشكل|A mother criticises weight or looks","وێنەی جەستە و شەرم|صورة الجسم والخجل|Body image and shame"],
 ["p","family#inlaws","دەستوەردانی خەزوور و خەسوو|تدخل أهل الزوج أو الزوجة|In-laws interfering in a young marriage","یەکگرتوویی و سنووری تەندروست|الاتفاق وحدود صحية|Standing together, healthy limits"],
 ["p","family#burnout","خوێندکاری زانکۆ یان پزیشکی کە سووتاوە|طالب جامعة أو طب منهك|A burnt-out university or medical student","ناسنامەیەک زیاتر لە نمرە|هوية أكبر من الدرجات|An identity beyond marks"],
-["p","family#stigma","خێزان دژی پزیشکی دەروونین|العائلة ترفض الطبيب النفسي|Parents refuse psychiatric care","شکاندنی شەرم بە هێمنی|كسر الوصمة بهدوء|Calming stigma"],
+["p","family#stigma","خێزان دژی پزیشکی دەروونین|العائلة ترفض الطبيب النفسي|Parents refuse psychiatric care","شکاندنی شەرم بە هيمنی|كسر الوصمة بهدوء|Calming stigma"],
 ["a","depression","خەمۆکی|الاكتئاب|Depression",""],
 ["a","anxiety","تێکچوونی نیگەرانی|القلق|Anxiety",""],
 ["a","bipolar","تێکچوونی دووجەمسەری|اضطراب ثنائي القطب|Bipolar disorder",""],
