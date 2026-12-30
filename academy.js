@@ -1,4 +1,5 @@
 (()=>{
+const dg=v=>document.documentElement.lang==='en'?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const courses=['بیرهێنانەوە|تذكّر المعلومات|Remembering what you learn','بیرکردنەوەی ورد|التفكير الدقيق|Thinking clearly','گوێگرتن|الإصغاء|Listening with care'];
 const lessons=`بێ سەیرکردن|من دون النظر|Recall before looking
 دوای خوێندنەوە کتێبەکە دابخە. سێ خاڵ بنووسە، پاشان بە دەقەکە بەراوردیان بکە.|أغلق الكتاب بعد القراءة. اكتب ثلاث نقاط ثم قارنها بالنص.|Close the book. Write three points from memory, then compare them with the text.
@@ -178,12 +179,12 @@ function render(){
  $('title').textContent=document.title=t('ئەکادیمیای دەروونناسی|أكاديمية علم النفس|Psychology Academy');
  $('intro').textContent=t('کۆرسێک هەڵبژێرە. هەر کۆرسێک حەوت وانەی کورتە. بە وەڵامی ڕاست بڕوانامەی تەواوکردن وەربگرە.|اختر دورة. في كل دورة سبعة دروس قصيرة. أجب عن أسئلتها بشكل صحيح لتحصل على شهادة إتمام.|Choose a course. Each has seven short lessons. Answer the questions correctly to unlock a printable completion certificate.');
  $('paths').replaceChildren();box.replaceChildren();$('summary').replaceChildren();
- courses.forEach((s,j)=>{let b=add($('paths'),'button',t(s),()=>openGroup(j));b.setAttribute('aria-pressed',j===group);b.prepend(topicArt(['memory','reframe','relations'][j]));add(b,'bdi',count(j)+' / '+N)});
+ courses.forEach((s,j)=>{let b=add($('paths'),'button',t(s),()=>openGroup(j));b.setAttribute('aria-pressed',j===group);b.prepend(topicArt(['memory','reframe','relations'][j]));add(b,'bdi',dg(count(j))+' / '+dg(N))});
  const idx=group*N+pos,l=lessons[idx];
  if(stage==='award'&&count(group)===N)award();
  else{
  const steps=item('div','');steps.id='steps';
- part(group).forEach((v,j)=>{let b=add(steps,'button',(v?'✓ ':'')+(j+1),()=>{pos=j;show('read')});b.setAttribute('aria-label',t(lessons[group*N+j][0])+(v?' ✓':''));if(j===pos)b.setAttribute('aria-current','step')});
+ part(group).forEach((v,j)=>{let b=add(steps,'button',(v?'✓ ':'')+dg(j+1),()=>{pos=j;show('read')});b.setAttribute('aria-label',t(lessons[group*N+j][0])+(v?' ✓':''));if(j===pos)b.setAttribute('aria-current','step')});
  if(stage==='read'){
  item('h2',t(l[0]));item('p',t(l[1]));
  go('خۆت تاقی بکەرەوە|اختبر نفسك|Test yourself',()=>{flip=Math.random()<.5;show('quiz')});

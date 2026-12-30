@@ -1,4 +1,5 @@
 (()=>{
+const dg=v=>document.documentElement.lang==='en'?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const sets=`چۆن گفتوگۆ دەکەم؟|كيف أتواصل؟|How do I communicate?
 هاوڕێیەکت دەڵێت ڕۆژێکی ناخۆشی هەبووە. سەرەتا چی دەکەیت؟|صديق يقول إن يومه كان صعباً. ماذا تفعل أولاً؟|A friend had a rough day. What do you do first?
 دەپرسم چی ڕوویدا و گوێ دەگرم.|أسأله ماذا حدث وأستمع.|Ask what happened and listen.
@@ -99,7 +100,7 @@ function draw(){
  const s=sets[track],home=t('هەموو بابەتەکان|كل المواضيع|All topics'),a=add(panel,'article');
  if(step<4){
  const offset=1+step*4;
- const label=t('بارودۆخ|الموقف|Situation')+' '+(step+1)+' / 4';
+ const label=t('بارودۆخ|الموقف|Situation')+' '+dg(step+1)+' / '+dg(4);
  add(a,'small',label);const bar=add(a,'progress');bar.max=4;bar.value=step+1;bar.setAttribute('aria-label',label);
  add(a,'h2',t(s[offset]));
  for(let k=0;k<3;k++){
@@ -115,7 +116,7 @@ function draw(){
  add(a,'h2',t(tally.filter(v=>v===high).length>1?'دوو شێواز بە یەکسانی|أسلوبان بالتساوي|Two approaches came up equally often':'باوترین شێواز لە وەڵامەکانتدا|الأسلوب الأكثر تكراراً في إجاباتك|Your most frequent approach'));
  tally.forEach((v,j)=>{
  if(v!==high)return;
- add(a,'h3',t(s[17+3*j])+' · '+v+' / 4');
+ add(a,'h3',t(s[17+3*j])+' · '+dg(v)+' / '+dg(4));
  add(a,'p',t(s[18+3*j]));add(a,'p',t('ئەمڕۆ تاقی بکەرەوە · |جرّب اليوم · |Try today · ')+t(s[19+3*j]),'try')
  });
  const card=add(a,'details');card.className='card23';

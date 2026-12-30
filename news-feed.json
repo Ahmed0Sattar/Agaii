@@ -1,406 +1,89 @@
 {
   "updatedAt": "2026-12-30T03:49:27.129Z",
-  "sources": [
-    "Europe PMC (Top Psychiatry Journals)"
-  ],
   "items": [
     {
-      "id": "wire-cbti-firstline",
-      "date": "",
-      "cat": "sleep",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "JAMA Psychiatry · Sleep Medicine Reviews",
-      "url": "https://www.nimh.nih.gov/health/topics/sleep-disorders",
-      "tool": "sleep-course.html",
-      "title": {
-        "ckb": "CBT-I هێشتا لە حەبی خەو کاریگەرترە بۆ چارەسەری درێژخایەنی بێخەوی",
-        "ar": "العلاج المعرفي السلوكي للأرق (CBT-I) يتفوّق على الحبوب المنوّمة على المدى الطويل",
-        "en": "CBT for Insomnia Is Recommended Before Sleeping Pills for Long-Term Insomnia"
-      },
-      "summary": {
-        "ckb": "پێداچوونەوە گەورەکان دەریانخستووە کە ڕێکخستنی کاتی هەستان و کەمکردنەوەی مانەوە بە بێداری لە جێگادا ئەنجامێکی جێگیرتر و بێ وابەستەیی لە دەرمانی خەو دەدات.",
-        "ar": "تؤكد المراجعات الكبرى أن تثبيت وقت الاستيقاظ وإعادة ربط السرير بالنوم يمنحان تحسّناً دائماً دون آثار جانبية أو اعتماد دوائي.",
-        "en": "Major clinical guidelines confirm that consistent wake times and stimulus control deliver more durable sleep recovery than sedatives without dependence."
-      }
-    },
-    {
-      "id": "wire-exercise-mood",
-      "date": "",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "BMJ · World Psychiatry",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
-      "tool": "depression-course.html",
-      "title": {
-        "ckb": "پیاسەکردنی خێرا و جووڵەی ڕێکخراو نیشانەکانی خەمۆکی سووک تا مامناوەند بە ڕێژەیەکی بەرچاو کەم دەکەنەوە",
-        "ar": "المشي السريع والنشاط المنتظم يخفّضان أعراض الاكتئاب الخفيف والمتوسط بفاعلية عالية",
-        "en": "Structured Walking & Movement Significantly Reduce Mild-to-Moderate Depression Symptoms"
-      },
-      "summary": {
-        "ckb": "مێتا-ئەنالیسیزی سەدان تاقیکردنەوە دەریخستووە تەنانەت ٢٠ خولەک پیاسەی خێرا وەک هاوکاری چارەسەری دەروونی یان دەرمان سوودێکی گەورەی هەیە.",
-        "ar": "أظهرت تحليلات مئات التجارب أن ٢٠ دقيقة من المشي المنتظم تدعم العلاج النفسي أو الدوائي بفاعلية ملموسة، خاصة عند ممارستها مع شخص آخر.",
-        "en": "Network meta-analyses across hundreds of trials show brisk walking and structured movement meaningfully lower depressive symptoms alongside therapy or medication."
-      }
-    },
-    {
-      "id": "wire-digital-cbt",
-      "date": "",
-      "cat": "therapy",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "The Lancet Psychiatry · WHO",
-      "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/innovative-tools",
-      "tool": "course.html",
-      "title": {
-        "ckb": "بەرنامە خودڕێنماییەکانی CBT بە زمانی دایک بۆشایی دەستڕاگەیشتن بە چارەسەری دەروونی پڕ دەکەنەوە",
-        "ar": "برامج CBT الذاتية بلغة الأم تُحدث فرقاً سريرياً حقيقياً في تقليل القلق والاكتئاب",
-        "en": "Self-Guided CBT Programmes in Native Languages Deliver Clinically Meaningful Relief"
-      },
-      "summary": {
-        "ckb": "ڕاپۆرتەکانی WHO جەخت دەکەنەوە کاتێک ئامرازەکانی CBT بە زمانی دایک و بەبێ تێچوو بەردەست بن، ملیۆنان کەس پێش قووڵبوونەوەی کێشەکەیان سوودیان لێ دەبینن.",
-        "ar": "تؤكد أبحاث منظمة الصحة العالمية أن إتاحة أدوات CBT بلغة المستخدم مجاناً تخفف الأعراض وتقلل الحاجز النفسي أمام طلب المساعدة المختصة.",
-        "en": "WHO evaluations show accessible, self-guided CBT modules in local languages measurably reduce anxiety and depression and bridge care gaps."
-      }
-    },
-    {
-      "id": "wire-adolescent-screens",
-      "date": "",
-      "cat": "youth",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "APA Health Advisory · Nature Mental Health",
-      "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use",
-      "tool": "cards.html",
-      "title": {
-        "ckb": "کێشەکە تەنها «ژمارەی کاتژمێری مۆبایل» نییە — بەڵکو سکرۆڵی درەنگی شەو و بەراوردکارییە",
-        "ar": "المشكلة ليست في عدد ساعات الشاشة فقط — بل في التصفح الليلي والمقارنة الاجتماعية",
-        "en": "Screen Impact on Youth Depends More on Late-Night Sleep Displacement Than Total Minutes"
-      },
-      "summary": {
-        "ckb": "ڕێنماییەکانی APA دەریانخستووە لابردنی مۆبایل لە ژووری خەو و دانانی کۆتاییەکی ڕوون بۆ سکرۆڵ زۆر کاریگەرترە لە قەدەغەکردنی تەواوەتی.",
-        "ar": "تشير توصيات الجمعية الأمريكية لعلم النفس إلى أن إخراج الهاتف من غرفة النوم ووضع حد نهائي للتصفح أكثر فاعلية بكثير من المنع الكلي.",
-        "en": "APA advisories highlight that protecting bedroom sleep hygiene and replacing endless feeds with finite routines matters more than blanket bans."
-      }
-    },
-    {
-      "id": "wire-ssri-tapering",
-      "date": "",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "NICE Clinical Guideline · The Lancet Psychiatry",
-      "url": "https://www.nice.org.uk/guidance/ng222",
-      "tool": "ckb-antidepressants.html",
-      "title": {
-        "ckb": "وەستاندنی لەناکاوی دەرمانی دژەخەمۆکی هەڵەیە — کەمکردنەوەی هێواش لەژێر چاودێریی پزیشکدا سەلامەتترە",
-        "ar": "التوقف المفاجئ عن مضادات الاكتئاب يسبب أعراض انسحاب — الخفض التدريجي مع الطبيب أكثر أماناً",
-        "en": "Coming Off an Antidepressant: Slowly, With Your Doctor, Is Safer Than Stopping Suddenly"
-      },
-      "summary": {
-        "ckb": "ڕێنماییەکانی NICE ئاماژە بەوە دەکەن نیشانەکانی وەستاندنی خێرا زۆرجار بە هەڵە بە گەڕانەوەی خەمۆکی دەزانرێن؛ هەمیشە بەرنامەی کەمکردنەوە لەگەڵ پزیشک دابنێ.",
-        "ar": "توضح إرشادات NICE أن أعراض التوقف السريع قد تُشتبه بانتكاسة اكتئاب؛ لذا يُنصح دائماً بخطة خفض تدريجي بإشراف الطبيب النفسي.",
-        "en": "NICE advises reducing the dose in steps. Symptoms after a sudden stop can be mistaken for the illness coming back."
-      }
-    },
-    {
-      "id": "wire-ocd-erp",
-      "date": "",
-      "cat": "anxiety",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "American Journal of Psychiatry · IOCDF",
-      "url": "https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd",
-      "tool": "ocd-course.html",
-      "title": {
-        "ckb": "بۆچی دڵنیاکردنەوەی بەردەوام وەسواس بەهێزتر دەکات و چۆن ERP بازنەکە دەشکێنێت",
-        "ar": "لماذا يزيد التطمين المتكرر حدّة الوسواس القهري، وكيف يكسر التعرض ومنع الاستجابة الحلقة",
-        "en": "Why Repeated Reassurance Fuels OCD — And How Exposure & Response Prevention Breaks the Loop"
-      },
-      "summary": {
-        "ckb": "لێکۆڵینەوە کلینیکییەکان نیشانی دەدەن هەر جارێک کرداری پشکنین یان پرسیاری دڵنیایی ئەنجام دەدرێت، مێشک فێر دەبێت بیرە بێزارکەرەکە بە مەترسی بزانێت.",
-        "ar": "تبيّن الدراسات السريرية أن كل فحص متكرر أو طلب تطمين يعلّم الدماغ أن الفكرة الوسواسية خطر حقيقي؛ بينما التوقف التدريجي عن الطقس يعيد برمجة الاستجابة.",
-        "en": "Clinical reviews confirm that every checking or reassurance ritual reinforces threat circuits, while gradual response prevention retrains tolerance of uncertainty."
-      }
-    },
-    {
-      "id": "wire-adhd-executive",
-      "date": "",
-      "cat": "brain",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "World Psychiatry · Lancet",
-      "url": "https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd",
-      "tool": "arena.html#daily",
-      "title": {
-        "ckb": "ڕێگای کاریگەر بۆ ADHD لە گەورەساڵاندا: دابەشکردنی کار بە هەنگاوی ١٠ خولەکی و ژینگەی بێ سەرقاڵی",
-        "ar": "أنجع استراتيجيات ADHD للبالغين: تقسيم المهام إلى خطوات من ١٠ دقائق وتقليل المشتتات البيئية",
-        "en": "Adult ADHD Management: Combining Clinical Care With 10-Minute Micro-Starts & Visual Cues"
-      },
-      "summary": {
-        "ckb": "لێکۆڵینەوە نوێیەکان جەخت دەکەنەوە ADHD کێشەی «تەمبەڵی» نییە بەڵکو ڕێکخستنی دۆپامین و فەرمانە جێبەجێکارەکانە؛ ستراتیژی ڕوون و چارەسەری پزیشکی پێکەوە باشترین ئەنجام دەدەن.",
-        "ar": "تؤكد الأبحاث الحديثة أن ADHD ليس كسلاً بل اختلافاً في الوظائف التنفيذية؛ والجمع بين الرعاية الطبية والخطوات القصيرة المنظمة يحقق أفضل نتائج.",
-        "en": "Updated clinical consensus emphasizes that adult ADHD reflects executive regulation—not laziness—and responds best to clinical care plus externalized micro-routines."
-      }
-    },
-    {
-      "id": "wire-compassion-criticism",
-      "date": "",
-      "cat": "therapy",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "Clinical Psychology Review",
-      "url": "https://www.apa.org/monitor/2023/06/compassion-mental-health",
-      "tool": "thought.html",
-      "title": {
-        "ckb": "هاوسۆزی لەگەڵ خۆت تەمبەڵت ناکات — بە پێچەوانەوە هاندەری گۆڕانکاری و کەمکردنەوەی خۆسەرزەنشتکردنە",
-        "ar": "التعاطف مع الذات لا يضعف الطموح — بل يقلل جلد الذات ويزيد المثابرة بعد الأخطاء",
-        "en": "Self-Compassion Boosts Resilience After Mistakes Without Reducing Motivation"
-      },
-      "summary": {
-        "ckb": "تاقیکردنەوەکان دەریانخستووە ئەو کەسانەی لە کاتی هەڵەدا وەک هاوڕێیەک قسە لەگەڵ خۆیان دەکەن، خێراتر هەڵدەستنەوە و کەمتر تووشی دڵەڕاوکێ دەبن.",
-        "ar": "تُظهر التجارب أن الأشخاص الذين يخاطبون أنفسهم بلطف عند الخطأ يتعافون أسرع ويواصلون التعلم بقلق أقل مقارنة بمن يمارسون النقد القاسي.",
-        "en": "Controlled trials show talking to yourself like a supportive friend after a setback reduces cortisol and increases follow-through compared with harsh self-criticism."
-      }
-    },
-    {
-      "id": "epmc-43244833",
       "date": "2026-12-28",
-      "cat": "brain",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs0033291726106825",
-      "tool": "lab.html",
-      "title": {
-        "en": "Comparative efficacy of antidepressants, noninvasive brain stimulation, and their combination for major depressive disorder in young people: A network meta-analysis of randomized controlled trials"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Psychol Med (Wang L et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Psychol Med",
+      "title": "Comparative efficacy of antidepressants, noninvasive brain stimulation, and their combination for major depressive disorder in young people: A network meta-analysis of randomized controlled trials",
+      "url": "https://doi.org/10.1017%2Fs0033291726106825"
     },
     {
-      "id": "epmc-43205022",
       "date": "2026-12-17",
-      "cat": "youth",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Clin Psychol Rev",
-      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102830",
-      "tool": "study.html",
-      "title": {
-        "en": "Mechanisms of change in school-based programs to prevent internalising symptoms in children and adolescents: A systematic review and meta-analysis of eight mediator domains"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Coote T et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Clin Psychol Rev",
+      "title": "Mechanisms of change in school-based programs to prevent internalising symptoms in children and adolescents: A systematic review and meta-analysis of eight mediator domains",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102830"
     },
     {
-      "id": "epmc-43202430",
       "date": "2026-12-17",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs0033291726106758",
-      "tool": "daily.html",
-      "title": {
-        "en": "The association between ethnoracial discrimination and paranoia: A systematic review and meta-analysis"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Psychol Med (Leahy E et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Psychol Med",
+      "title": "The association between ethnoracial discrimination and paranoia: A systematic review and meta-analysis",
+      "url": "https://doi.org/10.1017%2Fs0033291726106758"
     },
     {
-      "id": "epmc-43202413",
       "date": "2026-12-17",
-      "cat": "brain",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs0033291726106953",
-      "tool": "lab.html",
-      "title": {
-        "en": "Cortico-subcortical functional connectivity alterations, age-related differences, and molecular correlates in attention-deficit/hyperactivity disorder"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Psychol Med (Li H et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Psychol Med",
+      "title": "Cortico-subcortical functional connectivity alterations, age-related differences, and molecular correlates in attention-deficit/hyperactivity disorder",
+      "url": "https://doi.org/10.1017%2Fs0033291726106953"
     },
     {
-      "id": "epmc-43197822",
       "date": "2026-12-16",
-      "cat": "sleep",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Sleep",
-      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag325",
-      "tool": "night.html",
-      "title": {
-        "en": "Placebo-Arm Responses in Dual Orexin Receptor Antagonist Trials for Insomnia: A Systematic Review and Time-Course Model-Based Meta-Analysis"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Sleep (Iftikhar IH et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Sleep",
+      "title": "Placebo-Arm Responses in Dual Orexin Receptor Antagonist Trials for Insomnia: A Systematic Review and Time-Course Model-Based Meta-Analysis",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag325"
     },
     {
-      "id": "epmc-43192113",
       "date": "2026-12-10",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Clin Psychol Rev",
-      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102832",
-      "tool": "daily.html",
-      "title": {
-        "en": "Convergent validity of the Reading the Mind in the Eyes test: a meta-analysis"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Hudson CC et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Clin Psychol Rev",
+      "title": "Convergent validity of the Reading the Mind in the Eyes test: a meta-analysis",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102832"
     },
     {
-      "id": "epmc-43233659",
       "date": "2026-12-09",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Clin Psychol Rev",
-      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102834",
-      "tool": "daily.html",
-      "title": {
-        "en": "User engagement with digital parenting interventions: A systematic review and meta-analysis"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Li L et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Clin Psychol Rev",
+      "title": "User engagement with digital parenting interventions: A systematic review and meta-analysis",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102834"
     },
     {
-      "id": "epmc-43222975",
       "date": "2026-12-07",
-      "cat": "psychiatry",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Clin Psychol Rev",
-      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102833",
-      "tool": "daily.html",
-      "title": {
-        "en": "The effects of matching patient preferences in mental health care: Umbrella review and second-order meta-analyses"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Lenz L et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Clin Psychol Rev",
+      "title": "The effects of matching patient preferences in mental health care: Umbrella review and second-order meta-analyses",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102833"
     },
     {
-      "id": "epmc-43205021",
       "date": "2026-12-06",
-      "cat": "anxiety",
-      "tier": 1,
-      "studyType": "Meta-Analysis / Guideline",
-      "source": "Clin Psychol Rev",
-      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102831",
-      "tool": "thought.html",
-      "title": {
-        "en": "Systematic review and meta-analysis of the relationship between repetitive negative thinking (worry and rumination) and positive symptoms of psychosis"
-      },
-      "summary": {
-        "en": "Meta-Analysis / Guideline published in Clin Psychol Rev (Cartner S et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Clin Psychol Rev",
+      "title": "Systematic review and meta-analysis of the relationship between repetitive negative thinking (worry and rumination) and positive symptoms of psychosis",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102831"
     },
     {
-      "id": "epmc-43244838",
       "date": "2026-12-28",
-      "cat": "psychiatry",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs003329172610693x",
-      "tool": "daily.html",
-      "title": {
-        "en": "Matching individuals to digital single-session interventions for depression: a machine-learning analysis of treatment-effect heterogeneity"
-      },
-      "summary": {
-        "en": "Randomized Controlled Trial published in Psychol Med (Jiwani Z et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Psychol Med",
+      "title": "Matching individuals to digital single-session interventions for depression: a machine-learning analysis of treatment-effect heterogeneity",
+      "url": "https://doi.org/10.1017%2Fs003329172610693x"
     },
     {
-      "id": "epmc-43197459",
       "date": "2026-12-16",
-      "cat": "psychiatry",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "JAMA Psychiatry",
-      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4247",
-      "tool": "daily.html",
-      "title": {
-        "en": "Inflammatory and Anhedonic Response to Immune Challenge in Major Depression: A Randomized Clinical Trial"
-      },
-      "summary": {
-        "en": "Randomized Controlled Trial published in JAMA Psychiatry (Figueroa-Hall LK et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "JAMA Psychiatry",
+      "title": "Inflammatory and Anhedonic Response to Immune Challenge in Major Depression: A Randomized Clinical Trial",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4247"
     },
     {
-      "id": "epmc-43008764",
       "date": "2026-11-10",
-      "cat": "psychiatry",
-      "tier": 2,
-      "studyType": "Randomized Controlled Trial",
-      "source": "Lancet Psychiatry",
-      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00330-5",
-      "tool": "daily.html",
-      "title": {
-        "en": "Dialogical therapy plus treatment as usual versus treatment as usual in adults with distressing and persistent auditory hallucinations in the UK (Talking with Voices-II): a randomised controlled trial"
-      },
-      "summary": {
-        "en": "Randomized Controlled Trial published in Lancet Psychiatry (Longden E et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Lancet Psychiatry",
+      "title": "Dialogical therapy plus treatment as usual versus treatment as usual in adults with distressing and persistent auditory hallucinations in the UK (Talking with Voices-II): a randomised controlled trial",
+      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00330-5"
     },
     {
-      "id": "epmc-43244844",
       "date": "2026-12-28",
-      "cat": "psychiatry",
-      "tier": 3,
-      "studyType": "Clinical / Cohort Study",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs0033291726106990",
-      "tool": "daily.html",
-      "title": {
-        "en": "Total and cause-specific mortality and disability in patients with substance-induced psychosis: a cohort study in three national registries"
-      },
-      "summary": {
-        "en": "Clinical / Cohort Study published in Psychol Med (Rognli EB et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Psychol Med",
+      "title": "Total and cause-specific mortality and disability in patients with substance-induced psychosis: a cohort study in three national registries",
+      "url": "https://doi.org/10.1017%2Fs0033291726106990"
     },
     {
-      "id": "epmc-43244841",
       "date": "2026-12-28",
-      "cat": "youth",
-      "tier": 3,
-      "studyType": "Clinical / Cohort Study",
-      "source": "Psychol Med",
-      "url": "https://doi.org/10.1017%2Fs0033291726106941",
-      "tool": "study.html",
-      "title": {
-        "en": "Neighborhood social fragmentation and hippocampal volume: the moderating role of psychopathology among youth in the Philadelphia Neurodevelopmental Cohort"
-      },
-      "summary": {
-        "en": "Clinical / Cohort Study published in Psychol Med (Ku BS et al.). Tap to read the original peer-reviewed record."
-      },
-      "live": true
+      "journal": "Psychol Med",
+      "title": "Neighborhood social fragmentation and hippocampal volume: the moderating role of psychopathology among youth in the Philadelphia Neurodevelopmental Cohort",
+      "url": "https://doi.org/10.1017%2Fs0033291726106941"
     }
   ]
 }

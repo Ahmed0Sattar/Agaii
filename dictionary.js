@@ -177,7 +177,7 @@ function render(){
     return norm(item[0]+' '+item[1]+' '+item[2]+' '+item[4]+' '+item[5]).includes(nq);
   });
 
-  $('dicCount').textContent=filtered.length+' / '+TERMS.length;
+  $('dicCount').textContent=digits(filtered.length)+' / '+digits(TERMS.length);
   const list=$('dicList');list.replaceChildren();
   if(!filtered.length){
     const emp=document.createElement('div');emp.className='dic-empty';

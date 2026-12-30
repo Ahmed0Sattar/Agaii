@@ -43,3 +43,4 @@
 .p12-item b{display:block;color:var(--ink,#102e48);margin-bottom:3px;font-size:.96rem}
 .p12-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .p12-status{font-size:.88rem;font-weight:700;color:var(--primary,#006f79)}
+.p12-wrap .p12-tab[aria-selected=true]{background:var(--button,#006f79);color:#fff;border-color:transparent}

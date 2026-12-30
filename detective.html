@@ -19,6 +19,7 @@ button[aria-pressed=true]{background:#dbf4eb;border-color:#14695f}
 select{width:100%;font-weight:bold}
 .row{font-size:.94rem}
 footer{color:#43625b}
+h2:focus{outline:none}
 </style>
 <header><a id="home">ئاگایی</a><nav></nav></header>
 <main>
@@ -31,7 +32,7 @@ footer{color:#43625b}
 <circle cx="90" cy="87" r="38" fill="#193840" stroke="#fac278" stroke-width="8"/>
 <path d="M70 85l13 13 25-27" stroke="#a4d7c6" stroke-width="7" fill="none"/>
 </g></svg>
-<div><small>AGAII · CASE FILES</small><h1></h1></div>
+<div><h1></h1></div>
 </div>
 <section></section><footer></footer>
 </main>
@@ -99,7 +100,7 @@ q('h1').textContent=t('لێکۆڵەری مێشک|محقّق العقل|Mind Dete
 document.title=q('h1').textContent+' · Agaii';
 q('footer').textContent=t('چیرۆکی خەیاڵی · خاڵەکان تەنها بۆ ئەم دانیشتنەن|قصص خيالية · النقاط لهالجلسة بس|Fictional cases · Scores last until you leave the page');
 function el(tag,text='',cls='',parent=stage){
- const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e;
+ const e=document.createElement(tag);e.textContent=i===2||tag==='a'?text:String(text).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);e.className=cls;parent.append(e);return e;
 }
 function btn(label,action,parent=stage,cls=''){
  const b=el('button',label,cls,parent);b.onclick=action;return b;
@@ -130,7 +131,7 @@ function openCase(n){
  const status=el('p','','mine');status.setAttribute('aria-live','polite');
  const seen=new Set(),clue=t('بەڵگە|دليل|Clue');
  function update(){
-  status.textContent=rank()+' · '+clue+' '+seen.size+'/3';
+  const line=rank()+' · '+clue+' '+seen.size+'/3';status.textContent=i===2?line:line.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   submit.disabled=seen.size!==3||choices.includes(null);
  }
  const notes=c.slice(2,5).map((s,k)=>{

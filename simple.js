@@ -33,71 +33,71 @@ now.querySelector('#calm32').onclick=()=>document.getElementById('agaiiSosBtn')?
 /* Games and learning */
 const media=['media.html','ar-media.html','en-media.html'][i],page=p=>p+'.html?lang='+lang;
 const play=make('section','play32v');play.id='playroom';play.setAttribute('aria-labelledby','playTitle');
+const GAMES='یاری|ألعاب|Games',LISTEN='گوێگرتن|استماع|Listening',COURSES='کۆرس و خوێندن|الدورات والدراسة|Courses and study',CARE='ڕاهێنان و تۆمار|تمارين وسجلات|Practice and records',PEOPLE='پەیوەندی|العلاقات|Relationships';
+// [button that shows it, heading, items]. Every page appears once.
 const groups=[
- ['یارییە ٣ ڕەهەندییەکان و پێشکەوتوو|ألعاب ثلاثية الأبعاد ومتقدمة|3D & Advanced Games',[
-  [page('arena'),'یاریگەی ٣ ڕەهەندیی مێشک|ألعاب العقل ثلاثية الأبعاد|3D Mind Games Arena','تەحەدای ڕۆژانە، کوبی بیرەوەری، تونێل و متاهە|تحدّي يومي، مكعب الذاكرة، نفق ومتاهة|Daily Seed Challenge, Cube Matrix, Tunnel & Labyrinth'],
-  [page('bazaar'),'ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','لیست، کار، ناو و سەرنج لە بازاڕدا|قائمة ومهام وأسماء وتركيز في السوق|Lists, errands, names and focus in a 3D bazaar'],
-  [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','١٠٠ وێستگە بە 3D|١٠٠ محطة ثلاثية الأبعاد|100 stations in 3D'],
-  [page('focuslab'),'تاقیگەی مێشک|مختبر العقل|Mind Lab','٣ یاریی نوێ|٣ ألعاب جديدة|3 advanced psychology games'],
-  [page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','٤ کەیس|٤ قضايا|4 mysteries'],
-  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','٥ چیرۆک، ٢٠ کۆتایی|٥ قصص، ٢٠ نهاية|Life simulator · 5 stories, 20 endings'],
-  [page('arcade'),'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە و سترۆپ|لغز يومي وستروب|Daily puzzle & Stroop sprint'],
-  [page('gym'),'ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','٨ ڕاهێنانی مێشک|٨ تدريبات للذاكرة والتركيز|8 focused brain drills'],
-  [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، فێڵی بینین و بڕیار|دماغ ثلاثي الأبعاد وخدع بصرية|3D brain, illusions & choice']]],
- ['گوێگرتن|استماع|Listening',[
+ [GAMES,'بیرەوەری|الذاكرة|Memory',[
+  [page('bazaar'),'ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','لیستەکەت لەبیر بگرە و لە بازاڕ بیکڕە · 3D|احفظ قائمتك واشترِها من السوق · 3D|Remember your list and shop for it · 3D'],
+  [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','وشە و وانەکانت لە ژوورەکاندا دابنێ · 3D|ضع كلماتك ودروسك في الغرف · 3D|Place words and lessons in rooms · 3D'],
+  [page('gym'),'تەکنیکی بیرەوەری و سەرنج|تقنيات الذاكرة والتركيز|Memory and focus techniques','فێربە چۆن ناو، ژمارە و وانە لەبیر بگریت|تعلّم كيف تحفظ الأسماء والأرقام والدروس|Learn to keep names, numbers and lessons']]],
+ [GAMES,'سەرنج|التركيز|Focus',[
+  [page('arena'),'هەشت یاریی 3D|ثماني ألعاب 3D|Eight 3D games','سەرنج، شوێن و گۆڕینی یاسا، لەگەڵ دۆخی هێمن|تركيز ومكان وتبديل القاعدة، مع وضع هادئ|Focus, place and changing rules, with a calm mode']]],
+ [GAMES,'بیرکردنەوە|التفكير|Thinking',[
+  [page('arcade'),'یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games','مەتەڵی وشە، تەڵەی بیر و ناوی هەست|لغز كلمات، فخاخ التفكير وأسماء المشاعر|Word puzzle, thought traps, naming feelings'],
+  [page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','چوار نهێنی: کام بەڵگە بەهێزە؟|أربع قضايا: أي دليل أقوى؟|Four mysteries: which clue is strongest?'],
+  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','پێنج چیرۆک، کۆتاییەکە تۆ هەڵیدەبژێریت|خمس قصص وأنت تختار النهاية|Five stories, you choose the ending'],
+  [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، هەڵەی بینین و بڕیار|دماغ 3D وخدع بصرية وقرارات|A 3D brain, illusions and decisions']]],
+ [LISTEN,'گوێگرتن|استماع|Listening',[
   [media+'#podcast','پۆدکاست|بودكاست|Podcast','١٨ ئەڵقەی یەک خولەکی|١٨ حلقة من دقيقة|18 one-minute episodes'],
   [media+'#relax','دەنگی ئارام|أصوات هادئة|Calm sounds','باران، دەریا و دارستان، بێ ئینتەرنێت|مطر وبحر وغابة، بلا إنترنت|Rain, sea and forest, without internet']]],
- ['کۆرس و خوێندن|الدورات والدراسة|Courses & Study',[
+ [COURSES,'کۆرسەکان|الدورات|Courses',[
   [page('start'),'کام کۆرس بۆ منە؟|أي دورة تناسبني؟|Which course is for me?','ڕێنیشاندەری یەک خولەک|دليل الدقيقة|A one-minute guide'],
   [page('course'),'کۆرسی CBT|دورة CBT|CBT course','٢٤ وانە، لە بناغەوە تا پێشکەوتوو|٢٤ درساً من الأساس إلى المتقدّم|24 lessons, basic to advanced'],
-  [page('social-course'),'کۆرسی ترس لە خەڵک|دورة القلق الاجتماعي|Social anxiety course','بۆ شەرم و ترس لە حوکمی خەڵک|للخجل والخوف من حكم الناس|For shyness and fear of being judged'],
   [page('anxiety-course'),'کۆرسی نیگەرانی|دورة القلق|Worry and anxiety course','بۆ مێشکێک کە دەڵێت «ئەی ئەگەر؟»|لعقل يقول «ماذا لو؟»|For a “What if?” mind'],
-  [page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','١٠ وانە بۆ شەوێکی ئارامتر|١٠ دروس لليلة أهدأ|10 lessons for calmer nights'],
-  [page('depression-course'),'کۆرسی خەمۆکی|دورة الاكتئاب|Depression course','٩ وانەی کورت و نەرم|٩ دروس قصيرة ولطيفة|9 short, gentle lessons'],
-  [page('ocd-course'),'کۆرسی وەسواس|دورة الوسواس|OCD course','٩ وانە و پەڕەی کارکردن|٩ دروس وأوراق عمل|9 lessons and worksheets'],
   [page('panic-course'),'کۆرسی پانیک|دورة الهلع|Panic course','٨ وانە و پەڕەی کارکردن|٨ دروس وأوراق عمل|8 lessons and worksheets'],
-  [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
+  [page('social-course'),'کۆرسی ترس لە خەڵک|دورة القلق الاجتماعي|Social anxiety course','بۆ شەرم و ترس لە حوکمی خەڵک|للخجل والخوف من حكم الناس|For shyness and fear of being judged'],
+  [page('ocd-course'),'کۆرسی وەسواس|دورة الوسواس|OCD course','٩ وانە و پەڕەی کارکردن|٩ دروس وأوراق عمل|9 lessons and worksheets'],
+  [page('depression-course'),'کۆرسی خەمۆکی|دورة الاكتئاب|Depression course','٩ وانەی کورت و نەرم|٩ دروس قصيرة ولطيفة|9 short, gentle lessons'],
+  [page('sleep-course'),'کۆرسی خەو|دورة النوم|Sleep course','١٠ وانە بۆ شەوێکی ئارامتر|١٠ دروس لليلة أهدأ|10 lessons for calmer nights']]],
+ [COURSES,'خوێندن|الدراسة|Study',[
   [page('study'),'خوێندن و تاقیکردنەوە|الدراسة والامتحانات|Study and exams','پلان بۆ قوتابیان|خطة للطلبة|A plan for students'],
+  [page('academy'),'ئەکادیمیا|الأكاديمية|Academy','وانەی کورت|دروس قصيرة|Short lessons'],
   [page('dictionary'),'فەرهەنگی دەروونناسی|قاموس علم النفس|Psychology dictionary','٦٠ زاراوە|٦٠ مصطلحاً|60 terms']]],
- ['ڕاهێنان و چاودێری|التمارين والرعاية|Practice & Care',[
-  [page('news'),'هەواڵی ڕۆژانەی دەروونناسی|أخبار الطب النفسي اليومية|Daily Psych & Psychiatry News','کورتەی ٦٠ چرکەیی، پێوەری بەڵگە و توێژینەوەی ڕاستەوخۆ|موجزات ٦٠ ثانية، قوة الدليل وأبحاث محكّمة يومياً|60s briefings, evidence meter & live research wire'],
-  [page('cards'),'٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','٥ کارتی هێمن و ستۆریی ١٠٨٠×١٩٢٠|٥ بطاقات هادئة وتصدير ستوري|5 daily psychology cards & Story PNG'],
-  [page('night'),'پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','تیشکی گەرم، هەناسەی ٤-٧-٨ و دەنگی شەو|ضوء دافئ وتنفس ٤-٧-٨ وصوتيات نوم|Warm amber light, 4-7-8 breath & sleep audio'],
-  [page('thought'),'تاقیکردنەوەی بیرێک (CBT)|مراجعة فكرة مقلقة (CBT)|3-minute thought check','پشکنینی بیرێکی خۆت لە ٣ خولەکدا|فحص فكرتك في ٣ دقائق|Reframe a worry in 4 steps'],
+ [CARE,'ئێستا|الآن|Right now',[
   [page('firstaid'),'فریاگوزاریی سەرەتایی|الإسعافات الأولية|First aid','خنکان، سووتان، خوێن، جەڵتە و فێ · بێ ئینتەرنێت|اختناق وحروق ونزيف وسكتة وتشنج · بلا إنترنت|Choking, burns, bleeding, stroke, seizures · works offline'],
-  [page('health'),'تەندروستیی خێزان|صحة العائلة|Family Health','دەرمان، هەستیاری و کارتی فریاکەوتن|أدوية وحساسية وبطاقة طوارئ|Medicines, allergies and an emergency card'],
-  [page('visit'),'ئامادەکاری بۆ دیداری پزیشک|التحضير لزيارة الطبيب|Doctor Appointment Prep','پەڕەی کوردی و ئینگلیزیی پزیشکی|ورقة بلغتك وبالإنجليزية الطبية|Kurdish ↔ Clinical English sheet'],
-  [page('brave'),'هەنگاوی بوێری|خطوات شجاعة صغيرة|Small brave steps','٢٤ ڕاهێنانی بچووک|٢٤ تجربة صغيرة|24 small experiments'],
-  [page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','پێشبینی بکە، دواتر بیپشکنە|توقّع ثم تحقّق|Predict, then check'],
-  [page('sleep-diary'),'ڕۆژانەی خەو|يوميات النوم|Sleep diary','بەیانیان دوو خولەک|دقيقتان صباحاً|Two minutes each morning'],
+  [page('thought'),'بیرێک تاقی بکەرەوە|افحص فكرة|Check a thought','بیرێکی قورس لە سێ خولەکدا بپشکنە|راجع فكرة ثقيلة في ٣ دقائق|Look at a heavy thought in 3 minutes'],
+  [page('night'),'پەناگەی شەو|ملاذ الليل|Night page','کاتێک خەوت لێ ناکەوێت|حين لا يأتيك النوم|When you can’t sleep']]],
+ [CARE,'ڕۆژانە|يومياً|Each day',[
   [page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','ڕۆژانە یەک هەنگاو|خطوة كل يوم|One step a day'],
-  [page('wellness'),'کات بۆ خۆم|وقت لنفسي|My wellness','ڕۆژنامەی تایبەت و تەحەدای ٧ ڕۆژە|مذكرات وتحدي ٧ أيام|Private journal & 7-day challenge'],
-  [page('weekly'),'هەفتەکەم|أسبوعي|My weekly insights','کورتەی هەفتە و پێشکەوتن|ملخّص الأسبوع والتقدّم|Weekly summary & heatmap']]],
- ['پەیوەندی و گفتوگۆ|العلاقات والحوار|Relationships & Conversations',[
+  [page('brave'),'هەنگاوی بوێری|خطوات شجاعة صغيرة|Small brave steps','٢٤ ڕاهێنانی بچووک|٢٤ تجربة صغيرة|24 small experiments'],
+  [page('cards'),'٥ کارتی ئەمڕۆ|٥ بطاقات اليوم|Today’s 5 cards','بیرۆکەی کورت بۆ دوو خولەک|أفكار قصيرة لدقيقتين|Short ideas for two minutes'],
+  [page('news'),'زانست بە کورتی|العلم باختصار|Science in short','یەک کارتی خولەکی لەگەڵ سەرچاوەکەی|بطاقة دقيقة مع مصدرها|One-minute cards with their source']]],
+ [CARE,'تۆمارەکانم|سجلاتي|My records',[
+  [page('wellness'),'ڕۆژنامەی تایبەتم|مذكراتي الخاصة|My private journal','بنووسە و پێشکەوتنت ببینە|اكتب وشاهد تقدّمك|Write and see your progress'],
+  [page('sleep-diary'),'ڕۆژانەی خەو|يوميات النوم|Sleep diary','بەیانیان دوو خولەک|دقيقتان صباحاً|Two minutes each morning'],
+  [page('worry-journal'),'دەفتەری نیگەرانی|دفتر القلق|Worry journal','پێشبینی بکە، دواتر بیپشکنە|توقّع ثم تحقّق|Predict, then check'],
+  [page('weekly'),'هەفتەکەم|أسبوعي|My week','کورتەی ئەوەی تۆمارت کردووە|ملخّص ما سجّلته|A summary of what you recorded'],
+  [page('health'),'تەندروستیی خێزان|صحة العائلة|Family Health','دەرمان، هەستیاری و کارتی فریاکەوتن|أدوية وحساسية وبطاقة طوارئ|Medicines, allergies and an emergency card'],
+  [page('visit'),'ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for the doctor','پەڕەیەک بە زمانی خۆت و بە ئینگلیزی|ورقة بلغتك وبالإنجليزية|A sheet in your language and in English']]],
+ [PEOPLE,'پەیوەندی و گفتوگۆ|العلاقات والحوار|Relationships and conversation',[
   [page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','بۆ هاوسەر، خێزان و هاوڕێ|للزوجين والعائلة والأصدقاء|For couples, family and friends'],
   [page('say'),'چی بڵێم؟|ماذا أقول؟|What should I say?','وشە بۆ گفتوگۆی قورس|كلمات للحوارات الصعبة|Words for hard conversations'],
   [page('conversations'),'ڕاهێنانی گفتوگۆ|تدريب الحوار|Conversation practice','گفتوگۆی واقعی و ئارام|حوارات عملية هادئة|Guided dialogue practice'],
-  [page('bonds'),'١٠٠ پرسیار پێش هاوسەرگیری|١٠٠ سؤال قبل الزواج|100 questions before marriage','بۆ پەیوەندیی قووڵتر|لعلاقات أعمق وأوضح|For deeper conversations'],
   [page('together'),'چەند یەکتر دەناسین؟|كم نعرف بعضنا؟|How well do we know each other?','بۆ دوو کەس|لشخصين|For two people'],
+  [page('bonds'),'١٠٠ پرسیار پێش هاوسەرگیری|١٠٠ سؤال قبل الزواج|100 questions before marriage','بۆ پەیوەندیی قووڵتر|لعلاقات أعمق وأوضح|For deeper conversations'],
   [page('discover'),'خۆت بناسە|اكتشف نفسك|Discover Yourself','ڕوانگە و خەسڵەتەکانت|استكشف أنماطك|Personal reflection cards'],
   [page('why'),'بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?','تێگەیشتن لە ڕەفتار|فهم السلوك البشري|Understanding everyday behaviour']]]
 ];
-play.innerHTML='<h2 id="playTitle">'+t('یاری و فێربوون|ألعاب وتعلّم|Games and learning')+'</h2>'+groups.map(([g,items])=>'<h3>'+t(g)+'</h3><div class="list32">'+
+play.innerHTML='<h2 id="playTitle">'+t('یاری و فێربوون|ألعاب وتعلّم|Games and learning')+'</h2>'+groups.map(([,g,items])=>'<h3>'+t(g)+'</h3><div class="list32">'+
  items.map(([u,a,b])=>'<a href="'+u+'"><b>'+t(a)+'</b><small>'+t(b)+'</small><i aria-hidden="true">'+arrow+'</i></a>').join('')+'</div>').join('');
-// Keep the full list accessible by default and let people narrow it on mobile.
+// Show one kind at a time, games first. "All" is the last button.
 const filters=make('div','playFilters');
 filters.setAttribute('role','group');
 filters.setAttribute('aria-labelledby','playTitle');
-const headings=play.querySelectorAll('h3');
-const labels=[t('هەموو|الكل|All'),...groups.map(([name])=>t(name))];
-labels.forEach((name,n)=>{
- const b=make('button','',name);b.type='button';b.setAttribute('aria-pressed',String(n===0));
- b.onclick=()=>{
-  for(const item of filters.children)item.setAttribute('aria-pressed',String(item===b));
-  headings.forEach((h,j)=>{h.hidden=h.nextElementSibling.hidden=!!n&&n!==j+1});
- };
- filters.append(b);
-});
+const headings=play.querySelectorAll('h3'),kinds=[...new Set(groups.map(g=>g[0])),''];
+const showKind=k=>{for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.k===k));headings.forEach((h,j)=>{h.hidden=h.nextElementSibling.hidden=!!k&&groups[j][0]!==k})};
+for(const k of kinds){const b=make('button','',t(k||'هەموو|الكل|All'));b.type='button';b.dataset.k=k;b.onclick=()=>showKind(k);filters.append(b)}
+showKind(GAMES);
 play.querySelector('h2').after(filters);
 wrap.append(play);
 // Keep support actions together and avoid a second directory link below them.
@@ -140,7 +140,7 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
   const panel=make('section','space40 wrap');
   panel.id='space40';
   panel.hidden=true;
-  const catalog=new Map(groups.flatMap(([,items])=>items.map(item=>[item[0],item])));
+  const catalog=new Map(groups.flatMap(([,,items])=>items.map(item=>[item[0],item])));
   const buttons=modes.map(([label,path],index)=>{
    const btn=make('button','', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+t(label));
    btn.type='button';

@@ -71,7 +71,7 @@ function directory(){
    [page('visit'),t('ئامادەکاری بۆ پزیشک|التحضير لزيارة الطبيب|Prepare for a doctor visit')]]],
   ['ڕۆژی من|يومي|My day',[
    [page('daily'),t('ئەمڕۆ|اليوم|Today')],
-   [page('news'),t('هەواڵی ڕۆژانەی دەروونناسی|أخبار الطب النفسي اليومية|Daily Psych & Psychiatry News')],
+   [page('news'),t('زانست بە کورتی|العلم باختصار|Science in short')],
    [page('cards'),t('٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards')],
    [page('night'),t('پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary')],
    [page('daily')+'#myday',t('پلانی ڕۆژ و عادەتەکان|خطة اليوم والعادات|Planner and habits')],
@@ -105,10 +105,9 @@ function directory(){
    [page('discover'),t('خۆت بناسە|اكتشف نفسك|Discover yourself')]]],
   ['یاری و بیرەوەری|الألعاب والذاكرة|Games and memory',[
    tools.games,[page('bazaar'),t('ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D')],[page('palace'),t('کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|Memory palace · 3D')],
-   [page('focuslab'),t('تاقیگەی مێشک|مختبر العقل|Mind Lab')],
    [page('detective'),t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective')],
    [page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
-   [page('arcade'),t('یاریگەی مێشک|ساحة العقل|Mind Arcade')],
+   [page('arcade'),t('یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games')],
    [page('gym'),t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym')],
    tools.lab]],
   ['دەنگ و چیرۆک|الصوت والقصص|Audio and stories',[
@@ -247,7 +246,7 @@ function installSearch(page){
  add(1,page('daily')+'#myday','ڕۆژی من|يومي|My Day','mood planner habits مزاج هەست')
  for(const [id,label,extra] of [
  ['daily','پێنج خولەک بۆ خۆت|خمس دقائق لنفسك|Five minutes for you','daily check in'],
- ['news','هەواڵی ڕۆژانەی دەروونناسی و دەروونپزیشکی|أخبار علم النفس والطب النفسي اليومية|Everyday Psychology & Psychiatry News','news psychiatry psychology research study journal pubmed lancet jama who nimh science briefing هەواڵ توێژینەوە دەروونپزیشکی دەروونناسی زانست أخبار أبحاث دراسات الطب النفسي علم النفس'],
+ ['news','زانست بە کورتی|العلم باختصار|Science in short','news psychiatry psychology research study journal pubmed lancet jama who nimh science briefing هەواڵ توێژینەوە دەروونپزیشکی دەروونناسی زانست أخبار أبحاث دراسات الطب النفسي علم النفس'],
  ['cards','٥ کارتی ئەمڕۆ|٥ بطاقات لليوم|5 Daily Cards','cards swipe story 5 cards daily instagram tiktok whatsapp کارت ستۆری پێنج کارت بطاقات ستوري'],
  ['night','پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary','night sleep sanctuary insomnia bedtime amber rain breathing 4-7-8 خەو شەو بێخەوی خەوم نایەت پەناگە نوم ليل أرق تنفس مطر'],
  ['study','پلانی تاقیکردنەوە|خطة الامتحانات|Exam planner','students study خوێندن دراسة'],
@@ -279,12 +278,11 @@ function installSearch(page){
  ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
  for(const [id,label,extra] of [
- ['focuslab','تاقیگەی مێشک|مختبر العقل|Mind Lab','advanced psychological games flanker rotation switch یاری ألعاب تركيز'],
  ['life','ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','life simulator scenarios stories چیرۆک محاكاة قصص'],
  ['gym','ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','memory focus attention technique 8 drills'],
  ['bazaar','ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','qaysari bazaar memory game list errands names faces focus قەیسەری بازاڕ لیست ناو'],
  ['palace','کۆشکی بیرەوەری|قصر الذاكرة|Memory Palace','memory palace 3D loci'],
- ['arcade','یاریگەی مێشک|ساحة العقل|Mind Arcade','brain puzzle connections stroop']
+ ['arcade','یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games','brain puzzle connections stroop']
  ])add(3,page(id),label,id+' '+extra)
  add(3,page('question'),'پرسیاری ئەمڕۆ|سؤال اليوم|Question of the day','question whatsapp couple family friends پرسیار واتساپ هاوسەر خێزان هاوڕێ سؤال واتساب زوج عائلة صديق')
  add(1,page('program'),'بەرنامەی کورت|برامج قصيرة|Short programmes','programme program plan course sleep anxiety anger study خەو نیگەرانی تووڕەیی خوێندن نوم قلق غضب دراسة reminder بیرهێنانەوە تذكير')

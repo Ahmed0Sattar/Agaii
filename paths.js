@@ -1,4 +1,5 @@
 (()=>{
+const dg=v=>document.documentElement.lang==='en'?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const langs=['ckb','ar','en'],key='agaii.paths.v1',$=id=>document.getElementById(id);
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
 const t=s=>s.split('|')[i];
@@ -51,7 +52,7 @@ function render(){
  const simLink=document.getElementById('simLink')||document.createElement('a');simLink.id='simLink';simLink.className='source';simLink.style.cssText='display:inline-flex;margin-inline-end:16px;min-height:44px;align-items:center';simLink.href='conversations.html?lang='+langs[i];simLink.textContent=['ڕاهێنانی گفتوگۆ','تدريب على الحوار','Conversation practice'][['ckb','ar','en'].indexOf(langs[i])];$('well').before(simLink);
 $('intro').textContent=t('ئامانجێک هەڵبژێرە. ئەگەر هەڵەت کرد بە نموونەیەکی تر ڕاهێنان دەکەیت.|اختر هدفاً. عند الخطأ ستتدرّب على مثال آخر.|Choose a goal. If you miss a question, you’ll get another example to try.');
  $('paths').replaceChildren();lesson.replaceChildren();summary.replaceChildren();
- groups.forEach((g,j)=>{let b=node($('paths'),'button',t(g),()=>choose(j));b.setAttribute('aria-pressed',j===group);if(window.topicArt)b.prepend(window.topicArt(cards[j*N][0]));node(b,'bdi',count(j)+' / '+N)});
+ groups.forEach((g,j)=>{let b=node($('paths'),'button',t(g),()=>choose(j));b.setAttribute('aria-pressed',j===group);if(window.topicArt)b.prepend(window.topicArt(cards[j*N][0]));node(b,'bdi',dg(count(j))+' / '+dg(N))});
  const label=t(groups[group]),bar=node(lesson,'progress','');bar.max=N;bar.value=count(group);bar.setAttribute('aria-label',label);
  if(active<0){
  node(lesson,'h2','✓ '+label);
@@ -74,7 +75,7 @@ $('intro').textContent=t('ئامانجێک هەڵبژێرە. ئەگەر هەڵە
  const read=node(lesson,'a',t('بابەتەکە بخوێنەوە|اقرأ عن الموضوع|Read the guide')+' ↗');read.href=langs[i]+'-'+c[0]+'.html';read.target='_blank';read.rel='noopener noreferrer'
  }
  node(summary,'h2',t('پێشکەوتنی ڕاهێنان|تقدّم التمارين|Practice progress'));
- node(summary,'div',t('تەواوکراو|مكتمل|Completed')+' '+state.filter(x=>x>=2).length+' / '+cards.length+' · '+t('بۆ پێداچوونەوە|للمراجعة|To review')+' '+state.filter(x=>x===1).length+' · '+t('دوای پێداچوونەوە|أُنجز بعد المراجعة|Completed after review')+' '+state.filter(x=>x===3).length);
+ node(summary,'div',t('تەواوکراو|مكتمل|Completed')+' '+dg(state.filter(x=>x>=2).length)+' / '+dg(cards.length)+' · '+t('بۆ پێداچوونەوە|للمراجعة|To review')+' '+dg(state.filter(x=>x===1).length)+' · '+t('دوای پێداچوونەوە|أُنجز بعد المراجعة|Completed after review')+' '+dg(state.filter(x=>x===3).length));
  node(summary,'p',t('ئەمە تەنها ڕاهێنانە، هەڵسەنگاندنی دەروونی نییە. ئەگەر پاشەکەوت بکەیت هەرکەسێک ئەم وێبگەڕە بەکاربهێنێت دەیبینێت.|هذا تدريب فقط وليس تقييماً نفسياً. إذا حفظت التقدّم يمكن لأي شخص يستخدم المتصفح رؤيته.|This tracks practice only. It is not a mental health assessment. Saved progress is visible to anyone using this browser.'));
  node(summary,'button',save?t('سڕینەوەی پاشەکەوت|إزالة الحفظ|Remove saved copy'):t('لە وێبگەڕ پاشەکەوت بکە|حفظ في المتصفح|Save in this browser'),()=>{save=!save;if(!persist())save=!save;render()});
  node(summary,'button',t('دەستپێکردنەوەی ئەم ڕێگایە|إعادة هذا المسار|Restart this path'),()=>{if(confirm(t('پێشکەوتنی ئەم ڕێگایە بسڕیتەوە؟|مسح تقدّم هذا المسار؟|Clear progress for this path?'))){state.fill(0,group*N,group*N+N);choose(group)}})

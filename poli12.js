@@ -5,14 +5,9 @@ const DATE_KEY='agaii.poli12.date.v1';
 const langIdx=()=>{const i=['ckb','ar','en'].indexOf((root.lang||'ckb').toLowerCase());return i<0?0:i};
 const t=s=>s.split('|')[langIdx()];
 
-function defaultExamDate(){
-  const now=new Date();
-  let y=now.getFullYear();
-  if(now.getMonth()>5||(now.getMonth()===5&&now.getDate()>20))y++;
-  return y+'-06-01';
-}
-
-let examDate=defaultExamDate();
+// No date is guessed: the ministry sets it, and the visitor enters it.
+const num=v=>langIdx()===2?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+let examDate='';
 try{
   const saved=localStorage.getItem(DATE_KEY);
   if(saved&&/^\d{4}-\d{2}-\d{2}$/.test(saved))examDate=saved;
@@ -20,8 +15,8 @@ try{
 let activeTab=0; // 0 = Student Survival, 1 = Parents Guide
 
 const studentTips=[
-  ['خەو بەشێکە لە خوێندن|النوم جزء من المذاكرة|Sleep locks in memory','مێشک لە کاتی خەودا زانیارییەکان دەباتە یادەوەریی درێژخایەن. ٧ کاتژمێر خەو لە شەونخوونیی بێسەرنج زۆر کاریگەرترە.|الدماغ يثبّت المعلومات أثناء النوم. ٧ ساعات نوم أفيد بكثير من السهر المرهق.|Your brain consolidates facts during deep sleep. 7 hours of sleep beats an exhausted all-nighter.'],
-  ['خۆت بە کاتژمێری هاوڕێکەت مەپێوە|لا تقارن ساعاتك بغيرك|Stop comparing study hours','٤ کاتژمێر خوێندنی چالاک (بە داخستنی کتێب) لە ١٠ کاتژمێر سەیرکردنی پەڕە بە ماندوویی باشترە.|٤ ساعات تركيز حقيقي أفضل من ١٠ ساعات قراءة مشتتة.|4 hours of active recall beats 10 hours of tired rereading.'],
+  ['خەو بەشێکە لە خوێندن|النوم جزء من الدراسة|Sleep is part of studying','مێشک لە کاتی خەودا ئەوەی خوێندووتە جێگیر دەکات. هەرزەکار ٨ بۆ ١٠ کاتژمێر خەوی پێویستە.|الدماغ يثبّت أثناء النوم ما درسته. المراهق يحتاج ٨ إلى ١٠ ساعات نوم.|While you sleep, your brain settles what you studied. Teenagers need 8 to 10 hours.'],
+  ['خۆت بە کاتژمێری هاوڕێکەت مەپێوە|لا تقس نفسك بساعات صديقك|Don’t count your friend’s hours','چۆنیەتیی خوێندن لە ژمارەی کاتژمێر گرنگترە. کتێبەکە دابخە و خۆت تاقی بکەرەوە.|طريقة الدراسة أهم من عدد الساعات. أغلق الكتاب واختبر نفسك.|How you study matters more than how long. Close the book and test yourself.'],
   ['یاسای ٥ خولەک بۆ دەستپێکردن|قاعدة ٥ دقائق للبدء|The 5-minute start rule','کاتێک هەست بە قورسی و ترس دەکەیت، مەڵێ «هەموو بەشەکە دەخوێنم» — بڵێ «تەنها ٥ خولەک و یەک پرسیار».|عندما تشعر بالتثاقل لا تقل «سأنهي الفصل» — قل «٥ دقائق وسؤال واحد فقط».|When overwhelmed, don’t aim for a whole chapter — commit to just 5 minutes and 1 question.'],
   ['بەهای تۆ = نمرەی پۆلی ١٢ نییە|قيمتك ليست درجتك|Your worth ≠ your exam score','پۆلی ١٢ قۆناغێکی گرنگە، بەڵام تاکە ڕێگای سەرکەوتن نییە لە ژیاندا. مرۆڤایەتی و تەندروستیت لەپێش هەموو شتێکە.|الصف ١٢ محطة مهمة لكنها ليست الطريق الوحيد للنجاح. صحتك النفسية أهم من أي رقم.|Poli 12 matters, but it is never the only path to a good life. Your health always comes first.']
 ];
@@ -52,8 +47,8 @@ function render(){
     anchor.before(box);
   }
   const left=daysLeft();
-  const badgeText=left>0
-    ? left+' '+t('ڕۆژ ماوە بۆ وزاری|يوماً للامتحان الوزاري|days to exams')
+  const badgeText=!examDate?'':left>0
+    ? num(left)+' '+t('ڕۆژ ماوە بۆ یەکەم تاقیکردنەوە|يوماً لأول امتحان|days to the first exam')
     : left===0
       ? t('ئەمڕۆ ڕۆژی تاقیکردنەوەیە — سەرکەوتوو بیت!|اليوم يوم الامتحان — بالتوفيق!|Exam day — you’ve got this!')
       : t('بەرواری تاقیکردنەوەی داهاتووت دیاری بکە|حدّد تاريخ امتحانك القادم|Set your next exam date');
@@ -65,14 +60,13 @@ function render(){
 
   box.innerHTML=
     '<div class="p12-head">'+
-      '<h2>🎓 '+t('پشتگیریی پۆلی ١٢ و دایک و باوکان|دعم الصف ١٢ والأهالي|Poli 12 & Parents Survival Suite')+'</h2>'+
-      '<span class="p12-badge">⏳ '+badgeText+'</span>'+
+      '<h2>'+t('پۆلی ١٢ و دایک و باوک|الصف ١٢ والأهل|Grade 12 and parents')+'</h2>'+
+      (badgeText?'<span class="p12-badge">⏳ '+badgeText+'</span>':'')+
     '</div>'+
-    '<p class="p12-sub">'+t('ئامرازی تایبەت بۆ خوێندکارانی پۆلی ١٢ و زانکۆ لە کوردستان — لەگەڵ ڕێبەری هاوبەشکردن بۆ دایک و باوکان.|أدوات عملية لطلبة الصف ١٢ والجامعة مع دليل قابل للمشاركة للأهالي.|Dedicated mental survival tools for Poli 12 & university students — plus a shareable Parents’ Guide.')+'</p>'+
     '<div class="p12-bar">'+
       '<label>'+t('بەرواری یەکەم تاقیکردنەوە|تاريخ أول امتحان|First exam date')+': <input type="date" id="p12Date" value="'+examDate+'"></label>'+
-      '<button type="button" class="p12-btn go" id="p12Calm">🫁 '+t('ئارامبوونەوەی ٣ خولەک پێش تاقیکردنەوە|تهدئة ٣ دقائق قبل الامتحان|3-Min Pre-Exam Reset')+'</button>'+
-      '<a class="p12-btn" href="'+['media.html','ar-media.html','en-media.html'][langIdx()]+'#relax">🎧 '+t('دەنگی قاوەیی بۆ سەرنج|ضوضاء بنية للتركيز|Focus Brown Noise')+'</a>'+
+      '<button type="button" class="p12-btn go" id="p12Calm">'+t('پێش تاقیکردنەوە هێمن ببەرەوە|اهدأ قبل الامتحان|Calm down before an exam')+'</button>'+
+      '<a class="p12-btn" href="'+['media.html','ar-media.html','en-media.html'][langIdx()]+'#relax">🎧 '+t('دەنگی ئارام|أصوات هادئة|Calm sounds')+'</a>'+
     '</div>'+
     '<div class="p12-tabs" role="tablist">'+
       '<button type="button" class="p12-tab" role="tab" aria-selected="'+(activeTab===0)+'" data-t="0">'+t('بۆ خوێندکار (پۆلی ١٢)|للطالب (الصف ١٢)|For Students (Poli 12)')+'</button>'+
