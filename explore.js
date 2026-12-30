@@ -172,7 +172,7 @@ const topicNames={
  "autism": "ئۆتیزم لە منداڵاندا|التوحّد|Autism",
  "mutism": "بێدەنگی لە دۆخی دیاریکراودا|الصمت الانتقائي|Selective mutism",
  "separation": "نیگەرانیی جیابوونەوە|قلق الانفصال|Separation anxiety",
- "dyslexia": "دیسلێکسیا لە گەورەساڵاندا|عسر القراءة|Dyslexia",
+ "dyslexia": "دیسلێکسیا|عسر القراءة|Dyslexia",
  "tics": "تیکەکان|العرّات|Tics",
  "anorexia": "ئەنۆرێکسیا|القهم العصبي|Anorexia nervosa",
  "bulimia": "بولیمیا|النهام العصبي|Bulimia nervosa",

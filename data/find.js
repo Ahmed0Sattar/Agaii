@@ -239,7 +239,7 @@ window.FIND={need:[
 ["a","autism","ئۆتیزم لە منداڵاندا|التوحّد|Autism",""],
 ["a","mutism","بێدەنگی لە دۆخی دیاریکراودا|الصمت الانتقائي|Selective mutism",""],
 ["a","separation","نیگەرانیی جیابوونەوە|قلق الانفصال|Separation anxiety",""],
-["a","dyslexia","دیسلێکسیا لە گەورەساڵاندا|عسر القراءة|Dyslexia",""],
+["a","dyslexia","دیسلێکسیا|عسر القراءة|Dyslexia",""],
 ["a","tics","تیکەکان|العرّات|Tics",""],
 ["a","anorexia","ئەنۆرێکسیا|القهم العصبي|Anorexia nervosa",""],
 ["a","bulimia","بولیمیا|النهام العصبي|Bulimia nervosa",""],

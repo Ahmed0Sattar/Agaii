@@ -195,7 +195,7 @@ if(i)q('#support .hubLinks a[href="#doctors"]')?.remove();
    ['پێش دەستنیشانکردن|قبل التشخيص|Before making a diagnosis',
     'ڕاستەوخۆ لە بیرو نیازی خۆکوشتن بپرسە. ئەڵقەکانی پێشوو، کاریگەری لەسەر ژیان، دۆخی جەستەیی، دەرمان و بەکارهێنانی ماددەکان هەڵبسەنگێنە.|اسأل مباشرة عن أفكار الانتحار والنية. راجع النوبات السابقة والأداء اليومي والصحة الجسدية والأدوية وتعاطي المواد.|Ask directly about suicidal thoughts and intent. Review prior episodes, daily functioning, physical health, medicines and substance use.',
     'کام مێژوو ڕەنگە دەستنیشانکردن بگۆڕێت؟|ما التاريخ الذي قد يغيّر التشخيص التفريقي؟|Which history could change the differential?',
-    'لە ماوەکانی پێشووی بەرزبوونەوەی نائاساییی مەزاج و زیادبوونی چالاکی بپرسە. ئەمە هۆکارێکە بۆ هەڵسەنگاندنی نەخۆشیی دوو جەمسەری، بە تەنها بەڵگەی دەستنیشانکردن نییە.|استكشف فترات سابقة من ارتفاع المزاج غير المعتاد وزيادة النشاط. تستدعي تقييماً للاضطراب ثنائي القطب ولا تؤكد التشخيص وحدها.|Explore earlier periods of unusually elevated mood and increased activity. These warrant assessment for bipolar disorder and do not establish it on their own.']
+    'لە ماوەکانی پێشووی بەرزبوونەوەی نائاساییی مەزاج و زیادبوونی چالاکی بپرسە. ئەمە هۆکارێکە بۆ هەڵسەنگاندنی نەخۆشیی دووجەمسەری، بە تەنها بەڵگەی دەستنیشانکردن نییە.|استكشف فترات سابقة من ارتفاع المزاج غير المعتاد وزيادة النشاط. تستدعي تقييماً للاضطراب ثنائي القطب ولا تؤكد التشخيص وحدها.|Explore earlier periods of unusually elevated mood and increased activity. These warrant assessment for bipolar disorder and do not establish it on their own.']
   ];
   const topic41=t('خەمۆکی|الاكتئاب|Depression');
   const feature=make('button','case41 wrap');
