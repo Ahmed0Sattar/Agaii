@@ -249,7 +249,7 @@ window.FIND={need:[
 ["a","smoking","ئارەزووی جگەرە|الإقلاع عن التدخين|Quitting smoking",""],
 ["a","memory","کێشەی بیرەوەری|مشاكل الذاكرة|Memory problems",""],
 ["a","dementia","دیمێنشیا|الخرف|Dementia",""],
-["a","cbt","چارەسەریی هزری و ڕەفتاری|العلاج السلوكي المعرفي|Cognitive behavioural therapy",""],
+["a","cbt","چارەسەری هزری و ڕەفتاری|العلاج السلوكي المعرفي|Cognitive behavioural therapy",""],
 ["a","antidepressants","دەرمانە دژەخەمۆکییەکان|مضادّات الاكتئاب|Antidepressants",""],
 ["a","family","کێشەی خێزان و خەزووران|مشاكل العائلة وأهل الزوج|Family and in-law problems",""],
 ["a","money","نیگەرانیی پارە|القلق بسبب المال|Money worries",""],

@@ -182,7 +182,7 @@ const topicNames={
  "smoking": "ئارەزووی جگەرە|الإقلاع عن التدخين|Quitting smoking",
  "memory": "کێشەی بیرەوەری|مشاكل الذاكرة|Memory problems",
  "dementia": "دیمێنشیا|الخرف|Dementia",
- "cbt": "چارەسەریی هزری و ڕەفتاری|العلاج السلوكي المعرفي|Cognitive behavioural therapy",
+ "cbt": "چارەسەری هزری و ڕەفتاری|العلاج السلوكي المعرفي|Cognitive behavioural therapy",
  "antidepressants": "دەرمانە دژەخەمۆکییەکان|مضادّات الاكتئاب|Antidepressants"
 };
 function fold(value){
