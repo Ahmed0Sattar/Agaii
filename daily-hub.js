@@ -32,8 +32,7 @@ const CHALLENGES=[
   {href:page('arena')+'#zen3d',name:'تۆپی هاوسەنگی · 3D|كرة التوازن · 3D|Labyrinth · 3D',sub:'١٠ تەختە، بێ کاتژمێر|عشرة ألواح بلا مؤقّت|Ten boards, no timer'},
   {href:page('bazaar'),name:'ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D',sub:'لیست، کار، ناو و سەرنج لە بازاڕدا|قائمة ومهام وأسماء وتركيز في السوق|Lists, errands, names and focus in a 3D bazaar'},
   {href:page('palace'),name:'کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|3D Memory Palace',sub:'١٠ ژوور و ١٠٠ وێستگە بۆ بیرەوەری|١٠ غرف و١٠٠ محطة للذاكرة|10 rooms, 100 stations in 3D'},
-  {href:page('focuslab'),name:'تاقیگەی مێشک|مختبر العقل|Mind Lab',sub:'٣ ڕاهێنانی پێشکەوتووی سەرنج|٣ ألعاب نفسية متقدمة|3 advanced focus & switching drills'},
-  {href:page('arcade'),name:'پەیوەندیی مێشکی ئەمڕۆ|لغز الروابط اليومي|Daily Mind Connections',sub:'مەتەڵێکی نوێ هەموو بەیانییەک|لغز جديد كل صباح|A fresh puzzle every morning'}
+  {href:page('arcade'),name:'مەتەڵی وشە|لغز الكلمات|Word puzzle',sub:'چوار گرووپی چوار وشەیی بدۆزەرەوە|اعثر على أربع مجموعات من أربع كلمات|Find four groups of four words'}
 ];
 
 // Rotating daily Visual Video Podcast picks (all 18 all-topic episodes)
@@ -254,8 +253,8 @@ function render(){
   // 1-Tap Daily Highlights Strip (Daily Psych News · 5 Daily Cards · Daily 3D Seed · Night Sanctuary)
   const quick=document.createElement('div');quick.className='dhQuick';
   [
-    {href:page('news'),text:'📰 '+t('هەواڵی ڕۆژانەی دەروونناسی|أخبار الطب النفسي اليومية|Daily Psych & Psychiatry News'),cls:''},
-    {href:page('cards'),text:'✨ '+t('٥ کارتی ئەمڕۆ (ستۆری)|٥ بطاقات لليوم (ستوري)|5 Daily Cards (Story PNG)'),cls:''},
+    {href:page('news'),text:'💡 '+t('زانست بە کورتی|العلم باختصار|Science in short'),cls:''},
+    {href:page('cards'),text:'✨ '+t('٥ کارتی ئەمڕۆ|٥ بطاقات اليوم|Today’s 5 cards'),cls:''},
     {href:page('arena')+'#daily',text:'📅 '+t('تەحەدای 3Dی ئەمڕۆ لەگەڵ هاوڕێ|تحدّي 3D اليومي مع صديق|Daily 3D Friend Challenge'),cls:''},
     {href:page('night'),text:'🌙 '+t('پەناگەی شەو (خەو)|ملاذ الليل (النوم)|Night Sanctuary'),cls:'nightPill'}
   ].forEach(item=>{

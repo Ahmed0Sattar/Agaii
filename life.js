@@ -1,5 +1,6 @@
 (()=>{
 'use strict';
+const dg=v=>i===2?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const langs=['ckb','ar','en'],params=new URLSearchParams(location.search);
 const i=Math.max(0,langs.indexOf(params.get('lang'))),lang=langs[i],t=s=>s.split('|')[i];
 const $=id=>document.getElementById(id),stage=$('stage');
@@ -20,9 +21,9 @@ function render(focus=true){
  langs.forEach((l,j)=>{if(j!==i){const a=node('a',['کوردی','عربي','EN'][j]);a.href=url(l);$('languages').append(a)}});
  const s=lifeStories[story].map(t),row=node('div','','row'),pick=node('select','');
  pick.setAttribute('aria-label',t('چیرۆک|قصة|Story'));
- lifeStories.forEach((r,j)=>{const o=node('option',(j+1)+' · '+t(r[0])+(j===daily?t(' · ئەمڕۆ| · اليوم| · Today'):''));o.selected=j===story;pick.append(o)});
+ lifeStories.forEach((r,j)=>{const o=node('option',dg(j+1)+' · '+t(r[0])+(j===daily?t(' · ئەمڕۆ| · اليوم| · Today'):''));o.selected=j===story;pick.append(o)});
  pick.onchange=()=>start(pick.selectedIndex);
- row.append(pick,node('span',t('کۆتایی|نهايات|Endings')+' '+tried[story].size+'/4'));stage.append(row);
+ row.append(pick,node('span',t('کۆتایی|نهايات|Endings')+' '+dg(tried[story].size)+' / '+dg(4)));stage.append(row);
  const finished=second!==null,base=2+6*first;
  const heading=node('h2',finished?t('چی ڕوویدا؟|شنو صار؟|What happened?'):first===null?t('١ · چی دەڵێیت؟|١ · شتگول؟|1 · What do you say?'):t('٢ · ئێستا چی؟|٢ · وهسه؟|2 · What now?'));
  heading.tabIndex=-1;stage.append(heading,node('p',s[1],'scene'));

@@ -1,4 +1,5 @@
 (()=>{
+const dg=v=>document.documentElement.lang==='en'?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const data=`1 say ignoring messages ignored ghosting reply texting تجاهل الرسائل پشتگوێ
 بۆچی نامەکەم دەخوێنێتەوە و وەڵام ناداتەوە؟|لماذا يقرأ رسالتي ولا يرد؟|Why do they read my message and leave me on seen?
 لەوانەیە لە وانەدا بێت، یان نەزانێت چی بڵێت. بینینی نامەکە مەبەستەکەی ڕوون ناکاتەوە.|ربما فتحها أثناء المحاضرة أو لم يعرف كيف يرد. علامة القراءة وحدها لا تكشف النية.|They might have opened it during a lecture or be unsure how to reply. A read receipt can’t tell you their intent.
@@ -135,7 +136,7 @@ function show(){
  add(d,'summary',t(q));add(d,'b',t('ڕوونکردنەوەیەکی ئەگەری|تفسير محتمل|One possibility'));add(d,'p',t(why));
  add(d,'b',t('تاقی بکەرەوە|جرّب|Try this'));add(d,'p',t(act));add(d,'a',t(tools[path])).href=(path==='day'?'daily':path)+'.html?lang='+langs[i]+(path==='day'?'#myday':'')
  });
- $('count').textContent=n+' / '+data.length+' · '+t(cats[filter]);
+ $('count').textContent=dg(n)+' / '+dg(data.length)+' · '+t(cats[filter]);
  if(!n){add(box,'p',t('وشەیەکی تر تاقی بکەرەوە.|جرّب كلمة أخرى.|Try a shorter search or another topic.'));add(box,'button',t('هەموو پیشان بدە|عرض الكل|Show all')).onclick=()=>{filter=0;$('search').value='';render();$('search').focus()}}
 }
 const opened=new Set();

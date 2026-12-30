@@ -53,3 +53,6 @@ html.has53{scroll-padding-top:calc(52px + var(--head,0px))}
 .ask55 form,.ask55 form:focus-within{border:0;outline:0;box-shadow:none;border-radius:0;max-width:none;width:auto}
 /* Space the old header used to give */
 @media screen{.has53 body>main:not(:has(>.utility)):not(:has(.intro)){padding-top:16px}}
+
+.allgames56{display:flex;align-items:center;justify-content:center;min-height:48px;margin:18px auto 26px;max-width:340px;padding:6px 18px;border-radius:24px;border:1px solid var(--line,#cfe0dc);background:var(--paper,var(--white,#fff));color:var(--ink,#123b3a);font-weight:700;text-decoration:none}
+:is(h1,h2,h3)[tabindex="-1"]:focus{outline:none!important}

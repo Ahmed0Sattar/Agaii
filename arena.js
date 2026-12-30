@@ -303,17 +303,6 @@ function render(){
   $('keepHint').textContent=t('ئەگەر هەڵبژاردنەکە ناچالاک بێت، هیچ شتێک پاشەکەوت ناکرێت.|إذا كان الخيار غير مفعّل فلن يُحفظ شيء على الجهاز.|Nothing is stored locally unless you turn this on.');
   $('arenaKeep').checked=keep;
 
-  const langQ='?lang='+langs[i];
-  const links=[
-    ['lnkBazaar','bazaar.html'+langQ,'ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','لیست، کار، ناو و سەرنج لە بازاڕدا|قائمة ومهام وأسماء وتركيز في السوق|Lists, errands, names and focus in a 3D bazaar'],
-    ['lnkPalace','palace.html'+langQ,'کۆشکی بیرەوەری (3D)|قصر الذاكرة (3D)|3D Memory Palace','١٠٠ وێستگەی سێ ڕەهەندی|١٠٠ محطة ثلاثية الأبعاد|100 interactive loci'],
-    ['lnkBrain','lab.html'+langQ+'#brain','مێشکی 3D و تاقیگە|دماغ 3D والمختبر|3D Brain & Lab','هەڵەی بینین و بڕیاردان|خدع بصرية وقرارات|Illusions & framing'],
-    ['lnkArcade','arcade.html'+langQ,'یاریگەی مێشک|ساحة العقل|Mind Arcade','مەتەڵی ڕۆژانە و CBT|لغز يومي وCBT|Daily puzzle & CBT'],
-    ['lnkGym','gym.html'+langQ,'ڕاهێنگەی بیرەوەری|تدريب الذاكرة|Memory Gym','٨ تەکنیکی زانستی|٨ تقنيات علمية|8 training drills']
-  ];
-  links.forEach(([elId,href,b,sm])=>{
-    const el=$(elId);el.href=href;el.querySelector('b').textContent=t(b);el.querySelector('small').textContent=t(sm);
-  });
 
   renderBest();
   renderPad();

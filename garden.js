@@ -3,6 +3,7 @@
 const root=document.documentElement;
 const langIdx=()=>{const i=['ckb','ar','en'].indexOf((root.lang||'ckb').toLowerCase());return i<0?0:i};
 const t=s=>s.split('|')[langIdx()];
+const num=v=>langIdx()===2?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
 
 function readJSON(k,fallback){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??fallback}catch{return fallback}}
@@ -128,7 +129,7 @@ function openDoctorReport(){
 }
 
 function mountGarden(){
-  const host=document.getElementById('myday')||document.getElementById('report');
+  const host=document.getElementById('report');
   if(!host)return;
   let box=document.getElementById('agaiiGarden');
   if(!box){
@@ -150,7 +151,7 @@ function mountGarden(){
     cells.push('<span class="gdn-cell'+lvl+(k===td?' today':'')+'" title="'+dStr+': '+v+'"></span>');
   }
   const {svg,stageName}=oakSvg(totalDays);
-  const isWeekly=location.pathname.endsWith('weekly.html');
+  const isWeekly=true;
 
   box.innerHTML=
     '<div class="gdn-grid">'+
@@ -159,19 +160,18 @@ function mountGarden(){
         '<span class="gdn-stage">🌿 '+t(stageName)+'</span>'+
         '<h3>'+t('دارستانی ئاگایی · بەڕووی تۆ|بستان ئاگایی · شجرة البلوط|Your Agaii Oak Tree')+'</h3>'+
         '<p class="gdn-sub">'+
-          t('کۆی ڕۆژە ئاگادارەکانت|إجمالي أيام اهتمامك بنفسك|Total mindful days')+': <b>'+totalDays+'</b> · '+
-          t('لە ٢٨ ڕۆژی ڕابردوودا|في آخر ٢٨ يوماً|In the last 28 days')+': <b>'+last28+' / 28</b>. '+
+          t('کۆی ڕۆژە ئاگادارەکانت|إجمالي أيام اهتمامك بنفسك|Total mindful days')+': <b>'+num(totalDays)+'</b> · '+
+          t('لە ٢٨ ڕۆژی ڕابردوودا|في آخر ٢٨ يوماً|In the last 28 days')+': <b>'+num(last28)+' / '+num(28)+'</b>. '+
           t('ئەگەر ڕۆژێکت لەدەست چوو، دارەکەت هەرگیز وشک نابێت — تەنها چاوەڕێی گەڕانەوەت دەکات.|إن فاتك يوم لن تذبل شجرتك أبداً — إنها تنتظر عودتك بهدوء.|Missing a day never harms your tree — it simply waits peacefully for you.')+
         '</p>'+
       '</div>'+
     '</div>'+
     '<div class="gdn-heat-head">'+
       '<span>'+t('نەخشەی ٢٨ ڕۆژی ڕابردوو|خريطة آخر ٢٨ يوماً|Last 28 days heatmap')+'</span>'+
-      '<span>'+last28+' / 28</span>'+
+      '<span>'+num(last28)+' / '+num(28)+'</span>'+
     '</div>'+
     '<div class="gdn-heat" aria-label="'+t('نەخشەی ٢٨ ڕۆژ|خريطة ٢٨ يوماً|28-day activity heatmap')+'">'+cells.join('')+'</div>'+
     '<div class="gdn-actions">'+
-      '<a class="gdn-btn" href="arcade.html?lang='+root.lang+'">🧩 '+t('یاریگەی مێشک|ساحة العقل|Mind Arcade')+'</a>'+
       (isWeekly?'<button type="button" class="gdn-btn go" id="gdnDocBtn">🖨 '+t('پوختەی PDF بۆ دیداری پزیشک|ملخص PDF لزيارة الطبيب|Printable Doctor Visit Summary')+'</button>':'<a class="gdn-btn" href="weekly.html?lang='+root.lang+'">📊 '+t('هەفتەکەم و پوختەی پزیشک|أسبوعي وملخص الطبيب|Weekly Mirror & Doctor Summary')+'</a>')+
     '</div>';
 

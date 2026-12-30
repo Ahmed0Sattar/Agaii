@@ -3,10 +3,9 @@
 // Zero external dependencies (Node 20+ native fetch).
 // Fetches freshly published peer-reviewed psychiatry & psychology research from Europe PMC
 // and the NIMH news feed. Press-release sites are left out: their headlines often promise cures.
-// classifies by specialty & evidence tier, and merges into news-feed.json.
+// The page shows titles, journals and dates only. The kind of study is used for sorting, never shown as a grade.
 
-import { readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -156,13 +155,6 @@ async function fetchRss(url, sourceLabel, defaultTier) {
 }
 
 async function main() {
-  let existing = { updatedAt: '', sources: [], items: [] };
-  if (existsSync(OUT_FILE)) {
-    try {
-      existing = JSON.parse(await readFile(OUT_FILE, 'utf8'));
-    } catch {}
-  }
-
   const results = await Promise.allSettled([
     fetchEuropePMC(),
     fetchRss('https://www.nimh.nih.gov/site-info/index-rss.xml', 'NIMH · NIH Mental Health', 2)
@@ -189,30 +181,13 @@ async function main() {
     return;
   }
 
-  // Preserve curated trilingual flagship items (live !== true) while rotating fresh live studies on top
-  const curated = (existing.items || []).filter(it => !it.live);
+  // Titles only. The strongest kinds of study first (reviews, then trials), then the newest.
   const seen = new Set();
-  const merged = [];
-
-  for (const it of [...fresh, ...curated]) {
-    const key = (it.title?.en || it.id || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 64);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    merged.push(it);
-  }
-
-  // Sort newest first, keeping up to 36 items
-  // Agaii's own stories in three languages stay first; at most 14 journal headlines follow, strongest evidence first
-  const own = merged.filter(it => !it.live);
-  const live = merged.filter(it => it.live).sort((a, b) => a.tier - b.tier || b.date.localeCompare(a.date)).slice(0, 14);
-  const payload = {
-    updatedAt: new Date().toISOString(),
-    sources: activeSources,
-    items: [...own, ...live]
-  };
-
-  await writeFile(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`Updated news-feed.json with ${payload.items.length} items (${fresh.length} fresh).`);
+  const items = fresh.sort((a, b) => a.tier - b.tier || b.date.localeCompare(a.date))
+    .filter(it => { const k = it.title.en.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 64); return k && !seen.has(k) && seen.add(k); })
+    .slice(0, 14).map(it => ({ date: it.date, journal: it.source, title: it.title.en, url: it.url }));
+  await writeFile(OUT_FILE, JSON.stringify({ updatedAt: new Date().toISOString(), items }, null, 2) + '\n', 'utf8');
+  console.log(`Updated news-feed.json with ${items.length} papers.`);
 }
 
 main().catch(err => {

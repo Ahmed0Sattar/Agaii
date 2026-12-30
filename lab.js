@@ -8,7 +8,7 @@ el('return').href=el('back').href=home;el('return').textContent=t('گەڕانە�
 el('heading').textContent=document.title=t('تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab');
 el('notice').textContent=t('بۆ فێربوونە. دەستنیشانکردنی نەخۆشی یان پێوانەی زیرەکی نییە. ئەنجامەکان پاشەکەوت ناکرێن.|للتعلّم فقط. لا يشخّص الأمراض ولا يقيس الذكاء. لا تُحفظ النتائج.|For learning only. These activities don’t diagnose conditions or measure intelligence. Results aren’t saved.');
 const ids=['brain','vision','choice'],names=['مێشک|الدماغ|Brain','هەڵەی بینین|خدع بصرية|Illusions','بڕیاردان|القرارات|Decisions'];
-el('tabs').innerHTML=ids.map((id,i)=>'<a href="#'+id+'">'+t(names[i])+'</a>').join('')+'<a href="arena.html?lang='+root.lang+'">'+t('یاریگەی 3D|ألعاب 3D|3D Mind Arena')+'</a><a href="palace.html?lang='+root.lang+'">'+t('کۆشکی 3D|قصر الذاكرة|3D Palace')+'</a>';
+el('tabs').innerHTML=ids.map((id,i)=>'<a href="#'+id+'">'+t(names[i])+'</a>').join('');
 const btn=(s,fn,parent,cl='')=>{let b=document.createElement('button');b.textContent=s;b.className=cl;b.onclick=fn;parent.append(b);return b};
 const source=(url,label)=>'<a class="source" target="_blank" rel="noreferrer" href="'+url+'">'+label+' ↗</a>';
 const again=t('دووبارە|إعادة|Try again'),next=t('دواتر|التالي|Next'),start=t('دەست پێ بکە|ابدأ|Start');

@@ -9,7 +9,7 @@ for(const f of fs.readdirSync(new URL('data/',root)).filter(x=>x.endsWith('.js')
  for(const x of window.MOD?.items||[]){if(!/^[a-z0-9-]+$/.test(x.id)||ids.has(x.id))fail(f,'id',x.id);ids.add(x.id)}
  for(const k in window.GUIDE?.t||{}){if(!fs.existsSync(new URL(k+'.html',root)))fail(f,'guide for a missing page',k);if(!window.GUIDE.groups.some(g=>g[0]===window.GUIDE.t[k][0]))fail(f,'group',k)}
  for(const [,l] of window.GUIDE?.who||[])for(const k of l)if(!window.GUIDE.t[k])fail(f,'who',k);
- if(window.GUIDE)for(const h of fs.readdirSync(root).filter(x=>x.endsWith('.html')&&!/^(ckb|ar|en)-/.test(x)))if(!window.GUIDE.t[h.slice(0,-5)]&&!['index','ar','en','404','card','founder','stats','guide'].includes(h.slice(0,-5)))fail(f,'no guide for',h);
+ if(window.GUIDE)for(const h of fs.readdirSync(root).filter(x=>x.endsWith('.html')&&!/^(ckb|ar|en)-/.test(x)))if(!window.GUIDE.t[h.slice(0,-5)]&&!['index','ar','en','404','card','founder','stats','guide','focuslab'].includes(h.slice(0,-5)))fail(f,'no guide for',h);
  console.log(f,window.MOD?.items?.length??'');
 }
 console.log(bad?bad+' problems':'All module texts are complete.');process.exit(bad?1:0);

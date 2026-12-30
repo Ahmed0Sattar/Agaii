@@ -2,6 +2,7 @@
 // Everything stays in this browser, and only after the person ticks a "remember" box.
 (()=>{
 'use strict';
+const dg=v=>document.documentElement.lang==='en'?String(v):String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 const $=id=>document.getElementById(id),langs=['ckb','ar','en'],key='agaii.day.v1',habitKey='agaii.habits.v1',root=document.documentElement;
 if(!$('myday'))return;
 let i=0,tab=0,slot=-1,minutes=5,left=300,end=0,plan={},keep=false;
@@ -54,7 +55,7 @@ function clock(){
  $('clock').hidden=!!tab;
  $('target').textContent=rows(0)[slot]?.text.trim()||t('کاتی سەرنج|وقت التركيز|Focus time');
  $('length').replaceChildren();
- for(let m of [5,10,25])button($('length'),m+t(' خولەک| د| min'),()=>{if(m!==minutes){minutes=m;reset();clock();persist()}},minutes===m);
+ for(let m of [5,10,25])button($('length'),dg(m)+t(' خولەک| د| min'),()=>{if(m!==minutes){minutes=m;reset();clock();persist()}},minutes===m);
  time()
 }
 $('run').onclick=()=>{
@@ -97,7 +98,7 @@ function drawHabits(){
 function progress(){
  const a=rows(),count=a.filter(v=>v.done).length;
  const p=$('plan').querySelector('progress');p.value=count;p.setAttribute('aria-label',t('تەواوکراو|مكتمل|Completed'));
- $('stamp').textContent=(i?date(tab).toLocaleDateString(['ckb-IQ','ar-IQ','en-GB'][i],{day:'numeric',month:'short'}):String(date(tab).getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[date(tab).getMonth()])+' · '+count+' / 3 '+t('تەواوکراو|مكتمل|done')
+ $('stamp').textContent=(i?date(tab).toLocaleDateString(['ckb-IQ','ar-IQ','en-GB'][i],{day:'numeric',month:'short'}):String(date(tab).getDate()).replace(/\d/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'ی '+'کانوونی دووەم|شوبات|ئازار|نیسان|ئایار|حوزەیران|تەممووز|ئاب|ئەیلوول|تشرینی یەکەم|تشرینی دووەم|کانوونی یەکەم'.split('|')[date(tab).getMonth()])+' · '+dg(count)+' / '+dg(3)+' '+t('تەواوکراو|مكتمل|done')
 }
 function draw(note=''){
  $('message').textContent=note;$('days').replaceChildren();$('tasks').replaceChildren();

@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id),root=document.documentElement;
 const langs=['ckb','ar','en'],STORE_KEY='agaii.arcade.v1';
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
 const t=s=>s.split('|')[i];
+// Answers are shown in a random order, so the right one is never always first
+const mix=(opts,ans)=>{const o=shuffle(opts.map((_,k)=>k));return {o,opts:o.map(k=>opts[k]),ans:o.indexOf(ans)}};
 const homeUrl=()=>['./','ar.html','en.html'][i];
 const todayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)};
 
@@ -24,13 +26,17 @@ function loadStore(){
     };
   }catch{return {dailySolved:[],cbtBest:0,stroopBest:0,emoBest:0,daysPlayed:[]}}
 }
+// Saved only when the visitor ticks the box
+let keep=false;try{keep=!!localStorage.getItem(STORE_KEY)}catch{}
 let store=loadStore();
+const write=()=>{if(keep)try{localStorage.setItem(STORE_KEY,JSON.stringify(store))}catch{}};
+const d=n=>i===2?String(n):String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 function saveStore(){
   const d=todayNum();
   if(!store.daysPlayed.includes(d))store.daysPlayed.push(d);
   store.daysPlayed=store.daysPlayed.filter(x=>x>d-90);
   store.dailySolved=store.dailySolved.filter(x=>x>d-90);
-  try{localStorage.setItem(STORE_KEY,JSON.stringify(store))}catch{}
+  write();
   renderStats();
 }
 
@@ -109,7 +115,7 @@ const TRAPS=[
   },
   {
     scene:'سەیری ئینستاگرام دەکەیت و دەبینیت هاوپۆلێکی پێشووت گەشت دەکات و کارێکی نوێی هەیە. دەڵێیت: «هەمووان لە ژیاندا پێشکەوتوون، تەنها من لە شوێنی خۆم ماومەتەوە.»|تتصفح إنستغرام وترى زميلاً يسافر ويعمل بوظيفة جديدة. تقول: «الجميع يتقدمون في الحياة إلا أنا.»|Scrolling Instagram, you see an old classmate traveling with a new job. You think: “Everyone is moving ahead in life except me.”',
-    opts:['بەراوردکردنی ناڕەوا|المقارنة غير العادلة|Unfair comparison','تەڵەی خەو|فخ النوم|Sleep trap','پشووی زۆر|الراحة المفرطة|Over-resting'],
+    opts:['بەراوردکردنی ناڕەوا|المقارنة غير العادلة|Unfair comparison','خوێندنەوەی مێشک|قراءة الأفكار|Mind reading','بیرکردنەوەی ڕەش و سپی|التفكير بالكل أو لا شيء|All-or-nothing thinking'],
     ans:0,
     reframes:['من پەردەی پشتەوەی ژیانی خۆم بە باشترین وێنە هەڵبژێردراوەکانی خەڵک بەراورد دەکەم. هەر کەس کات و ڕێگای خۆی هەیە.|أنا أقارن كواليس حياتي بأفضل لقطات مختارة للآخرين. لكل إنسان توقيته ومساره.|I’m comparing my behind-the-scenes to someone else’s highlight reel. Everyone has their own timeline.','ئەگەر تا کۆتایی ساڵ وەک ئەو نەبم، واتە ژیانم شکستی هێناوە.|إن لم أصبح مثله هذا العام فحياتي فاشلة.|If I don’t match their life this year, I’ve failed.'],
     refAns:0,
@@ -118,7 +124,7 @@ const TRAPS=[
   },
   {
     scene:'هاوڕێیەکت شەو داوای یارمەتیت لێ دەکات، بەڵام تۆ زۆر ماندوویت و بەیانی کارت هەیە. دەترسیت بڵێیت نەخێر: «ئەگەر نەڵێم بەڵێ، واتە کەسێکی خۆپەرست و خراپم.»|يطلب صديقك مساعدة متأخراً وأنت منهك ولديك عمل غداً. تخشى الرفض: «إذا قلت لا فأنا شخص أناني وسيئ.»|A friend asks for a late-night favor when you’re exhausted with work tomorrow. You think: “If I say no, I’m selfish and a bad friend.”',
-    opts:['ناونانی توندی خۆت (Labeling)|إطلاق الأحكام القاسية على الذات|Harsh self-labeling','گەورەکردنی خۆشی|تضخيم السعادة|Over-optimism','بیرهێنانەوە|الاسترجاع|Recall'],
+    opts:['ناونانی توندی خۆت (Labeling)|إطلاق الأحكام القاسية على الذات|Harsh self-labeling','بەراوردکردن|المقارنة|Comparison','پاڵاوتنی خراپەکان|التصفية السلبية|Mental filter'],
     ans:0,
     reframes:['ئاگاداربوون لە وزەی خۆم خۆپەرستی نییە. دەتوانم بە ڕێزەوە بڵێم: ئەمشەو ماندووم، سبەی کاتژمێر ٤ یارمەتیت دەدەم.|الاهتمام بطاقتي ليس أنانية. أستطيع القول بلطف: أنا متعب الليلة، أساعدك غداً الرابعة.|Caring for my energy isn’t selfish. I can kindly say: “I’m worn out tonight — I can help tomorrow at 4.”','دەبێت هەمیشە بەڵێ بڵێم تەنانەت ئەگەر تەندروستیم تێک بچێت.|يجب أن أوافق دائماً حتى لو أرهقت صحتي.|I must always say yes even if it burns me out.'],
     refAns:0,
@@ -126,6 +132,8 @@ const TRAPS=[
     topic:'relations'
   }
 ];
+
+TRAPS.forEach(x=>{let m=mix(x.opts,x.ans);x.opts=m.opts;x.ans=m.ans;m=mix(x.reframes,x.refAns);x.reframes=m.opts;x.refAns=m.ans});
 
 /* ==================== 3. EMOTIONAL NUANCE WHEEL ==================== */
 const EMOTIONS=[
@@ -162,27 +170,22 @@ const EMOTIONS=[
 ];
 
 /* ==================== RENDER SHELL & TABS ==================== */
+EMOTIONS.forEach(x=>{const m=mix(x.opts,x.ans);x.opts=m.opts;x.ans=m.ans});
 let activeTab='daily',stroopTimer=null;
 const tabDefs=[
   ['daily','پەیوەندیی ئەمڕۆ|روابط اليوم|Daily Puzzle','١٦ وشە · ٤ گرووپ|١٦ كلمة · ٤ مجموعات|16 words · 4 groups'],
-  ['traps','تەڵەی بیرکردنەوە|فخاخ التفكير|Thought Traps','یاریی CBT|لعبة CBT|CBT Scenarios'],
-  ['stroop','خێرایی سترۆپ|سباق ستروب|Stroop Sprint','٣٠ چرکە سەرنج|٣٠ ثانية تركيز|30s Focus'],
-  ['emotions','چەرخی هەستەکان|عجلة المشاعر|Emotion Wheel','وردبینیی هەست|دقة المشاعر|Emotional Nuance']
+  ['traps','تەڵەی بیرکردنەوە|فخاخ التفكير|Thought Traps','کام بیر دەتخەڵەتێنێت؟|أي فكرة تخدعك؟|Which thought is fooling you?'],
+  ['stroop','ڕەنگ یان وشە|لون أم كلمة|Colour or word','ڕەنگەکە، نەک وشەکە|اللون لا الكلمة|The colour, not the word'],
+  ['emotions','ناوی هەستەکە|اسم الشعور|Name the feeling','شەرم یان تاوانباری؟|خجل أم ذنب؟|Shame or guilt?']
 ];
 
 function renderStats(){
-  const arn=$('arcArena');if(arn){arn.href='arena.html?lang='+langs[i];arn.querySelector('b').textContent=t('یاریگەی ٣ ڕەهەندیی مێشک (3D)|ألعاب العقل ثلاثية الأبعاد (3D)|3D Mind Games Arena');arn.querySelector('small').textContent=t('هەشت یاری بۆ سەرنج و بیرەوەری، لەگەڵ دۆخی هێمن|ثماني ألعاب للتركيز والذاكرة مع وضع هادئ|Eight focus and memory games, with a calm mode')}
-  const gym=$('arcGym');gym.href='gym.html?lang='+langs[i];gym.querySelector('b').textContent=t('ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym');gym.querySelector('small').textContent=t('٨ یاریی زانستی بۆ بیرەوەری و سەرنج|٨ ألعاب علمية للذاكرة والتركيز|8 science-backed memory and focus drills');
-  const baz=$('arcBazaar');if(baz){baz.href='bazaar.html?lang='+langs[i];baz.querySelector('b').textContent=t('ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D');baz.querySelector('small').textContent=t('لیست، کار، ناو و سەرنج لە بازاڕدا|قائمة ومهام وأسماء وتركيز في السوق|Lists, errands, names and focus in a 3D bazaar')}
-  const pal=$('arcPalace');pal.href='palace.html?lang='+langs[i];pal.querySelector('b').textContent=t('کۆشکی بیرەوەریی سێ ڕەهەندی|قصر الذاكرة ثلاثي الأبعاد|3D Memory Palace');pal.querySelector('small').textContent=t('١٠ ژوور · ١٠٠ وێستگە · وشە، ژمارە و وانەکانی خۆت|١٠ غرف · ١٠٠ محطة · كلمات وأرقام ودروسك|10 rooms · 100 stations · words, numbers and your lessons');
-  const d=todayNum();
-  const solvedToday=store.dailySolved.includes(d);
-  let streak=0,cur=solvedToday?d:d-1;
+  const now=todayNum(),solvedToday=store.dailySolved.includes(now);
+  let streak=0,cur=solvedToday?now:now-1;
   while(store.dailySolved.includes(cur)){streak++;cur--}
   $('arcStats').innerHTML=
-    '<span class="arc-pill">🌿 '+t('ڕۆژانی یاری|أيام اللعب|Active days')+': '+store.daysPlayed.length+'</span>'+
-    '<span class="arc-pill">🧩 '+t('پەیوەندیی ئەمڕۆ|لغز اليوم|Daily puzzle')+': '+(solvedToday?'✓':'—')+(streak>1?' ('+streak+')':'')+'</span>'+
-    (store.stroopBest?'<span class="arc-pill">⚡ '+t('باشترین سترۆپ|أفضل ستروب|Stroop best')+': '+store.stroopBest+'</span>':'');
+    '<span class="arc-pill">🧩 '+t('پەیوەندیی ئەمڕۆ|لغز اليوم|Daily puzzle')+': '+(solvedToday?'✓':'—')+(streak>1?' · '+d(streak):'')+'</span>'+
+    (store.stroopBest?'<span class="arc-pill">⚡ '+t('باشترین لە ڕەنگ یان وشە|أفضل نتيجة في لون أم كلمة|Best in Colour or word')+': '+d(store.stroopBest)+'</span>':'');
 }
 
 function renderShell(){
@@ -192,10 +195,10 @@ function renderShell(){
     b.setAttribute('aria-pressed',String(j===i));
     b.onclick=()=>{i=j;history.replaceState(null,'','?lang='+langs[i]+location.hash);renderShell()};
   });
-  $('arcTitle').textContent=t('یاریگەی مێشک|ساحة العقل|Agaii Mind Arcade');
+  $('arcTitle').textContent=t('یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games');
   document.title=$('arcTitle').textContent+' · Agaii';
   $('arcSub').textContent=t(
-    'یاریی ڕۆژانە بۆ سەرنج، تێگەیشتن لە بیرکردنەوە و ناسینی هەستەکان — بێ فشار و بە تەواوی لەسەر ئامێرەکەت.|ألعاب يومية للتركيز وفهم التفكير وتمييز المشاعر — بلا ضغط ومحفوظة على جهازك فقط.|Daily games for focus, CBT thought reframing, and emotional clarity — saved privately on your device.'
+    'چوار یاریی کورت. یەکێک هەڵبژێرە.|أربع ألعاب قصيرة. اختر واحدة.|Four short games. Choose one.'
   );
   $('arcTabs').innerHTML=tabDefs.map(([id,name,sub])=>
     '<button type="button" class="arc-tab" role="tab" data-tab="'+id+'" aria-selected="'+(activeTab===id)+'">'+
@@ -210,10 +213,8 @@ function renderShell(){
       renderShell();
     };
   });
-  $('arcFoot').innerHTML=
-    '<a class="arc-btn" href="lab.html?lang='+langs[i]+'">'+t('تاقیگەی دەروونناسی (مێشکی 3D)|مختبر علم النفس (دماغ 3D)|Psychology Lab (3D Brain)')+'</a>'+
-    '<a class="arc-btn" href="arena.html?lang='+langs[i]+'">'+t('یاریگەی ٣ ڕەهەندی (3D)|ألعاب ثلاثية الأبعاد (3D)|3D Mind Games Arena')+'</a>'+
-    '<a class="arc-btn" href="together.html?lang='+langs[i]+'">'+t('یاری دوو کەسی|لعبة ثنائية|2-Player Game')+'</a>';
+  const k=$('arcKeep');k.checked=keep;k.nextElementSibling.textContent=t('ئەنجامەکانم لەم وێبگەڕەدا بپارێزە|احفظ نتائجي في هذا المتصفح|Keep my results in this browser');
+  k.onchange=()=>{keep=k.checked;if(keep)write();else{try{localStorage.removeItem(STORE_KEY)}catch{}}renderStats()};
   renderStats();
   renderActive();
 }
@@ -227,13 +228,12 @@ function initConn(boardIdx){
   connState={boardIdx,tiles:shuffle(tiles),selected:[],solved:[],mistakes:4,history:[],msg:''};
 }
 function renderDaily(){
-  const d=todayNum();
-  if(!connState)initConn(d%BOARDS.length);
+  if(!connState)initConn(todayNum()%BOARDS.length);
   const b=BOARDS[connState.boardIdx%BOARDS.length];
   const finished=connState.solved.length===4||connState.mistakes===0;
   const stage=$('arcStage');
 
-  let html='<div class="arc-head"><h2>🧩 '+t('پەیوەندییەکانی ئەمڕۆ|روابط اليوم|Daily Mind Connections')+' · #'+(connState.boardIdx+1)+'</h2>'+
+  let html='<div class="arc-head"><h2>🧩 '+t('پەیوەندییەکانی ئەمڕۆ|روابط اليوم|Daily Mind Connections')+'</h2>'+
     '<button type="button" class="arc-btn" id="connNextBoard">'+t('تەختەیەکی تر تاقی بکەرەوە|جرّب لوحة أخرى|Try another board')+'</button></div>'+
     '<p class="arc-muted">'+t('چوار وشەی پەیوەندیدار هەڵبژێرە و پشکنین بکە بۆ دۆزینەوەی هەر ٤ گرووپەکە.|اختر ٤ كلمات مرتبطة ببعضها واضغط «تحقق» لاكتشاف المجموعات الأربع.|Select 4 related words and tap Check to uncover all 4 hidden groups.')+'</p>'+
     '<div class="conn-solved">';
@@ -249,10 +249,10 @@ function renderDaily(){
     html+='<div class="conn-grid" id="connGrid">'+remaining.map(x=>
       '<button type="button" class="conn-tile" data-id="'+x.id+'" aria-pressed="'+connState.selected.includes(x.id)+'">'+t(x.word)+'</button>'
     ).join('')+'</div>';
-    html+='<div class="conn-lives">'+t('هەوڵی ماوە|المحاولات المتبقية|Mistakes remaining')+': '+
+    html+='<div class="conn-lives">'+t('هەوڵی ماوە|المحاولات المتبقية|Tries left')+': '+
       [0,1,2,3].map(k=>'<span class="conn-dot'+(k>=connState.mistakes?' lost':'')+'"></span>').join('')+'</div>';
     html+='<div class="arc-row">'+
-      '<button type="button" class="arc-btn go" id="connCheck" '+(connState.selected.length!==4?'disabled':'')+'>'+t('پشکنین|تحقق|Check')+' ('+connState.selected.length+'/4)</button>'+
+      '<button type="button" class="arc-btn go" id="connCheck" '+(connState.selected.length!==4?'disabled':'')+'>'+t('پشکنین|تحقق|Check')+' '+d(connState.selected.length)+'/'+d(4)+'</button>'+
       '<button type="button" class="arc-btn" id="connShuf">'+t('تێکەڵکردن|خلط|Shuffle')+'</button>'+
       '<button type="button" class="arc-btn" id="connClear" '+(connState.selected.length===0?'disabled':'')+'>'+t('پاککردنەوە|إلغاء التحديد|Clear')+'</button>'+
     '</div>';
@@ -265,7 +265,7 @@ function renderDaily(){
       });
     }
     const shareGrid=connState.history.map(row=>row.map(c=>EMOJI_ROW[c]).join('')).join('\n');
-    const shareText='Agaii Mind Connections #'+(connState.boardIdx+1)+'\n'+shareGrid+'\nhttps://ahmed0sattar.github.io/Agaii/arcade.html?lang='+langs[i];
+    const shareText='Agaii word puzzle '+(connState.boardIdx+1)+'\n'+shareGrid+'\nhttps://ahmed0sattar.github.io/Agaii/arcade.html?lang='+langs[i];
     html+='<div class="arc-share-box">'+shareGrid+'</div>'+
       '<div class="arc-row">'+
         '<button type="button" class="arc-btn go" id="connShare">'+t('کۆپیکردنی ئەنجام بۆ هاوبەشکردن|نسخ النتيجة للمشاركة|Copy emoji result')+'</button>'+
@@ -335,7 +335,7 @@ function renderTraps(){
     else saveStore();
     stage.innerHTML=
       '<h2>🧠 '+t('تەڵەی بیرکردنەوە · ئەنجام|فخاخ التفكير · النتيجة|Thought Traps · Complete')+'</h2>'+
-      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Your score')+': <b>'+cbt.score+' / '+(TRAPS.length*2)+'</b> · '+t('باشترین ئەنجام|أفضل نتيجة|Personal best')+': <b>'+store.cbtBest+'</b></p>'+
+      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Your score')+': <b>'+d(cbt.score)+' / '+d(TRAPS.length*2)+'</b> · '+t('باشترین ئەنجام|أفضل نتيجة|Personal best')+': <b>'+d(store.cbtBest)+'</b></p>'+
       '<p class="cbt-explain">'+t('هەر جارێک ناوێک لە تەڵەیەکی بیرکردنەوە دەنێیت، مێشکت فێر دەبێت کەمتر باوەڕ بە ترسە خێراکان بکات.|في كل مرة تسمّي فيها فخاً فكرياً، يتعلّم دماغك ألا يصدّق الأفكار المقلقة فوراً.|Every time you name a thought trap, your brain learns to pause before believing anxious thoughts.')+'</p>'+
       '<div class="arc-row"><button type="button" class="arc-btn go" id="cbtAgain">'+t('دووبارە یاری بکە|العب مجدداً|Play again')+'</button></div>';
     stage.querySelector('#cbtAgain').onclick=()=>{cbt={idx:0,phase:0,score:0,combo:0,picked:null,refPicked:null};renderTraps()};
@@ -347,7 +347,7 @@ function renderTraps(){
     : t('هەنگاوی ٢: کام بیرکردنەوەیەکی واقعی و تەندروستترە؟|الخطوة ٢: ما الفكرة الأكثر واقعية وتوازناً؟|Step 2: Choose the healthiest reframe');
   stage.innerHTML=
     '<div class="arc-head"><h2>🧠 '+t('تەڵەی بیرکردنەوە|فخاخ التفكير|Thought Trap Detector')+'</h2>'+
-    '<span class="arc-pill">'+(cbt.idx+1)+' / '+TRAPS.length+' · '+t('خاڵ|نقاط|Score')+': '+cbt.score+'</span></div>'+
+    '<span class="arc-pill">'+d(cbt.idx+1)+' / '+d(TRAPS.length)+' · '+t('خاڵ|نقاط|Score')+': '+d(cbt.score)+'</span></div>'+
     '<div class="cbt-card"><small>'+stepLabel+'</small><p class="cbt-quote">'+t(item.scene)+'</p></div>'+
     '<div class="cbt-opts" id="cbtOpts"></div>'+
     '<div id="cbtAfter"></div>';
@@ -418,9 +418,9 @@ function renderStroop(){
   const stage=$('arcStage');
   if(!str.running&&str.total===0){
     stage.innerHTML=
-      '<h2>⚡ '+t('خێرایی سترۆپ (٣٠ چرکە)|سباق ستروب (٣٠ ثانية)|Stroop 30-Second Sprint')+'</h2>'+
+      '<h2>⚡ '+t('ڕەنگ یان وشە · ٣٠ چرکە|لون أم كلمة · ٣٠ ثانية|Colour or word · 30 seconds')+'</h2>'+
       '<p class="arc-muted">'+t('ڕەنگی نووسینەکە هەڵبژێرە، نەک مانای وشەکە! چەند وەڵامی دروست لە ٣٠ چرکەدا دەدەیتەوە؟|اختر لون الكتابة لا معنى الكلمة! كم إجابة صحيحة تحقق في ٣٠ ثانية؟|Tap the INK COLOR — not the word meaning! How many can you get in 30 seconds?')+'</p>'+
-      (store.stroopBest?'<p class="arc-pill" style="margin-bottom:14px">🏆 '+t('باشترین ئەنجامت|أفضل نتيجة لك|Your personal best')+': '+store.stroopBest+'</p>':'')+
+      (store.stroopBest?'<p class="arc-pill" style="margin-bottom:14px">🏆 '+t('باشترین ئەنجامت|أفضل نتيجة لك|Your personal best')+': '+d(store.stroopBest)+'</p>':'')+
       '<div class="arc-row"><button type="button" class="arc-btn go" id="strGo">'+t('دەستپێکردن (٣٠ چرکە)|ابدأ السباق (٣٠ ثانية)|Start 30s Sprint')+'</button></div>';
     stage.querySelector('#strGo').onclick=()=>{
       str={running:true,left:30,score:0,total:0,combo:0,times:[],target:0,word:1,shownAt:0};
@@ -429,7 +429,7 @@ function renderStroop(){
       stroopTimer=setInterval(()=>{
         str.left--;
         const tEl=$('strTime');
-        if(tEl)tEl.textContent=str.left+'s';
+        if(tEl)tEl.textContent=d(str.left);
         if(str.left<=0){
           clearInterval(stroopTimer);str.running=false;
           if(str.score>store.stroopBest)store.stroopBest=str.score;
@@ -445,10 +445,10 @@ function renderStroop(){
     stage.innerHTML=
       '<h2>⚡ '+t('کات تەواو بوو!|انتهى الوقت!|Time’s up!')+'</h2>'+
       '<div class="str-hud">'+
-        '<span>'+t('دروست|صحيح|Correct')+': '+str.score+'</span>'+
-        '<span>'+t('وردی|الدقة|Accuracy')+': '+acc+'%</span>'+
-        '<span>'+t('تێکڕای خێرایی|متوسط السرعة|Avg speed')+': '+avg+' ms</span>'+
-        '<span>🏆 '+t('باشترین|الأفضل|Best')+': '+store.stroopBest+'</span>'+
+        '<span>'+t('دروست|صحيح|Correct')+': '+d(str.score)+'</span>'+
+        '<span>'+t('وردی|الدقة|Accuracy')+': '+d(acc)+'٪</span>'+
+        '<span hidden>'+t('تێکڕای خێرایی|متوسط السرعة|Avg speed')+': '+avg+' ms</span>'+
+        '<span>🏆 '+t('باشترین|الأفضل|Best')+': '+d(store.stroopBest)+'</span>'+
       '</div>'+
       '<div class="arc-row"><button type="button" class="arc-btn go" id="strAgain">'+t('دووبارە تاقی بکەرەوە|العب مجدداً|Play again')+'</button></div>';
     stage.querySelector('#strAgain').onclick=()=>{str.total=0;renderStroop()};
@@ -457,8 +457,8 @@ function renderStroop(){
   stage.innerHTML=
     '<div class="str-hud">'+
       '<span>⏱ <b id="strTime" dir="ltr">'+str.left+'s</b></span>'+
-      '<span>✓ '+str.score+'</span>'+
-      '<span>🔥 '+t('زنجیرە|سلسلة|Combo')+': '+str.combo+'</span>'+
+      '<span>✓ '+d(str.score)+'</span>'+
+      '<span hidden>🔥 '+t('زنجیرە|سلسلة|Combo')+': '+str.combo+'</span>'+
     '</div>'+
     '<div class="str-word" style="color:'+COLORS[str.target][1]+'">'+t(COLORS[str.word][0])+'</div>'+
     '<div class="str-btns">'+COLORS.map(([name,hex],k)=>
@@ -483,8 +483,8 @@ function renderEmotions(){
     if(emo.score>store.emoBest)store.emoBest=emo.score;
     saveStore();
     stage.innerHTML=
-      '<h2>🎨 '+t('چەرخی هەستەکان · تەواو|عجلة المشاعر · مكتمل|Emotion Wheel · Complete')+'</h2>'+
-      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Score')+': <b>'+emo.score+' / '+EMOTIONS.length+'</b> · '+t('باشترین|الأفضل|Best')+': <b>'+store.emoBest+'</b></p>'+
+      '<h2>🎨 '+t('ناوی هەستەکە · تەواو|اسم الشعور · انتهى|Name the feeling · Done')+'</h2>'+
+      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Score')+': <b>'+d(emo.score)+' / '+d(EMOTIONS.length)+'</b> · '+t('باشترین|الأفضل|Best')+': <b>'+d(store.emoBest)+'</b></p>'+
       '<p class="cbt-explain">'+t('هەندێک توێژینەوە پەیوەندییەک دەبینن لەنێوان ناونانی وردی هەست و باشتر مامەڵەکردن لەگەڵیدا. مانای ئەوە نییە بۆ هەموو کەسێک کار دەکات.|تربط بعض الدراسات بين تسمية المشاعر بدقة والتعامل معها بشكل أفضل. لا يعني ذلك أنها تنفع كل شخص.|Some studies link naming feelings precisely (“emotional granularity”) with handling them better. That doesn’t mean it helps everyone.')+'</p>'+
       '<div class="arc-row"><button type="button" class="arc-btn go" id="emoAgain">'+t('دووبارە یاری بکە|العب مجدداً|Play again')+'</button></div>';
     stage.querySelector('#emoAgain').onclick=()=>{emo={idx:0,score:0,picked:null};renderEmotions()};
@@ -492,8 +492,8 @@ function renderEmotions(){
   }
   const q=EMOTIONS[emo.idx];
   stage.innerHTML=
-    '<div class="arc-head"><h2>🎨 '+t('چەرخی هەستەکان|عجلة المشاعر|Emotional Nuance Wheel')+'</h2>'+
-    '<span class="arc-pill">'+(emo.idx+1)+' / '+EMOTIONS.length+'</span></div>'+
+    '<div class="arc-head"><h2>🎨 '+t('ناوی هەستەکە|اسم الشعور|Name the feeling')+'</h2>'+
+    '<span class="arc-pill">'+d(emo.idx+1)+' / '+d(EMOTIONS.length)+'</span></div>'+
     '<div class="cbt-card"><p class="cbt-quote">'+t(q.prompt)+'</p></div>'+
     '<div class="cbt-opts" id="emoOpts"></div>'+
     '<div id="emoAfter"></div>';
