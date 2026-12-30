@@ -1,19 +1,20 @@
 (()=>{
 'use strict';
 const {rooms,stations,words}=window.palaceData,$=id=>document.getElementById(id),root=document.documentElement;
-const langs=['ckb','ar','en'],KEY='agaii.palace.v1',t=s=>s.split('|')[i];
+const langs=['ckb','ar','en'],Box=window.RecallBox,t=s=>s.split('|')[i];
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
 const digits=n=>i===2?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
-const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const today=Box.today;
 
 // What the player chose, and the round being played
-const set={type:0,count:10,room:0,own:''};
-let mode='home',at=0,run=[],n=0,marks=[],picked=null,options=[],open=false,saved=null,message='';
-try{
- const a=JSON.parse(localStorage.getItem(KEY));
- if(a&&Array.isArray(a.run)&&a.run.length&&a.run.length<=100&&a.run.every(x=>Number.isInteger(x.s)&&x.s>=0&&x.s<100&&(Number.isInteger(x.w)&&words[x.w]||typeof x.n==='string'||typeof x.o==='string')))saved=a
-}catch{}
+const set={type:0,count:10,room:0,own:'',hard:false};
+let mode='home',at=0,run=[],n=0,marks=[],picked=null,options=[],open=false,review=0,graded=null,message='';
+const okItem=x=>x&&Number.isInteger(x.s)&&x.s>=0&&x.s<100&&(Number.isInteger(x.w)&&words[x.w]||typeof x.n==='string'||typeof x.o==='string');
+const sets=()=>Box.all().filter(x=>x.kind==='palace'&&x.data.every(okItem));
+const usedRooms=()=>new Set(sets().flatMap(x=>x.data.map(y=>y.s/10|0)));
+const freeRoom=()=>{const u=usedRooms();for(let k=0;k<10;k++)if(!u.has(k))return k;return 0};
+set.room=freeRoom();at=set.room*10;
 const label=x=>x.w!==undefined?t(words[x.w].w):x.n!==undefined?digits(x.n):x.o;
 const place=s=>t(stations[s]);
 
@@ -55,7 +56,7 @@ function focus(){
  const b=$('view').getBoundingClientRect();if(!$('game').classList.contains('big')&&Math.abs(b.top-66)>8)window.scrollTo({top:window.scrollY+b.top-66})
 }
 
-function begin(list){run=list;n=0;marks=[];mode='place';picked=null;open=false;draw();walk(false,showItem);focus()}
+function begin(list){review=0;run=list;n=0;marks=[];mode='place';picked=null;open=false;draw();walk(false,showItem);focus()}
 function start(){
  let items;
  if(set.type===2){items=lines().map(o=>({o}));if(!items.length){message=t('سەرەتا لانیکەم یەک دێڕ بنووسە.|اكتب سطراً واحداً على الأقل أولاً.|Write at least one line first.');draw();$('own').focus();return}}
@@ -63,9 +64,11 @@ function start(){
  else items=shuffle([...words.keys()]).slice(0,set.count).map(w=>({w}));
  message='';begin(items.map((x,k)=>({...x,s:(set.room*10+k)%100})))
 }
-function recall(list=run){run=list;n=0;marks=[];mode='recall';ask();draw();walk(false,showItem);focus()}
+function recall(list=run,id=0){review=id;graded=null;run=list;n=0;marks=[];mode='recall';ask();draw();walk(false,showItem);focus()}
+// Your own lines, and every list in the harder way, are recalled without any choices
+const byHeart=x=>x.o!==undefined||set.hard;
 function ask(){
- picked=null;open=false;options=[];const x=run[n];if(!x||x.o!==undefined)return;
+ picked=null;open=false;options=[];const x=run[n];if(!x||byHeart(x))return;
  // Wrong answers come mostly from the same list, so knowing the list is not enough
  const same=shuffle(run.filter((_,k)=>k!==n)),pool=same.slice(0,3),have=new Set([label(x),...pool.map(label)]);
  while(pool.length<3){const r=x.w!==undefined?{w:Math.floor(Math.random()*words.length)}:{n:String(Math.floor(Math.random()*100)).padStart(2,'0')};if(!have.has(label(r))){have.add(label(r));pool.push(r)}}
@@ -74,28 +77,32 @@ function ask(){
 function forward(){
  if(n+1<run.length){n++;if(mode==='recall')ask();draw();palace.setItem(null);walk(false,showItem);focus()}
  else if(mode==='place'){mode='ready';palace.setItem(null);draw();focus()}
- else{mode='result';palace.setItem(null);draw();focus()}
+ else{mode='result';if(review)graded=Box.grade(review,marks.filter(Boolean).length/run.length);palace.setItem(null);draw();focus()}
 }
 function mark(ok){marks[n]=ok}
-function store(){try{localStorage.setItem(KEY,JSON.stringify({run,day:today(),right:marks.filter(Boolean).length}));saved=JSON.parse(localStorage.getItem(KEY));return true}catch{return false}}
-const leave=()=>{mode='home';run=[];message='';palace.setItem(null);draw();focus()};
+const store=()=>!!Box.add('palace',run);
+const leave=()=>{mode='home';run=[];review=0;set.room=freeRoom();at=set.room*10;message='';palace.setItem(null);draw();focus()};
 
 const hints=['زۆر گەورەی بکە، هێندەی ژوورەکە.|اجعله ضخماً بحجم الغرفة.|Make it huge, as big as the room.','با بجووڵێت، بازبدات یان بسووڕێتەوە.|اجعله يتحرك أو يقفز أو يدور.|Let it move, jump or spin.','با دەنگێکی سەیری هەبێت.|أعطه صوتاً غريباً.|Give it a strange sound.','با شتێکی پێکەنیناوی ڕووبدات.|اجعل شيئاً مضحكاً يحدث.|Let something funny happen.','خۆت بخە ناو وێنەکەوە.|ضع نفسك داخل الصورة.|Put yourself in the picture.','ڕەنگ یان بۆنێکی بەهێزی بدەرێ.|أعطه لوناً أو رائحة قوية.|Give it a strong color or smell.'];
 const views={
  home(p){
   heading(p,t('چی لەبیر دەکەیت؟|ماذا ستحفظ؟|What will you remember?'));
-  if(saved){
-   const box=add(p,'div','','saved'),days=today()-saved.day;add(box,'b',t('کۆشکە پاشەکەوتکراوەکەت|قصرك المحفوظ|Your saved palace')+' · '+digits(saved.run.length));
-   add(box,'small',days>0?t('کاتی پێداچوونەوەیە. بزانە چەندت لەبیر ماوە.|حان وقت المراجعة. اختبر ما بقي في ذاكرتك.|Time to review. See how much you still remember.'):t('سبەی بگەڕێوە و دووبارە تاقی بکەرەوە.|عُد غداً واختبر نفسك مجدداً.|Come back tomorrow and test yourself again.'));
-   const row=add(box,'div','','row');add(row,'button',t('بیرم بخەرەوە|اختبرني|Test me'),'go',()=>recall(saved.run));
-   add(row,'button',t('سڕینەوە|حذف|Delete'),'',()=>{try{localStorage.removeItem(KEY)}catch{}saved=null;draw()})
+  const mine=sets();
+  if(mine.length){
+   const box=add(p,'div','','saved');add(box,'b',t('کۆشکە پاشەکەوتکراوەکانت|قصورك المحفوظة|Your saved palaces')+' · '+digits(mine.length));
+   for(const x of mine.sort((a,b)=>a.due-b.due)){const days=x.due-today(),line=add(box,'div','','set'),txt=add(line,'span');add(txt,'b',t(rooms[x.data[0].s/10|0])+' · '+digits(x.data.length)+' · ').append(Object.assign(document.createElement('bdi'),{textContent:label(x.data[0])+'…'}));
+    add(txt,'small',days<=0?t('ئەمڕۆ کاتی پێداچوونەوەیە|حان وقت المراجعة اليوم|Due for review today'):t('دوای {} ڕۆژ|بعد {} يوم|In {} days').replace('{}',digits(days)).replace('In 1 days','Tomorrow').replace(/^دوای ١ ڕۆژ$/,'سبەی').replace(/^بعد ١ يوم$/,'غداً'));
+    add(line,'button',t('تاقیم بکەرەوە|اختبرني|Test me'),days<=0?'go':'',()=>recall(x.data,x.id));
+    const del=add(line,'button','🗑','quiet',()=>{if(del.dataset.sure){Box.remove(x.id);set.room=freeRoom();draw()}else{del.dataset.sure=1;del.textContent=t('دڵنیایت؟|متأكد؟|Sure?')}});del.setAttribute('aria-label',t('سڕینەوە|حذف|Delete'))}
   }
   choice(p,t('جۆر|النوع|Type'),[[0,t('وشە و وێنە|كلمات وصور|Words')],[1,t('ژمارە|أرقام|Numbers')],[2,t('لیستی خۆم|قائمتي|My own list')]],set.type,v=>{set.type=v;message=''});
   if(set.type===2){
    const l=add(p,'label',t('هەر خاڵێک لە دێڕێکدا بنووسە، تا ١٠٠ خاڵ. بۆ وانە، نیشانەکان یان لیستی کڕین.|اكتب كل عنصر في سطر، حتى ١٠٠ عنصر. للدروس أو الأعراض أو المشتريات.|Write one item per line, up to 100. Use it for lessons, symptoms or shopping.'));l.htmlFor='own';
    const a=add(p,'textarea');a.id='own';a.rows=5;a.dir='auto';a.value=set.own;a.autocomplete='off';const c=add(p,'small',digits(lines().length)+' / '+digits(100));a.oninput=()=>{set.own=a.value;c.textContent=digits(lines().length)+' / '+digits(100)}
   }else choice(p,t('ژمارەی شوێنەکان|عدد المحطات|How many stations'),[5,10,20,50,100].map(v=>[v,digits(v)]),set.count,v=>{set.count=v});
-  const l=add(p,'label',t('دەستپێکردن لە|ابدأ من|Start in'));l.htmlFor='room';const s=add(p,'select');s.id='room';rooms.forEach((r,k)=>s.add(new Option(digits(k*10+1)+'–'+digits(k*10+10)+' · '+t(r),k)));s.value=set.room;s.onchange=()=>{set.room=at=Number(s.value);at*=10;walk(true)};
+  if(set.type!==2)choice(p,t('چۆن بەبیری دەهێنیتەوە؟|كيف تستعيدها؟|How will you recall?'),[[false,t('هەڵبژاردن لە چوار|اختيار من أربعة|Choose from four')],[true,t('لە بیرەوەرییەوە · بەهێزتر|من الذاكرة · أقوى|From memory · stronger')]],set.hard,v=>{set.hard=v});
+  const l=add(p,'label',t('دەستپێکردن لە|ابدأ من|Start in'));l.htmlFor='room';const s=add(p,'select');s.id='room';const used=usedRooms();rooms.forEach((r,k)=>s.add(new Option(digits(k*10+1)+'–'+digits(k*10+10)+' · '+t(r)+(used.has(k)?' · '+t('لیستێکی تێدایە|فيها قائمة|has a list'):''),k)));s.value=set.room;s.onchange=()=>{set.room=at=Number(s.value);at*=10;walk(true)};
+  if(used.size)add(p,'small',t('بۆ هەر لیستێک ژوورێکی جیاواز بەکاربهێنە، بۆ ئەوەی تێکەڵ نەبن.|استعمل غرفة مختلفة لكل قائمة كي لا تختلط.|Use a different room for each list, so they don’t get mixed up.'));
   if(message)add(p,'p',message,'note').setAttribute('role','alert');
   const row=add(p,'div','','row');add(row,'button',t('دەست پێ بکە|ابدأ|Start'),'go',start);add(row,'button',t('سەرەتا کۆشکەکە ببینە|تجوّل في القصر أولاً|Explore the palace first'),'',()=>{mode='tour';at=set.room*10;draw();walk();focus()});
   const d=add(p,'details');add(d,'summary',t('چۆن کار دەکات؟|كيف تعمل؟|How does it work?'));const o=add(d,'ol');
@@ -122,9 +129,10 @@ const views={
  recall(p){
   const x=run[n],done=picked!==null||marks[n]!==undefined;bar(p,n+(done?1:0),run.length);add(p,'small',digits(n+1)+' / '+digits(run.length)+' · '+t(rooms[x.s/10|0]));
   heading(p,t('چی لە لای «{}» بوو؟|ماذا كان عند «{}»؟|What was at the {}?').replace('{}',i===2?place(x.s).toLowerCase():place(x.s)));
-  if(x.o!==undefined){
+  if(byHeart(x)){
+   if(!open)add(p,'p',t('سەرەتا بە دەنگ وەڵامەکەت بڵێ.|قل جوابك بصوت مسموع أولاً.|Say your answer aloud first.'),'soft');
    if(!open)add(add(p,'div','','row'),'button',t('وەڵامەکە پیشان بدە|أظهر الإجابة|Show the answer'),'go',()=>{open=true;showItem();draw();focus()});
-   else{add(p,'p',x.o,'answer').dir='auto';const row=add(p,'div','','row');add(row,'button',t('لەبیرم بوو|تذكّرتها|I remembered'),'go',()=>{mark(true);forward()});add(row,'button',t('لەبیرم نەبوو|لم أتذكرها|I forgot'),'',()=>{mark(false);forward()})}
+   else{add(p,'p',(x.w!==undefined?words[x.w].e+' ':'')+label(x),'answer').dir='auto';const row=add(p,'div','','row');add(row,'button',t('لەبیرم بوو|تذكّرتها|I remembered'),'go',()=>{mark(true);forward()});add(row,'button',t('لەبیرم نەبوو|لم أتذكرها|I forgot'),'',()=>{mark(false);forward()})}
   }else{
    const grid=add(p,'div','','answers');
    options.forEach((o,k)=>{const b=add(grid,'button','','',()=>{picked=k;mark(o===x);showItem();draw();$('next').focus({preventScroll:true})});if(o.w!==undefined)add(b,'span',words[o.w].e).setAttribute('aria-hidden','true');add(b,'b',label(o));if(done){b.disabled=true;if(o===x)b.className='right';else if(k===picked)b.className='wrong'}});
@@ -139,8 +147,15 @@ const views={
   if(miss.length){const u=add(p,'ul','','missed');for(const x of miss.slice(0,100)){const li=add(u,'li',digits(x.s+1)+' · '+place(x.s)+' ← ');if(i===2)li.textContent=li.textContent.replace('←','→');add(li,'b',(x.w!==undefined?words[x.w].e+' ':'')+label(x)).dir='auto'}}
   const row=add(p,'div','','row');if(miss.length)add(row,'button',t('تەنها ئەوانە دووبارە بکەرەوە|راجع هذه فقط|Practise only these'),'go',()=>begin(miss));
   add(row,'button',t('یاریی نوێ|لعبة جديدة|New game'),miss.length?'':'go',leave);
-  const box=add(p,'div','','saved');add(box,'b',t('سبەی دەیناسیتەوە؟|هل ستتذكرها غداً؟|Will you still know it tomorrow?'));add(box,'small',t('ئەم لیستە لەم وێبگەڕەدا پاشەکەوت بکە و سبەی خۆت تاقی بکەرەوە. کەسانی تری ئەم ئامێرە دەتوانن بیبینن.|احفظ هذه القائمة في هذا المتصفح واختبر نفسك غداً. قد يراها من يستخدم هذا الجهاز.|Save this list in this browser and test yourself tomorrow. Others using this device could see it.'));
-  const b=add(box,'button',t('بۆ سبەی پاشەکەوتی بکە|احفظها للغد|Save for tomorrow'),'',()=>{const ok=store();b.disabled=ok;b.textContent=ok?t('✓ پاشەکەوت کرا|✓ تم الحفظ|✓ Saved'):t('پاشەکەوت نەکرا|تعذّر الحفظ|Could not save')})
+  const box=add(p,'div','','saved');
+  if(graded){
+   add(box,'b','🔁 '+t('پێداچوونەوەی داهاتوو دوای {} ڕۆژ|المراجعة القادمة بعد {} يوم|Next review in {} days').replace('{}',digits(graded.days)).replace(' 1 days',' 1 day'));
+   add(box,'small',graded.set.last>=80?t('زۆربەیت لەبیر بوو، بۆیە ماوەکە درێژتر دەبێت.|تذكّرت أغلبها، لذلك تطول المدة.|You remembered most of it, so the gap grows.'):t('ئەمجارە زووتر دەگەڕێتەوە. هەوڵدان بۆ بیرهێنانەوە خۆی یادەوەرییەکە بەهێز دەکات.|ستعود أقرب هذه المرة. محاولة التذكّر نفسها تقوّي الذاكرة.|It comes back sooner this time. Trying to recall strengthens the memory by itself.'));
+   const a=add(box,'a',t('هەموو پێداچوونەوەکان|كل المراجعات|All reviews'));a.href='gym.html?lang='+langs[i]+'#review';
+  }else{
+   add(box,'b',t('سبەی چەندت لەبیر دەمێنێت؟|كم ستتذكر غداً؟|How much will you still know tomorrow?'));add(box,'small',t('ئەم لیستە لەم وێبگەڕەدا پاشەکەوت بکە. سبەی، پاشان دوای ٣، ٧، ٢١ و ٦٠ ڕۆژ خۆت تاقی دەکەیتەوە. کەسانی تری ئەم ئامێرە دەتوانن بیبینن.|احفظ هذه القائمة في هذا المتصفح. تختبر نفسك غداً، ثم بعد ٣ و٧ و٢١ و٦٠ يوماً. قد يراها من يستخدم هذا الجهاز.|Save this list in this browser. Test yourself tomorrow, then after 3, 7, 21 and 60 days. Others using this device could see it.'));
+   const b=add(box,'button',t('پاشەکەوتی بکە و بیرم بخەرەوە|احفظها وذكّرني|Save it and remind me'),'',()=>{const ok=store();b.disabled=ok;b.textContent=ok?t('✓ پاشەکەوت کرا|✓ تم الحفظ|✓ Saved'):Box.all().length>=Box.MAX?t('٣٠ لیستت هەیە. سەرەتا یەکێک بسڕەوە.|لديك ٣٠ قائمة. احذف واحدة أولاً.|You have 30 lists. Delete one first.'):t('پاشەکەوت نەکرا|تعذّر الحفظ|Could not save')})
+  }
  }
 };
 function draw(){
@@ -161,5 +176,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('game').classList.contains('big'))big(false);
  if(mode==='tour'&&!/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){at=(at+(e.key==='ArrowRight'?1:99))%100;draw();walk()}
 });
-draw()
+// A link from the review page opens that list straight away
+const asked=sets().find(x=>location.hash==='#review-'+x.id);if(asked)recall(asked.data,asked.id);else draw()
 })();

@@ -82,3 +82,18 @@ nav button[aria-pressed=true]{background:#006c71;color:white}
 .score{font-size:clamp(34px,10vw,50px);font-weight:bold;color:var(--teal);line-height:1.5}
 .life{background:var(--bg);border-radius:14px;padding:10px 16px}
 @media(prefers-reduced-motion:no-preference){.shake{animation:gshake .28s}.pulse{animation:gpulse .5s}@keyframes gshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes gpulse{40%{transform:scale(1.07)}}}
+
+.today+.today{margin-top:12px}
+.today.due{background:linear-gradient(112deg,#5a3a0c,#a2601a)}
+.today.due p{color:#fff3dc}
+.keepset{background:var(--bg);border-radius:16px;padding:12px 16px;margin:14px 0}
+.keepset b,.keepset small{display:block}
+.keepset button{margin-top:8px;width:100%}
+.reviews{list-style:none;margin:12px 0;padding:0}
+.reviews li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.reviews li>span{font-size:27px}
+.reviews li>div{display:grid}
+.dots{display:flex;gap:4px;margin-top:4px}
+.dots span{width:15px;height:5px;border-radius:3px;background:var(--line)}
+.dots .on{background:#08817a}
+.reviews li .quiet{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;box-shadow:none;font-size:14px;text-decoration:underline}

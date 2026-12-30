@@ -220,6 +220,7 @@ const views={
   if(!review){const up=!miss.length&&lv<3;add(row,'button',up?t('ئاستی دواتر|المستوى التالي|Next level'):t('ڕۆژێکی نوێ|يوم جديد|A new day'),'go',()=>{if(up)level=lv+1;begin()});
    const s=add(row,'button','🤝 '+t('هەمان ڕۆژ بۆ هاوڕێیەک|نفس اليوم لصديق|Same day for a friend'),'',async()=>{const u=new URL(location.pathname,location.href);u.search='?lang='+langs[i]+'&day='+sd+'&level='+lv;const text=t('دەتوانیت لیستی قەیسەری لەبیر بکەیت؟|هل تستطيع حفظ قائمة القيصرية؟|Can you remember the Qaysari list?');
     try{if(navigator.share)await navigator.share({text,url:u.href});else{await navigator.clipboard.writeText(text+'\n'+u.href);s.textContent=t('✓ لینکەکە کۆپی کرا|✓ تم نسخ الرابط|✓ Link copied')}}catch{}})}
+  if(review){const a=add(row,'a',t('هەموو پێداچوونەوەکان|كل المراجعات|All reviews'));a.href='gym.html?lang='+langs[i]+'#review'}
   add(row,'button',t('سەرەتا|البداية|Start page'),review?'go':'',quit)
  }
 };
@@ -240,5 +241,5 @@ function big(on){$('game').classList.toggle('big',on);root.classList.toggle('loc
 $('full').onclick=()=>big(!$('game').classList.contains('big'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('game').classList.contains('big'))big(false)});
 window.agaiiBazaar={makeDay,get day(){return day},get at(){return at},get step(){return step},get mode(){return mode},get quiz(){return quiz[qn]},people:PEOPLE,tasks:TASKS};
-if(world.ok)world.gate();draw()
+if(world.ok)world.gate();if(location.hash==='#review'&&saved&&saved.due<=today())startReview();else draw()
 })();

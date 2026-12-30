@@ -58,3 +58,6 @@ html[data-palette=midnight] .note,html[data-palette=dark] .note{color:#ffb4a6}
 html.locked{overflow:hidden}
 @media(min-width:760px) and (orientation:landscape){#game.big{flex-direction:row}#game.big #panel{flex:0 0 380px;max-height:none}#game.big #view{height:100%}}
 @media(max-height:480px) and (orientation:landscape){#game.big{flex-direction:row}#game.big #panel{flex:0 0 46%;max-height:none}}
+.saved .set{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.saved .set span{display:grid;overflow-wrap:anywhere}
+.saved>a{display:inline-block;margin-top:8px;min-height:44px;line-height:44px}
