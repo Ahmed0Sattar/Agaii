@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:53:51.929Z",
+  "updatedAt": "2026-12-31T03:48:06.056Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -56,6 +56,12 @@
       "url": "https://doi.org/10.1016%2Fj.cpr.2026.102831"
     },
     {
+      "date": "2026-11-14",
+      "journal": "Clin Psychol Rev",
+      "title": "Combination of cognitive behavioral therapy and antidepressant medication versus the monotherapies for obsessive compulsive disorder: A systematic review and meta-analysis",
+      "url": "https://doi.org/10.1016%2Fj.cpr.2026.102817"
+    },
+    {
       "date": "2026-12-28",
       "journal": "Psychol Med",
       "title": "Matching individuals to digital single-session interventions for depression: a machine-learning analysis of treatment-effect heterogeneity",
@@ -74,16 +80,10 @@
       "url": "https://doi.org/10.1016%2Fs2215-0366(26)00330-5"
     },
     {
-      "date": "2026-12-28",
-      "journal": "Psychol Med",
-      "title": "Total and cause-specific mortality and disability in patients with substance-induced psychosis: a cohort study in three national registries",
-      "url": "https://doi.org/10.1017%2Fs0033291726106990"
-    },
-    {
-      "date": "2026-12-28",
-      "journal": "Psychol Med",
-      "title": "Neighborhood social fragmentation and hippocampal volume: the moderating role of psychopathology among youth in the Philadelphia Neurodevelopmental Cohort",
-      "url": "https://doi.org/10.1017%2Fs0033291726106941"
+      "date": "2026-12-30",
+      "journal": "Sleep",
+      "title": "Circadian alignment and sleep timing variability: Sex differences in associations with 24-hour ambulatory blood pressure patterns",
+      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag336"
     }
   ]
 }
