@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:48:06.056Z",
+  "updatedAt": "2027-01-01T03:51:26.405Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -24,12 +24,6 @@
       "journal": "Psychol Med",
       "title": "Cortico-subcortical functional connectivity alterations, age-related differences, and molecular correlates in attention-deficit/hyperactivity disorder",
       "url": "https://doi.org/10.1017%2Fs0033291726106953"
-    },
-    {
-      "date": "2026-12-16",
-      "journal": "Sleep",
-      "title": "Placebo-Arm Responses in Dual Orexin Receptor Antagonist Trials for Insomnia: A Systematic Review and Time-Course Model-Based Meta-Analysis",
-      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag325"
     },
     {
       "date": "2026-12-10",
@@ -62,16 +56,16 @@
       "url": "https://doi.org/10.1016%2Fj.cpr.2026.102817"
     },
     {
+      "date": "2026-12-30",
+      "journal": "JAMA Psychiatry",
+      "title": "Family-Focused Therapy vs Enhanced Usual Care for Youth at Clinical High Risk for Psychosis: A Randomized Clinical Trial",
+      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4453"
+    },
+    {
       "date": "2026-12-28",
       "journal": "Psychol Med",
       "title": "Matching individuals to digital single-session interventions for depression: a machine-learning analysis of treatment-effect heterogeneity",
       "url": "https://doi.org/10.1017%2Fs003329172610693x"
-    },
-    {
-      "date": "2026-12-16",
-      "journal": "JAMA Psychiatry",
-      "title": "Inflammatory and Anhedonic Response to Immune Challenge in Major Depression: A Randomized Clinical Trial",
-      "url": "https://doi.org/10.1001%2Fjamapsychiatry.2026.4247"
     },
     {
       "date": "2026-11-10",
@@ -80,10 +74,16 @@
       "url": "https://doi.org/10.1016%2Fs2215-0366(26)00330-5"
     },
     {
-      "date": "2026-12-30",
-      "journal": "Sleep",
-      "title": "Circadian alignment and sleep timing variability: Sex differences in associations with 24-hour ambulatory blood pressure patterns",
-      "url": "https://doi.org/10.1093%2Fsleep%2Fzsag336"
+      "date": "2027-01-01",
+      "journal": "Lancet Psychiatry",
+      "title": "Better diagnosis will help not hinder the prevalence crisis",
+      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00341-x"
+    },
+    {
+      "date": "2027-01-01",
+      "journal": "Lancet Psychiatry",
+      "title": "England's ADHD and autism prevalence review: key messages",
+      "url": "https://doi.org/10.1016%2Fs2215-0366(26)00367-6"
     }
   ]
 }
