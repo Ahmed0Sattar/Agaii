@@ -44,7 +44,7 @@ const groups=[
   [page('arena'),'هەشت یاریی 3D|ثماني ألعاب 3D|Eight 3D games','سەرنج، شوێن و گۆڕینی یاسا، لەگەڵ دۆخی هێمن|تركيز ومكان وتبديل القاعدة، مع وضع هادئ|Focus, place and changing rules, with a calm mode']]],
  [GAMES,'بیرکردنەوە|التفكير|Thinking',[
   [page('arcade'),'یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games','مەتەڵی وشە، تەڵەی بیر و ناوی هەست|لغز كلمات، فخاخ التفكير وأسماء المشاعر|Word puzzle, thought traps, naming feelings'],
-  [page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','چوار نهێنی: کام بەڵگە بەهێزە؟|أربع قضايا: أي دليل أقوى؟|Four mysteries: which clue is strongest?'],
+  [page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','دوازدە نهێنی: کام بەڵگە بەهێزە؟|اثنا عشر لغزاً: أي دليل أقوى؟|Twelve mysteries: which clue is strong?'],
   [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','پێنج چیرۆک، کۆتاییەکە تۆ هەڵیدەبژێریت|خمس قصص وأنت تختار النهاية|Five stories, you choose the ending'],
   [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، هەڵەی بینین و بڕیار|دماغ 3D وخدع بصرية وقرارات|A 3D brain, illusions and decisions']]],
  [LISTEN,'گوێگرتن|استماع|Listening',[
