@@ -120,7 +120,7 @@ window.FIND={need:[
 ["p","palace","کۆشکی بیرەوەری|قصر الذاكرة|Memory palace","لەبیرکردنی وانە یان لیست بە شوێنەکان.|حفظ درس أو قائمة بالأماكن.|Memorise a lesson or list using places."],
 ["p","gym","ڕاهێنگەی بیرەوەری|تدريب الذاكرة|Memory and focus gym","فێربوونی تەکنیکی بیرەوەری.|تعلّم تقنيات الذاكرة.|Learn memory techniques."],
 ["p","arcade","یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games","مەتەڵی وشە، تەڵەی بیر، ڕەنگ یان وشە، ناوی هەست.|لغز كلمات، فخاخ التفكير، لون أو كلمة، اسم الشعور.|Word puzzle, thought traps, colour or word, name the feeling."],
-["p","detective","لێکۆڵەری مێشک|محقّق العقل|Mind Detective","چوار کەیس بۆ ناسینی تەڵەکانی بیر.|أربع قضايا لمعرفة فخاخ التفكير.|Four cases about thinking traps."],
+["p","detective","لێکۆڵەری مێشک|محقّق العقل|Mind Detective","دوازدە کەیس، لە ئاسانەوە بۆ قورس.|اثنا عشر قضية، من السهل للصعب.|Twelve cases, from easy to hard."],
 ["p","lab","تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab","مێشک و فێڵی بینین بە چالاکی.|الدماغ وخدع البصر بالتفاعل.|The brain and visual illusions, hands-on."],
 ["p","life","ئەگەر تۆ بوویتایە؟|لو چنت مكاني؟|What would you do?","چیرۆکی ژیان کە بڕیارەکانت دەیگۆڕن.|قصص حياة تغيرها قراراتك.|Life stories your choices change."],
 ["p","media","پۆدکاست و دەنگی ئارام|بودكاست وأصوات هادئة|Podcasts and calm sounds","بۆ گوێگرتن لە ڕێگا یان پێش خەو.|للسماع بالطريق أو قبل النوم.|For listening on the way or before sleep."],

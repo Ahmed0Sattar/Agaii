@@ -162,3 +162,12 @@ header nav button[aria-pressed="true"]{background:var(--button,#006f79);color:#f
 .arc-gym{background:linear-gradient(115deg,#4a3277,#1f6f94)}
 
 .arc-keep{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:16px;color:var(--text,#405d70)}.arc-keep input{width:22px;height:22px}
+
+.arc-level{margin:0 0 4px;font-weight:700;font-size:.92rem;color:var(--primary,#006f79)}
+.arc-hint{margin:10px 0;padding:10px 14px;border-radius:12px;background:#fff2d9;color:#5b3a0a}
+.str-modes{display:grid;gap:12px;margin-top:12px}
+.str-modes b{display:inline-block;margin-bottom:4px}
+.str-word{border:5px solid transparent;border-radius:18px}
+.str-word.framed{border-color:#1d2f33}
+:root.dark .str-word.framed{border-color:#f5f1e7}
+.cbt-explain ul{margin:6px 0 0;padding-inline-start:22px}

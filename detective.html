@@ -2,7 +2,7 @@
 <html lang="ckb" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><meta name="apple-mobile-web-app-title" content="Agaii">
-<meta name="description" content="لێکۆڵەری مێشک: چوار کەیس بۆ فێربوونی تەڵەکانی بیرکردنەوە، بە کوردی، عەرەبی و ئینگلیزی."><title>Agaii · Mind Detective</title><script defer src="seal.js"></script><script defer src="count.js"></script>
+<meta name="description" content="لێکۆڵەری مێشک: دوازدە کەیس بۆ فێربوونی تەڵەکانی بیرکردنەوە، بە کوردی، عەرەبی و ئینگلیزی."><title>Agaii · Mind Detective</title><script defer src="seal.js"></script><script defer src="count.js"></script>
 <link rel="stylesheet" href="life.css">
 <style>
 body{background:#f5f1e7}
@@ -20,6 +20,18 @@ select{width:100%;font-weight:bold}
 .row{font-size:.94rem}
 footer{color:#43625b}
 h2:focus{outline:none}
+section{scroll-margin-top:66px}
+.pick{display:grid;gap:8px}
+.pick button{text-align:start}
+.steps{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.steps li{flex:1;height:6px;border-radius:4px;background:#dedbcf}
+.steps .on{background:#14695f}
+.sure{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sure button{padding:9px 6px}
+.marks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.marks li{padding:12px 15px;border-radius:14px;background:#f1f6f4}
+.marks b,.marks span{display:block}
+.marks .bad{background:#fdf0e4}
 </style>
 <header><a id="home">ئاگایی</a><nav></nav></header>
 <main>
@@ -36,148 +48,5 @@ h2:focus{outline:none}
 </div>
 <section></section><footer></footer>
 </main>
-<script>
-(()=>{
-'use strict';
-// Title, opening, three clues, three theories, best theory, strongest clue, debrief.
-const cases=[
-[
-'هاوڕێ بێدەنگەکە|الصديق الساكت|The silent friend',
-'ئارام دوو جار نەهاتووە بۆ کۆبوونەوەی شەوانە. لە گرووپەکەش وەڵام ناداتەوە. چی دەزانین؟|آرام غاب عن لمّتين بالليل وما يرد بالكروب. شنو نعرف فعلاً؟|Aram missed two evening meetups and stopped replying in the group chat. What do we actually know?',
-'گرووپ · دوا نامەی لە دووشەممە بوو، پێش یەکەم کۆبوونەوە.|الكروب · آخر رسالة إله يوم الاثنين، قبل أول لمّة.|Group chat · His last message was on Monday, before the first meetup.',
-'نامەی ئارام · «ئەم هەفتەیە هەموو شەوێک ئیش دەکەم. هەینی بەیانی چای بخۆینەوە؟»|رسالة آرام · «هالأسبوع دوامي كل ليلة. نشرب چاي الجمعة الصبح؟»|Aram’s message · “I’m on nights all week. Tea on Friday morning?”',
-'هاوڕێیەک · «پێم وایە لێمان تووڕەیە، بەڵام لێم نەپرسیوە.»|صديق · «أتصوّر زعلان من عدنا، بس ما سألته.»|A friend · “I think he’s upset with us, but I haven’t asked.”',
-'ئارام دەیەوێت پەیوەندی بپچڕێنێت.|آرام يريد يقطع علاقته بينا.|Aram wants to end the friendship.',
-'کاتی کارەکەی لەگەڵ کۆبوونەوەکان یەک دەگرێتەوە.|وقت شغله يتعارض ويا اللمّات.|His shifts overlap with the meetups.',
-'لە کەسێکی گرووپەکە تووڕەیە.|زعلان من واحد بالكروب.|He is angry with someone in the group.',
-1,1,
-'خوێندنەوەی بیر · کارەکەی نەهاتنەکەی ڕوون دەکاتەوە. هۆکاری بێدەنگییەکەی هێشتا نازانین. لێی بپرسە چۆنە.|قراءة الأفكار · الدوام يفسّر الغياب. بعدنا ما نعرف ليش ساكت. اسأله شلونك.|Mind reading · The shifts explain his absence. They don’t explain every missed message. Ask how he’s doing.'],
-[
-'گۆڵە ونبووەکە|الهدف الضايع|The missing goal',
-'دوای یارییەکە، سێ کەس دەڵێن تۆپەکە بە لاقی چەپ لێدرا. ئەمە سێ بەڵگەی جیاوازە؟|بعد المباراة، ثلاثة يكولون التسديدة باليسرى. عدنا ثلاث شهادات مستقلة؟|Three fans remember a left-footed goal. Do we have three independent accounts?',
-'تۆماری دەنگ · هەرسێکیان پێش چاوپێکەوتن گوێیان لە هەمان گێڕانەوە گرت کە دەڵێت «بە چەپ».|تسجيل · الثلاثة سمعوا نفس المعلّق يكول «باليسرى» قبل المقابلات.|Audio log · All three heard the same commentator say “left foot” before their interviews.',
-'وێنە · پێی یاریزانەکە لە وێنەکەدا دیار نییە.|الصورة · قدم اللاعب مو ظاهرة.|Photo · The player’s feet are outside the frame.',
-'بینەر · «دڵنیام. هێشتا دەنگی خەڵکەکەم لە گوێیە.»|مشجّع · «متأكد. بعدني أسمع هوسة الجمهور.»|Fan · “I’m certain. I can still hear the crowd.”',
-'هەرسێکیان بە ئەنقەست درۆ دەکەن.|الثلاثة يتعمّدون الكذب.|All three are lying.',
-'دڵنیایی ئەوان دەیسەلمێنێت بە چەپ بووە.|ثقتهم تثبت إنّها باليسرى.|Their confidence proves it was the left foot.',
-'هەمان سەرچاوە ڕەنگە کاریگەری لەسەر هەرسێکیان هەبووبێت.|يجوز نفس المصدر أثّر عليهم كلهم.|One shared source may have influenced all three.',
-2,0,
-'یادەوەری · زانیاریی دواتر دەکرێت تێکەڵ بە یادەوەری ببێت. بۆ دیاریکردنی پێکە، ڤیدیۆیەکی ڕوون بدۆزەوە.|الذاكرة · معلومة لاحقة ممكن تختلط بالذكرى. نحتاج فيديو واضح حتى نعرف أي قدم.|Memory · Later information can blend into recall. Look for a clear replay to establish which foot it was.'],
-[
-'کورسیی بەتاڵ|الكرسي الفارغ|The empty chair',
-'لە گرووپی خوێندن، هیچ کەسێک بۆ پێشکەشکردن خۆی نەپاڵاوت. مامۆستا دەڵێت کەس بابەتەکەی پێ خۆش نییە.|بمجموعة الدراسة محد تطوّع يقدّم. المدرّس يكول محد يحب الموضوع.|Nobody volunteers to present a study topic. The tutor concludes nobody likes it.',
-'تێبینی · دوو قوتابی سەیری کاتژمێرەکەیان کرد.|ملاحظة · طالبين باوعوا للساعة.|Observation · Two students checked the clock.',
-'پۆل · یەک خولەک هیچ دەنگێک نەبوو.|الصف · مرّت دقيقة سكوت.|Classroom · A full minute passed in silence.',
-'ڕاپرسیی نهێنی · ٨ لە ١٠ کەس بابەتەکەیان بەدڵ بوو، بەڵام پێیان وابوو ئەوانی تر حەزیان لێ نییە.|تصويت سرّي · ٨ من ١٠ حبّوا الموضوع بس ظنّوا الباقين ما يحبّوه.|Anonymous poll · Eight of ten liked the topic but believed most classmates disliked it.',
-'زۆربەیان حەزیان لێ بوو و هەڵە لە ڕای ئەوانی تر تێگەیشتن.|الأغلبية حبّوه وفهموا رأي الباقين غلط.|Most liked it and misread the group.',
-'بێدەنگی واتە هەمووان بێزارن.|السكوت يعني الكل ملّان.|Silence means everyone was bored.',
-'هەمووان لە قسەکردن دەترسن.|كلهم يخافون يحچون.|Everyone fears public speaking.',
-0,2,
-'هەڵەی تێگەیشتن لە کۆمەڵ · پێش گفتوگۆ، ڕای هەر کەسێک بە جیا وەربگرە. حەزکردن و ئامادەبوون بۆ پێشکەشکردن جیاوازن.|سوء فهم رأي المجموعة · خذ الآراء بشكل منفرد قبل النقاش. حب الموضوع يختلف عن الاستعداد للتقديم.|Pluralistic ignorance · Ask privately before discussion. Liking the topic and wanting to present it are separate questions.'],
-[
-'شانسی یاریزان|حظ اللاعب|The lucky wristband',
-'یاریزانێکی تێنسی سەر مێز دەڵێت مچەبەندە سەوزەکەی شانسی بردنەوەی زیاد دەکات. تۆمارەکە چی دەڵێت؟|لاعب تنس طاولة يكول رباط معصمه الأخضر يزيد فرص الفوز. شنو يبيّن السجل؟|A table tennis player credits a green wristband for more wins. What does the record show?',
-'ئەلبووم · پێنج وێنەی بردنەوە بە مچەبەندی سەوزەوە.|ألبوم · خمس صور فوز بالرباط الأخضر.|Photo album · Five victories wearing green.',
-'تۆماری تەواو · بە مچەبەند ٦ بردنەوە لە ١٠ یاری. بەبێ ئەو ٣ بردنەوە لە ٥ یاری.|السجل الكامل · بالرباط فاز ٦ من ١٠. بدونه فاز ٣ من ٥.|Full log · With the band, 6 wins in 10 matches. Without it, 3 wins in 5.',
-'ڕاهێنەر · «پێی دەڵێین مچەبەندی شانس.»|المدرّب · «نسمّيه رباط الحظ.»|Coach · “We call it the lucky band.”',
-'مچەبەندەکە شانسی بردنەوە دوو هێندە دەکات.|الرباط يضاعف فرصة الفوز.|The band doubles the chance of winning.',
-'ڕێژەی بردنەوە لە هەردوو گرووپدا یەکسانە.|نسبة الفوز نفسها بالحالتين.|The observed win rates are equal.',
-'ڕەنگی سەوز هۆکاری دۆڕانەکانە.|اللون الأخضر سبّب الخسارات.|Green caused the losses.',
-1,1,
-'لایەنگریی پشتڕاستکردنەوە · هەردوو ڕێژەکە ٦٠٪ن. وێنەکان تەنها بردنەوەکان پیشان دەدەن. ئەم ژمارە کەمە هۆکار نایسەلمێنێت.|الانحياز التأكيدي · النسبتين ٦٠٪. الصور تعرض الفوز بس. العينة الصغيرة ما تثبت السبب.|Confirmation bias · Both rates are 60%. The album leaves out losses. This small sample cannot establish cause.']
-];
-const langs=['ckb','ar','en'],url=new URL(location.href);
-const i=Math.max(0,langs.indexOf(url.searchParams.get('lang')));
-const t=s=>s.split('|')[i], q=s=>document.querySelector(s),stage=q('section');
-const today=Math.floor(Date.now()/86400000)%cases.length;
-let id=Number(url.searchParams.get('case'))-1;
-if(!cases[id])id=today;
-const best=new Map();
-document.documentElement.lang=langs[i];
-document.documentElement.dir=i===2?'ltr':'rtl';
-q('#home').href=['./','ar.html','en.html'][i]+'#playroom';
-q('h1').textContent=t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective');
-document.title=q('h1').textContent+' · Agaii';
-q('footer').textContent=t('چیرۆکی خەیاڵی · خاڵەکان تەنها بۆ ئەم دانیشتنەن|قصص خيالية · النقاط لهالجلسة بس|Fictional cases · Scores last until you leave the page');
-function el(tag,text='',cls='',parent=stage){
- const e=document.createElement(tag);e.textContent=i===2||tag==='a'?text:String(text).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);e.className=cls;parent.append(e);return e;
-}
-function btn(label,action,parent=stage,cls=''){
- const b=el('button',label,cls,parent);b.onclick=action;return b;
-}
-function link(j){return 'detective.html?lang='+langs[j]+'&case='+(id+1)}
-function rank(){
- const total=[...best.values()].reduce((a,b)=>a+b,0);
- return t(['چاودێر|مراقب|Observer','لێکۆڵەر|محقّق|Investigator','وردبین|خبير أدلة|Evidence expert'][total===8?2:total>=4?1:0])+' · '+total+'/8';
-}
-function openCase(n){
- id=n;
- if(location.protocol==='https:')history.replaceState(null,'',link(i));
- const c=cases[id],nav=q('nav');
- nav.replaceChildren();stage.replaceChildren();
- langs.forEach((l,j)=>{
-  if(i===j)return;
-  const a=el('a',['کوردی','عربي','EN'][j],'',nav);a.href=link(j);a.lang=l;
- });
- const select=el('select');
- select.setAttribute('aria-label',t('کەیس|القضية|Case'));
- cases.forEach((row,k)=>{
-  const o=el('option',(k+1)+' · '+t(row[0])+(k===today?t(' · ئەمڕۆ| · اليوم| · Today'):'')+(best.has(k)?' · '+best.get(k)+'/2':''),'',select);
-  o.value=k;
- });
- select.value=id;select.onchange=()=>openCase(Number(select.value));
- const title=el('h2',t(c[0]));title.tabIndex=-1;title.focus();
- el('p',t(c[1]),'scene');
- const status=el('p','','mine');status.setAttribute('aria-live','polite');
- const seen=new Set(),clue=t('بەڵگە|دليل|Clue');
- function update(){
-  const line=rank()+' · '+clue+' '+seen.size+'/3';status.textContent=i===2?line:line.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  submit.disabled=seen.size!==3||choices.includes(null);
- }
- const notes=c.slice(2,5).map((s,k)=>{
-  const d=el('details');
-  el('summary',clue+' '+(k+1)+' · '+t(s).split(' · ')[0],'',d);
-  el('p',t(s).split(' · ')[1],'',d);
-  d.ontoggle=()=>{if(d.open){seen.add(k);d.className='seen';update()}};
-  return d;
- });
- const choices=[null,null],form=el('div');
- form.style.display='grid';form.style.gap='12px';
- function group(k,question,labels){
-  el('h2',question,'',form);
-  const box=el('div','','',form);box.style.display='grid';box.style.gap='8px';
-  const buttons=labels.map((label,j)=>{
-   const b=btn(label,()=>{
-    choices[k]=j;
-    buttons.forEach((item,m)=>item.setAttribute('aria-pressed',String(m===j)));
-    update();
-   },box,'choice');
-   b.setAttribute('aria-pressed','false');return b;
-  });
- }
- group(0,t('کام ڕوونکردنەوە بەهێزترە؟|أي تفسير أقوى؟|Which explanation fits best?'),c.slice(5,8).map(t));
- group(1,t('کام بەڵگە بەهێزترە؟|شنو أقوى دليل؟|Which clue supports it most?'),notes.map(d=>d.firstChild.textContent));
- el('p',t('هەرسێ بەڵگەکە بکەرەوە و هەردوو وەڵام هەڵبژێرە.|افتح الأدلة الثلاثة واختار الجوابين.|Open all three clues and choose both answers.'),'mine',form);
- const submit=btn(t('ئەنجام ببینە|شوف النتيجة|Check my reasoning'),()=>{
-  if(submit.disabled)return;
-  const points=Number(choices[0]===c[8])+Number(choices[1]===c[9]);
-  best.set(id,Math.max(points,best.get(id)||0));
-  update();form.remove();
-  const result=el('h2',t('ئەنجام|النتيجة|Case score')+' · '+points+'/2');
-  result.tabIndex=-1;result.focus();
-  el('p',(choices[0]===c[8]?'✓ ':'✗ ')+t('باشترین ڕوونکردنەوە|أقوى تفسير|Best explanation')+' · '+t(c[5+c[8]]),'reply');
-  el('p',(choices[1]===c[9]?'✓ ':'✗ ')+clue+' '+(c[9]+1)+' · '+t(c[2+c[9]]),'scene');
-  el('p',t(c[10]),'think');
-  const row=el('div','','row');
-  btn(t('دووبارە|أعد المحاولة|Retry'),()=>openCase(id),row);
-  btn(t('کەیسی دواتر|القضية التالية|Next case'),()=>openCase((id+1)%cases.length),row,'primary');
-  const share=el('details');
-  el('summary',t('لینکی کەیس بەبێ وەڵام|رابط القضية بدون أجوبة|Case link without answers'),'',share);
-  const a=el('a',new URL(link(i),location.href).href,'',share);a.href=link(i);a.style.overflowWrap='anywhere';
- },form,'primary');
- update();
-}
-openCase(id);
-})();
-</script>
+<script src="detective-data.js"></script><script src="detective.js"></script>
 </html>

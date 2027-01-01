@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),root=document.documentElement;
+const $=id=>document.getElementById(id),root=document.documentElement,{BOARDS,LEVELS,TRAPS,EMOTIONS}=window.ArcadeData;
 const langs=['ckb','ar','en'],STORE_KEY='agaii.arcade.v1';
 let i=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')));
 const t=s=>s.split('|')[i];
@@ -21,10 +21,11 @@ function loadStore(){
       dailySolved:Array.isArray(d.dailySolved)?d.dailySolved:[],
       cbtBest:Number.isFinite(d.cbtBest)?d.cbtBest:0,
       stroopBest:Number.isFinite(d.stroopBest)?d.stroopBest:0,
+      stroop2Best:Number.isFinite(d.stroop2Best)?d.stroop2Best:0,
       emoBest:Number.isFinite(d.emoBest)?d.emoBest:0,
       daysPlayed:Array.isArray(d.daysPlayed)?d.daysPlayed:[]
     };
-  }catch{return {dailySolved:[],cbtBest:0,stroopBest:0,emoBest:0,daysPlayed:[]}}
+  }catch{return {dailySolved:[],cbtBest:0,stroopBest:0,stroop2Best:0,emoBest:0,daysPlayed:[]}}
 }
 // Saved only when the visitor ticks the box
 let keep=false;try{keep=!!localStorage.getItem(STORE_KEY)}catch{}
@@ -47,128 +48,26 @@ function shuffle(arr){
 }
 
 /* ==================== 1. DAILY MIND CONNECTIONS ==================== */
-const BOARDS=[
-  [
-    {name:'نیشانەکانی فشار لە جەستە|علامات التوتر في الجسد|Body signs of stress',words:['لێدانی خێرای دڵ|خفقان القلب|Racing heart','گرژیی شان|تشنّج الكتفين|Tight shoulders','ژانەسەر|صداع|Headache','هەناسەکورتی|ضيق النفس|Shallow breath']},
-    {name:'تەڵەکانی بیرکردنەوە (CBT)|فخاخ التفكير (CBT)|Cognitive traps',words:['خوێندنەوەی مێشک|قراءة الأفكار|Mind reading','ڕەش و سپی|الكل أو لا شيء|All-or-nothing','گەورەکردنی کارەسات|التهويل|Catastrophizing','خۆتاوانبارکردن|لوم الذات|Self-blame']},
-    {name:'یارمەتیدەرەکانی خەوی باش|مساعدات النوم الجيد|Good sleep helpers',words:['ژووری تاریک|غرفة مظلمة|Dark room','کاتی جێگیر|وقت ثابت|Fixed wake time','کەمکردنەوەی کافایین|تقليل الكافيين|Less caffeine','دورکەوتنەوە لە شاشە|ترك الشاشة|Screen break']},
-    {name:'سنووری تەندروست لە پەیوەندی|حدود صحية في العلاقات|Healthy boundaries',words:['وتنی نەخێر|قول لا|Saying no','داوای کات|طلب مهلة|Asking for time','گوێگرتنی چالاک|الإصغاء الفعّال|Active listening','بەڕێزەوە دەربڕین|التعبير باحترام|Respectful honesty']}
-  ],
-  [
-    {name:'هەستە تێکەڵاوەکان|مشاعر دقيقة|Nuanced emotions',words:['شەرم|خجل|Shame','تاوانباری|ذنب|Guilt','تەنیایی|وحدة|Loneliness','بێزاری|ملل|Restlessness']},
-    {name:'ڕێگاکانی ئارامبوونەوە|طرق التهدئة السريعة|Quick calm tools',words:['هەناسەی ٤-٤-٦|تنفّس ٤-٤-٦|4-4-6 breathing','ئاوی سارد|ماء بارد|Cool water','پیاسەی کورت|مشي قصير|Short walk','پێنج هەست|الحواس الخمس|5-4-3-2-1 grounding']},
-    {name:'فشاری خوێندن و پۆلی ١٢|ضغط الدراسة والامتحانات|Study & exam hurdles',words:['دواخستن|التسويف|Procrastination','ترسی تاقیکردنەوە|رهبة الامتحان|Exam anxiety','کەم‌خەوی|قلة النوم|Sleep loss','بەراوردکردن|المقارنة|Comparison']},
-    {name:'شتەکان بۆ بەیانی ئارام|عادات صباح هادئ|Calm morning habits',words:['تیشکی خۆر|ضوء الشمس|Morning light','پەرداخێک ئاو|كوب ماء|Glass of water','سێ ئەرکی گرنگ|٣ أولويات|Top 3 priorities','پێنج خولەک بێدەنگی|٥ دقائق هدوء|5 quiet minutes']}
-  ],
-  [
-    {name:'نیشانەکانی ماندووێتی دەروونی|علامات الإرهاق النفسي|Signs of burnout',words:['نەمانی وزە|نفاد الطاقة|Exhaustion','سڕبوونی هەست|تبلّد المشاعر|Emotional numbness','کەمبوونەوەی سەرنج|ضعف التركيز|Brain fog','هەستی بێسوودی|الشعور بالعجز|Helplessness']},
-    {name:'پشتگیریی باش بۆ هاوڕێ|دعم حقيقي لصديق|Good friend support',words:['تەنها گوێبگرە|استمع فقط|Just listen','بپرسە چیت دەوێت|اسأل ما يحتاجه|Ask what helps','ئامادەبوون|الحضور|Being present','بێ حوکمدان|بلا أحكام|No judgment']},
-    {name:'بەشەکانی مێشک|أجزاء الدماغ|Brain regions',words:['بەشی پێشەوە|الفص الجبهي|Frontal lobe','مێشکۆڵە|المخيخ|Cerebellum','قەدی مێشک|جذع الدماغ|Brainstem','بەشی لاوەکی|الفص الصدغي|Temporal lobe']},
-    {name:'ڕێگاکانی فێربوونی کاریگەر|طرق تعلّم فعّالة|Effective study methods',words:['بیرهێنانەوەی چالاک|الاسترجاع النشط|Active recall','کاتی ٢٥ خولەک|جلسة ٢٥ دقيقة|25-min focus','پشووی کورت|استراحة قصيرة|Short breaks','ڕوونکردنەوە بە وشەی خۆت|الشرح بكلماتك|Teach it back']}
-  ],
-  [
-    {name:'پرسیاری باش پێش هاوسەرگیری|مواضيع مهمة قبل الزواج|Pre-marriage topics',words:['چۆنیەتی ناکۆکی|إدارة الخلاف|Handling conflict','ئابووریی خێزان|الميزانية|Finances','پەیوەندی لەگەڵ خێزان|علاقة الأهل|Family boundaries','ئامانجی داهاتوو|أهداف المستقبل|Future goals']},
-    {name:'ڕاستییەکان دەربارەی چارەسەر|حقائق عن العلاج النفسي|Therapy facts',words:['نهێنیپارێزی|السرية|Confidentiality','هەنگاو بە هەنگاو|خطوة بخطوة|Step by step','گفتوگۆی زانستی|حوار علمي|Evidence-based','بێ لاوازییە|ليس ضعفاً|Not weakness']},
-    {name:'دزەکانی سەرنج|سارقو الانتباه|Attention thieves',words:['ئاگادارکردنەوەی مۆبایل|إشعارات الهاتف|Notifications','سکرۆڵی بێکۆتا|التمرير اللانهائي|Endless scroll','فرەکاری|تعدد المهام|Multitasking','ژاوەژاو|الضوضاء|Background noise']},
-    {name:'شتە بچووکەکانی دڵخۆشی|أشياء صغيرة تبهج اليوم|Small daily joys',words:['چایەکی گەرم|شاي دافئ|Warm tea','پێکەنینی هاوڕێ|ضحكة صديق|Friend’s laugh','هەوای ئێوارە|نسيم المساء|Evening breeze','سوپاسگوزاری|الامتنان|Gratitude']}
-  ]
-];
 const EMOJI_ROW=['🟩','🟨','🟦','🟪'];
 
 /* ==================== 2. CBT THOUGHT TRAP DETECTOR ==================== */
-const TRAPS=[
-  {
-    scene:'نامەت بۆ هاوڕێیەک نارد، بینیی (Seen) و ٥ کاتژمێرە وەڵامی نەداوەتەوە. مێشکت دەڵێت: «دڵنیام لێم تووڕەیە و ئیتر حەزی لە قسەکردن لەگەڵم نییە.»|أرسلت رسالة لصديق، قرأها ولم يرد منذ ٥ ساعات. يقول ذهنك: «بالتأكيد هو غاضب مني ولا يريد التحدث معي.»|You texted a friend. They left it on Seen for 5 hours. Your mind says: “They’re definitely mad at me and don’t want to talk anymore.”',
-    opts:['خوێندنەوەی مێشک|قراءة الأفكار|Mind reading','گەورەکردنی کارەسات|التهويل|Catastrophizing','بەراوردکردنی ناڕەوا|المقارنة|Social comparison'],
-    ans:0,
-    reframes:['لەوانەیە سەرقاڵ بێت یان کاتی نەبێت وەڵامێکی دروست بنووسێت؛ تا نەپرسم هۆکارەکە نازانم.|ربما هو مشغول أو يريد وقتاً للرد بتركيز؛ لا أعرف السبب قبل أن أسأل.|They might be busy or waiting until they can reply properly; I don’t know the reason until I ask.','دەبێت دەستبەجێ نامەیەکی تووڕە بنێرم بۆ ئەوەی بزانێت دڵم شکاوە.|يجب أن أرسل رسالة غاضبة فوراً ليعرف أنني انزعجت.|I should send an angry text right now so they know I’m hurt.'],
-    refAns:0,
-    why:'بینینی نامە (Seen) تەنها ڕووداوە؛ «لێم تووڕەیە» گریمانەیە. جیاکردنەوەی ڕووداو لە لێکدانەوە نیگەرانی کەم دەکات.|قراءة الرسالة حقيقة، أما «هو غاضب» فافتراض. الفصل بين الحدث والتفسير يهدئ القلق.|“Seen” is the fact; “they’re angry” is a mind-reading guess. Separating fact from story lowers anxiety.',
-    topic:'reframe'
-  },
-  {
-    scene:'لە تاقیکردنەوەیەکی پۆلی ١٢ یان زانکۆ نمرەیەکی کەمتر لە چاوەڕوانیت هێنا. مێشکت دەڵێت: «تەواو، هەموو داهاتووم فەوتا و هیچ کات سەرناکەوم.»|حصلت على درجة أقل من المتوقع في امتحان. يقول ذهنك: «انتهى الأمر، ضاع مستقبلي بالكامل ولن أنجح أبداً.»|You scored lower than expected on an exam. Your mind says: “That’s it, my whole future is ruined and I’ll never succeed.”',
-    opts:['تاکەپێوەر|التصفية السلبية|Mental filtering','گەورەکردنی کارەسات|التهويل|Catastrophizing','خوێندنەوەی مێشک|قراءة الأفكار|Mind reading'],
-    ans:1,
-    reframes:['نمرەیەکی ناخۆشە، بەڵام تەنها یەک تاقیکردنەوەیە. دەتوانم بزانم هەڵەکانم چین و بۆ جاری داهاتوو پلان دابنێم.|درجة محبطة، لكنها امتحان واحد فقط. يمكنني مراجعة أخطائي والتخطيط للقادم.|It’s disappointing, but it’s one exam. I can review what I missed and adjust my plan for the next one.','ئەمە دەیسەلمێنێت من زیرەک نیم و پێویست ناکات زیاتر هەوڵ بدەم.|هذا يثبت أنني لست ذكياً ولا فائدة من المحاولة.|This proves I’m not smart and there’s no point trying anymore.'],
-    refAns:0,
-    why:'مێشکی ترساو لە یەک ئەنجامی ناخۆشەوە باز دەدات بۆ خراپترین سیناریۆی ژیان. هەنگاوی بچووکی واقعی کۆنترۆڵت بۆ دەگەڕێنێتەوە.|الذهن القلق يقفز من نتيجة واحدة إلى أسوأ سيناريو ممكن. التركيز على خطوة عملية واحدة يعيد التوازن.|An anxious brain jumps from one setback to the worst-case future. Focusing on one realistic next step restores agency.',
-    topic:'stress'
-  },
-  {
-    scene:'بەڵێنت بە خۆت دا هەموو ڕۆژێک ٣٠ خولەک بخوێنیتەوە، بەڵام دوێنێ ماندوو بوویت و نەتخوێندەوە. ئەمڕۆ دەڵێیت: «ئیتر بەرنامەکەم شکا، سوودی نییە بەردەوام بم.»|قررت القراءة ٣٠ دقيقة يومياً لكنك تعبت أمس وتوقفت. تقول اليوم: «انكسر روتيني، لا فائدة من الاستمرار.»|You planned to study 30 min daily, missed yesterday from exhaustion, and think: “My streak is ruined, so there’s no point continuing.”',
-    opts:['بیرکردنەوەی ڕەش و سپی|التفكير بالكل أو لا شيء|All-or-nothing thinking','خۆتاوانبارکردن|لوم الذات|Personalization','خوێندنەوەی مێشک|قراءة الأفكار|Mind reading'],
-    ans:0,
-    reframes:['لەدەستدانی یەک ڕۆژ بە مانای شکستی هەموو هەوڵەکان نییە. ئەمڕۆ تەنانەت ١٠ خولەکیش بخوێنم، هەر سەرکەوتنە.|تفويت يوم واحد لا يمحو جهدي. حتى ١٠ دقائق اليوم هي استمرار ممتاز.|Missing one day doesn’t erase my effort. Even 10 minutes today keeps momentum alive.','ئەگەر نەتوانم بە تەواوی و بێ هەڵە بیکەم، باشترە وازی لێ بهێنم.|إن لم أستطع الالتزام بشكل مثالي، فالأفضل أن أتوقف.|If I can’t do it perfectly, I shouldn’t bother at all.'],
-    refAns:0,
-    why:'بیرکردنەوەی ڕەش و سپی «کەمێک» بە «هیچ» دەزانێت. بەردەوامیی نەرم زۆر لە کەماڵگەرایی کاریگەرترە.|التفكير بالكل أو لا شيء يرى «القليل» كأنه «لا شيء». الاستمرارية المرنة أقوى بكثير من المثالية.|All-or-nothing thinking treats “imperfect” as “zero”. Flexible consistency always beats perfectionism.',
-    topic:'daily'
-  },
-  {
-    scene:'لە دانیشتنێکی خێزانیدا یان لە ئاهەنگێکدا، چەند کەسێک سەیریان کردیت و پێکەنین. یەکسەر هەست دەکەیت: «دڵنیام بە من پێدەکەنن و شتێکم هەڵەیە.»|في تجمع عائلي نظر إليك شخصان وضحكا. تشعر فوراً: «بالتأكيد يضحكان عليّ وهناك خطب بي.»|At a family gathering, two people glance your way and laugh. You instantly feel: “They’re definitely laughing at me.”',
-    opts:['خۆبەسەنتەرزانین / تیشکی سەرنج|الشخصنة وتأثير الأضواء|Personalization / Spotlight','گەورەکردنی کارەسات|التهويل|Catastrophizing','دواخستن|التسويف|Procrastination'],
-    ans:0,
-    reframes:['خەڵک زۆربەی کات سەرقاڵی قسە و نوکتەی خۆیانن؛ پێکەنینەکەیان هیچ پەیوەندی بە منەوە نییە.|الناس مشغولون بحديثهم ونكاتهم الخاصة؛ ضحكهم غالباً لا علاقة له بي.|People are mostly wrapped up in their own jokes and thoughts; their laugh almost certainly isn’t about me.','دەبێت یەکسەر بڕۆمە ماڵەوە و ئیتر نەچمە هیچ کۆبوونەوەیەک.|يجب أن أغادر فوراً ولا أحضر أي تجمع بعد اليوم.|I should leave immediately and never go to gatherings again.'],
-    refAns:0,
-    why:'کاریگەریی تیشکی سەرنج (Spotlight Effect) وا دەکات هەست بکەین هەمووان چاویان لەسەر ئێمەیە، لە کاتێکدا خەڵک سەرقاڵی خۆیانن.|تأثير الأضواء يجعلنا نظن أن الجميع يراقبوننا، بينما أغلب الناس منشغلون بأنفسهم.|The Spotlight Effect makes us feel everyone is scrutinizing us, when most people are focused on themselves.',
-    topic:'social'
-  },
-  {
-    scene:'سەیری ئینستاگرام دەکەیت و دەبینیت هاوپۆلێکی پێشووت گەشت دەکات و کارێکی نوێی هەیە. دەڵێیت: «هەمووان لە ژیاندا پێشکەوتوون، تەنها من لە شوێنی خۆم ماومەتەوە.»|تتصفح إنستغرام وترى زميلاً يسافر ويعمل بوظيفة جديدة. تقول: «الجميع يتقدمون في الحياة إلا أنا.»|Scrolling Instagram, you see an old classmate traveling with a new job. You think: “Everyone is moving ahead in life except me.”',
-    opts:['بەراوردکردنی ناڕەوا|المقارنة غير العادلة|Unfair comparison','خوێندنەوەی مێشک|قراءة الأفكار|Mind reading','بیرکردنەوەی ڕەش و سپی|التفكير بالكل أو لا شيء|All-or-nothing thinking'],
-    ans:0,
-    reframes:['من پەردەی پشتەوەی ژیانی خۆم بە باشترین وێنە هەڵبژێردراوەکانی خەڵک بەراورد دەکەم. هەر کەس کات و ڕێگای خۆی هەیە.|أنا أقارن كواليس حياتي بأفضل لقطات مختارة للآخرين. لكل إنسان توقيته ومساره.|I’m comparing my behind-the-scenes to someone else’s highlight reel. Everyone has their own timeline.','ئەگەر تا کۆتایی ساڵ وەک ئەو نەبم، واتە ژیانم شکستی هێناوە.|إن لم أصبح مثله هذا العام فحياتي فاشلة.|If I don’t match their life this year, I’ve failed.'],
-    refAns:0,
-    why:'سۆشیال میدیا تەنها لوتکەی ساتە خۆشەکان پیشان دەدات، نەک نیگەرانی و ماندووبوونەکانی پشت کامێرا.|مواقع التواصل تعرض أبرز اللحظات فقط، لا القلق والتعب خلف الكواليس.|Social media displays highlight reels, never the doubts and struggles behind the scenes.',
-    topic:'esteem'
-  },
-  {
-    scene:'هاوڕێیەکت شەو داوای یارمەتیت لێ دەکات، بەڵام تۆ زۆر ماندوویت و بەیانی کارت هەیە. دەترسیت بڵێیت نەخێر: «ئەگەر نەڵێم بەڵێ، واتە کەسێکی خۆپەرست و خراپم.»|يطلب صديقك مساعدة متأخراً وأنت منهك ولديك عمل غداً. تخشى الرفض: «إذا قلت لا فأنا شخص أناني وسيئ.»|A friend asks for a late-night favor when you’re exhausted with work tomorrow. You think: “If I say no, I’m selfish and a bad friend.”',
-    opts:['ناونانی توندی خۆت (Labeling)|إطلاق الأحكام القاسية على الذات|Harsh self-labeling','بەراوردکردن|المقارنة|Comparison','پاڵاوتنی خراپەکان|التصفية السلبية|Mental filter'],
-    ans:0,
-    reframes:['ئاگاداربوون لە وزەی خۆم خۆپەرستی نییە. دەتوانم بە ڕێزەوە بڵێم: ئەمشەو ماندووم، سبەی کاتژمێر ٤ یارمەتیت دەدەم.|الاهتمام بطاقتي ليس أنانية. أستطيع القول بلطف: أنا متعب الليلة، أساعدك غداً الرابعة.|Caring for my energy isn’t selfish. I can kindly say: “I’m worn out tonight — I can help tomorrow at 4.”','دەبێت هەمیشە بەڵێ بڵێم تەنانەت ئەگەر تەندروستیم تێک بچێت.|يجب أن أوافق دائماً حتى لو أرهقت صحتي.|I must always say yes even if it burns me out.'],
-    refAns:0,
-    why:'دانانی سنووری ڕوون بە ڕێزەوە پەیوەندییەکان تەندروستتر دەکات و ڕێگە لە بێزاریی شاراوە دەگرێت.|وضع حدود واضحة باحترام يحمي العلاقة من التراكم والاستنزاف.|Clear, kind boundaries keep friendships sustainable and prevent quiet resentment.',
-    topic:'relations'
-  }
-];
-
+// Each round has six questions, unseen ones first
+const ROUND=6,met={t:new Set(),e:new Set()};
+function draw(all,seen){
+  let fresh=shuffle([...all.keys()].filter(k=>!seen.has(k)));
+  if(fresh.length<ROUND){seen.clear();fresh=[...fresh,...shuffle([...all.keys()].filter(k=>!fresh.includes(k)))]}
+  const out=fresh.slice(0,ROUND);out.forEach(k=>seen.add(k));return shuffle(out);
+}
+const isTrue=x=>t(x.opts[x.ans])===t(FITS),FITS='تەڵە نییە: لەگەڵ ڕاستییەکان دەگونجێت|ليس فخاً: الفكرة تناسب الوقائع|Not a trap: it fits the facts';
+// At least one thought in every round is true, so "trap" is never a safe guess
+function trapRound(){
+  const r=draw(TRAPS,met.t);
+  if(!r.some(k=>isTrue(TRAPS[k])))r[Math.floor(Math.random()*ROUND)]=shuffle([...TRAPS.keys()].filter(k=>isTrue(TRAPS[k])))[0];
+  return r;
+}
 TRAPS.forEach(x=>{let m=mix(x.opts,x.ans);x.opts=m.opts;x.ans=m.ans;m=mix(x.reframes,x.refAns);x.reframes=m.opts;x.refAns=m.ans});
 
 /* ==================== 3. EMOTIONAL NUANCE WHEEL ==================== */
-const EMOTIONS=[
-  {
-    prompt:'هەڵەیەکت لە کارێکدا کردووە و دەڵێیت «من خۆم کەسێکی بێبایەخ و خراپم» لەبری «کارێکی هەڵەم کرد و چاکی دەکەمەوە». کام هەستەیە؟|أخطأت في أمر فتقول «أنا شخص سيئ وعديم القيمة» بدلاً من «ارتكبت خطأ وسأصلحه». أي شعور هذا؟|You made a mistake and think “I am a bad, worthless person” instead of “I did something wrong and can fix it.” Which emotion is this?',
-    opts:['شەرم (Shame)|الخزي / العار (Shame)|Shame','هەستی تاوان (Guilt)|الشعور بالذنب (Guilt)|Guilt','بێزاری (Boredom)|الملل|Boredom'],
-    ans:0,
-    why:'هەستی تاوان دەڵێت «کارێکی هەڵەم کرد» و هانت دەدات بۆ چاککردنەوە؛ بەڵام شەرم هێرش دەکاتە سەر خودی بەهای کەسەکە («من خراپم»).|الذنب يركز على الفعل («أخطأت») ويدفع للإصلاح، أما الخزي فيستهدف قيمة الذات («أنا سيئ»).|Guilt focuses on behavior (“I made a mistake”) and motivates repair; shame attacks self-worth (“I am bad”).'
-  },
-  {
-    prompt:'لە ناو کۆمەڵێک خەڵکدا دانیشتوویت، بەڵام هەست دەکەیت هیچ کەسێک بەڕاستی لێت تێناگات. ئەمە کام هەستەیە؟|تجلس وسط الكثير من الناس لكنك تشعر أن لا أحد يفهمك حقاً. ما هذا الشعور؟|You are sitting in a room full of people, yet you feel nobody truly understands you. What is this?',
-    opts:['تەنیایی (Loneliness)|الوحدة العاطفية (Loneliness)|Loneliness','تەنهابوونی فیزیکی (Solitude)|الخلوة الإيجابية (Solitude)|Solitude','تووڕەیی|الغضب|Anger'],
-    ans:0,
-    why:'تەنهابوون بە تەنها (Solitude) دەکرێت ئارامبەخش بێت؛ بەڵام تەنیایی (Loneliness) هەستی کەمیی پەیوەندیی قووڵە تەنانەت لە قەرەباڵغیشدا.|الخلوة قد تكون مريحة ومغذّية، أما الوحدة فهي غياب الشعور بالاتصال العميق حتى وسط الزحام.|Solitude can feel peaceful and restoring; loneliness is feeling disconnected even in a crowd.'
-  },
-  {
-    prompt:'چەند هەفتەیەکە بەبێ پشوو کار و خوێندن دەکەیت. دەتەوێت دەست پێ بکەیت بەڵام جەستە و مێشکت هیچ وزەیەکیان تێدا نەماوە. ئەمە چییە؟|تعمل وتدرس لأسابيع دون راحة. تريد أن تبدأ لكن جسدك وعقلك بلا طاقة تماماً. ما هذا؟|You’ve pushed nonstop for weeks. You want to start, yet your body and brain feel completely empty. What is this?',
-    opts:['ماندووێتی دەروونی (Burnout)|الإرهاق والاحتراق النفسي (Burnout)|Burnout','تەمبەڵی (Laziness)|الكسل|Laziness','دڵخۆشی|الفرح|Joy'],
-    ans:0,
-    why:'تەمبەڵی واتە نەتەوێت هەوڵ بدەیت؛ بەڵام ماندووێتی دەروونی (Burnout) کاتێکە کە هەوڵی زۆرت داوە و پێویستت بە پشوو و دووبارە پڕکردنەوەی وزەیە.|الكسل هو عدم الرغبة في المحاولة، أما الاحتراق النفسي فينتج عن استنزاف طويل ويحتاج راحة حقيقية.|Laziness is not wanting to try; burnout happens after prolonged strain and requires real rest, not self-criticism.'
-  },
-  {
-    prompt:'شتێکی ترسناک هەر ئێستا لەبەردەمتدایە (وەک ئۆتۆمبێلێک کە خێرا دێت) و دڵت خێرا لێ دەدات. جیاوازیی لەگەڵ نیگەرانی (Anxiety) چییە؟|خطر حقيقي أمامك الآن (كسيارة مسرعة) فينبض قلبك بسرعة. أي شعور هذا مقارنة بالقلق؟|An immediate real threat is right in front of you (like a speeding car) and your heart races. Which emotion is this?',
-    opts:['ترس (Fear)|الخوف (Fear)|Fear','نیگەرانی (Anxiety)|القلق (Anxiety)|Anxiety','خەم|الحزن|Sadness'],
-    ans:0,
-    why:'ترس کاردانەوەیە بەرامبەر مەترسییەکی ڕاستەقینەی ئێستا؛ بەڵام نیگەرانی (Anxiety) زیاتر پەیوەندی بە بیرکردنەوە لە ئەگەرەکانی داهاتووەوە هەیە.|الخوف استجابة لخطر حاضر وفعلي، بينما القلق يرتبط غالباً بتوقّع تهديدات محتملة في المستقبل.|Fear responds to a present, immediate danger; anxiety is usually focused on uncertain future “what-ifs”.'
-  },
-  {
-    prompt:'هاوڕێیەکت سەرکەوتنی بەدەست هێنا. تۆ بۆی دڵخۆشیت، بەڵام لە هەمان کاتدا هیواداریت تۆش ڕۆژێک بگەیت بەو ئاستە بێ ئەوەی بتەوێت ئەو لەدەستی بدات. ئەمە چییە؟|نجح صديقك، فتفرح له وتتمنى لنفسك نجاحاً مشابهاً دون أن تتمنى زوال نعمته. ما هذا الشعور؟|A friend achieves something great. You’re happy for them and wish you could reach that too—without wanting them to lose it. What is this?',
-    opts:['ئیرەیی ئەرێنی / ئیلهام (Benign envy)|الغبطة والإلهام|Benign envy / Inspiration','ڕق|الكراهية|Resentment','شەرم|الخجل|Shame'],
-    ans:0,
-    why:'هەستکردن بە خواستێک کاتێک سەرکەوتنی کەسێک دەبینیت، زۆرجار نیشانەی ئەوەیە تۆش بەها و خەونێکی هاوشێوەت هەیە — دەکرێت ببێتە هاندەر!|الشعور بالغبطة يشير غالباً إلى هدف يهمّك أنت أيضاً ويمكن تحويله إلى حافز إيجابي.|Benign envy is a useful compass: it quietly points toward goals and values you care about too.'
-  }
-];
-
 /* ==================== RENDER SHELL & TABS ==================== */
 EMOTIONS.forEach(x=>{const m=mix(x.opts,x.ans);x.opts=m.opts;x.ans=m.ans});
 let activeTab='daily',stroopTimer=null;
@@ -225,7 +124,7 @@ function initConn(boardIdx){
   const b=BOARDS[boardIdx%BOARDS.length];
   const tiles=[];
   b.forEach((cat,ci)=>cat.words.forEach((w,wi)=>tiles.push({id:ci+'-'+wi,cat:ci,word:w})));
-  connState={boardIdx,tiles:shuffle(tiles),selected:[],solved:[],mistakes:4,history:[],msg:''};
+  connState={boardIdx,tiles:shuffle(tiles),selected:[],solved:[],mistakes:4,history:[],tried:new Set(),hint:null,msg:''};
 }
 function renderDaily(){
   if(!connState)initConn(todayNum()%BOARDS.length);
@@ -235,6 +134,7 @@ function renderDaily(){
 
   let html='<div class="arc-head"><h2>🧩 '+t('پەیوەندییەکانی ئەمڕۆ|روابط اليوم|Daily Mind Connections')+'</h2>'+
     '<button type="button" class="arc-btn" id="connNextBoard">'+t('تەختەیەکی تر تاقی بکەرەوە|جرّب لوحة أخرى|Try another board')+'</button></div>'+
+    '<p class="arc-level" aria-label="'+t('ئاست|المستوى|Level')+' '+d(LEVELS[connState.boardIdx])+'">'+t(['ئاسان|سهل|Easy','مامناوەند|متوسط|Medium','قورس|صعب|Hard'][LEVELS[connState.boardIdx]-1])+' · '+'★'.repeat(LEVELS[connState.boardIdx])+'☆'.repeat(3-LEVELS[connState.boardIdx])+'</p>'+
     '<p class="arc-muted">'+t('چوار وشەی پەیوەندیدار هەڵبژێرە و پشکنین بکە بۆ دۆزینەوەی هەر ٤ گرووپەکە.|اختر ٤ كلمات مرتبطة ببعضها واضغط «تحقق» لاكتشاف المجموعات الأربع.|Select 4 related words and tap Check to uncover all 4 hidden groups.')+'</p>'+
     '<div class="conn-solved">';
 
@@ -246,6 +146,7 @@ function renderDaily(){
 
   if(!finished){
     const remaining=connState.tiles.filter(x=>!connState.solved.includes(x.cat));
+    if(connState.hint!==null&&!connState.solved.includes(connState.hint))html+='<p class="arc-hint">💡 '+t('گرووپێک بدۆزەرەوە بە ناوی: |ابحث عن مجموعة اسمها: |Look for a group called: ')+'<b>'+t(b[connState.hint].name)+'</b></p>';
     html+='<div class="conn-grid" id="connGrid">'+remaining.map(x=>
       '<button type="button" class="conn-tile" data-id="'+x.id+'" aria-pressed="'+connState.selected.includes(x.id)+'">'+t(x.word)+'</button>'
     ).join('')+'</div>';
@@ -255,6 +156,7 @@ function renderDaily(){
       '<button type="button" class="arc-btn go" id="connCheck" '+(connState.selected.length!==4?'disabled':'')+'>'+t('پشکنین|تحقق|Check')+' '+d(connState.selected.length)+'/'+d(4)+'</button>'+
       '<button type="button" class="arc-btn" id="connShuf">'+t('تێکەڵکردن|خلط|Shuffle')+'</button>'+
       '<button type="button" class="arc-btn" id="connClear" '+(connState.selected.length===0?'disabled':'')+'>'+t('پاککردنەوە|إلغاء التحديد|Clear')+'</button>'+
+      '<button type="button" class="arc-btn" id="connHint" '+(connState.hint!==null?'disabled':'')+'>💡 '+t('یارمەتی|تلميح|Hint')+'</button>'+
     '</div>';
   }else{
     if(connState.mistakes===0){
@@ -289,7 +191,12 @@ function renderDaily(){
     });
     stage.querySelector('#connShuf').onclick=()=>{connState.tiles=shuffle(connState.tiles);renderDaily()};
     stage.querySelector('#connClear').onclick=()=>{connState.selected=[];connState.msg='';renderDaily()};
+    stage.querySelector('#connHint').onclick=()=>{const left=[0,1,2,3].filter(c=>!connState.solved.includes(c));connState.hint=left[Math.floor(Math.random()*left.length)];renderDaily()};
     stage.querySelector('#connCheck').onclick=()=>{
+      // The same four words again cost nothing
+      const key=connState.selected.slice().sort().join();
+      if(connState.tried.has(key)){connState.msg=t('ئەم چوار وشەیەت پێشتر تاقی کردووەتەوە. هەوڵت لێ کەم نەبووەوە.|جرّبت هذه الكلمات الأربع من قبل. لم تخسر محاولة.|You already tried these four. No try lost.');renderDaily();return}
+      connState.tried.add(key);
       const chosen=connState.selected.map(id=>connState.tiles.find(x=>x.id===id));
       const cats=chosen.map(x=>x.cat);
       connState.history.push(cats);
@@ -309,7 +216,7 @@ function renderDaily(){
       }else{
         connState.mistakes--;
         connState.msg=connState.mistakes===0
-          ? t('هەوڵەکان تەواو بوون — وەڵامە دروستەکان ببینە و سبەی دووبارە تاقی بکەرەوە.|انتهت المحاولات — شاهد الإجابات وجرّب لوحة أخرى.|Out of tries — here are the groups. Try another board!')
+          ? t('هەوڵەکان تەواو بوون — وەڵامە دروستەکان ببینە و تەختەیەکی تر تاقی بکەرەوە.|انتهت المحاولات — شاهد الإجابات وجرّب لوحة أخرى.|Out of tries — here are the groups. Try another board!')
           : maxCount===3
             ? t('زۆر نزیک بوویت! تەنها یەک وشە جیاواز بوو.|قريب جداً! كلمة واحدة فقط كانت مختلفة.|So close — one word away!')
             : t('ئەم چوار وشەیە لە هەمان گرووپ نین. دووبارە بیر بکەرەوە.|هذه الكلمات ليست من نفس المجموعة.|Not quite the same group. Try again.');
@@ -327,27 +234,28 @@ function renderDaily(){
 }
 
 /* ==================== GAME 2: CBT THOUGHT TRAP DETECTOR ==================== */
-let cbt={idx:0,phase:0,score:0,combo:0,picked:null,refPicked:null};
+const newTraps=()=>({list:trapRound(),idx:0,phase:0,score:0,missed:[],picked:null,refPicked:null});let cbt=null;
 function renderTraps(){
-  const stage=$('arcStage');
-  if(cbt.idx>=TRAPS.length){
+  cbt=cbt||newTraps();const stage=$('arcStage');
+  if(cbt.idx>=ROUND){
     if(cbt.score>store.cbtBest){store.cbtBest=cbt.score;saveStore()}
     else saveStore();
     stage.innerHTML=
       '<h2>🧠 '+t('تەڵەی بیرکردنەوە · ئەنجام|فخاخ التفكير · النتيجة|Thought Traps · Complete')+'</h2>'+
-      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Your score')+': <b>'+d(cbt.score)+' / '+d(TRAPS.length*2)+'</b> · '+t('باشترین ئەنجام|أفضل نتيجة|Personal best')+': <b>'+d(store.cbtBest)+'</b></p>'+
-      '<p class="cbt-explain">'+t('هەر جارێک ناوێک لە تەڵەیەکی بیرکردنەوە دەنێیت، مێشکت فێر دەبێت کەمتر باوەڕ بە ترسە خێراکان بکات.|في كل مرة تسمّي فيها فخاً فكرياً، يتعلّم دماغك ألا يصدّق الأفكار المقلقة فوراً.|Every time you name a thought trap, your brain learns to pause before believing anxious thoughts.')+'</p>'+
-      '<div class="arc-row"><button type="button" class="arc-btn go" id="cbtAgain">'+t('دووبارە یاری بکە|العب مجدداً|Play again')+'</button></div>';
-    stage.querySelector('#cbtAgain').onclick=()=>{cbt={idx:0,phase:0,score:0,combo:0,picked:null,refPicked:null};renderTraps()};
+      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Your score')+': <b>'+d(cbt.score)+' / '+d(ROUND*2)+'</b> · '+t('باشترین ئەنجام|أفضل نتيجة|Personal best')+': <b>'+d(store.cbtBest)+'</b></p>'+
+      (cbt.missed.length?'<div class="cbt-explain"><b>'+t('ئەمانە دووبارە ببینە|راجع هذه|Worth another look')+'</b><ul>'+[...new Set(cbt.missed)].map(x=>'<li>'+t(x)+'</li>').join('')+'</ul></div>':'<p class="cbt-explain">'+t('هەر شەش بیرەکەت بە دروستی ناسییەوە.|ميّزت الأفكار الست كلها.|You read all six thoughts correctly.')+'</p>')+
+      '<p class="arc-muted">'+t('پرسیارێک بۆ ژیانی ڕۆژانە: «چ بەڵگەیەک هەیە، و چ شتێکی تر دەکرێت ڕاست بێت؟»|سؤال لحياتك اليومية: «ما الدليل؟ وما الاحتمال الآخر؟»|One question to take with you: “What is the evidence, and what else could be true?”')+'</p>'+
+      '<div class="arc-row"><button type="button" class="arc-btn go" id="cbtAgain">'+t('شەش بیری تر|ست أفكار أخرى|Six more thoughts')+'</button></div>';
+    stage.querySelector('#cbtAgain').onclick=()=>{cbt=newTraps();renderTraps()};
     return;
   }
-  const item=TRAPS[cbt.idx];
+  const item=TRAPS[cbt.list[cbt.idx]];
   const stepLabel=cbt.phase===0
-    ? t('هەنگاوی ١: کام تەڵەی بیرکردنەوەیە؟|الخطوة ١: ما هو فخ التفكير هنا؟|Step 1: Spot the thought trap')
+    ? t('هەنگاوی ١: تەڵەیە، یان بیرێکی ڕاستە؟|الخطوة ١: فخ أم فكرة صحيحة؟|Step 1: A trap, or a fair thought?')
     : t('هەنگاوی ٢: کام بیرکردنەوەیەکی واقعی و تەندروستترە؟|الخطوة ٢: ما الفكرة الأكثر واقعية وتوازناً؟|Step 2: Choose the healthiest reframe');
   stage.innerHTML=
     '<div class="arc-head"><h2>🧠 '+t('تەڵەی بیرکردنەوە|فخاخ التفكير|Thought Trap Detector')+'</h2>'+
-    '<span class="arc-pill">'+d(cbt.idx+1)+' / '+d(TRAPS.length)+' · '+t('خاڵ|نقاط|Score')+': '+d(cbt.score)+'</span></div>'+
+    '<span class="arc-pill">'+d(cbt.idx+1)+' / '+d(ROUND)+' · '+t('خاڵ|نقاط|Score')+': '+d(cbt.score)+'</span></div>'+
     '<div class="cbt-card"><small>'+stepLabel+'</small><p class="cbt-quote">'+t(item.scene)+'</p></div>'+
     '<div class="cbt-opts" id="cbtOpts"></div>'+
     '<div id="cbtAfter"></div>';
@@ -363,14 +271,14 @@ function renderTraps(){
       }
       b.onclick=()=>{
         cbt.picked=k;
-        if(k===item.ans){cbt.score++;cbt.combo++}else cbt.combo=0;
+        if(k===item.ans)cbt.score++;else cbt.missed.push(item.opts[item.ans]);
         renderTraps();
       };
       optsBox.append(b);
     });
     if(cbt.picked!==null){
       stage.querySelector('#cbtAfter').innerHTML=
-        '<div class="cbt-explain"><b>'+(cbt.picked===item.ans?t('دروستە!|صحيح!|Spot on!'):t('تەڵەکە: |الفخ الصحيح: |Trap: ')+t(item.opts[item.ans]))+'</b> — '+t(item.why)+'</div>'+
+        '<div class="cbt-explain"><b>'+(cbt.picked===item.ans?t('دروستە!|صحيح!|Spot on!'):(isTrue(item)?'':t('تەڵەکە: |الفخ الصحيح: |Trap: '))+t(item.opts[item.ans]))+'</b> — '+t(item.why)+'</div>'+
         '<div class="arc-row"><button type="button" class="arc-btn go" id="cbtStep2">'+t('هەنگاوی ٢: گۆڕینی بیر ←|الخطوة ٢: إعادة الصياغة ←|Step 2: Reframe it →')+'</button></div>';
       stage.querySelector('#cbtStep2').onclick=()=>{cbt.phase=1;renderTraps()};
     }
@@ -391,8 +299,9 @@ function renderTraps(){
     });
     if(cbt.refPicked!==null){
       stage.querySelector('#cbtAfter').innerHTML=
+        '<p class="cbt-explain">'+t('بیری هاوسەنگ هەموو ڕاستییەکان دەبینێت: نە ڕەشی دەکات، نە بە درۆ جوانی دەکات.|الفكرة المتوازنة ترى كل الوقائع: لا تسوّدها ولا تجمّلها كذباً.|A balanced thought keeps all the facts: not darker than they are, and not falsely rosy.')+'</p>'+
         '<div class="arc-row">'+
-          '<button type="button" class="arc-btn go" id="cbtNext">'+(cbt.idx+1<TRAPS.length?t('چیرۆکی دواتر|الموقف التالي|Next scenario'):t('بینینی ئەنجام|عرض النتيجة|See score'))+'</button>'+
+          '<button type="button" class="arc-btn go" id="cbtNext">'+(cbt.idx+1<ROUND?t('چیرۆکی دواتر|الموقف التالي|Next scenario'):t('بینینی ئەنجام|عرض النتيجة|See score'))+'</button>'+
           '<a class="arc-btn" href="'+langs[i]+'-'+item.topic+'.html">'+t('بابەتی پەیوەندیدار بخوێنەوە|اقرأ الموضوع المرتبط|Read related topic')+'</a>'+
         '</div>';
       stage.querySelector('#cbtNext').onclick=()=>{cbt.idx++;cbt.phase=0;cbt.picked=null;cbt.refPicked=null;renderTraps()};
@@ -407,93 +316,103 @@ const COLORS=[
   ['سەوز|أخضر|Green','#00834d'],
   ['مۆر|بنفسجي|Purple','#8b36b2']
 ];
-let str={running:false,left:30,score:0,total:0,combo:0,times:[],target:0,word:1,shownAt:0};
+/* Level 1: always the colour. Level 2: the rule switches. With a frame, answer with the word; without one, the colour. */
+let str={mode:1,running:false,left:30,score:0,total:0,log:[],target:0,word:1,framed:false,shownAt:0};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 function nextStroop(){
   str.target=Math.floor(Math.random()*4);
   const others=[0,1,2,3].filter(x=>x!==str.target);
-  str.word=Math.random()<.2?str.target:others[Math.floor(Math.random()*others.length)];
+  str.word=Math.random()<.25?str.target:others[Math.floor(Math.random()*others.length)];
+  str.prev=str.framed;str.framed=str.mode===2&&Math.random()<.5;
   str.shownAt=performance.now();
+}
+function startStroop(mode){
+  str={mode,running:true,left:30,score:0,total:0,log:[],framed:false};
+  nextStroop();renderStroop();clearInterval(stroopTimer);
+  stroopTimer=setInterval(()=>{
+    str.left--;const tEl=$('strTime');if(tEl)tEl.textContent=d(str.left);
+    if(str.left<=0){
+      clearInterval(stroopTimer);str.running=false;const k=mode===2?'stroop2Best':'stroopBest';
+      if(str.score>store[k])store[k]=str.score;
+      saveStore();renderStroop();
+    }
+  },1000);
+}
+// One honest sentence about this round, or none when there is too little to say
+function stroopNote(){
+  const ok=str.log.filter(x=>x.ok),by=(f,v)=>ok.filter(x=>x[f]===v).map(x=>x.ms);
+  const pair=(a,b)=>a.length>=4&&b.length>=4?Math.round((mean(a)/mean(b)-1)*100):0;
+  if(str.total&&str.score/str.total<.8)return t('زۆر خێرا بوویت و هەڵەت زۆر بوو. جاری داهاتوو کەمێک خاوتر بە: وردی پێش خێرایی دێت.|كنت سريعاً وكثرت الأخطاء. أبطئ قليلاً في المرة القادمة: الدقة قبل السرعة.|You were fast but made many mistakes. Slow down a little next time: accuracy first.');
+  if(str.mode===2){const p=pair(by('sw',true),by('sw',false));return p>=8?t('کاتێک یاساکە گۆڕا، {}٪ خاوتر بوویت. ئەمە نرخی گۆڕینی ئەرکە: لە ژیانیشدا لە کارێکەوە بۆ کارێکی تر باز مەدە.|حين تغيّرت القاعدة كنت أبطأ بنسبة {}٪. هذه كلفة التبديل بين المهام، في الحياة أيضاً.|When the rule changed you were {}% slower. That is the cost of switching tasks, in daily life too.').replace('{}',d(p)):t('گۆڕینی یاساکە زۆر خاوی نەکردیتەوە.|تغيّر القاعدة لم يبطئك كثيراً.|The rule change hardly slowed you down.')}
+  const p=pair(by('same',false),by('same',true));
+  return p>=8?t('کاتێک وشە و ڕەنگ جیاواز بوون، {}٪ خاوتر بوویت. ئەمە ئاساییە: خوێندنەوە خۆکارە.|حين اختلفت الكلمة عن اللون كنت أبطأ بنسبة {}٪. هذا طبيعي: القراءة تلقائية.|When word and colour differed you were {}% slower. That is normal: reading is automatic.').replace('{}',d(p)):'';
 }
 function renderStroop(){
   const stage=$('arcStage');
   if(!str.running&&str.total===0){
+    const best=(k)=>store[k]?' · 🏆 '+d(store[k]):'';
     stage.innerHTML=
       '<h2>⚡ '+t('ڕەنگ یان وشە · ٣٠ چرکە|لون أم كلمة · ٣٠ ثانية|Colour or word · 30 seconds')+'</h2>'+
-      '<p class="arc-muted">'+t('ڕەنگی نووسینەکە هەڵبژێرە، نەک مانای وشەکە! چەند وەڵامی دروست لە ٣٠ چرکەدا دەدەیتەوە؟|اختر لون الكتابة لا معنى الكلمة! كم إجابة صحيحة تحقق في ٣٠ ثانية؟|Tap the INK COLOR — not the word meaning! How many can you get in 30 seconds?')+'</p>'+
-      (store.stroopBest?'<p class="arc-pill" style="margin-bottom:14px">🏆 '+t('باشترین ئەنجامت|أفضل نتيجة لك|Your personal best')+': '+d(store.stroopBest)+'</p>':'')+
-      '<div class="arc-row"><button type="button" class="arc-btn go" id="strGo">'+t('دەستپێکردن (٣٠ چرکە)|ابدأ السباق (٣٠ ثانية)|Start 30s Sprint')+'</button></div>';
-    stage.querySelector('#strGo').onclick=()=>{
-      str={running:true,left:30,score:0,total:0,combo:0,times:[],target:0,word:1,shownAt:0};
-      nextStroop();renderStroop();
-      clearInterval(stroopTimer);
-      stroopTimer=setInterval(()=>{
-        str.left--;
-        const tEl=$('strTime');
-        if(tEl)tEl.textContent=d(str.left);
-        if(str.left<=0){
-          clearInterval(stroopTimer);str.running=false;
-          if(str.score>store.stroopBest)store.stroopBest=str.score;
-          saveStore();renderStroop();
-        }
-      },1000);
-    };
+      '<div class="str-modes">'+
+        '<button type="button" class="cbt-opt" data-mode="1"><b>'+t('ئاستی ١ · ڕەنگ|المستوى ١ · اللون|Level 1 · Colour')+best('stroopBest')+'</b><br>'+t('هەمیشە ڕەنگی نووسینەکە هەڵبژێرە، نەک مانای وشەکە.|اختر دائماً لون الكتابة لا معنى الكلمة.|Always choose the colour of the writing, not the word.')+'</button>'+
+        '<button type="button" class="cbt-opt" data-mode="2"><b>'+t('ئاستی ٢ · یاسا دەگۆڕێت|المستوى ٢ · القاعدة تتغيّر|Level 2 · The rule switches')+best('stroop2Best')+'</b><br>'+t('ئەگەر چوارچێوەی هەبوو: وشەکە. ئەگەر نەیبوو: ڕەنگەکە.|إن كان حولها إطار: الكلمة. وإن لم يكن: اللون.|With a frame: the word. Without a frame: the colour.')+'</button>'+
+      '</div>';
+    stage.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startStroop(Number(b.dataset.mode)));
     return;
   }
   if(!str.running){
-    const acc=str.total?Math.round(str.score/str.total*100):0;
-    const avg=str.times.length?Math.round(str.times.reduce((a,b)=>a+b,0)/str.times.length):0;
+    const acc=str.total?Math.round(str.score/str.total*100):0,note=stroopNote();
     stage.innerHTML=
       '<h2>⚡ '+t('کات تەواو بوو!|انتهى الوقت!|Time’s up!')+'</h2>'+
       '<div class="str-hud">'+
         '<span>'+t('دروست|صحيح|Correct')+': '+d(str.score)+'</span>'+
-        '<span>'+t('وردی|الدقة|Accuracy')+': '+d(acc)+'٪</span>'+
-        '<span hidden>'+t('تێکڕای خێرایی|متوسط السرعة|Avg speed')+': '+avg+' ms</span>'+
-        '<span>🏆 '+t('باشترین|الأفضل|Best')+': '+d(store.stroopBest)+'</span>'+
-      '</div>'+
-      '<div class="arc-row"><button type="button" class="arc-btn go" id="strAgain">'+t('دووبارە تاقی بکەرەوە|العب مجدداً|Play again')+'</button></div>';
-    stage.querySelector('#strAgain').onclick=()=>{str.total=0;renderStroop()};
+        '<span>'+t('وردی|الدقة|Accuracy')+': '+d(acc)+(i===2?'%':'٪')+'</span>'+
+        '<span>🏆 '+t('باشترین|الأفضل|Best')+': '+d(store[str.mode===2?'stroop2Best':'stroopBest'])+'</span>'+
+      '</div>'+(note?'<p class="cbt-explain">'+note+'</p>':'')+
+      '<div class="arc-row"><button type="button" class="arc-btn go" id="strAgain">'+t('دووبارە تاقی بکەرەوە|العب مجدداً|Play again')+'</button><button type="button" class="arc-btn" id="strMenu">'+t('ئاستەکان|المستويات|Levels')+'</button></div>';
+    stage.querySelector('#strAgain').onclick=()=>startStroop(str.mode);
+    stage.querySelector('#strMenu').onclick=()=>{str.total=0;renderStroop()};
     return;
   }
   stage.innerHTML=
     '<div class="str-hud">'+
-      '<span>⏱ <b id="strTime" dir="ltr">'+str.left+'s</b></span>'+
+      '<span>⏱ <b id="strTime">'+d(str.left)+'</b></span>'+
       '<span>✓ '+d(str.score)+'</span>'+
-      '<span hidden>🔥 '+t('زنجیرە|سلسلة|Combo')+': '+str.combo+'</span>'+
+      (str.mode===2?'<span>'+t('چوارچێوە = وشە|إطار = كلمة|Frame = word')+'</span>':'')+
     '</div>'+
-    '<div class="str-word" style="color:'+COLORS[str.target][1]+'">'+t(COLORS[str.word][0])+'</div>'+
+    '<div class="str-word'+(str.framed?' framed':'')+'" style="color:'+COLORS[str.target][1]+'">'+t(COLORS[str.word][0])+'</div>'+
     '<div class="str-btns">'+COLORS.map(([name,hex],k)=>
       '<button type="button" class="str-choice" data-k="'+k+'"><span class="str-dot" style="background:'+hex+'"></span>'+t(name)+'</button>'
     ).join('')+'</div>';
   stage.querySelectorAll('.str-choice').forEach(b=>{
     b.onclick=()=>{
-      const k=Number(b.dataset.k);
-      str.total++;
-      if(k===str.target){str.score++;str.combo++;str.times.push(performance.now()-str.shownAt)}
-      else str.combo=0;
+      const ok=Number(b.dataset.k)===(str.framed?str.word:str.target);
+      if(str.total)str.log.push({ok,ms:performance.now()-str.shownAt,same:str.word===str.target,sw:str.framed!==str.prev});
+      str.total++;if(ok)str.score++;
       nextStroop();renderStroop();
     };
   });
 }
 
 /* ==================== GAME 4: EMOTIONAL NUANCE WHEEL ==================== */
-let emo={idx:0,score:0,picked:null};
+const newEmo=()=>({list:draw(EMOTIONS,met.e),idx:0,score:0,picked:null});let emo=null;
 function renderEmotions(){
-  const stage=$('arcStage');
-  if(emo.idx>=EMOTIONS.length){
+  emo=emo||newEmo();const stage=$('arcStage');
+  if(emo.idx>=ROUND){
     if(emo.score>store.emoBest)store.emoBest=emo.score;
     saveStore();
     stage.innerHTML=
       '<h2>🎨 '+t('ناوی هەستەکە · تەواو|اسم الشعور · انتهى|Name the feeling · Done')+'</h2>'+
-      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Score')+': <b>'+d(emo.score)+' / '+d(EMOTIONS.length)+'</b> · '+t('باشترین|الأفضل|Best')+': <b>'+d(store.emoBest)+'</b></p>'+
+      '<p class="arc-muted">'+t('خاڵەکەت|نتيجتك|Score')+': <b>'+d(emo.score)+' / '+d(ROUND)+'</b> · '+t('باشترین|الأفضل|Best')+': <b>'+d(store.emoBest)+'</b></p>'+
       '<p class="cbt-explain">'+t('هەندێک توێژینەوە پەیوەندییەک دەبینن لەنێوان ناونانی وردی هەست و باشتر مامەڵەکردن لەگەڵیدا. مانای ئەوە نییە بۆ هەموو کەسێک کار دەکات.|تربط بعض الدراسات بين تسمية المشاعر بدقة والتعامل معها بشكل أفضل. لا يعني ذلك أنها تنفع كل شخص.|Some studies link naming feelings precisely (“emotional granularity”) with handling them better. That doesn’t mean it helps everyone.')+'</p>'+
-      '<div class="arc-row"><button type="button" class="arc-btn go" id="emoAgain">'+t('دووبارە یاری بکە|العب مجدداً|Play again')+'</button></div>';
-    stage.querySelector('#emoAgain').onclick=()=>{emo={idx:0,score:0,picked:null};renderEmotions()};
+      '<div class="arc-row"><button type="button" class="arc-btn go" id="emoAgain">'+t('شەش پرسیاری تر|ستة أسئلة أخرى|Six more')+'</button></div>';
+    stage.querySelector('#emoAgain').onclick=()=>{emo=newEmo();renderEmotions()};
     return;
   }
-  const q=EMOTIONS[emo.idx];
+  const q=EMOTIONS[emo.list[emo.idx]];
   stage.innerHTML=
     '<div class="arc-head"><h2>🎨 '+t('ناوی هەستەکە|اسم الشعور|Name the feeling')+'</h2>'+
-    '<span class="arc-pill">'+d(emo.idx+1)+' / '+d(EMOTIONS.length)+'</span></div>'+
+    '<span class="arc-pill">'+d(emo.idx+1)+' / '+d(ROUND)+'</span></div>'+
     '<div class="cbt-card"><p class="cbt-quote">'+t(q.prompt)+'</p></div>'+
     '<div class="cbt-opts" id="emoOpts"></div>'+
     '<div id="emoAfter"></div>';
@@ -511,7 +430,7 @@ function renderEmotions(){
   if(emo.picked!==null){
     stage.querySelector('#emoAfter').innerHTML=
       '<div class="cbt-explain">'+t(q.why)+'</div>'+
-      '<div class="arc-row"><button type="button" class="arc-btn go" id="emoNext">'+(emo.idx+1<EMOTIONS.length?t('پرسیاری دواتر|السؤال التالي|Next'):t('ئەنجام|النتيجة|Finish'))+'</button></div>';
+      '<div class="arc-row"><button type="button" class="arc-btn go" id="emoNext">'+(emo.idx+1<ROUND?t('پرسیاری دواتر|السؤال التالي|Next'):t('ئەنجام|النتيجة|Finish'))+'</button></div>';
     stage.querySelector('#emoNext').onclick=()=>{emo.idx++;emo.picked=null;renderEmotions()};
   }
 }
