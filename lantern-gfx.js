@@ -127,12 +127,13 @@ void main(){
 #endif
  vec4 a=texture(uA,vec3(uv,vM)),b=texture(uB,vec3(uv,vM));
  vec3 alb=a.rgb*a.rgb*vT;float big=texture(uB,vec3(vP.xz*.045+vP.y*.021,1.)).z,mid=texture(uA,vec3(vP.xz*.11+vP.y*.05,1.)).g;
- vec2 nt=(b.xy*2.-1.);float k0=(vM<1.5?.72:.9)*mix(.45,1.,smoothstep(.05,.45,dot(V,Ng)))*(uSelf>.5?.35:1.);float rough=b.z,ao=vA*b.w;vec3 N=normalize(Ng+T*nt.x*k0+B*nt.y*k0);
+ vec2 nt=(b.xy*2.-1.);float k0=(vM<1.5?.72:.9)*mix(.45,1.,smoothstep(.05,.45,dot(V,Ng)))*(uSelf>.5?.35:1.);float rough=b.z,ao=min(vA,1.)*b.w;vec3 N=normalize(Ng+T*nt.x*k0+B*nt.y*k0);
  float up=smoothstep(.55,.95,Ng.y),pud=0.,run=0.;
  if(uWet>0.){
   float soak=uWet*(up>.5?1.:smoothstep(.35,.8,mid+.25*(1.-smoothstep(0.,2.,vP.y))));
   alb*=mix(1.,.52,soak);rough=mix(rough,rough*(up>.5?.42:.66),soak);
-  if(up>.5&&vM>1.5&&vM<2.5){pud=smoothstep(.54,.66,texture(uA,vec3(vP.xz*.16+.31,1.)).g*1.05+(.55-a.a)*.42)*uWet;
+  if(vA>1.5){pud=1.;ao=1.;alb=vec3(.004,.007,.009);vec2 p=vP.xz;float t=uTime;vec2 g=vec2(cos(p.x*1.3+p.y*.6+t*.9)*.035+cos(p.x*4.1-p.y*2.2+t*1.7)*.022+cos(p.x*9.7+p.y*7.1+t*2.9)*.012,cos(p.y*1.1-p.x*.5+t*.8)*.035+cos(p.y*3.7+p.x*2.6+t*1.5)*.024+cos(p.y*10.3-p.x*6.+t*3.1)*.012);if(uRain>0.&&dist<16.){float e=.012,r0=ripple(p,2.2),r1=ripple(p+vec2(e,0),2.2),r2=ripple(p+vec2(0,e),2.2);g+=vec2(r0-r1,r0-r2)*.8*uRain;}N=normalize(vec3(g.x,1.,g.y)*vec3(1.6,1.,1.6));}
+  else if(up>.5&&vM>1.5&&vM<2.5){pud=smoothstep(.54,.66,texture(uA,vec3(vP.xz*.16+.31,1.)).g*1.05+(.55-a.a)*.42)*uWet;
    float rp=0.;if(uRain>.0&&dist<12.){float e=.012;vec2 p=vP.xz;float r0=ripple(p,3.2)+ripple(p+5.3,4.7),r1=ripple(p+vec2(e,0),3.2)+ripple(p+vec2(e+5.3,5.3),4.7),r2=ripple(p+vec2(0,e),3.2)+ripple(p+vec2(5.3,e+5.3),4.7);
     vec2 sp=vec2(0);for(int i=0;i<4;i++){vec2 q=vP.xz-uStep[i].xy;float g=length(q)+1e-4,t=uStep[i].z;if(t<1.4&&g<1.2)sp+=q/g*sin((g-t*.75)*46.)*exp(-abs(g-t*.75)*9.)*(1.-t/1.4)*uStep[i].w;}
     N=normalize(mix(N,vec3((r0-r1)*.9*uRain+sp.x,1.,(r0-r2)*.9*uRain+sp.y),pud));}else N=normalize(mix(N,vec3(0,1,0),pud));
@@ -219,7 +220,7 @@ window.LanternGfx=function(canvas,{quality}={}){
   gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);let rb=null;if(depth){rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb)}return {t,f,rb,w,h}}
  const drop=x=>{if(x){gl.deleteFramebuffer(x.f);gl.deleteTexture(x.t);if(x.rb)gl.deleteRenderbuffer(x.rb)}};
  function upload(m){m.vao=gl.createVertexArray();gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.b=gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.v,m.dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,3,24],[3,4,36]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,52,o)});
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.i,gl.STATIC_DRAW);gl.bindVertexArray(null);m.n=m.i.length}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.e=gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.i,gl.STATIC_DRAW);gl.bindVertexArray(null);m.n=m.i.length}
  const full=()=>{gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3)};
  function paint(){
   const S=q>1?1024:512,pr=prog(QUAD,PAINT),make=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,t);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,Math.log2(S)+1,gl.RGBA8,S,S,6);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D_ARRAY,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(q>1?8:4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return t};
@@ -255,7 +256,7 @@ window.LanternGfx=function(canvas,{quality}={}){
   if(u.uSh){bindT(2,gl.TEXTURE_2D,sh.t,u.uSh);gl.uniformMatrix4fv(u.uShM,false,S.shM);gl.uniform1f(u.uShOn,show.shadow)}}
  const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
  function world(pr,S,vp,eye){const {p,u}=pr;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);setAir(u,S,eye);bindT(0,gl.TEXTURE_2D_ARRAY,tex.A,u.uA);bindT(1,gl.TEXTURE_2D_ARRAY,tex.B,u.uB);gl.uniform1f(u.uWet,S.wet);if(u.uRain)gl.uniform1f(u.uRain,S.rain*show.rain);if(u.uWin)gl.uniform1fv(u.uWin,S.windows||new Float32Array(9).fill(1));gl.uniform3fv(u.uCapA,S.cap?S.cap[0]:[0,-99,0]);gl.uniform3fv(u.uCapB,S.cap?S.cap[1]:[0,-98,0]);if(u.uStep)gl.uniform4fv(u.uStep,S.steps||new Float32Array(16).fill(9));
-  if(u.uMir){bindT(3,gl.TEXTURE_2D,fb.mir.t,u.uMir);gl.uniform2f(u.uRes,fb.w,fb.h);gl.uniform1f(u.uMirOn,show.mirror)}
+  if(u.uMir){bindT(3,gl.TEXTURE_2D,fb.mir.t,u.uMir);gl.uniform2f(u.uRes,fb.w,fb.h);gl.uniform1f(u.uMirOn,S.wet>.05?show.mirror:0)}
   for(const m of meshes)if(!m.hide){gl.uniform1f(u.uSelf,m.self||0);gl.uniform1f(u.uGlowK,m.glow??1);if(m.self)gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0);if(m.self)gl.enable(gl.CULL_FACE)}}
  function back(pr,S,ray,eye){const {p,u}=pr;gl.useProgram(p);setAir(u,S,eye);gl.uniformMatrix3fv(u.uRay,false,ray);gl.depthFunc(gl.LEQUAL);full();gl.depthFunc(gl.LESS)}
  function flames(S,vp,right){const {p,u}=P.flame;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uRight,right);gl.bindVertexArray(cards);for(const f of S.flames){gl.uniform3fv(u.uAt,f.at);gl.uniform1f(u.uSize,f.size);gl.uniform1f(u.uTime,S.time+f.seed);gl.uniform1f(u.uPow,f.power);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1)}}
@@ -266,9 +267,9 @@ window.LanternGfx=function(canvas,{quality}={}){
   const S={...o,l,c},asp=W/H,ty=Math.tan(o.fov*Math.PI/360)*(asp<.8?1.25:1),tx=ty*asp,V=look(o.eye,o.at),pj=lens(tx,ty,.08,90),vp=mul(pj,V.m);
   const kv=look(o.lights[0].p,[o.lights[0].p[0]+o.key.lean[0],o.lights[0].p[1]-1,o.lights[0].p[2]+o.key.lean[1]],[0,0,1]),half=Math.tan(o.key.wide/2);S.shM=mul(lens(half,half,.06,14),kv.m);
   gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
-  if(q>0&&show.shadow){gl.bindFramebuffer(gl.FRAMEBUFFER,sh.f);gl.viewport(0,0,sh.S,sh.S);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.shadow.p);gl.uniformMatrix4fv(P.shadow.u.uVP,false,S.shM);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.disable(gl.CULL_FACE);for(const m of meshes)if(!m.hide&&m.cast!==false){gl.uniformMatrix4fv(P.shadow.u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}gl.disable(gl.POLYGON_OFFSET_FILL);gl.enable(gl.CULL_FACE)}
+  if(q>0&&show.shadow&&c[0]>.003){gl.bindFramebuffer(gl.FRAMEBUFFER,sh.f);gl.viewport(0,0,sh.S,sh.S);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.shadow.p);gl.uniformMatrix4fv(P.shadow.u.uVP,false,S.shM);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.disable(gl.CULL_FACE);for(const m of meshes)if(!m.hide&&m.cast!==false){gl.uniformMatrix4fv(P.shadow.u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}gl.disable(gl.POLYGON_OFFSET_FILL);gl.enable(gl.CULL_FACE)}
   const ray=new Float32Array([...V.x.map(x=>x*tx),...V.y.map(x=>x*ty),...V.z.map(x=>-x)]);
-  if(fb.mir&&show.mirror){ // the same world, upside down, for the puddles
+  if(fb.mir&&show.mirror&&o.wet>.05){ // the same world, upside down, for the puddles
    const M=new Float32Array([1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1]),mvp=mul(vp,M),e=[o.eye[0],-o.eye[1],o.eye[2]];gl.bindFramebuffer(gl.FRAMEBUFFER,fb.mir.f);gl.viewport(0,0,fb.mir.w,fb.mir.h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.frontFace(gl.CW);
    world(P.worldM,S,mvp,e);gl.frontFace(gl.CCW);back(P.backM,S,ray,o.eye);
    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.disable(gl.CULL_FACE);flames(S,mvp,V.x);gl.disable(gl.BLEND);gl.depthMask(true);gl.enable(gl.CULL_FACE);
@@ -288,7 +289,7 @@ window.LanternGfx=function(canvas,{quality}={}){
  }
  function pace(ms){if(fixed||q===0||ms>300)return;count++;if(ms>34)slow++;if(count>=45){if(slow>27){q--;try{init();resize()}catch{lost=true}}count=slow=0}}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{try{gl.getExtension('EXT_color_buffer_float');init();lost=false}catch{}});
- return {ok:true,show,frame,pace,add(m){upload(m);meshes.push(m);return m},
+ return {ok:true,show,frame,pace,clear(){for(const m of meshes){gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.b);gl.deleteBuffer(m.e)}meshes.length=0},add(m){upload(m);meshes.push(m);return m},
   update(m){gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v)},get quality(){return q},get lost(){return lost},get triangles(){return meshes.reduce((a,m)=>a+m.i.length/3,0)},calls:()=>meshes.length};
 };
 })();

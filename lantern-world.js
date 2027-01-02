@@ -40,10 +40,11 @@ const mid=z=>.62*Math.sin(z*.17+.4)+.22*Math.sin(z*.41),WIDE=1.5,FLAT=-19,TOP=-2
 const rise=z=>z>FLAT-.04?0:Math.min(14,Math.floor((FLAT-.04-z)/.45)+1)*.165;
 // Things you can't walk through: [x, z, radius]
 const solids=[];let doorway=null;
-function alley(){
- const B=builder(11),{rnd,quad,block,lathe,tube}=B,Y=[0,1,0];solids.length=0;
+/* Tools for streets: house fronts with openings, balconies, jars and plants. C = {mid(z), rise(z), wide, solids} of the place */
+function kit(B,C){
+ const {rnd,quad,block,lathe,tube}=B,{mid,rise,solids}=C,WIDE=C.wide,Y=[0,1,0];
  // A house front from z0 to z1. side -1 left, 1 right. Openings: {a: distance along, w, y, h, kind, arch}
- function front(side,z0,z1,off,height,low,holes,tint=[1,1,1]){
+ function front(side,z0,z1,off,height,low,holes,tint=[1,1,1],bare){
   const A=[mid(z0)+side*(WIDE+off),0,z0],E=[mid(z1)+side*(WIDE+off),0,z1],len=Math.hypot(E[0]-A[0],E[2]-A[2]),T=norm(sub(E,A));let N=norm(cross(Y,T));if(N[0]*side>0)N=mulS(N,-1);
   const at=(a,y,d=0)=>add(A,mulS(T,a),[0,y,0],mulS(N,d)),ax=[T,Y,N],ou=rnd(9);
   const line=(end,cuts,st)=>{const o=new Set([0,end,...cuts]);for(let x=st;x<end;x+=st)if(![...o].some(c=>Math.abs(c-x)<st*.4))o.add(x);return [...o].sort((a,b)=>a-b)};
@@ -57,12 +58,13 @@ function alley(){
   // Side walls, so that no gap shows where two houses meet at different depths
   for(const e of [0,len])for(let y=0;y<height;y+=.9){const y1=Math.min(height,y+.9),m=y<low?STONE:PLASTER;for(const q of [1,-1])quad([at(e,y),at(e,y,-.6),at(e,y1,-.6),at(e,y1)],mulS(T,q),[[ou,y],[ou+.6,y],[ou+.6,y1],[ou,y1]],m,tint,y?.8:[.45,.45,.8,.8])}
   // Roof edge: round beams under a thick earth roof
+  if(!bare){
   for(let a=.25;a<len;a+=.52){const c=at(a,height-.12,.2);tube([add(c,mulS(N,-.35)),add(c,mulS(N,.38))],.065,WOOD,[.8,.75,.7],.6,7)}
-  block(at(len/2,height+.1,.12),[len+.06,.26,1.0],ax,PLASTER,[.62,.58,.52],.8,.06);
+  block(at(len/2,height+.1,.12),[len+.06,.26,1.0],ax,PLASTER,[.62,.58,.52],.8,.06);}
   return {at,ax,len};
  }
  function opening(at,ax,h,tint){
-  const [T,,N]=ax,{a,w,y,kind}=h,top=y+h.h,D=.27,R=w/2,spring=h.arch?top-R*(h.arch):top,shade=.55,inner=mulS(tint,.9);
+  const [T,,N]=ax,{a,w,y,kind}=h,top=y+h.h,D=h.deep||.27,R=w/2,spring=h.arch?top-R*(h.arch):top,shade=.55,inner=mulS(tint,.9);
   const arc=t=>{const g=Math.PI*(1-t);return [a+R+Math.cos(g)*R,spring+Math.sin(g)*(top-spring)]},K=12;
   quad([at(a,y),at(a,y,-D),at(a,spring,-D),at(a,spring)],T,[[0,y],[D,y],[D,spring],[0,spring]],STONE,inner,[.8,shade,shade,.8]);
   quad([at(a+w,y),at(a+w,y,-D),at(a+w,spring,-D),at(a+w,spring)],mulS(T,-1),[[0,y],[D,y],[D,spring],[0,spring]],STONE,inner,[.8,shade,shade,.8]);
@@ -73,7 +75,7 @@ function alley(){
    const S=kind==='door'?11:9;for(let k=0;k<S;k++){const t=(k+.5)/S,g=Math.PI*(1-t),p=[a+R+Math.cos(g)*(R+.12),spring+Math.sin(g)*(top-spring+.12)],u=norm(add(mulS(T,Math.cos(g)),mulS(Y,Math.sin(g)))),s=norm(cross(N,u));block(at(p[0],p[1],.025),[(Math.PI*(R+.1))/S-.012,.25,.14],[s,u,N],STONE,mulS(tint,rnd(.85,1.15)),.95,.02)}}
   else if(top>y)quad([at(a,top),at(a+w,top),at(a+w,top,-D),at(a,top,-D)],[0,-1,0],[[a,0],[a+w,0],[a+w,D],[a,D]],STONE,inner,[.7,.7,.4,.4]);
   const face=(m,t,ao,d=-D+.02)=>{const nx=Math.max(1,Math.round(w/.5)),ny=Math.max(1,Math.round(h.h/.5));for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a0=a+w*i/nx,a1=a+w*(i+1)/nx,y0=y+h.h*j/ny,y1=y+h.h*(j+1)/ny;quad([at(a0,y0,d),at(a1,y0,d),at(a1,y1,d),at(a0,y1,d)],N,[[a0,y0],[a1,y0],[a1,y1],[a0,y1]],m,t,ao)}};
-  if(h.swing){ // a door that can open: a small hall behind it, and a leaf on hinges of its own
+  if(kind==='shop'){face(h.wall===STONE?PLASTER:PLASTER,mulS(tint,.62),.55);}else if(h.swing){ // a door that can open: a small hall behind it, and a leaf on hinges of its own
    const b=-1.5,l=a-.25,q=a+w+.25,t=[.95,.86,.74],wl=(x,s)=>quad([at(x,y,-D),at(x,y,b),at(x,y+h.h,b),at(x,y+h.h,-D)],mulS(T,s),[[D,0],[1.5,0],[1.5,h.h],[D,h.h]],PLASTER,t,.9);wl(l,1);wl(q,-1);
    quad([at(l,y,-D),at(q,y,-D),at(q,y,b),at(l,y,b)],Y,[[l,0],[q,0],[q,1.3],[l,1.3]],STREET,[1,.9,.8],.9);quad([at(l,y,b),at(q,y,b),at(q,y+h.h,b),at(l,y+h.h,b)],N,[[l,0],[q,0],[q,h.h],[l,h.h]],PLASTER,t,.9);quad([at(a+.3,y+.95,b+.02),at(a+w-.3,y+.95,b+.02),at(a+w-.3,y+1.6,b+.02),at(a+.3,y+1.6,b+.02)],N,[[0,0],[.6,0],[.6,.6],[0,.6]],WINDOW,[1.5,.72,.25],5);
    doorway={p:at(a,y,-D+.05),T,N,w,h:h.h,paint:h.paint};block(at(a+R,y-.03,.13),[w+.34,.11,.42],ax,STONE,mulS(tint,.95),.8,.03);
@@ -100,6 +102,11 @@ function alley(){
  const pot=(x,z,s)=>{solids.push([x,z,.17*s]);lathe([x,0,z],[[.1,0],[.15,.22],[.165,.23],[.165,.27],[.14,.27],[0,.24]].map(([a,b])=>[a*s,b*s]),CLAY,[.7,.38,.25],.85,18);
   for(let k=0;k<54;k++){const g=rnd(6.28),l=rnd(.14,.42)*s,t=rnd(.35,1.1),b=[x,.25*s,z],d=[Math.cos(g)*Math.sin(t),Math.cos(t),Math.sin(g)*Math.sin(t)],tip=add(b,mulS(d,l),[0,-.05*t*l,0]),w=norm(cross(d,[Math.sin(g),.2,-Math.cos(g)])),mi=add(b,mulS(d,l*.55),[0,.02,0]),nn=norm(add(d,[0,1,0])),c=mulS([.22,.36,.15],rnd(.7,1.4));
    for(const q of [1,-1])quad([b,add(mi,mulS(w,.015*s)),tip,add(mi,mulS(w,-.015*s))],mulS(nn,q),[[0,0],[.05,.1],[0,.2],[-.05,.1]],CLAY,c,.9,mulS(nn,q))}};
+ return {front,opening,balcony,jar,pot};
+}
+function alley(){
+ const B=builder(11),{rnd,quad,block,lathe,tube}=B,Y=[0,1,0];solids.length=0;
+ const {front,balcony,jar,pot}=kit(B,{mid,rise,solids,wide:WIDE});
  const warm=[2.6,1.25,.42],dim=[1.2,.5,.15];
 
  /* Houses, left side then right, from behind the viewer to the stairs */
@@ -170,7 +177,8 @@ function inside(a,d,most){const ok=k=>{const x=a[0]+d[0]*k,z=a[2]+d[1]*k;return 
 // Townspeople may also go through the open door of the house by the arch
 const DOOR={z:-6.62,x:mid(-2.6)+(mid(-8.3)-mid(-2.6))*.706-1.62};
 function people(p,r=.3){if(Math.abs(p.z-DOOR.z)<.42&&p.x<DOOR.x+.75)return {x:Math.max(DOOR.x-1.3,p.x),z:Math.min(DOOR.z+.3,Math.max(DOOR.z-.3,p.z))};return hold(p,r)}
-window.LanternWorld={mid,rise,FLAT,TOP,hold,inside,people,DOOR,ground:(x,z)=>rise(z),lantern,solids,
+window.LanternKit={builder,kit,lantern,add,sub,mulS,dot,cross,norm,mix,smooth,M:{STONE,PLASTER,STREET,WOOD,IRON,CLAY,SHINE,WINDOW}};
+window.LanternWorld={id:'alley',start:[mid(4.2),4.2],roof:z=>z<-8.1&&z>-10.2?1:0,river:z=>Math.max(0,Math.min(1,(-z-17)/10)),mid,rise,FLAT,TOP,hold,inside,people,DOOR,ground:(x,z)=>rise(z),lantern,solids,
  alley(G){
   G.add({name:'alley',...alley()});const hung=G.add({name:'lamp',...lantern(1.35,true),m:null}),wallA=G.add({name:'wall lamp',...lantern(1.05,false),m:null}),wallB=G.add({name:'stairs lamp',...lantern(1.15,false),m:null});
   const arm=builder(8),pa=[mid(-10.2)-WIDE+.32,2.55,-10.45],pb=[mid(-18.3)+WIDE-.3,2.7,-18.3];for(const [p,s] of [[pa,-1],[pb,1]])arm.tube([[p[0]+s*.34,p[1]+.18,p[2]],[p[0]+s*.1,p[1]+.42,p[2]],[p[0],p[1]+.36,p[2]],[p[0],p[1]+.29,p[2]]],.012,IRON,[1.3,1.3,1.3],1,6);G.add({name:'arms',...arm.done()});
