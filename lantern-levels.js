@@ -1,0 +1,35 @@
+/* Night of Lanterns: the six levels. Texts are 'Kurdish|Arabic|English'. Plan: see "Night of Lanterns" in AGENTS.md.
+   look: colours are sRGB hex. key = the main light, air = fog, density = fog per metre, rain 0-1, wet = how shiny the ground is, fov = camera angle in degrees.
+   beats: what happens, in order. Each level teaches one thing, uses it, twists it, then lights its lamp and rests. */
+window.LanternLevels=[
+{id:'alley',minutes:6,skill:'breath',
+ name:'کۆڵانەکە|الزقاق|The alley',goal:'فانۆسی کۆڵانەکە دابگیرسێنە.|أشعل فانوس الزقاق.|Light the alley lantern.',
+ lesson:'هەناسەدانەوەی هێواش گڕەکە ئارام دەکاتەوە.|الزفير البطيء يهدّئ الشعلة.|A slow breath out steadies the flame.',
+ look:{key:'#ffb45a',air:'#16283a',density:.045,rain:.35,wet:.7,fov:42},
+ beats:['arrive:door','learn:breath','use:walk','twist:gust','light:lamp','rest:bench']},
+{id:'bazaar',minutes:8,skill:'senses',
+ name:'قەیسەری لە شەودا|القيصرية ليلاً|The bazaar at night',goal:'بە گوێگرتن، کلیلەکانی قەیسەری بدۆزەرەوە.|جد مفاتيح القيصرية بالإصغاء.|Find the bazaar keys by listening.',
+ lesson:'کاتێک بیرەکانت ڕادەکەن، ئەوەی دەیبینیت و دەیبیستیت ناو ببە.|حين تتسارع أفكارك، سمِّ ما تراه وتسمعه.|When thoughts race, name what you see and hear.',
+ look:{key:'#ffa043',air:'#1b2430',density:.03,rain:.2,wet:.45,fov:46},
+ beats:['arrive:gate','learn:listen','use:sounds','twist:dark','light:dome','rest:teahouse']},
+{id:'stairs',minutes:9,skill:'steps',
+ name:'پلیکانەکان|الدرج|The long stairs',goal:'لە تەمەکەدا سەربکەوە.|اصعد عبر الضباب.|Climb through the fog.',
+ lesson:'ئەگەر هەنگاو بە هەنگاو نزیک ببیتەوە و بمێنیتەوە، تەمەکە تەنک دەبێت.|إن اقتربت خطوة خطوة وبقيت، يخفّ الضباب.|Come closer step by step and stay, and the fog thins.',
+ look:{key:'#ffc98a',air:'#42566a',density:.085,rain:.15,wet:.6,fov:40},
+ beats:['arrive:foot','learn:stay','use:landings','twist:thick','light:arch','rest:view']},
+{id:'bridge',minutes:9,skill:'facts',
+ name:'پردەکە|الجسر|The bridge',goal:'تەختەکانی پردەکە بە ڕاستی دابنێ.|ثبّت ألواح الجسر بالحقائق.|Lay the bridge with what is true.',
+ lesson:'بیرێک هەموو کات ڕاستی نییە. بپرسە: بەڵگەکەی چییە؟|الفكرة ليست حقيقة دائماً. اسأل: ما دليلها؟|A thought isn’t always a fact. Ask: what is the evidence?',
+ look:{key:'#ffbf73',air:'#22384d',density:.035,rain:.8,wet:.95,fov:44},
+ beats:['arrive:bank','learn:plank','use:crossing','twist:true-thought','light:pier','rest:willow']},
+{id:'house',minutes:8,skill:'small',
+ name:'ماڵە بێدەنگەکە|البيت الصامت|The quiet house',goal:'ژوور بە ژوور گەرمی بگەڕێنەرەوە بۆ ماڵەکە.|أعد الدفء إلى البيت غرفة غرفة.|Bring warmth back, room by room.',
+ lesson:'کاتێک وزەت کەمە، یەک کاری بچووک بەسە بۆ دەستپێکردن.|حين تقلّ طاقتك، يكفي عمل صغير للبداية.|When energy is low, one small act is enough to begin.',
+ look:{key:'#ff9a4a',air:'#2a2622',density:.018,rain:.5,wet:.15,fov:50},
+ beats:['arrive:hall','learn:stove','use:rooms','twist:letter','light:window','rest:table']},
+{id:'tower',minutes:10,skill:'ask',
+ name:'منارەی چیا|برج الجبل|The mountain tower',goal:'گەورەترین چرا پێش بەرەبەیان دابگیرسێنە.|أشعل المنارة الكبرى قبل الفجر.|Light the great lamp before dawn.',
+ lesson:'هەندێک چرا بە تەنیا داناگیرسێن. بانگ بکە.|بعض المصابيح لا تُشعل وحدك. نادِ.|Some lamps can’t be lit alone. Call out.',
+ look:{key:'#f2b8a0',air:'#4a5f78',density:.05,rain:1,wet:.9,fov:38},
+ beats:['arrive:ridge','learn:carry','use:ascent','twist:out','light:together','rest:dawn']}
+];
