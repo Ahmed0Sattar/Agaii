@@ -37,9 +37,11 @@ function builder(seed=3){
 
 /* ---------- The street ---------- */
 const mid=z=>.62*Math.sin(z*.17+.4)+.22*Math.sin(z*.41),WIDE=1.5,FLAT=-19,TOP=-26.2;
-const rise=z=>z>FLAT?0:Math.min(14,Math.ceil((FLAT-z)/.45))*.165;
+const rise=z=>z>FLAT-.04?0:Math.min(14,Math.floor((FLAT-.04-z)/.45)+1)*.165;
+// Things you can't walk through: [x, z, radius]
+const solids=[];
 function alley(){
- const B=builder(11),{rnd,quad,block,lathe,tube}=B,Y=[0,1,0];
+ const B=builder(11),{rnd,quad,block,lathe,tube}=B,Y=[0,1,0];solids.length=0;
  // A house front from z0 to z1. side -1 left, 1 right. Openings: {a: distance along, w, y, h, kind, arch}
  function front(side,z0,z1,off,height,low,holes,tint=[1,1,1]){
   const A=[mid(z0)+side*(WIDE+off),0,z0],E=[mid(z1)+side*(WIDE+off),0,z1],len=Math.hypot(E[0]-A[0],E[2]-A[2]),T=norm(sub(E,A));let N=norm(cross(Y,T));if(N[0]*side>0)N=mulS(N,-1);
@@ -90,8 +92,8 @@ function alley(){
   const k=Math.round(w/.42);for(let i=0;i<=k;i++)block(at(a+w*i/k,y+h/2,D),[.06,h,.07],ax,WOOD,mulS(t,.75),.9,.012);
   const g=(p,c)=>quad([at(a,y+.82,p),at(a+w,y+.82,p),at(a+w,y+h-.05,p),at(a,y+h-.05,p)],N,[[a,0],[a+w,0],[a+w,1],[a,1]],WINDOW,c);g(D-.05,lit);for(const q of [.4,.7])block(at(a+w/2,y+.8+(h-.85)*q,D-.01),[w,.03,.03],ax,WOOD,mulS(t,.6),.9,.006);
   for(const x of [.12,.5,.88]){const b=at(a+w*x,y-.05,0);tube([add(b,[0,-.62,0]),add(b,mulS(N,.2),[0,-.42,0]),add(b,mulS(N,.5),[0,-.03,0])],.05,WOOD,mulS(t,.8),.7,7)}}
- const jar=(x,z,s,t=[.72,.42,.28])=>lathe([x,rise(z)-.01,z],[[.12,0],[.16,.02],[.245,.2],[.26,.34],[.2,.5],[.115,.58],[.12,.64],[.15,.67],[.13,.675],[.1,.63],[0,.58]].map(([a,b])=>[a*s,b*s]),CLAY,t,.85,24);
- const pot=(x,z,s)=>{lathe([x,0,z],[[.1,0],[.15,.22],[.165,.23],[.165,.27],[.14,.27],[0,.24]].map(([a,b])=>[a*s,b*s]),CLAY,[.7,.38,.25],.85,18);
+ const jar=(x,z,s,t=[.72,.42,.28])=>solids.push([x,z,.26*s])&&lathe([x,rise(z)-.01,z],[[.12,0],[.16,.02],[.245,.2],[.26,.34],[.2,.5],[.115,.58],[.12,.64],[.15,.67],[.13,.675],[.1,.63],[0,.58]].map(([a,b])=>[a*s,b*s]),CLAY,t,.85,24);
+ const pot=(x,z,s)=>{solids.push([x,z,.17*s]);lathe([x,0,z],[[.1,0],[.15,.22],[.165,.23],[.165,.27],[.14,.27],[0,.24]].map(([a,b])=>[a*s,b*s]),CLAY,[.7,.38,.25],.85,18);
   for(let k=0;k<54;k++){const g=rnd(6.28),l=rnd(.14,.42)*s,t=rnd(.35,1.1),b=[x,.25*s,z],d=[Math.cos(g)*Math.sin(t),Math.cos(t),Math.sin(g)*Math.sin(t)],tip=add(b,mulS(d,l),[0,-.05*t*l,0]),w=norm(cross(d,[Math.sin(g),.2,-Math.cos(g)])),mi=add(b,mulS(d,l*.55),[0,.02,0]),nn=norm(add(d,[0,1,0])),c=mulS([.22,.36,.15],rnd(.7,1.4));
    for(const q of [1,-1])quad([b,add(mi,mulS(w,.015*s)),tip,add(mi,mulS(w,-.015*s))],mulS(nn,q),[[0,0],[.05,.1],[0,.2],[-.05,.1]],CLAY,c,.9,mulS(nn,q))}};
  const warm=[2.6,1.25,.42],dim=[1.2,.5,.15];
@@ -136,6 +138,7 @@ function alley(){
  /* Life: things people left outside */
  jar(mid(1.2)-1.18,1.1,1.05);jar(mid(.6)-1.28,.55,.8,[.62,.38,.27]);jar(mid(-4)+1.3,-4.35,1.2);jar(mid(-12)+1.1,-12.9,1.1,[.66,.4,.27]);jar(mid(-13.4)+1.22,-13.45,.75);
  pot(mid(-2.3)+1.2,-2.55,1.15);pot(mid(-3)-1.16,-2.95,1);pot(mid(-3.4)-1.2,-3.45,.8);pot(mid(-10.9)-1.1,-12.1,1.1);pot(mid(-5)-1.2,-5.25,.9);
+ for(const k of [-.45,-.15,.15,.45])solids.push([mid(-6.9)-1.15,-6.9+k,.2]);solids.push([mid(-.5)+1.22,-.5,.34],[mid(-11.2)+1.25,-11.2,.12]);
  {const z=-6.9,x=mid(z)-1.15,X=[[1,0,0],Y,[0,0,1]];block([x,.42,z],[.36,.05,1.15],X,WOOD,[.75,.66,.58],.9,.012);for(const s of [-.45,.45])block([x,.2,z+s],[.3,.4,.06],X,WOOD,[.6,.53,.47],.7,.01)}
  {const z=-.5,x=mid(z)+1.22,X=[norm([1,0,.15]),Y,norm([-.15,0,1])];block([x,.2,z],[.42,.4,.5],X,WOOD,[.8,.7,.6],.75,.012);block([x-.03,.55,z+.03],[.34,.28,.38],[norm([1,0,-.2]),Y,norm([.2,0,1])],WOOD,[.7,.62,.54],.8,.012);lathe([x-.02,.68,z],[[.15,0],[.19,.04],[.2,.1],[.185,.1],[0,.03]],IRON,[1.6,1.3,1],.9,18)}
  {const z=-11.2,x=mid(z)+1.2;tube([[x,.02,z],[x+.16,1.25,z+.1]],.014,WOOD,[1,.9,.75],.9,6);for(let k=0;k<16;k++){const g=rnd(6.28),s=rnd(.02,.1);tube([[x+.02,.3,z+.01],[x-.04+Math.cos(g)*s,.005,z+Math.sin(g)*s]],.004,CLAY,[.75,.62,.36],.8,4)}}
@@ -156,7 +159,11 @@ function lantern(s,hung){const B=builder(5),{lathe,tube}=B,m=[1.5,1.25,.9];
  for(let k=0;k<4;k++){const g=k*1.5708+.5;tube([[Math.cos(g)*.072*s,-.15*s,Math.sin(g)*.072*s],[Math.cos(g)*.078*s,0,Math.sin(g)*.078*s],[Math.cos(g)*.066*s,.13*s,Math.sin(g)*.066*s]],.0045*s,IRON,m,1,5)}
  tube([0,1,2,3,4,5,6,7,8].map(k=>[Math.sin(k*.785)*.03*s,(.255+Math.cos(k*.785)*.03)*s,0]),.005*s,IRON,m,1,5);lathe([0,-.12*s,0],[[.013,0],[.012,.03],[0,.032]].map(([a,b])=>[a*s,b*s]),SHINE,[9,4.2,1.1],1,8);return B.done()}
 
-window.LanternWorld={mid,rise,FLAT,TOP,
+const END=-26.55,BACK=5.7;
+function hold(p,r=.3){let {x,z}=p;z=Math.min(BACK,Math.max(END,z));for(const [a,b,c] of solids){const dx=x-a,dz=z-b,d=Math.hypot(dx,dz),m=c+r*.62;if(d<m&&d>1e-5){x=a+dx/d*m;z=b+dz/d*m}}const w=WIDE-.04-r,c=mid(z);return {x:Math.min(c+w,Math.max(c-w,x)),z:Math.min(BACK,Math.max(END,z))}}
+// How far the camera can go back from a point before it meets a wall
+function inside(a,d,most){const ok=k=>{const x=a[0]+d[0]*k,z=a[2]+d[1]*k;return Math.abs(x-mid(z))<WIDE-.2&&z<7.25&&z>-26.9};let k=.45;while(k<most&&ok(k+.08))k+=.08;return Math.min(most,k)}
+window.LanternWorld={mid,rise,FLAT,TOP,hold,inside,ground:(x,z)=>rise(z),lantern,solids,
  alley(G){
   G.add({name:'alley',...alley()});const hung=G.add({name:'lamp',...lantern(1.35,true),m:null}),wallA=G.add({name:'wall lamp',...lantern(1.05,false),m:null}),wallB=G.add({name:'stairs lamp',...lantern(1.15,false),m:null});
   const arm=builder(8),pa=[mid(-10.2)-WIDE+.32,2.55,-10.45],pb=[mid(-18.3)+WIDE-.3,2.7,-18.3];for(const [p,s] of [[pa,-1],[pb,1]])arm.tube([[p[0]+s*.34,p[1]+.18,p[2]],[p[0]+s*.1,p[1]+.42,p[2]],[p[0],p[1]+.36,p[2]],[p[0],p[1]+.29,p[2]]],.012,IRON,[1.3,1.3,1.3],1,6);G.add({name:'arms',...arm.done()});
