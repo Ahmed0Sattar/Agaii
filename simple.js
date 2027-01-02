@@ -45,8 +45,8 @@ const groups=[
  [GAMES,'بیرکردنەوە|التفكير|Thinking',[
   [page('arcade'),'یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games','مەتەڵی وشە، تەڵەی بیر و ناوی هەست|لغز كلمات، فخاخ التفكير وأسماء المشاعر|Word puzzle, thought traps, naming feelings'],
   [page('detective'),'لێکۆڵەری مێشک|محقّق العقل|Mind Detective','دوازدە نهێنی: کام بەڵگە بەهێزە؟|اثنا عشر لغزاً: أي دليل أقوى؟|Twelve mysteries: which clue is strong?'],
-  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','پێنج چیرۆک، کۆتاییەکە تۆ هەڵیدەبژێریت|خمس قصص وأنت تختار النهاية|Five stories, you choose the ending'],
-  [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','مێشکی 3D، هەڵەی بینین و بڕیار|دماغ 3D وخدع بصرية وقرارات|A 3D brain, illusions and decisions']]],
+  [page('life'),'ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','دوازدە چیرۆک، کۆتاییەکە تۆ هەڵیدەبژێریت|اثنتا عشرة قصة وأنت تختار النهاية|Twelve stories, you choose the ending'],
+  [page('lab'),'تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab','تاقیکردنەوەی بیرەوەری، سەرنج و بڕیار لەسەر خۆت|تجارب على ذاكرتك وانتباهك وقراراتك|Experiments on your memory, attention and choices']]],
  [LISTEN,'گوێگرتن|استماع|Listening',[
   [media+'#podcast','پۆدکاست|بودكاست|Podcast','١٨ ئەڵقەی یەک خولەکی|١٨ حلقة من دقيقة|18 one-minute episodes'],
   [media+'#relax','دەنگی ئارام|أصوات هادئة|Calm sounds','باران، دەریا و دارستان، بێ ئینتەرنێت|مطر وبحر وغابة، بلا إنترنت|Rain, sea and forest, without internet']]],

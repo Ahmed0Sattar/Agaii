@@ -7,12 +7,11 @@ const home=['./','ar.html','en.html'][n],room=el('room');
 el('return').href=el('back').href=home;el('return').textContent=t('گەڕانەوە بۆ ئاگایی|العودة إلى الدليل|Back to Agaii');
 el('heading').textContent=document.title=t('تاقیگەی دەروونناسی|مختبر علم النفس|Psychology lab');
 el('notice').textContent=t('بۆ فێربوونە. دەستنیشانکردنی نەخۆشی یان پێوانەی زیرەکی نییە. ئەنجامەکان پاشەکەوت ناکرێن.|للتعلّم فقط. لا يشخّص الأمراض ولا يقيس الذكاء. لا تُحفظ النتائج.|For learning only. These activities don’t diagnose conditions or measure intelligence. Results aren’t saved.');
-const ids=['brain','vision','choice'],names=['مێشک|الدماغ|Brain','هەڵەی بینین|خدع بصرية|Illusions','بڕیاردان|القرارات|Decisions'];
+const ids=['brain','vision','memory','attention','rule','choice'],names=['مێشک|الدماغ|Brain','هەڵەی بینین|خدع بصرية|Illusions','بیرەوەری|الذاكرة|Memory','سەرنج|الانتباه|Attention','بیرکردنەوە|التفكير|Thinking','بڕیاردان|القرارات|Decisions'];
 el('tabs').innerHTML=ids.map((id,i)=>'<a href="#'+id+'">'+t(names[i])+'</a>').join('');
 const btn=(s,fn,parent,cl='')=>{let b=document.createElement('button');b.textContent=s;b.className=cl;b.onclick=fn;parent.append(b);return b};
 const source=(url,label)=>'<a class="source" target="_blank" rel="noreferrer" href="'+url+'">'+label+' ↗</a>';
 const again=t('دووبارە|إعادة|Try again'),next=t('دواتر|التالي|Next'),start=t('دەست پێ بکە|ابدأ|Start');
-let timer;
 function brain(){
  const regions=[
  ['بەشی پێشەوە|الفص الجبهي|Frontal lobe','بۆ پلاندانان و جووڵەی بەئەنقەست گرنگە. پێش ئەوەی تۆپەکە لێ بدەیت، بڕیار دەدەیت بۆ کوێی بنێریت.|يساهم في التخطيط والحركة الإرادية. قبل ضرب الكرة تختار أين سترسلها.|Helps plan actions and direct voluntary movement. Before hitting a ball, you choose where to send it.'],
@@ -32,52 +31,16 @@ function brain(){
  choose(0)
 }
 function view(title,intro){
- room.innerHTML='<div><h2>'+t(title)+'</h2><p>'+t(intro)+'</p><div id="demo"></div><div id="actions" class="row"></div><div id="feedback" role="status"></div><div id="follow" class="row"></div></div>'
+ const bar=room.querySelector('.submenu');room.innerHTML='<div><h2>'+t(title)+'</h2><p>'+t(intro)+'</p><div id="demo"></div><div id="actions" class="row"></div><div id="feedback" role="status"></div><div id="follow" class="row"></div></div>';if(bar)room.prepend(bar)
 }
-function vision(i=0){
- view(i?'هێڵەکان|الخطوط|Müller-Lyer':'بازنەکان|الدوائر|Ebbinghaus',i?'کام هێڵی ئاسۆیی درێژترە؟|أي خط أفقي أطول؟|Which horizontal line looks longer?':'کام بازنەی پرتەقاڵی گەورەترە؟|أي دائرة برتقالية تبدو أكبر؟|Which orange circle looks larger?');
- let surround='',target='',proof='';
- if(i){
- target='<path d="M85 55H315 M85 145H315"/>';surround='<path d="M57 27L85 55L57 83M343 27L315 55L343 83M113 117L85 145L113 173M287 117L315 145L287 173"/>';proof='<path stroke="#da692f" stroke-width="2" stroke-dasharray="5 5" d="M85 25V175M315 25V175"/>'
- }else{
- for(const x of [100,300]){
- target+='<circle fill="#f18436" stroke="none" cx="'+x+'" cy="100" r="23"/>';
- for(let j=0;j<6;j++){const a=j*Math.PI/3,d=x===100?65:37;surround+='<circle stroke="none" fill="#34768b" cx="'+(x+d*Math.cos(a))+'" cy="'+(100+d*Math.sin(a))+'" r="'+(x===100?29:8)+'"/>'}
- }
- proof='<path d="M48 77H352 M48 123H352" stroke-width="2" stroke-dasharray="4 5"/>'
- }
- const render=shown=>el('demo').innerHTML='<svg aria-hidden="true" class="scene" viewBox="0 0 400 200" fill="none" stroke="#183957" stroke-width="4" stroke-linecap="round">'+target+(shown?surround:proof)+'</svg>';
- render(true);
- const labels=i?['سەرەوە|الأعلى|Top','خوارەوە|الأسفل|Bottom']:['چەپ|اليسار|Left','ڕاست|اليمين|Right'];
- [...labels,'یەکسانن|متساويان|Equal'].forEach((label,j)=>btn(t(label),()=>{
- el('actions').replaceChildren();render(false);
- el('feedback').textContent=(j===2?t('دروستە. |صحيح. |Correct. '):'')+t(i?'هەردوو هێڵەکە یەک درێژییان هەیە. ئاراستەی تیرەکان دەکرێت بینینمان بگۆڕێت.|الخطّان متساويان. اتجاه الأسهم قد يغيّر إدراك الطول.|Both lines are equal. The fins can change how long they look. The guides line up with both ends.':'هەردوو بازنەکە یەک قەبارەیان هەیە. بازنەکانی دەوروبەر دەکرێت هەستمان بە قەبارە بگۆڕن.|الدائرتان متساويتان. حجم الدوائر المحيطة قد يغيّر إدراكنا للحجم.|Both centers are the same size. The surrounding circles can change how large they appear.');
- let shown=false;const toggle=btn(t('بەراورد|مقارنة|Compare'),()=>{shown=!shown;render(shown);toggle.setAttribute('aria-pressed',shown)},el('follow'));
- btn(next,()=>vision(1-i),el('follow'),'go');el('follow').insertAdjacentHTML('beforeend',source('https://www.illusionsindex.org/i/'+(i?'mueller-lyer':'ebbinghaus-illusion'),'Illusions Index'))
- },el('actions')))
-}
-function choice(){
- const choices=[t('٩٠ لە ١٠٠ سەرکەوتوون|ينجح ٩٠ من ١٠٠|90 out of 100 succeed'),t('١٠ لە ١٠٠ سەرناکەون|يفشل ١٠ من ١٠٠|10 out of 100 fail')];
- let first=Math.random()<.5?1:0,answers=[];
- function stage(i){
- view('شێوازی خستنەڕوو|أثر التأطير|Framing effect','دوو خول هەمان نرخ و ماوەیان هەیە. کامت هەڵدەبژێریت؟|دورتان بالسعر والمدة نفسيهما. أيهما تختار؟|Two courses cost the same and take the same time. Which would you choose?');
- el('demo').className='options';
- ['A · '+choices[first^i],'B · '+choices[1^first^i],t('جیاوازی نییە|لا فرق|No preference')].forEach((s,k)=>btn(s,()=>{
- answers.push(k);if(!i)return stage(1);
- el('demo').replaceChildren();
- el('feedback').textContent=t('هەڵبژاردنەکانت|اختياراتك|Your choices')+'  '+answers.map(x=>['A','B','–'][x]).join(' → ')+' · '+t('ئەگەر تەنها دوو ئەنجام هەبن، ڕێژەکان یەکسانن. تەنها شێوازی باسکردن گۆڕا. یەک تاقیکردنەوە بۆ حوکمدان بەس نییە.|مع نتيجتين فقط النسب متساوية. تغيّرت صياغة النتيجة وقد يؤثر ذلك في الاختيار. لا تكفي محاولة واحدة للحكم على تحيزك.|With only two possible outcomes the rates are identical. The wording switched sides. Framing can influence a choice, but one trial cannot establish a personal bias.');
- btn(again,choice,el('follow'));el('follow').insertAdjacentHTML('beforeend',source('https://pubmed.ncbi.nlm.nih.gov/7455683/','Tversky & Kahneman · 1981'))
- },el('demo')));
- el('actions').textContent=(i+1)+' / 2'
- }stage(0)
-}
+const more=LabMore({t,n,btn,view,source,again,next,el});
 function route(){
- clearTimeout(timer);const i=Math.max(0,ids.indexOf(location.hash.slice(1)));
+ more.stop();const i=Math.max(0,ids.indexOf(location.hash.slice(1)));
  [...el('tabs').children].forEach((a,k)=>{if(i===k&&k<ids.length)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  [...el('langs').children].forEach((a,k)=>{a.hash=ids[i];if(k===n)a.setAttribute('aria-current','page')});
- room.replaceChildren();[brain,vision,choice][i]();
+ room.replaceChildren();[brain,more.vision,more.memory,more.attention,more.rule,more.choice][i]();
 }
-window.onhashchange=route;window.onpagehide=()=>clearTimeout(timer);
+window.onhashchange=route;window.onpagehide=()=>more.stop();
 window.addEventListener('pageshow',e=>{if(e.persisted)route()});
 route()
 })();

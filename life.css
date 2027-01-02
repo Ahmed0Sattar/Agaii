@@ -28,3 +28,6 @@ footer{text-align:center;padding-bottom:32px;overflow-wrap:anywhere}footer butto
 @media(max-width:500px){.banner svg{width:130%;inset-inline-start:-15%}.banner div{padding:15px}.row select{flex-basis:100%}section{gap:12px}.choice{padding:12px}nav{gap:4px}}
 .banner{overflow:hidden}html{overflow-x:clip}
 main,main>*,section>*,.row>*{min-width:0;max-width:100%;box-sizing:border-box}h2{overflow-wrap:anywhere}
+
+.urgent{display:block;text-align:center;padding:12px;border-radius:14px;background:#b3261e;color:#fff}
+.eyes{padding:13px 17px;border-radius:16px;background:#eee9f8;color:#33264f}
