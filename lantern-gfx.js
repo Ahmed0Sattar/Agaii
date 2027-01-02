@@ -66,6 +66,7 @@ const FAR=QUAD.replace('0.,1.)','1.,1.)');
 /* ---------- Light and air, shared by everything ---------- */
 const AIR=`
 uniform vec3 uEye,uAir,uSkyTop,uSkyLow;uniform vec4 uL[${LIGHTS}];uniform vec3 uLC[${LIGHTS}];uniform float uFog,uTime;
+uniform vec4 uBank,uHole;uniform vec3 uBankR;
 #ifdef KEY
 uniform highp sampler2DShadow uSh;uniform mat4 uShM;uniform float uShOn;
 float keyShade(vec3 p,float bias){vec4 q=uShM*vec4(p,1.);if(q.w<.02)return 0.;vec3 s=q.xyz/q.w*.5+.5;float edge=1.-smoothstep(.40,.5,length(s.xy-.5));if(edge<=0.)return 0.;
@@ -74,6 +75,11 @@ float keyAir(vec3 p){vec4 q=uShM*vec4(p,1.);if(q.w<.02)return 0.;vec3 s=q.xyz/q.
 #endif
 // Lamplight scattered by the fog between the eye and a point: exact for an even fog
 float glowAir(vec3 o,vec3 d,float t,vec3 l){vec3 q=o-l;float b=dot(d,q),h=sqrt(max(dot(q,q)-b*b,.0009));return (atan((t+b)/h)-atan(b/h))/h;}
+// A bank of fog with soft edges: exact depth of fog between the eye and a point, for an egg that is thick in the middle
+float egg(vec3 o,vec3 d,float t,vec3 c,vec3 r,out float m){vec3 q=(o-c)/r,e=d/r;float A=dot(e,e),B=dot(q,e),C=dot(q,q)-1.,h=B*B-A*C;m=0.;if(h<=0.)return 0.;h=sqrt(h);float a=max((-B-h)/A,0.),b=min((-B+h)/A,t);if(b<=a)return 0.;m=a+(b-a)*.35;return C*(a-b)+B*(a*a-b*b)+A*(a*a*a-b*b*b)/3.;}
+vec3 bank(vec3 col,vec3 d,float t){if(uBank.w<=0.)return col;float m,n,I=egg(uEye,d,t,uBank.xyz,uBankR,m);if(I<=0.)return col;vec3 p=uEye+d*m;
+ float w=.8+.42*sin(p.x*2.1+uTime*.23+2.*sin(p.y*1.7-uTime*.31))*sin(p.z*1.7-uTime*.19+p.y*2.3)+.2*sin(p.x*5.3-uTime*.4+p.y*4.1)*sin(p.z*4.7+uTime*.3);
+ vec3 u=(uHole.xyz-uBank.xyz)/(uBankR+.5);float I2=egg(uEye,d,t,uHole.xyz,vec3(uHole.w),n)*1.15*max(0.,1.-dot(u,u)),T=max(0.,I*w),k=uBank.w*T*exp(-I2*1.6/(T+.35));vec3 g=mix(uAir,vec3(dot(uAir,vec3(.33))),.45)*1.9;for(int i=0;i<${LIGHTS};i++)if(uL[i].w>0.){vec3 L=uL[i].xyz-p;g+=uLC[i]*.05/(dot(L,L)+.7);}return mix(col,g,1.-exp(-k));}
 vec3 air(vec3 col,vec3 d,float t,float jitter){
  float a=1.-exp(-t*uFog);vec3 s=uAir*a;float k=uFog*.085;
 #ifdef KEY
@@ -83,7 +89,7 @@ vec3 air(vec3 col,vec3 d,float t,float jitter){
  for(int i=0;i<${LIGHTS};i++)
 #endif
  if(uL[i].w>0.)s+=uLC[i]*glowAir(uEye,d,t,uL[i].xyz)*k;
- return col*exp(-t*uFog)+s;}
+ return bank(col*exp(-t*uFog)+s,d,t);}
 vec3 night(vec3 d){float y=max(d.y,0.);vec3 c=mix(uSkyLow,uSkyTop,pow(y,.45));vec2 p=d.xz/(y+.25)*1.3+uTime*.006;
  float n=sin(p.x*1.7+sin(p.y*2.3))*.5+sin(p.y*3.1+p.x*1.3+sin(p.x*4.1))*.3+sin(p.x*6.3-p.y*5.2)*.13;return c*(1.+.35*n*smoothstep(.02,.4,y));}
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -97,7 +103,7 @@ const WFS=(d)=>`#version 300 es
 ${d}
 precision highp float;precision highp sampler2DArray;
 in vec3 vP,vN,vT;in vec2 vU;in float vA;flat in float vM;out vec4 o;
-uniform sampler2DArray uA,uB;uniform float uWet,uRain,uGlowK,uSelf;uniform vec3 uCapA,uCapB;uniform vec4 uStep[4];
+uniform sampler2DArray uA,uB;uniform float uWet,uRain,uGlowK,uSelf,uWin[9];uniform vec3 uCapA,uCapB;uniform vec4 uStep[4];
 #ifdef MIRROR
 uniform sampler2D uMir;uniform vec2 uRes;uniform float uMirOn;
 #endif
@@ -112,7 +118,7 @@ void main(){
 #endif
  float jit=fract(ign(gl_FragCoord.xy)+floor(uTime*60.)*.618);
  if(vM>5.5){ // things that shine: lamp glass, windows
-  float w=vM>6.5?.78+.22*sin(vU.x*9.)*sin(vU.x*23.+1.):1.;o=vec4(air(vT*uGlowK*w,d,dist,jit),dist);return;}
+  float w=vM>6.5?(.78+.22*sin(vU.x*9.)*sin(vU.x*23.+1.))*(.012+uWin[int(vA+.5)]):1.;o=vec4(air(vT*uGlowK*w,d,dist,jit),dist);return;}
  float sc=vM<.5?.42:vM<1.5?.34:vM<2.5?.5:vM<3.5?.8:1.;vec2 uv=vU*sc;
  vec3 dx=dFdx(vP),dy=dFdy(vP);vec2 ux=dFdx(vU),uy=dFdy(vU);
  vec3 T=normalize(dx*uy.y-dy*ux.y+1e-7),B=normalize(dy*ux.x-dx*uy.x+1e-7);float det=sign(ux.x*uy.y-ux.y*uy.x);T*=det;B*=det;
@@ -245,12 +251,12 @@ window.LanternGfx=function(canvas,{quality}={}){
  }
  const bindT=(unit,kind,t,loc)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(kind,t);if(loc)gl.uniform1i(loc,unit)};
  let mist=1;
- function setAir(u,S,eye){gl.uniform3fv(u.uEye,eye);gl.uniform3fv(u.uAir,S.air.map(x=>x*mist));if(u.uSkyTop)gl.uniform3fv(u.uSkyTop,S.skyTop);if(u.uSkyLow)gl.uniform3fv(u.uSkyLow,S.skyLow);gl.uniform4fv(u.uL,S.l);gl.uniform3fv(u.uLC,S.c);gl.uniform1f(u.uFog,S.fog*(mist||.02));if(u.uTime)gl.uniform1f(u.uTime,S.time);
+ function setAir(u,S,eye){gl.uniform3fv(u.uEye,eye);gl.uniform3fv(u.uAir,S.air.map(x=>x*mist));if(u.uSkyTop)gl.uniform3fv(u.uSkyTop,S.skyTop);if(u.uSkyLow)gl.uniform3fv(u.uSkyLow,S.skyLow);gl.uniform4fv(u.uL,S.l);gl.uniform3fv(u.uLC,S.c);gl.uniform1f(u.uFog,S.fog*(mist||.02));if(u.uTime)gl.uniform1f(u.uTime,S.time);if(u.uBank){const B=S.bank,H=S.hole;gl.uniform4f(u.uBank,...(B?B.at:[0,0,0]),B?B.k*mist:0);gl.uniform3fv(u.uBankR,B?B.r:[1,1,1]);gl.uniform4fv(u.uHole,H||[0,-99,0,.1])}
   if(u.uSh){bindT(2,gl.TEXTURE_2D,sh.t,u.uSh);gl.uniformMatrix4fv(u.uShM,false,S.shM);gl.uniform1f(u.uShOn,show.shadow)}}
  const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
- function world(pr,S,vp,eye){const {p,u}=pr;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);setAir(u,S,eye);bindT(0,gl.TEXTURE_2D_ARRAY,tex.A,u.uA);bindT(1,gl.TEXTURE_2D_ARRAY,tex.B,u.uB);gl.uniform1f(u.uWet,S.wet);if(u.uRain)gl.uniform1f(u.uRain,S.rain*show.rain);gl.uniform1f(u.uGlowK,S.glow??1);gl.uniform3fv(u.uCapA,S.cap?S.cap[0]:[0,-99,0]);gl.uniform3fv(u.uCapB,S.cap?S.cap[1]:[0,-98,0]);if(u.uStep)gl.uniform4fv(u.uStep,S.steps||new Float32Array(16).fill(9));
+ function world(pr,S,vp,eye){const {p,u}=pr;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);setAir(u,S,eye);bindT(0,gl.TEXTURE_2D_ARRAY,tex.A,u.uA);bindT(1,gl.TEXTURE_2D_ARRAY,tex.B,u.uB);gl.uniform1f(u.uWet,S.wet);if(u.uRain)gl.uniform1f(u.uRain,S.rain*show.rain);if(u.uWin)gl.uniform1fv(u.uWin,S.windows||new Float32Array(9).fill(1));gl.uniform3fv(u.uCapA,S.cap?S.cap[0]:[0,-99,0]);gl.uniform3fv(u.uCapB,S.cap?S.cap[1]:[0,-98,0]);if(u.uStep)gl.uniform4fv(u.uStep,S.steps||new Float32Array(16).fill(9));
   if(u.uMir){bindT(3,gl.TEXTURE_2D,fb.mir.t,u.uMir);gl.uniform2f(u.uRes,fb.w,fb.h);gl.uniform1f(u.uMirOn,show.mirror)}
-  for(const m of meshes)if(!m.hide){gl.uniform1f(u.uSelf,m.self||0);if(m.self)gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0);if(m.self)gl.enable(gl.CULL_FACE)}}
+  for(const m of meshes)if(!m.hide){gl.uniform1f(u.uSelf,m.self||0);gl.uniform1f(u.uGlowK,m.glow??1);if(m.self)gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0);if(m.self)gl.enable(gl.CULL_FACE)}}
  function back(pr,S,ray,eye){const {p,u}=pr;gl.useProgram(p);setAir(u,S,eye);gl.uniformMatrix3fv(u.uRay,false,ray);gl.depthFunc(gl.LEQUAL);full();gl.depthFunc(gl.LESS)}
  function flames(S,vp,right){const {p,u}=P.flame;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uRight,right);gl.bindVertexArray(cards);for(const f of S.flames){gl.uniform3fv(u.uAt,f.at);gl.uniform1f(u.uSize,f.size);gl.uniform1f(u.uTime,S.time+f.seed);gl.uniform1f(u.uPow,f.power);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1)}}
  /* frame({eye,at,fov,lights:[{p,r,c}],key:{p,down},air,fog,skyTop,skyLow,wet,rain,time,focus,exposure,flames}) — lights[0] is the lamp with shadows */

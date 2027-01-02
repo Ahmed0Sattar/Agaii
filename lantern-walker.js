@@ -16,12 +16,12 @@ const PACE={walk:1.3,hurry:2.35,start:.34,stop:.24,side:.33};
 function joint(a,b,l1,l2,pole){let d=sub(b,a),D=len(d);const most=(l1+l2)*.999;if(D>most){d=mul(d,most/D);b=add(a,d);D=most}const u=norm(d),c=clamp((l1*l1+D*D-l2*l2)/(2*l1*D),-1,1),p=norm(sub(pole,mul(u,dot(pole,u))));return {mid:add(a,mul(u,l1*c),mul(p,l1*Math.sqrt(1-c*c))),end:b}}
 
 /* ground(x,z) -> height, hold({x,z}) -> the same place pushed out of walls and things */
-function body({ground,hold,at=[0,5],heading=0}){
+function body({ground,hold,at=[0,5],heading=0,carry=true}){
  const s={x:at[0],z:at[1],vx:0,vz:0,heading,turnV:0,phase:.1,steps:0,time:0,speed:0,ax:0,az:0,flame:1,
-  hipY:{x:ground(...at)+SIZE.hip,v:0},leanF:{x:0,v:0},leanS:{x:0,v:0},hem:[{x:0,v:0},{x:0,v:0}],dip:{x:0,v:0},look:{x:0,v:0},feet:[],bob:null,bobV:[0,0,0],onStep:null};
+  hipY:{x:ground(...at)+SIZE.hip,v:0},leanF:{x:0,v:0},leanS:{x:0,v:0},hem:[{x:0,v:0},{x:0,v:0}],dip:{x:0,v:0},look:{x:0,v:0},feet:[],bob:null,bobV:[0,0,0],onStep:null,raise:0,face:null,carry};
  const rest=i=>{const r=right(s.heading),k=(i?1:-1)*SIZE.hipWide*1.02;return [s.x+r[0]*k,s.z+r[2]*k]};
  const plant=i=>{const [x,z]=rest(i);return {p:[x,ground(x,z),z],from:[0,0,0],yaw:s.heading,fromYaw:0,swing:false,t:0,lift:0}};
- const hand=()=>{const f=fwd(s.heading),r=right(s.heading),w=Math.sin(s.phase*Math.PI*2),k=clamp(s.speed/PACE.walk,0,1.6);return [s.x+f[0]*(.33+.035*w*k)+r[0]*.29,s.hipY.x+.235+.014*Math.cos(s.phase*Math.PI*4)*k+s.leanF.x*-.1,s.z+f[2]*(.33+.035*w*k)+r[2]*.29]};
+ const hand=()=>{const f=fwd(s.heading),r=right(s.heading),w=Math.sin(s.phase*Math.PI*2),k=clamp(s.speed/PACE.walk,0,1.6);return [s.x+f[0]*(.33+.035*w*k)+r[0]*.29,s.hipY.x+.235+.40*s.raise+.014*Math.cos(s.phase*Math.PI*4)*k+s.leanF.x*-.1,s.z+f[2]*(.33+.035*w*k)+r[2]*.29]};
  s.feet=[plant(0),plant(1)];s.hand=hand();s.bob=add(s.hand,[0,-SIZE.cord,0]);
  function place(x,z,h=s.heading){s.x=x;s.z=z;s.vx=s.vz=s.speed=0;s.heading=h;s.hipY={x:ground(x,z)+SIZE.hip,v:0};s.feet=[plant(0),plant(1)];s.hand=hand();s.bob=add(s.hand,[0,-SIZE.cord,0]);s.bobV=[0,0,0]}
  /* want = [x,z] direction in the world, its length 0-1; 1 = hurry, about .55 = walk */
@@ -30,11 +30,11 @@ function body({ground,hold,at=[0,5],heading=0}){
   let top=m<.06?0:m<.75?PACE.walk*smooth(m/.5):mix(PACE.walk,PACE.hurry,(m-.75)/.25);
   const d=m?[want[0]/m,want[1]/m]:[0,0],up=m?(ground(s.x+d[0]*.5,s.z+d[1]*.5)-here):0;if(up>.05)top*=.68;else if(up<-.05)top*=.78;
   // A body has weight: it needs a moment to start, to stop and to turn
-  const face=m>.06?turn(Math.atan2(d[0],-d[1])-s.heading):0;top*=mix(1,.35,smooth((Math.abs(face)-.6)/1.6));
+  const face=m>.06?turn(Math.atan2(d[0],-d[1])-s.heading):s.face!=null?clamp(turn(s.face-s.heading),-1.2,1.2):0;top*=mix(1,.35,smooth((Math.abs(face)-.6)/1.6));
   const k=1-Math.exp(-dt/(top>s.speed?PACE.start:PACE.stop)*2.2),ox=s.vx,oz=s.vz;s.vx+=(d[0]*top-s.vx)*k;s.vz+=(d[1]*top-s.vz)*k;if(!top&&Math.hypot(s.vx,s.vz)<.02)s.vx=s.vz=0;
   const from=[s.x,s.z],p=hold({x:s.x+s.vx*dt,z:s.z+s.vz*dt});s.x=p.x;s.z=p.z;if(dt>0){s.vx=mix(s.vx,(s.x-from[0])/dt,.5);s.vz=mix(s.vz,(s.z-from[1])/dt,.5)}
   s.speed=Math.hypot(s.vx,s.vz);s.ax=mix(s.ax,(s.vx-ox)/Math.max(dt,1e-4),.15);s.az=mix(s.az,(s.vz-oz)/Math.max(dt,1e-4),.15);
-  const w=m>.06?5.6:0,acc=w*w*face*.5-s.turnV*(w||9)*1.35;s.turnV=clamp(s.turnV+acc*dt,-3,3);s.heading=turn(s.heading+s.turnV*dt);
+  const w=m>.06?5.6:s.face!=null?3.2:0,acc=w*w*face*.5-s.turnV*(w||9)*1.35;s.turnV=clamp(s.turnV+acc*dt,-3,3);s.heading=turn(s.heading+s.turnV*dt);
   /* Feet. One cycle = two steps; its length grows with speed, as in people */
   const stride=.8+.37*s.speed,far=i=>{const [x,z]=rest(i);return Math.hypot(s.feet[i].p[0]-x,s.feet[i].p[2]-z)>.07||Math.abs(turn(s.feet[i].yaw-s.heading))>.35},idle=s.speed<.12;
   const back=i=>Math.hypot(s.feet[i].p[0]-rest(i)[0],s.feet[i].p[2]-rest(i)[1]);
@@ -64,12 +64,12 @@ function body({ground,hold,at=[0,5],heading=0}){
 }
 
 /* ---------- The person ---------- */
-function figure(s){
+function figure(s,{coat=[.25,.285,.34],scarf=[.5,.115,.075],head=1,skin=[.34,.215,.15]}={}){
  // All soft parts in one mesh that is rebuilt every frame: trousers, coat, sleeves, scarf, hood, head, gloves, boots
  const v=[],ix=[];let n=0;const parts=[];
  function sheet(rings,U,m,tint,closed=true){const start=n;parts.push({start,rings,U,closed});for(let k=0;k<rings;k++)for(let i=0;i<=U;i++){v.push(0,0,0,0,1,0,i/U*.9,k*.07,m,...tint,1);n++}
   for(let k=0;k<rings-1;k++)for(let i=0;i<U;i++){const a=start+k*(U+1)+i,b=a+1,c=a+U+1,d=c+1;ix.push(a,c,b,b,c,d)}return parts.length-1}
- const WOOL=[.25,.285,.34],CLOTH=5,LEATHER=[.16,.1,.065],LEGS=sheet(9,12,CLOTH,[.1,.095,.1]),LEGS2=sheet(9,12,CLOTH,[.1,.095,.1]),BOOT=sheet(8,12,CLOTH,LEATHER),BOOT2=sheet(8,12,CLOTH,LEATHER),COAT=sheet(17,36,CLOTH,WOOL),ARM=sheet(10,14,CLOTH,mul(WOOL,1.05)),ARM2=sheet(10,14,CLOTH,mul(WOOL,1.05)),HAND=sheet(7,10,CLOTH,[.2,.13,.085]),HAND2=sheet(7,10,CLOTH,[.2,.13,.085]),HEAD=sheet(13,20,CLOTH,[.34,.215,.15]),HOOD=sheet(15,30,CLOTH,mul(WOOL,1.06)),SCARF=sheet(7,26,CLOTH,[.5,.115,.075]),TAIL=sheet(8,3,CLOTH,[.5,.115,.075]),TAILB=sheet(8,3,CLOTH,[.5,.115,.075]),BELT=sheet(5,36,CLOTH,[.2,.115,.07]),EYE=sheet(5,8,CLOTH,[.02,.016,.014]),EYE2=sheet(5,8,CLOTH,[.02,.016,.014]),BROW=sheet(4,8,CLOTH,[.05,.035,.028]),BROW2=sheet(4,8,CLOTH,[.05,.035,.028]),CUFF=sheet(4,14,CLOTH,mul(WOOL,.7)),CUFF2=sheet(4,14,CLOTH,mul(WOOL,.7));
+ const WOOL=coat,CLOTH=5,LEATHER=[.16,.1,.065],LEGS=sheet(9,12,CLOTH,[.1,.095,.1]),LEGS2=sheet(9,12,CLOTH,[.1,.095,.1]),BOOT=sheet(8,12,CLOTH,LEATHER),BOOT2=sheet(8,12,CLOTH,LEATHER),COAT=sheet(17,36,CLOTH,WOOL),ARM=sheet(10,14,CLOTH,mul(WOOL,1.05)),ARM2=sheet(10,14,CLOTH,mul(WOOL,1.05)),HAND=sheet(7,10,CLOTH,[.2,.13,.085]),HAND2=sheet(7,10,CLOTH,[.2,.13,.085]),HEAD=sheet(13,20,CLOTH,skin),HOOD=sheet(15,30,CLOTH,mul(WOOL,1.06)),SCARF=sheet(7,26,CLOTH,scarf),TAIL=sheet(8,3,CLOTH,scarf),TAILB=sheet(8,3,CLOTH,scarf),BELT=sheet(5,36,CLOTH,[.2,.115,.07]),EYE=sheet(5,8,CLOTH,[.02,.016,.014]),EYE2=sheet(5,8,CLOTH,[.02,.016,.014]),BROW=sheet(4,8,CLOTH,[.05,.035,.028]),BROW2=sheet(4,8,CLOTH,[.05,.035,.028]),CUFF=sheet(4,14,CLOTH,mul(WOOL,.7)),CUFF2=sheet(4,14,CLOTH,mul(WOOL,.7));
  const mesh={name:'walker',v:new Float32Array(v),i:new Uint32Array(ix),dynamic:true,self:1},V=mesh.v;
  const Q=new Float32Array(40*40*3);
  const put=(part,fn)=>{const {start,rings,U}=parts[part],W=U+1;let n=0;for(let k=0;k<rings;k++)for(let i=0;i<=U;i++){const p=fn(k/(rings-1),i/U*6.28318,k,i);Q[n++]=p[0];Q[n++]=p[1];Q[n++]=p[2]}
@@ -93,15 +93,15 @@ function figure(s){
   const waist=.6,wy=mix(-.47,topY,waist),wr0=R(waist);put(BELT,(t,a)=>{const o=.014*Math.sin(Math.PI*clamp(t,.02,.98))**.3,y=wy-.024+.048*t,q=smooth(waist*1.6-.3),F=norm(add(mul(hf,1-q),mul(cf,q))),S=norm(add(mul(hr,1-q),mul(cr,q))),d=1/Math.hypot(Math.cos(a)/(wr0[0]+o),Math.sin(a)/(wr0[1]+o));return add(hip,mul(up,y),mul(norm(add(mul(S,Math.cos(a)),mul(F,Math.sin(a)))),d))});
   // Arms: the right one holds the lantern out, the left one swings against the legs
   const sh=i=>add(chest,mul(cr,(i?1:-1)*(SIZE.shoulder-.02)),mul(up,-.03)),swing=Math.sin(g+.15)*.24*go,lh=add(sh(0),mul(cr,-.06),[0,-.5,0],mul(cf,.06+swing),[0,Math.abs(swing)*.22,0]);
-  [[0,lh,ARM,HAND],[1,s.hand,ARM2,HAND2]].forEach(([i,to,A,H])=>{const J=joint(sh(i),to,SIZE.upper,SIZE.fore,add(mul(cf,-1),mul(cr,(i?1:-1)*.55),[0,-.35,0])),wr=J.end;limb(A,[sh(i),J.mid,wr],(t,a)=>(t<.02?.03:t<.13?.056:mix(.066,.049,t))+.0045*Math.sin(t*24+Math.sin(a)*1.5),cf);const d=norm(sub(wr,J.mid)),x=norm(cross(d,cf)),y=cross(d,x);put(i?CUFF2:CUFF,(t,a)=>add(wr,mul(d,-.055+t*.06),mul(x,Math.cos(a)*(t>.9?.043:.055)),mul(y,Math.sin(a)*(t>.9?.043:.055))));put(H,(t,a)=>{const w=[.02,.035,.041,.042,.038,.026,.0][Math.round(t*6)],c=add(wr,mul(d,t*.115-.012));return add(c,mul(x,Math.cos(a)*w),mul(y,Math.sin(a)*w*.72))})});
+  [[0,lh,ARM,HAND],[1,s.carry?s.hand:add(sh(1),mul(cr,.06),[0,-.5,0],mul(cf,.06-swing),[0,Math.abs(swing)*.22,0]),ARM2,HAND2]].forEach(([i,to,A,H])=>{const J=joint(sh(i),to,SIZE.upper,SIZE.fore,add(mul(cf,-1),mul(cr,(i?1:-1)*.55),[0,-.35,0])),wr=J.end;limb(A,[sh(i),J.mid,wr],(t,a)=>(t<.02?.03:t<.13?.056:mix(.066,.049,t))+.0045*Math.sin(t*24+Math.sin(a)*1.5),cf);const d=norm(sub(wr,J.mid)),x=norm(cross(d,cf)),y=cross(d,x);put(i?CUFF2:CUFF,(t,a)=>add(wr,mul(d,-.055+t*.06),mul(x,Math.cos(a)*(t>.9?.043:.055)),mul(y,Math.sin(a)*(t>.9?.043:.055))));put(H,(t,a)=>{const w=[.02,.035,.041,.042,.038,.026,.0][Math.round(t*6)],c=add(wr,mul(d,t*.115-.012));return add(c,mul(x,Math.cos(a)*w),mul(y,Math.sin(a)*w*.72))})});
   // Head, hood and scarf; the head looks a little ahead of the turn
-  const lk=spring(s.look,clamp(s.turnV*.16,-.5,.5),6,.016),nh=s.heading+lk,H=fwd(nh),Hr=right(nh),neck=add(chest,mul(up,.085)),hc=add(neck,mul(up,.15),mul(f,.022+.01*go));
-  put(HEAD,(t,a)=>{const b=Math.PI*(1-t),w=Math.sin(b);const y=Math.cos(b)*.118-.005,fr=Math.max(0,Math.sin(a)),x=Math.cos(a)*w*.077,nose=.02*fr**14*Math.exp(-(((y+.022)/.03)**2)),sock=-.011*fr**3*Math.exp(-(((y-.012)/.016)**2))*Math.exp(-(((Math.abs(x)-.031)/.017)**2));return add(hc,[0,y,0],mul(Hr,x),mul(H,Math.sin(a)*w*.096+nose+sock))});
-  const shut=Math.max(0,1-Math.abs((s.time%4.3)-.1)/.09);[[EYE,-1],[EYE2,1]].forEach(([E,e])=>put(E,(t,a)=>{const b=Math.PI*(1-t),w=Math.sin(b);return add(hc,mul(Hr,e*.031+Math.cos(a)*w*.0125),[0,.0115+Math.cos(b)*.0062*(1-shut*.85),0],mul(H,.0775+Math.sin(a)*w*.006))}));
-  [[BROW,-1],[BROW2,1]].forEach(([E,e])=>put(E,(t,a)=>{const x=mix(-.016,.017,t),w=.0034*Math.sin(Math.PI*mix(.12,.9,t));return add(hc,mul(Hr,e*(.031+x)),[0,.031-Math.abs(x+.003)*.16+Math.sin(a)*w,0],mul(H,.0855-Math.max(0,x)*.5+Math.cos(a)*w))}));
+  const lk=spring(s.look,clamp(s.turnV*.16,-.5,.5),6,.016),nh=s.heading+lk,H=fwd(nh),Hr=right(nh),neck=add(chest,mul(up,.085)),hc=add(neck,mul(up,.15+(head-1)*.1),mul(f,.022+.01*go)),near=head===1?p=>p:p=>[hc[0]+(p[0]-hc[0])*head,hc[1]+(p[1]-hc[1])*head,hc[2]+(p[2]-hc[2])*head],put0=put,putH=(a,fn)=>put0(a,(...q)=>near(fn(...q)));
+  putH(HEAD,(t,a)=>{const b=Math.PI*(1-t),w=Math.sin(b);const y=Math.cos(b)*.118-.005,fr=Math.max(0,Math.sin(a)),x=Math.cos(a)*w*.077,nose=.02*fr**14*Math.exp(-(((y+.022)/.03)**2)),sock=-.011*fr**3*Math.exp(-(((y-.012)/.016)**2))*Math.exp(-(((Math.abs(x)-.031)/.017)**2));return add(hc,[0,y,0],mul(Hr,x),mul(H,Math.sin(a)*w*.096+nose+sock))});
+  const shut=Math.max(0,1-Math.abs((s.time%4.3)-.1)/.09);[[EYE,-1],[EYE2,1]].forEach(([E,e])=>putH(E,(t,a)=>{const b=Math.PI*(1-t),w=Math.sin(b);return add(hc,mul(Hr,e*.031+Math.cos(a)*w*.0125),[0,.0115+Math.cos(b)*.0062*(1-shut*.85),0],mul(H,.0775+Math.sin(a)*w*.006))}));
+  [[BROW,-1],[BROW2,1]].forEach(([E,e])=>putH(E,(t,a)=>{const x=mix(-.016,.017,t),w=.0034*Math.sin(Math.PI*mix(.12,.9,t));return add(hc,mul(Hr,e*(.031+x)),[0,.031-Math.abs(x+.003)*.16+Math.sin(a)*w,0],mul(H,.0855-Math.max(0,x)*.5+Math.cos(a)*w))}));
   const C=[[-.215,.168,.14],[-.175,.15,.13],[-.12,.118,.118],[-.06,.116,.128],[0,.124,.142],[.055,.122,.146],[.105,.1,.122],[.142,.07,.082],[.162,.036,.042],[.169,.0,.0]];
   /* Hood: wide and loose on the shoulders, close round the head, with a soft point that falls back. Open at the face. */
-  put(HOOD,(t,a)=>{const q=t*(C.length-1),k=Math.min(C.length-2,q|0),e=q-k,w=smooth(e)*.5+e*.5,A=C[k],B=C[k+1],y=mix(A[0],B[0],w),rx=mix(A[1],B[1],w),rz=mix(A[2],B[2],w),sn=Math.sin(a),cs=Math.cos(a),back=Math.max(0,-sn),front=clamp((sn-.3)/.5,0,1),face=smooth(front)*smooth((y+.13)/.05)*smooth((.088-y)/.03),
+  putH(HOOD,(t,a)=>{const q=t*(C.length-1),k=Math.min(C.length-2,q|0),e=q-k,w=smooth(e)*.5+e*.5,A=C[k],B=C[k+1],y=mix(A[0],B[0],w),rx=mix(A[1],B[1],w),rz=mix(A[2],B[2],w),sn=Math.sin(a),cs=Math.cos(a),back=Math.max(0,-sn),front=clamp((sn-.3)/.5,0,1),face=smooth(front)*smooth((y+.13)/.05)*smooth((.088-y)/.03),
     crease=1+.035*Math.sin(a*5+y*22)*(1-Math.abs(cs)*.5)+.03*Math.sin(y*60+cs*3)*back*(y<-.02?1:.4)+(y<-.15?.05*Math.sin(a*6+.5):0),drop=back*smooth((y-.02)/.12)*.026,seam=.006*Math.exp(-((cs/.07)**2))*back;
     return add(hc,[0,y-drop*.55,0],mul(Hr,cs*rx*crease),mul(H,sn*rz*crease*(1-face*.62)-drop-seam+(y>.06?.012:0)))});
   put(SCARF,(t,a)=>{const b=t*6.28318,w=.036+.008*Math.sin(a*5+1),fr=smooth((Math.sin(a)-.15)/.6),c=[Math.cos(a)*.104,Math.sin(a)*(.1+.028*fr)],o=Math.cos(b)*w*.8;return add(neck,mul(up,.045+Math.sin(b)*w*(1.25+.95*fr)+.012*Math.sin(a*2+.6)+.062*fr),mul(cr,c[0]*(1+o/.1)),mul(cf,c[1]*(1+o/.1)))});
