@@ -5,6 +5,7 @@
 .lantern p{color:#cfd3d2;margin:0 0 12px}
 #stage{position:relative;height:min(74svh,640px);border-radius:18px;overflow:hidden;background:#060b11}
 #view{width:100%;height:100%;display:block;touch-action:pan-y;outline-offset:-4px;cursor:grab}
+#view[hidden],#bar[hidden],#lab[hidden]{display:none}
 #note{position:absolute;inset:auto 16px 76px;margin:0;text-align:center;text-shadow:0 1px 6px #000;color:#fff;pointer-events:none}
 #bar{position:absolute;inset:auto 12px 12px;display:flex;gap:10px;align-items:center;direction:ltr}
 #bar button,#switches button{min-height:44px;border-radius:13px;border:1px solid #ffffff38;background:#0b1520cc;color:#fff;font:inherit;padding:6px 14px;cursor:pointer}
