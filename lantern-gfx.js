@@ -83,7 +83,7 @@ vec3 bank(vec3 col,vec3 d,float t){if(uBank.w<=0.)return col;float m,n,I=egg(uEy
 vec3 air(vec3 col,vec3 d,float t,float jitter){
  float a=1.-exp(-t*uFog);vec3 s=uAir*a;float k=uFog*.085;
 #ifdef KEY
- {vec3 L=uL[0].xyz;float t0=max(0.,dot(L-uEye,d)-5.5),t1=min(t,dot(L-uEye,d)+5.5);if(t1>t0){float st=(t1-t0)/float(STEPS),g=0.;for(int i=0;i<STEPS;i++){vec3 p=uEye+d*(t0+st*(float(i)+jitter));vec3 q=p-L;g+=keyAir(p)/(dot(q,q)+.3);}s+=uLC[0]*g*st*k*1.5;}}
+ {vec3 L=uL[0].xyz;float t0=max(0.,dot(L-uEye,d)-5.5),t1=min(t,dot(L-uEye,d)+5.5);if(t1>t0&&uLC[0].r>.003){float st=(t1-t0)/float(STEPS),g=0.;for(int i=0;i<STEPS;i++){vec3 p=uEye+d*(t0+st*(float(i)+jitter));vec3 q=p-L;g+=keyAir(p)/(dot(q,q)+.3);}s+=uLC[0]*g*st*k*1.5;}}
  for(int i=1;i<${LIGHTS};i++)
 #else
  for(int i=0;i<${LIGHTS};i++)
@@ -210,7 +210,7 @@ window.LanternGfx=function(canvas,{quality}={}){
  const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)return {ok:false};
  if(!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float'))return {ok:false};
  let aniso;const coarse=matchMedia('(pointer:coarse)').matches;
- const fixed=Number.isInteger(quality);let q=fixed?quality:coarse?1:2,lost=false,P,tex,sh,fb=null,cards,quad,slow=0,count=0,W=1,H=1;
+ const fixed=Number.isInteger(quality);let q=fixed?quality:coarse?1:2,lost=false,sharp=1,P,tex,sh,fb=null,cards,quad,slow=0,count=0,W=1,H=1;
  const show={fog:1,mirror:1,glow:1,film:1,shadow:1,rain:1};
  const meshes=[];
  function prog(v,f){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(p,o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(o))}
@@ -221,6 +221,16 @@ window.LanternGfx=function(canvas,{quality}={}){
  const drop=x=>{if(x){gl.deleteFramebuffer(x.f);gl.deleteTexture(x.t);if(x.rb)gl.deleteRenderbuffer(x.rb)}};
  function upload(m){m.vao=gl.createVertexArray();gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.b=gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.v,m.dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,3,24],[3,4,36]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,52,o)});
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.e=gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.i,gl.STATIC_DRAW);gl.bindVertexArray(null);m.n=m.i.length}
+ /* A place is one big mesh. Its triangles are sorted into boxes about 3 m long, and a box that the camera or the lamp can't see is not drawn. */
+ function boxes(m){
+  const I=m.i,V=m.v,n=I.length/3,of=new Map();for(let k=0;k<n;k++){let x=0,z=0;for(let j=0;j<3;j++){const o=I[k*3+j]*13;x+=V[o];z+=V[o+2]}x/=3;z/=3;const key=Math.abs(x)>7?'f'+Math.floor(x/14)+','+Math.floor(z/14):'n'+Math.floor(z/3);let b=of.get(key);if(!b)of.set(key,b={t:[],lo:[1e9,1e9,1e9],hi:[-1e9,-1e9,-1e9]});b.t.push(k);for(let j=0;j<3;j++){const o=I[k*3+j]*13;for(let q=0;q<3;q++){const v=V[o+q];if(v<b.lo[q])b.lo[q]=v;if(v>b.hi[q])b.hi[q]=v}}}
+  const out=new Uint32Array(I.length);let at=0;m.parts=[...of.values()].map(b=>{const o=at;for(const k of b.t){out[at++]=I[k*3];out[at++]=I[k*3+1];out[at++]=I[k*3+2]}return {o,n:at-o,lo:b.lo,hi:b.hi}});m.i=out}
+ function seen(b,M){let a=63;for(let k=0;k<8&&a;k++){const x=k&1?b.hi[0]:b.lo[0],y=k&2?b.hi[1]:b.lo[1],z=k&4?b.hi[2]:b.lo[2],w=M[3]*x+M[7]*y+M[11]*z+M[15],X=M[0]*x+M[4]*y+M[8]*z+M[12],Yy=M[1]*x+M[5]*y+M[9]*z+M[13],Z=M[2]*x+M[6]*y+M[10]*z+M[14];a&=(X<-w?1:0)|(X>w?2:0)|(Yy<-w?4:0)|(Yy>w?8:0)|(Z<-w?16:0)|(Z>w?32:0)}return !a}
+ let drawn=0,from=null;
+ function put(m,M){gl.bindVertexArray(m.vao);if(!m.parts){gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0);drawn+=m.n/3;return}
+  // Nearest first: what stands behind something else is then never painted
+  const E=from;for(const b of m.parts){b.see=seen(b,M);if(b.see&&E){let d=0;for(let k=0;k<3;k++){const v=Math.max(b.lo[k]-E[k],0,E[k]-b.hi[k]);d+=v*v}b.d=d}}if(E)m.order=(m.order||m.parts.slice()).sort((a,b)=>a.d-b.d);
+  for(const b of E?m.order:m.parts)if(b.see){gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,b.o*4);drawn+=b.n/3}}
  const full=()=>{gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3)};
  function paint(){
   const S=q>1?1024:512,pr=prog(QUAD,PAINT),make=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,t);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,Math.log2(S)+1,gl.RGBA8,S,S,6);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D_ARRAY,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(q>1?8:4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return t};
@@ -241,7 +251,7 @@ window.LanternGfx=function(canvas,{quality}={}){
   fb=null;for(const m of meshes)upload(m);
  }
  try{init()}catch(e){console.warn(e);return {ok:false,why:String(e)}}
- function resize(){const r=canvas.getBoundingClientRect(),cap=[.45e6,.95e6,2.1e6][q];W=Math.max(1,r.width);H=Math.max(1,r.height);const d=Math.min(devicePixelRatio||1,[1,1.5,2][q],Math.sqrt(cap/(W*H))),w=Math.round(W*d),h=Math.round(H*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}}
+ function resize(){const r=canvas.getBoundingClientRect(),cap=[.45e6,.95e6,2.1e6][q];W=Math.max(1,r.width);H=Math.max(1,r.height);const d=Math.min(devicePixelRatio||1,[1,1.5,2][q],Math.sqrt(cap/(W*H)))*sharp,w=Math.round(W*d),h=Math.round(H*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}}
  function buffers(){
   const w=canvas.width,h=canvas.height;if(fb&&fb.w===w&&fb.h===h&&fb.q===q)return;
   if(fb){drop(fb.full);drop(fb.mir);fb.chain.forEach(drop);drop(fb.soft);if(fb.ms){gl.deleteFramebuffer(fb.ms);fb.rb.forEach(x=>gl.deleteRenderbuffer(x))}}
@@ -257,17 +267,17 @@ window.LanternGfx=function(canvas,{quality}={}){
  const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
  function world(pr,S,vp,eye){const {p,u}=pr;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);setAir(u,S,eye);bindT(0,gl.TEXTURE_2D_ARRAY,tex.A,u.uA);bindT(1,gl.TEXTURE_2D_ARRAY,tex.B,u.uB);gl.uniform1f(u.uWet,S.wet);if(u.uRain)gl.uniform1f(u.uRain,S.rain*show.rain);if(u.uWin)gl.uniform1fv(u.uWin,S.windows||new Float32Array(9).fill(1));gl.uniform3fv(u.uCapA,S.cap?S.cap[0]:[0,-99,0]);gl.uniform3fv(u.uCapB,S.cap?S.cap[1]:[0,-98,0]);if(u.uStep)gl.uniform4fv(u.uStep,S.steps||new Float32Array(16).fill(9));
   if(u.uMir){bindT(3,gl.TEXTURE_2D,fb.mir.t,u.uMir);gl.uniform2f(u.uRes,fb.w,fb.h);gl.uniform1f(u.uMirOn,S.wet>.05?show.mirror:0)}
-  for(const m of meshes)if(!m.hide){gl.uniform1f(u.uSelf,m.self||0);gl.uniform1f(u.uGlowK,m.glow??1);if(m.self)gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0);if(m.self)gl.enable(gl.CULL_FACE)}}
+  from=eye;for(const pass of [0,1])for(const m of meshes)if(!m.hide&&!!m.parts===!!pass){gl.uniform1f(u.uSelf,m.self||0);gl.uniform1f(u.uGlowK,m.glow??1);if(m.self)gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(u.uM,false,m.m||I);put(m,vp);if(m.self)gl.enable(gl.CULL_FACE)}}
  function back(pr,S,ray,eye){const {p,u}=pr;gl.useProgram(p);setAir(u,S,eye);gl.uniformMatrix3fv(u.uRay,false,ray);gl.depthFunc(gl.LEQUAL);full();gl.depthFunc(gl.LESS)}
  function flames(S,vp,right){const {p,u}=P.flame;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uRight,right);gl.bindVertexArray(cards);for(const f of S.flames){gl.uniform3fv(u.uAt,f.at);gl.uniform1f(u.uSize,f.size);gl.uniform1f(u.uTime,S.time+f.seed);gl.uniform1f(u.uPow,f.power);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1)}}
  /* frame({eye,at,fov,lights:[{p,r,c}],key:{p,down},air,fog,skyTop,skyLow,wet,rain,time,focus,exposure,flames}) — lights[0] is the lamp with shadows */
  function frame(o){
-  if(lost)return;resize();buffers();mist=show.fog;
+  if(lost)return;drawn=0;resize();buffers();mist=show.fog;
   const l=new Float32Array(LIGHTS*4),c=new Float32Array(LIGHTS*3);o.lights.slice(0,LIGHTS).forEach((x,k)=>{l.set([...x.p,x.r],k*4);c.set(x.c,k*3)});
   const S={...o,l,c},asp=W/H,ty=Math.tan(o.fov*Math.PI/360)*(asp<.8?1.25:1),tx=ty*asp,V=look(o.eye,o.at),pj=lens(tx,ty,.08,90),vp=mul(pj,V.m);
   const kv=look(o.lights[0].p,[o.lights[0].p[0]+o.key.lean[0],o.lights[0].p[1]-1,o.lights[0].p[2]+o.key.lean[1]],[0,0,1]),half=Math.tan(o.key.wide/2);S.shM=mul(lens(half,half,.06,14),kv.m);
   gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
-  if(q>0&&show.shadow&&c[0]>.003){gl.bindFramebuffer(gl.FRAMEBUFFER,sh.f);gl.viewport(0,0,sh.S,sh.S);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.shadow.p);gl.uniformMatrix4fv(P.shadow.u.uVP,false,S.shM);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.disable(gl.CULL_FACE);for(const m of meshes)if(!m.hide&&m.cast!==false){gl.uniformMatrix4fv(P.shadow.u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}gl.disable(gl.POLYGON_OFFSET_FILL);gl.enable(gl.CULL_FACE)}
+  if(q>0&&show.shadow&&c[0]>.003){from=null;gl.bindFramebuffer(gl.FRAMEBUFFER,sh.f);gl.viewport(0,0,sh.S,sh.S);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.shadow.p);gl.uniformMatrix4fv(P.shadow.u.uVP,false,S.shM);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.disable(gl.CULL_FACE);for(const m of meshes)if(!m.hide&&m.cast!==false){gl.uniformMatrix4fv(P.shadow.u.uM,false,m.m||I);put(m,S.shM)}gl.disable(gl.POLYGON_OFFSET_FILL);gl.enable(gl.CULL_FACE)}
   const ray=new Float32Array([...V.x.map(x=>x*tx),...V.y.map(x=>x*ty),...V.z.map(x=>-x)]);
   if(fb.mir&&show.mirror&&o.wet>.05){ // the same world, upside down, for the puddles
    const M=new Float32Array([1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1]),mvp=mul(vp,M),e=[o.eye[0],-o.eye[1],o.eye[2]];gl.bindFramebuffer(gl.FRAMEBUFFER,fb.mir.f);gl.viewport(0,0,fb.mir.w,fb.mir.h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.frontFace(gl.CW);
@@ -287,9 +297,12 @@ window.LanternGfx=function(canvas,{quality}={}){
   gl.enable(gl.BLEND);for(let k=C.length-1;k>0;k--){gl.blendColor(0,0,0,.62);gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);pass(P.up,C[k],C[k-1],u=>{gl.uniform2f(u.uD,1/C[k].w,1/C[k].h);gl.uniform1f(u.uK,1)})}gl.disable(gl.BLEND);
   pass(P.film,fb.full,null,u=>{bindT(1,gl.TEXTURE_2D,C[0].t,u.uB);bindT(2,gl.TEXTURE_2D,fb.soft.t,u.uS);gl.uniform2f(u.uRes,fb.w,fb.h);gl.uniform1f(u.uTime,o.time%60);gl.uniform1f(u.uBloom,show.glow);gl.uniform1f(u.uFocus,o.focus);gl.uniform1f(u.uDof,show.film&&q>0?1:0);gl.uniform1f(u.uColour,show.film);gl.uniform1f(u.uExp,o.exposure)});
  }
- function pace(ms){if(fixed||q===0||ms>300)return;count++;if(ms>34)slow++;if(count>=45){if(slow>27){q--;try{init();resize()}catch{lost=true}}count=slow=0}}
+ // Measures one second at a time. Too slow: first fewer pixels (the eye hardly sees it), only then simpler light. Answers true when nothing is left to give.
+ let sum=0;function pace(ms,want=16.7){if(fixed||ms>300)return false;count++;sum+=ms;if(ms>want*1.55)slow++;if(count<50)return false;const bad=slow>20,mean=sum/count;count=slow=sum=0;if(!bad)return false;if(sharp>.6){sharp=Math.max(.58,sharp*(mean>want*2.4?.72:.85));return false}if(q>0){q--;sharp=.85;try{free();init();resize()}catch{lost=true}return false}return true}
+ // Gives the old pictures, shapes and programs back to the phone
+ function free(){for(const k in P){gl.deleteProgram(P[k].p);delete P[k]}gl.deleteTexture(tex.A);gl.deleteTexture(tex.B);gl.deleteTexture(sh.t);gl.deleteFramebuffer(sh.f);if(fb){[fb.full,fb.mir,fb.soft,...fb.chain].forEach(drop);if(fb.ms){gl.deleteFramebuffer(fb.ms);fb.rb.forEach(x=>gl.deleteRenderbuffer(x))}fb=null}for(const m of meshes){gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.b);gl.deleteBuffer(m.e)}gl.deleteVertexArray(quad);gl.deleteVertexArray(cards)}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{try{gl.getExtension('EXT_color_buffer_float');init();lost=false}catch{}});
- return {ok:true,show,frame,pace,clear(){for(const m of meshes){gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.b);gl.deleteBuffer(m.e)}meshes.length=0},add(m){upload(m);meshes.push(m);return m},
-  update(m){gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v)},get quality(){return q},get lost(){return lost},get triangles(){return meshes.reduce((a,m)=>a+m.i.length/3,0)},calls:()=>meshes.length};
+ return {ok:true,show,frame,pace,clear(){for(const m of meshes){gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.b);gl.deleteBuffer(m.e)}meshes.length=0},add(m){if(!m.dynamic&&!('m' in m)&&m.i.length>18000)boxes(m);upload(m);meshes.push(m);return m},
+  update(m){gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v)},get quality(){return q},get lost(){return lost},get triangles(){return meshes.reduce((a,m)=>a+m.i.length/3,0)},calls:()=>meshes.length,get drawn(){return Math.round(drawn)},get sharp(){return sharp},set sharp(v){sharp=v}};
 };
 })();

@@ -104,7 +104,7 @@ function directory(){
    [page('why'),t('بۆچی وا دەکات؟|لماذا نتصرف هكذا؟|Why do people behave this way?')],
    [page('discover'),t('خۆت بناسە|اكتشف نفسك|Discover yourself')]]],
   ['یاری و بیرەوەری|الألعاب والذاكرة|Games and memory',[
-   tools.games,[page('bazaar'),t('ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D')],[page('palace'),t('کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|Memory palace · 3D')],
+   [page('lantern'),t('شەوی چراکان · 3D|ليلة الفوانيس · 3D|Night of Lanterns · 3D')],tools.games,[page('bazaar'),t('ڕۆژێک لە قەیسەری · 3D|يوم في القيصرية · 3D|A Day in the Qaysari · 3D')],[page('palace'),t('کۆشکی بیرەوەری · 3D|قصر الذاكرة · 3D|Memory palace · 3D')],
    [page('detective'),t('لێکۆڵەری مێشک|محقّق العقل|Mind Detective')],
    [page('life'),t('ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|Life simulator')],
    [page('arcade'),t('یاریی وشە و بیر|ألعاب الكلمات والأفكار|Word and thinking games')],
@@ -278,6 +278,7 @@ function installSearch(page){
  ['thought','پوچەڵکەرەوەی بیرە ئاڵۆزەکان (CBT)|مُعيد صياغة الأفكار (CBT)|3-Minute CBT Thought Check','cbt thought reframe worry overthinking cognitive distortion بیر بیرۆکە تەڵەی بیرکردنەوە نیگەرانی فكرة أفكار علاج معرفي تشوه']
  ])add(1,page(id),label,id+' '+extra)
  for(const [id,label,extra] of [
+ ['lantern','شەوی چراکان|ليلة الفوانيس|Night of Lanterns','lantern night game calm breathing anxiety fear 3D چرا یاری ئارام هەناسە ترس نیگەرانی فانوس لعبة هدوء تنفس خوف قلق'],
  ['life','ئەگەر تۆ بوویتایە؟|لو كنت مكاني؟|What would you do?','life simulator scenarios stories چیرۆک محاكاة قصص'],
  ['gym','ڕاهێنگەی بیرەوەری و سەرنج|تدريب الذاكرة والتركيز|Memory and focus gym','memory focus attention technique 8 drills'],
  ['bazaar','ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','qaysari bazaar memory game list errands names faces focus قەیسەری بازاڕ لیست ناو'],

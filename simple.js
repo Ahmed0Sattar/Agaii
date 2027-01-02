@@ -36,6 +36,8 @@ const play=make('section','play32v');play.id='playroom';play.setAttribute('aria-
 const GAMES='یاری|ألعاب|Games',LISTEN='گوێگرتن|استماع|Listening',COURSES='کۆرس و خوێندن|الدورات والدراسة|Courses and study',CARE='ڕاهێنان و تۆمار|تمارين وسجلات|Practice and records',PEOPLE='پەیوەندی|العلاقات|Relationships';
 // [button that shows it, heading, items]. Every page appears once.
 const groups=[
+ [GAMES,'یاریی ئارامی|ألعاب الهدوء|Calm games',[
+  [page('lantern'),'شەوی چراکان|ليلة الفوانيس|Night of Lanterns','چراکان دابگیرسێنە و فێری هێورکردنەوەی خۆت ببە: شەش شوێن · 3D|أشعل الفوانيس وتعلّم تهدئة نفسك: ستة أماكن · 3D|Light the lamps and learn to calm yourself: six places · 3D']]],
  [GAMES,'بیرەوەری|الذاكرة|Memory',[
   [page('bazaar'),'ڕۆژێک لە قەیسەری|يوم في القيصرية|A Day in the Qaysari','لیستەکەت لەبیر بگرە و لە بازاڕ بیکڕە · 3D|احفظ قائمتك واشترِها من السوق · 3D|Remember your list and shop for it · 3D'],
   [page('palace'),'کۆشکی بیرەوەری|قصر الذاكرة|Memory palace','وشە و وانەکانت لە ژوورەکاندا دابنێ · 3D|ضع كلماتك ودروسك في الغرف · 3D|Place words and lessons in rooms · 3D'],
