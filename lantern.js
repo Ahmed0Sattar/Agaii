@@ -19,7 +19,7 @@ const SW=[['mirror','ڕەنگدانەوە|الانعكاس|Reflections','زەو�
  ['film','ڕەنگی فیلم|ألوان السينما|Film colour','ڕووناکیی زۆر بە نەرمی دەگاتە سپی، سێبەر کەمێک شین دەبێت و دوور کەمێک تەڵخ دەبێت.|الضوء القوي يصل إلى الأبيض بنعومة، والظل يميل للأزرق، والبعيد يخفت قليلاً.|Strong light rolls softly to white, shadows lean blue, and the distance softens a little.']];
 setTimeout(()=>{
  const G=window.LanternGfx?.(canvas,{quality:/[?&]q=([012])/.test(location.search)?+RegExp.$1:undefined});
- if(!G?.ok){note.textContent=t('ئەم مۆبایلە ناتوانێت ئەم وێنە سێ ڕەهەندییە پیشان بدات.|هذا الهاتف لا يستطيع عرض هذه الصورة ثلاثية الأبعاد.|This phone can’t show this 3D picture.');$('#lab').hidden=true;$('#bar').hidden=true;return}
+ if(!G?.ok){note.textContent=t('ئەم ئامێرە ناتوانێت کۆڵانەکە بە سێ ڕەهەندی پیشان بدات. ئەمە وێنەیەکیەتی.|هذا الجهاز لا يعرض الزقاق بثلاثة أبعاد. هذه صورة منه.|This device can’t show the alley in 3D. This is a still picture of it.');$('#lab').hidden=true;$('#bar').hidden=true;canvas.hidden=true;$('#stage').style.background='#060b11 url(lantern.webp) center/cover';return}
  const W=window.LanternWorld,street=W.alley(G),look=window.LanternLevels[0].look,A=6,Z=-16.2;let at=0,yaw=0,pitch=0,go=!still,last=0,time=3,seen=true,drag=null,fov=look.fov;
  for(const [id,name,why] of SW){const b=document.createElement('button');b.type='button';b.textContent=t(name);b.setAttribute('aria-pressed','true');b.onclick=()=>{G.show[id]=G.show[id]?0:1;b.setAttribute('aria-pressed',String(!!G.show[id]));$('#why').textContent=t(why);draw(0)};$('#switches').append(b)}
  const label=()=>{play.textContent=go?'❚❚':'▶';play.setAttribute('aria-label',go?t('بوەستێنە|أوقف|Pause'):t('بڕۆ|امشِ|Walk'))};label();play.onclick=()=>{go=!go;if(go&&at>=.999)at=0;label()};
