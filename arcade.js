@@ -255,7 +255,7 @@ function renderTraps(){
     : t('هەنگاوی ٢: کام بیرکردنەوەیەکی واقعی و تەندروستترە؟|الخطوة ٢: ما الفكرة الأكثر واقعية وتوازناً؟|Step 2: Choose the healthiest reframe');
   stage.innerHTML=
     '<div class="arc-head"><h2>🧠 '+t('تەڵەی بیرکردنەوە|فخاخ التفكير|Thought Trap Detector')+'</h2>'+
-    '<span class="arc-pill">'+d(cbt.idx+1)+' / '+d(ROUND)+' · '+t('خاڵ|نقاط|Score')+': '+d(cbt.score)+'</span></div>'+
+    '<span class="arc-pill">'+d(cbt.idx+1)+' / '+d(ROUND)+' | '+t('خاڵ|نقاط|Score')+': '+d(cbt.score)+'</span></div>'+
     '<div class="cbt-card"><small>'+stepLabel+'</small><p class="cbt-quote">'+t(item.scene)+'</p></div>'+
     '<div class="cbt-opts" id="cbtOpts"></div>'+
     '<div id="cbtAfter"></div>';
@@ -350,7 +350,7 @@ function stroopNote(){
 function renderStroop(){
   const stage=$('arcStage');
   if(!str.running&&str.total===0){
-    const best=(k)=>store[k]?' · 🏆 '+d(store[k]):'';
+    const best=(k)=>store[k]?' 🏆 '+d(store[k]):'';
     stage.innerHTML=
       '<h2>⚡ '+t('ڕەنگ یان وشە · ٣٠ چرکە|لون أم كلمة · ٣٠ ثانية|Colour or word · 30 seconds')+'</h2>'+
       '<div class="str-modes">'+

@@ -37,3 +37,28 @@ i{display:inline-block;border-radius:100%;width:14px;height:14px;flex:none;borde
 .options{display:grid;gap:10px;margin-top:15px}
 .options button{justify-content:flex-start}
 @media(max-width:800px){.anatomy{grid-template-columns:minmax(0,1fr);gap:14px}.model{max-width:470px;width:100%;margin:auto}#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#tabs a{font-size:.87rem;padding:10px 3px}main{padding-top:20px}.header{gap:4px}.brand{font-size:1.08rem;gap:5px}#langs{gap:3px}#langs a{font-size:.8rem}#areas button{font-size:.87rem;padding:8px}.row{gap:6px}button{padding:9px 11px}}
+
+.submenu{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:16px;margin-bottom:16px!important;border-bottom:1px solid var(--line)}
+.submenu button{padding:7px 14px;font-size:.93rem;border-radius:22px}
+.count{opacity:.75;font-size:.9rem;margin:4px 0}
+.flash{display:grid;place-items:center;min-height:130px;margin:14px 0;padding:16px;border-radius:18px;background:#203b58;color:#fff;font-size:clamp(1.6rem,7vw,2.5rem);font-weight:700;text-align:center}
+#actions button{flex:1 1 auto;text-align:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:12px 0}
+.words button{text-align:center;padding:9px 6px}
+.bars{display:grid;gap:12px;margin-bottom:12px}
+.bars i{display:block;height:13px;border:0;border-radius:7px;background:var(--button);margin-top:5px}
+#feedback h3{margin:0 0 8px}
+#feedback p+p{margin-top:10px}
+.blink{transition:none;border-radius:18px;background:#e8eaec;overflow:hidden;margin:14px auto;max-width:560px}
+.blink .scene{margin:0;background:none}
+.blink.blank svg{visibility:hidden}
+#actions button:disabled{opacity:.45;text-decoration:line-through}
+#actions>button:disabled:only-child{text-decoration:none}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;margin:14px 0;direction:ltr}
+.triple input{min-height:50px;width:100%;text-align:center;font:inherit;font-size:1.3rem;border:2px solid var(--line);border-radius:14px;background:var(--wash);color:inherit}
+.tries{list-style:none;margin:10px 0;padding:0;display:grid;gap:7px;max-height:280px;overflow:auto}
+.tries li{padding:8px 14px;border-radius:12px;background:#dff3e6;color:#123f2a;font-weight:600}
+.tries .no{background:#fbe4dc;color:#6b2413}
+.scenario{font-size:1.12rem;font-weight:600;margin-top:12px}
+#actions .options{width:100%}
+.hintline{width:100%;padding:10px 14px;border-radius:12px;background:#fff2d9;color:#5b3a0a}
