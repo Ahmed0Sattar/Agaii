@@ -66,7 +66,7 @@ N('fees', 'نرخ|الأجور|Fees', 'نرخی پزیشک,نرخ,چەند پا�
 N('helpother', 'یارمەتیدانی کەسێکی نزیک|مساعدة شخص قريب|Helping someone close', 'هاوڕێکەم,براکەم,خوشکەکەم,چۆن یارمەتی بدەم,یارمەتی کەسێک,صديقي,صديقتي,اخوي,اختي,شلون اساعد,اساعد,my friend,my brother,my sister,help someone,how can i help', 'n:teach#listen r:say h:help'),
 N('tellfamily', 'بە خێزانەکەم بڵێم|أحچي لأهلي|Telling my family', 'چۆن بە خێزانەکەم بڵێم,بە ماڵەوە بڵێم,تێم ناگەن,خێزانم تێناگات,شلون احچي لاهلي,اهلي ما يفهموني,ما يفهموني,tell my family,tell my parents,dont understand me,explain to my', 'n:teach r:say c:family'),
 N('emptygoal', 'بەتاڵی دوای ئامانج|فراغ بعد الهدف|Empty after success', 'دەرچووم و هیچ,دوای دەرچوون,بعد التخرج,تخرجت,after graduation,after i graduated,reached my goal', 'r:voice#empty n:daily'),
-N('game', 'یاری|ألعاب|Games', 'یاری,یاریم دەوێت,کاتم بەسەر بەرم,لعبة,العاب,العب,game,play,bored', 'n:arena c:bazaar r:detective'),
+N('game', 'یاری|ألعاب|Games', 'یاری,یاریم دەوێت,کاتم بەسەر بەرم,لعبة,العاب,العب,game,play,bored', 'n:lantern c:bazaar r:arena'),
 N('calm', 'ئارامبوونەوە|التهدئة|Calming down', 'ئارامم بکەرەوە,ئارامی,هەناسە,تەنفس,هديني,اهدا,تنفس,استرخاء,calm,relax,breathing,breathe slowly', 'n:now r:mindfulness c:media'),
 N('unwell', 'باش نیت|مو زين|Not feeling well', 'باش نیم,هەستم خۆش نییە,حاڵم خراپە,نازانم چیمە,مو زين,تعبان نفسيا,نفسيتي تعبانة,ما اعرف شبيه,حالتي,not ok,not okay,feel bad,dont feel well,dont know what is wrong,mental health,help me', 'n:feelings r:reset h:help'),
 N('choke', 'کەسێک دەخنکێت|أحد يختنگ|Someone is choking', 'منداڵەکەم دەخنکێت,دەخنکێت,خنکا,شتێکی لە قوڕگی گیراوە,طفلي يختنگ,يختنگ,اختنگ الطفل,choking,something stuck in throat', 'n:firstaid', 2),
