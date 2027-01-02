@@ -97,14 +97,16 @@ const WFS=(d)=>`#version 300 es
 ${d}
 precision highp float;precision highp sampler2DArray;
 in vec3 vP,vN,vT;in vec2 vU;in float vA;flat in float vM;out vec4 o;
-uniform sampler2DArray uA,uB;uniform float uWet,uRain,uGlowK;
+uniform sampler2DArray uA,uB;uniform float uWet,uRain,uGlowK,uSelf;uniform vec3 uCapA,uCapB;uniform vec4 uStep[4];
 #ifdef MIRROR
 uniform sampler2D uMir;uniform vec2 uRes;uniform float uMirOn;
 #endif
 ${AIR}
+// Soft shadow of the walker, as a rounded post between two points
+float person(vec3 p,vec3 l){if(uCapA.y<-50.||uSelf>.5)return 1.;vec3 u=l-p,v=uCapB-uCapA,w=p-uCapA;float a=dot(u,u),b=dot(u,v),c=dot(v,v),d=dot(u,w),e=dot(v,w),D=max(a*c-b*b,1e-5);float s=clamp((b*e-c*d)/D,0.,1.),t=clamp((b*s+e)/c,0.,1.);s=clamp((b*t-d)/a,0.,1.);float g=length(w+u*s-v*t),soft=.05+.22*s;return smoothstep(.17-soft*.4,.17+soft,g);}
 float ripple(vec2 p,float s){p*=s;vec2 i=floor(p),f=fract(p)-.5;vec2 r=fract(sin(vec2(dot(i,vec2(127.1,311.7)),dot(i,vec2(269.5,183.3))))*43758.5);float t=fract(uTime*(.7+.5*r.x)+r.y);float d=length(f-(r-.5)*.5);return sin(clamp((d-t*.45)*42.,-6.28,6.28))*smoothstep(.45,.0,abs(d-t*.45)*6.)*(1.-t)*step(.25,r.x);}
 void main(){
- vec3 E=uEye-vP;float dist=length(E);vec3 V=E/dist,Ng=normalize(vN),d=-V;
+ vec3 E=uEye-vP;float dist=length(E);vec3 V=E/dist,Ng=normalize(vN),d=-V;if(uSelf>.5&&dot(Ng,V)<0.)Ng=-Ng;
 #ifdef CLIP
  if(vP.y<.015)discard;
 #endif
@@ -119,24 +121,28 @@ void main(){
 #endif
  vec4 a=texture(uA,vec3(uv,vM)),b=texture(uB,vec3(uv,vM));
  vec3 alb=a.rgb*a.rgb*vT;float big=texture(uB,vec3(vP.xz*.045+vP.y*.021,1.)).z,mid=texture(uA,vec3(vP.xz*.11+vP.y*.05,1.)).g;
- vec2 nt=(b.xy*2.-1.);float k0=(vM<1.5?.72:.9)*mix(.45,1.,smoothstep(.05,.45,dot(V,Ng)));float rough=b.z,ao=vA*b.w;vec3 N=normalize(Ng+T*nt.x*k0+B*nt.y*k0);
+ vec2 nt=(b.xy*2.-1.);float k0=(vM<1.5?.72:.9)*mix(.45,1.,smoothstep(.05,.45,dot(V,Ng)))*(uSelf>.5?.35:1.);float rough=b.z,ao=vA*b.w;vec3 N=normalize(Ng+T*nt.x*k0+B*nt.y*k0);
  float up=smoothstep(.55,.95,Ng.y),pud=0.,run=0.;
  if(uWet>0.){
   float soak=uWet*(up>.5?1.:smoothstep(.35,.8,mid+.25*(1.-smoothstep(0.,2.,vP.y))));
   alb*=mix(1.,.52,soak);rough=mix(rough,rough*(up>.5?.42:.66),soak);
   if(up>.5&&vM>1.5&&vM<2.5){pud=smoothstep(.54,.66,texture(uA,vec3(vP.xz*.16+.31,1.)).g*1.05+(.55-a.a)*.42)*uWet;
    float rp=0.;if(uRain>.0&&dist<12.){float e=.012;vec2 p=vP.xz;float r0=ripple(p,3.2)+ripple(p+5.3,4.7),r1=ripple(p+vec2(e,0),3.2)+ripple(p+vec2(e+5.3,5.3),4.7),r2=ripple(p+vec2(0,e),3.2)+ripple(p+vec2(5.3,e+5.3),4.7);
-    N=normalize(mix(N,vec3((r0-r1)*.9*uRain,1.,(r0-r2)*.9*uRain),pud));}else N=normalize(mix(N,vec3(0,1,0),pud));
+    vec2 sp=vec2(0);for(int i=0;i<4;i++){vec2 q=vP.xz-uStep[i].xy;float g=length(q)+1e-4,t=uStep[i].z;if(t<1.4&&g<1.2)sp+=q/g*sin((g-t*.75)*46.)*exp(-abs(g-t*.75)*9.)*(1.-t/1.4)*uStep[i].w;}
+    N=normalize(mix(N,vec3((r0-r1)*.9*uRain+sp.x,1.,(r0-r2)*.9*uRain+sp.y),pud));}else N=normalize(mix(N,vec3(0,1,0),pud));
    alb*=mix(1.,.42,pud);rough=mix(rough,.045,pud);ao=mix(ao,vA,pud);}
  }
+ if(uSelf>.5)rough=max(rough,.74);
  rough=clamp(rough+min(.18,length(fwidth(N))*.22),.04,1.);
  float nv=clamp(dot(N,V),.04,1.);vec3 F0=vec3(mix(.04,.022,pud));if(vM>3.5&&vM<4.5)F0=mix(vec3(.2),vec3(.05),smoothstep(.5,.8,b.z));
- float al=rough*rough,a2=al*al;vec3 c=alb*ao*(mix(uSkyLow*.55,uSkyTop*1.9+uAir*.9,N.y*.5+.5)+uAir*.35);
+ float al=rough*rough,a2=al*al;if(uSelf<.5&&uCapA.y>-50.){vec3 w=vP-vec3(uCapA.x,uCapA.y-.3,uCapA.z);ao*=mix(.45,1.,smoothstep(.1,.55,length(w*vec3(1.,.8,1.))));}
+ vec3 c=alb*ao*(mix(uSkyLow*.55,uSkyTop*1.9+uAir*.9,N.y*.5+.5)+uAir*.35);
  for(int i=0;i<${LIGHTS};i++){if(uL[i].w<=0.)continue;vec3 L=uL[i].xyz-vP;float l2=dot(L,L),r=uL[i].w,w=clamp(1.-l2*l2/(r*r*r*r),0.,1.);if(w<=0.)continue;float ln=sqrt(l2);L/=ln;float s=1.;
 #ifdef KEY
   if(i==0)s=keyShade(vP+Ng*.03,.0006);
 #endif
-  float at=w*w/(l2+.12),nl=max(dot(N,L),0.);vec3 Lc=uLC[i]*at;
+  if(i>0)s*=person(vP,uL[i].xyz);
+  float at=w*w/(l2+(uSelf>.5?.5:.12)),nl=max(dot(N,L),0.);vec3 Lc=uLC[i]*at;
   // a little light that bounced off the opposite wall: soft, warm, from everywhere
   c+=alb*Lc*ao*(.055+.05*clamp(dot(N,L)*.5+.5,0.,1.));
   if(nl<=0.||s<=0.)continue;vec3 H=normalize(L+V+1e-5);float nh=clamp(dot(N,H),0.,1.),vh=clamp(dot(V,H),0.,1.),dd=nh*nh*(a2-1.)+1.;
@@ -206,7 +212,7 @@ window.LanternGfx=function(canvas,{quality}={}){
  function target(w,h,mips=1,depth){w=Math.max(2,w|0);h=Math.max(2,h|0);const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,mips,gl.RGBA16F,w,h);clampT(gl.TEXTURE_2D,mips>1?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR,gl.LINEAR);
   gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);let rb=null;if(depth){rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb)}return {t,f,rb,w,h}}
  const drop=x=>{if(x){gl.deleteFramebuffer(x.f);gl.deleteTexture(x.t);if(x.rb)gl.deleteRenderbuffer(x.rb)}};
- function upload(m){m.vao=gl.createVertexArray();gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.v,gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,3,24],[3,4,36]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,52,o)});
+ function upload(m){m.vao=gl.createVertexArray();gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.b=gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.v,m.dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,3,24],[3,4,36]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,52,o)});
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.i,gl.STATIC_DRAW);gl.bindVertexArray(null);m.n=m.i.length}
  const full=()=>{gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3)};
  function paint(){
@@ -242,9 +248,9 @@ window.LanternGfx=function(canvas,{quality}={}){
  function setAir(u,S,eye){gl.uniform3fv(u.uEye,eye);gl.uniform3fv(u.uAir,S.air.map(x=>x*mist));if(u.uSkyTop)gl.uniform3fv(u.uSkyTop,S.skyTop);if(u.uSkyLow)gl.uniform3fv(u.uSkyLow,S.skyLow);gl.uniform4fv(u.uL,S.l);gl.uniform3fv(u.uLC,S.c);gl.uniform1f(u.uFog,S.fog*(mist||.02));if(u.uTime)gl.uniform1f(u.uTime,S.time);
   if(u.uSh){bindT(2,gl.TEXTURE_2D,sh.t,u.uSh);gl.uniformMatrix4fv(u.uShM,false,S.shM);gl.uniform1f(u.uShOn,show.shadow)}}
  const I=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
- function world(pr,S,vp,eye){const {p,u}=pr;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);setAir(u,S,eye);bindT(0,gl.TEXTURE_2D_ARRAY,tex.A,u.uA);bindT(1,gl.TEXTURE_2D_ARRAY,tex.B,u.uB);gl.uniform1f(u.uWet,S.wet);if(u.uRain)gl.uniform1f(u.uRain,S.rain*show.rain);gl.uniform1f(u.uGlowK,1);
+ function world(pr,S,vp,eye){const {p,u}=pr;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);setAir(u,S,eye);bindT(0,gl.TEXTURE_2D_ARRAY,tex.A,u.uA);bindT(1,gl.TEXTURE_2D_ARRAY,tex.B,u.uB);gl.uniform1f(u.uWet,S.wet);if(u.uRain)gl.uniform1f(u.uRain,S.rain*show.rain);gl.uniform1f(u.uGlowK,S.glow??1);gl.uniform3fv(u.uCapA,S.cap?S.cap[0]:[0,-99,0]);gl.uniform3fv(u.uCapB,S.cap?S.cap[1]:[0,-98,0]);if(u.uStep)gl.uniform4fv(u.uStep,S.steps||new Float32Array(16).fill(9));
   if(u.uMir){bindT(3,gl.TEXTURE_2D,fb.mir.t,u.uMir);gl.uniform2f(u.uRes,fb.w,fb.h);gl.uniform1f(u.uMirOn,show.mirror)}
-  for(const m of meshes)if(!m.hide){gl.uniformMatrix4fv(u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}}
+  for(const m of meshes)if(!m.hide){gl.uniform1f(u.uSelf,m.self||0);if(m.self)gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(u.uM,false,m.m||I);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0);if(m.self)gl.enable(gl.CULL_FACE)}}
  function back(pr,S,ray,eye){const {p,u}=pr;gl.useProgram(p);setAir(u,S,eye);gl.uniformMatrix3fv(u.uRay,false,ray);gl.depthFunc(gl.LEQUAL);full();gl.depthFunc(gl.LESS)}
  function flames(S,vp,right){const {p,u}=P.flame;gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uRight,right);gl.bindVertexArray(cards);for(const f of S.flames){gl.uniform3fv(u.uAt,f.at);gl.uniform1f(u.uSize,f.size);gl.uniform1f(u.uTime,S.time+f.seed);gl.uniform1f(u.uPow,f.power);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1)}}
  /* frame({eye,at,fov,lights:[{p,r,c}],key:{p,down},air,fog,skyTop,skyLow,wet,rain,time,focus,exposure,flames}) — lights[0] is the lamp with shadows */
@@ -276,6 +282,7 @@ window.LanternGfx=function(canvas,{quality}={}){
  }
  function pace(ms){if(fixed||q===0||ms>300)return;count++;if(ms>34)slow++;if(count>=45){if(slow>27){q--;try{init();resize()}catch{lost=true}}count=slow=0}}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});canvas.addEventListener('webglcontextrestored',()=>{try{gl.getExtension('EXT_color_buffer_float');init();lost=false}catch{}});
- return {ok:true,show,frame,pace,add(m){upload(m);meshes.push(m);return m},get quality(){return q},get lost(){return lost},get triangles(){return meshes.reduce((a,m)=>a+m.i.length/3,0)},calls:()=>meshes.length};
+ return {ok:true,show,frame,pace,add(m){upload(m);meshes.push(m);return m},
+  update(m){gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v)},get quality(){return q},get lost(){return lost},get triangles(){return meshes.reduce((a,m)=>a+m.i.length/3,0)},calls:()=>meshes.length};
 };
 })();
